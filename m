@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903000;
-	b=m3nobRhGbAJ50dbpgVD9YknFCqqp8RnPY/AOMb0La8l48cmzPbOeqZp0jJCgUOUxRQ4S
-	 pJFmLjoZkLPSXN5Y9XZBWYSIU0QKC07L1nM8iPGKvS/y7NAOR8SchqAyEjj8BYWSltasW
-	 veSMLnyVsXUV+mJKWi6x63AQiyMHKbTAwTY8EB0NgET1qgrWhbvdMAG8IQQkUtI2EBtO9
-	 QWgTxRfzm3PdA14P8+q8hk12Xx7CVmOQNmkHHwD0E+QrMFhAo/IzN1+PSzrR7o5HP7fKc
-	 nq2IjFPOfZdY6exCrPGflf+sEpKQnip7JlCxes1hjtBLA2hTEr+gz8Lh45sY2vhkH6w==
+	t=1795903007;
+	b=K+zECZuwk8R7UOzOkDi1tza9yThNLiT1t5LhLmUoGgAoydFfTvOwqzr7sW+5+w5lVKXq
+	 mhBSBaCnKoA4oRHiS7DjfCea+ejU3N9OkBL6XnzxGXI2HiM7WeLG609Zg1TQodli8blNq
+	 W+EMVsKE4/lpk0YS+wUX2FnSjDcR8tVWu6iZ4wvtEgJxhSysTPV9GgmvPtVnrc5QqL5VB
+	 WA0hsv1/OZm7yMOFhjslw9muVpTPQmTt2TKUcfwACo0HQC4xftQAG2qEeW3v5GskpaL08
+	 rd8WbtV5ZA66tdRptvIhwZHsAAeK8GD7pGPvfxFgPC1mlS5O/ZFBLMwEd/nD63q9GAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903007;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zznQ3eIIt4MXzH550xMn/VqtHsMWKy2RUWA2dY4XBXs=;
-	b=u7nTWWFJYR74ddU0OxQQK14yCy6YNYur3aarQjn7hytkszgJdkNR/EOafwV1XrMX2XSY
-	 m6b/1R/b896EUHqpLJ5Bu7JlTkgCNbZTPi1e/pf53Zh3V38m/+cz8o/IIcSVIlSxJxBkT
-	 +Jo25nZRGKKgH693iti9sv4OhHEkpTLRsJcgO/u0ovGz9D6LeSdsJ+sshy+0nYhH+/U5M
-	 OEqUgR5RH/Fl0mhHyorVqRV53KZlcurL3Z35f85jByCgTmtYDLiJQJilFE9vSpl4bBFsh
-	 KvJUgS7b0TUhS3VdLLKYtdpej/tHbn/nxYtb+tZsg9VnjuC15YHV4/mjkPW9H9Ttv5w==
+	bh=c9BtdyPX+1xOZi0i5TVYJLdr5nzg2E2QiYi8F/eozzA=;
+	b=2ycBAgqBWWlp3vDyzIOf3SqjuZJ1VUY3VL9Iq8F0IHqqdApsy7lX7RCzn2j4RiBLEcas
+	 Bh3nKimp7yQp7HCtbpsEfPwdEV7yUHnFmz9gnsjB2oXk0tuPtSlL9ZjSSLJFo1QNtRiHu
+	 cb3ovBqy8FOY1cwKkCfoCvsnce4nmUls762x3UAiwo6ZYz5n9qFzmTVqZqf9NW/Xopyqj
+	 1/5TZtxBqZJMgYHWJec9dhhsRfIdBNaL/He9aiKuhVdW3yYnIZlYWGZVnWSCXaIHInwDW
+	 xocLOaXY9UnehCnTHJzAFAd6UW8XnAhy2nZ11fGoVT4SondZJwDE9omLOX/dm/n+gKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKzf9MRk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M20kEV6z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 633C0606A321;
-	Sat, 28 Nov 2026 21:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BDE41606A32A;
+	Sat, 28 Nov 2026 21:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKzf9MRk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 48B5B1F000C1;
-	Sat, 28 Nov 2026 21:56:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M20kEV6z
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DBCEF1F0089A;
+	Sat, 28 Nov 2026 21:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903000;
-	bh=zznQ3eIIt4MXzH550xMn/VqtHsMWKy2RUWA2dY4XBXs=;
+	s=k20260515; t=1795903007;
+	bh=c9BtdyPX+1xOZi0i5TVYJLdr5nzg2E2QiYi8F/eozzA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bKzf9MRkldOasmgW+nSn0lzJN+d6rEWiqfgDpvhtIAetRE97ty88KV0eFn+GHVWWh
-	 arlVxuvhX8wrm4MuMZOsbVo1RBI2Ich9kOnJS3pyNgWqf8xGxObrRmDXMApaGRLb2E
-	 Nn0LTip7fOXLgnqJJylOY8B867KEyqMw0YqYGUoTN/Jf1pXa/nJI+TV//ZrEBkMT1g
-	 6UJq4Ocxlcln0TMp2hYGXePZGCXNyixXlBe2biCao3iQzIRnwPLmSrLak/NdV7YwHA
-	 yXPsrookzTuBLOG2TLW0HlbCtpHafNqt0aIRbvacyTQzr1ktwkg55DHtqejpyr/H8F
-	 p8KwsW1p+GzOA==
+	b=M20kEV6z8+opkjMj1UeuiEJHYy4wSTvr4wM6hEKvssFGTgkswONDdPuJfEAlaVH/C
+	 wt/ODrPt9kpal3/qij21EvHn06N9tj7PrMUOyEqtvii8QKf+0cLqj838hf4jTjCX+O
+	 IOvyn9wOuWDwLiXlt3JUng0zOgWMv99+IPxyWIO21hMIsN01nvSxucYkV7M5S0InT5
+	 a4mC3EF/OmnY+yF2WCpMepl0aI+On3OpQOQntkvYWR/CZcefeYVEvIz5PDWoXFa4Km
+	 cf+zBrvSChiihBQ3Qgg1AQKxkjD/af+kdEsyupOXOVGOJzWWdMNcRim85LTqS8PqKS
+	 1XddF7Zpm7isQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -78,9 +78,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 01/18] KEYS: trusted: Validate public_len before reading key attributes
-Date: Sat, 28 Nov 2026 23:56:03 +0200
-Message-ID: <20261128215621.2253928-2-jarkko@kernel.org>
+Subject: [PATCH v6 03/18] tpm2-sessions: Drop TPM2_NAME_SIZE
+Date: Sat, 28 Nov 2026 23:56:05 +0200
+Message-ID: <20261128215621.2253928-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -95,31 +95,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tpm2_load_cmd() reads the 32-bit objectAttributes field at pub + 4
-without checking that public_len is at least 8 bytes. Reject blobs with
-public_len < 8 before dereferencing pub + 4.
+TPM2_NAME_SIZE was left to include/linux/tpm.h when the base definitions
+were consolidated. Switch struct tpm2_auth to TPM2_MAX_NAME_SIZE and
+convert TPM2_NAME_SIZE users to TPM2_NULL_NAME_SIZE, removing the
+redundant TPM2_NAME_SIZE definition.
 
-Cc: stable@vger.kernel.org
-Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
+Cc: stable@vger.kernel.org # v7.3+
+Fixes: 88c5a62c3af7 ("tpm: Move TPM common base definitions to the command header")
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/trusted-keys/trusted_tpm2.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/char/tpm/tpm-sysfs.c     | 2 +-
+ drivers/char/tpm/tpm2-sessions.c | 2 +-
+ include/linux/tpm.h              | 8 +-------
+ 3 files changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 30188a0ec676..621f8ffba17e 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	if (private_len + 2 + public_len + 2 > blob_len)
- 		return -E2BIG;
+diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
+index d915307ae833..0f726cf65189 100644
+--- a/drivers/char/tpm/tpm-sysfs.c
++++ b/drivers/char/tpm/tpm-sysfs.c
+@@ -318,7 +318,7 @@ static ssize_t null_name_show(struct device *dev, struct device_attribute *attr,
+ 			      char *buf)
+ {
+ 	struct tpm_chip *chip = to_tpm_chip(dev);
+-	int size = TPM2_NAME_SIZE;
++	int size = TPM2_NULL_NAME_SIZE;
  
-+	if (public_len < 8)
-+		return -EINVAL;
-+
- 	pub = blob + 2 + private_len + 2;
- 	/* key attributes are always at offset 4 */
- 	attrs = get_unaligned_be32(pub + 4);
+ 	bin2hex(buf, chip->null_key_name, size);
+ 	size *= 2;
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 2aaaad69760d..7afcfaaf84d9 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -137,7 +137,7 @@ struct tpm2_auth {
+ 	 * we must compute and remember
+ 	 */
+ 	u32 name_h[AUTH_MAX_NAMES];
+-	u8 name[AUTH_MAX_NAMES][2 + SHA512_DIGEST_SIZE];
++	u8 name[AUTH_MAX_NAMES][TPM2_MAX_NAME_SIZE];
+ };
+ 
+ #ifdef CONFIG_TCG_TPM2_HMAC
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 0db277af45c3..84c8fe226235 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -94,12 +94,6 @@ struct tpm_chip_seqops {
+ /* Fixed define for the curve we use which is NIST_P256 */
+ #define EC_PT_SZ	32
+ 
+-/*
+- * fixed define for the size of a name.  This is actually HASHALG size
+- * plus 2, so 32 for SHA256
+- */
+-#define TPM2_NAME_SIZE	34
+-
+ /*
+  * The maximum size for an object context
+  */
+@@ -166,7 +160,7 @@ struct tpm_chip {
+ 	/* saved context for NULL seed */
+ 	u8 null_key_context[TPM2_MAX_CONTEXT_SIZE];
+ 	 /* name of NULL seed */
+-	u8 null_key_name[TPM2_NAME_SIZE];
++	u8 null_key_name[TPM2_NULL_NAME_SIZE];
+ 	u8 null_ec_key_x[EC_PT_SZ];
+ 	u8 null_ec_key_y[EC_PT_SZ];
+ 	struct tpm2_auth *auth;
 -- 
 2.47.3
 
