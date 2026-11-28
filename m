@@ -1,95 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795890308;
-	b=m/WRlH6reZKwW5NkZhfwrWHyDywy7R1o8Z/SoYg1EXoytDVmNbzSyNZdi+ERZpCoqBqv
-	 W6iRvZhMSkP1LpFoWChRWCTqkcrVxsjl9eRcy7dSbvfX4+y/5RANJmd7DX9oHrtuaYBVc
-	 n3bD9vyKgztzv9PyFV3xZRu/4xRUEJEDcFNFQLsARkw6Zw5mNcQTPBodr/oWQ4lqfHVNt
-	 eB0A17ac0v7vP8flIPHhZj2mk/KNlcnliK5rR2mji7S+3ufmYK3WAYHy0Qmw3A9zN1KS4
-	 LD2ZeOiQcfr/fje9awgDmW3+PcRUIJEpWkhWUhgbvmEJPlu0su11fyC1eXQXWD9DIYQ==
+	t=1795902996;
+	b=aNySdkJb2E68E3wsu0V7CVb3lGlHEisEbt+VgdI+A8YjHhvdlkO/9GfH35ouLaHvJRfa
+	 3CfPvSH+HL2g19JqTNIdx9vPxkIA3U9RoE8rWT4qWcczqKMBl7zGDISIQ7mDH9vXeIVGC
+	 PNOFGBHKxfhQct1nyn+WX5EDgeIJfdXeXPY8Kn+rboZB/H/rb6FCffzAONYtdR8iUuuHX
+	 cvFqetZynD2H5rKegT9o3NSuNet7RlHPY6wzXYqot5Gb2VKqY647uKXXWpBtn0Nx38xmO
+	 J6EDvhH7euEcAKZ90bSp+xKl1LT360Oxmh1Sr9TuSH2735oarlWLSlvpAhQdq5TBsbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795890308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JjZvUf82y9vf8OCsTFYPdKKFu/SHURcTDli0h9dQsHI=;
-	b=q2Ohg8JbzacRCXZ+o71iVlMKVYxz5x/tumb8xPK5ZflRxBbIkrBVMsHSqDStT0gc276C
-	 vRmTNopMLjXGqlXqzJ8SDCEyWaEd2y+YS2xEAYiFnOIUK9NeFRsq4awDmmX8iGCvW4AwQ
-	 um5TJ7GDTQoY+V3G7uzPZ/RU2ZnvSPcbi9hO4TE8KtZ4CcDgwnpYIVajWnSNYQmLFVPFk
-	 /vZn89CAbGsxl6JxIKMR4uLad+g+tVcZM8htgwTM7DbrrNdxeHnik4LAkyXhfmuMfH8ej
-	 iUXWulJGsZ4KuR+iVz0oFlAxqaWYWJgIunA92MgWLkxYNk/0eVanUqR9UuiCqG0Y1xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795902996;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6lPFlx1bCMWXbDcix9RrcESWrijkmwIfSIvdYYVpF1I=;
+	b=OKSl1Iq5/thH6a5SszRyTPaan2gBER1d+a5Un/lGGw+mxaqUl6GN68ur71pUH+HmWI5a
+	 dZuQK/1hJh/OA5OrR8SMMRoHOHF10jeAJNVTdA1GiNEKsLGH4V10/vqRGvgcK4Jj5IEJf
+	 DLb+F03HIgrpm+ay2GkMrUcoEi/8+0Lzm+lZNPyuZmN8HFtGda3T2azasP6MAyJ7c/6bX
+	 3RIh5tzkWfxjiN6plcMknTbK9Urb/P3rDzEqx7F3kw83WsD48yX7Nx8iX1mj+xvvHGlOL
+	 J1AMy8PlrPjAW/azQ5CGhYft3NcUBygqeR+o9QE1eHmkcF8hhItPDyheE2h1Zhi5pyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wm6DR1qM;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KG8f418A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C67606A321
-	for <dm-devel@lists.linux.dev>; Sat, 28 Nov 2026 18:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C67606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AAEFE606A31C;
+	Sat, 28 Nov 2026 21:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wm6DR1qM
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d21051042so535731066b.0
-        for <dm-devel@lists.linux.dev>; Sat, 28 Nov 2026 10:25:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795890306; x=1796495106; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JjZvUf82y9vf8OCsTFYPdKKFu/SHURcTDli0h9dQsHI=;
-        b=Wm6DR1qMaLeQZCG58bsz2wT+AzXcVCqWnHUoXUYWTLz/URawIZjjtzsy7XkTr79pmv
-         IbG0pdMSXGOjXgQDAmWjWUiIfEXdsHjRyQekE8jf++tQclSaSAFsZ5LR4Z7CZOxNJgH9
-         Do7bU5uhRp4BLZ2Qab8qt2sYRLB2YSc/Ftj5+a4ykGgg2O1TGBltl4QwQ62fABFnupZy
-         E6TX6J/UDY976eukDpD4YSpZ3bGXEvJJm1vyy27rumB2pvwIphyk1AHHZzwMW+4nNhLT
-         URsxo1HztED0KUTGYXK6AzFXLC5fA5NGlpzIP00ypZRsaZfooTy3R5sWQecpmVJVKOU5
-         AH9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890306; x=1796495106;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JjZvUf82y9vf8OCsTFYPdKKFu/SHURcTDli0h9dQsHI=;
-        b=llcqnA4jz3NV/5jk6nreCI8himE/k6qEofB66MmY7bVfYlkIiac+YbqW6nBDvSnydi
-         vCfCKH6CXqbgDoYMOe2NzWCnyz1clKd6Dv5O/MWlYAEg7GsDFJD5vrJufWVwieA6Gulf
-         J3MQ1rMEXfBmnZ5uNEdVVIguIaSFJ+/VNe57FRxwBsp6SgFpLirovVciZzTcAaWsiDvP
-         WZCrJIBPX52PTt5ZzfmAFxzoLQp9PntLk4h/AfCUO8Sh6RoopTx/iesZ6K5X2M6lHwK2
-         n0Nj8ucTQX6ZTpWOyRIOqgvGUdAOMXxERWPsoybutHuUtiwDK4aNHY2FJvgvXD7KnzoJ
-         qqig==
-X-Gm-Message-State: APuU4Z+rVs36qMhkBYTx9oQGRX4s3w10cyG1H3VVrqUbOw3SdjruehwL
-	a5JuyqJJvESF2hrICZmujf2mlZTLMFYYkhKIWKWU5p4IryUpHsRlTlY2YQC8mnlx
-X-Gm-Gg: AZFdTZe0tvceNNA2MRvvMMgH4GgYD2fBoTDJ5Q+46rA6amF7zkedx/c7D5EiLkU7igo
-	PD+1lQFawpJsUTVkW7GevDRInBalCWpfwviTTbPs++S8jNIRnZIMhm0woT2JrXJh56aAtI52Sn4
-	B/U6wEp5LhaZmARsC9Z3emGK9hMQQC63YcueQT7dzGSvks/ypCW90TLTyKGMMx4/u2d6WvEF3D1
-	LJbIrJakgZ2qxXl9jzaxVP61J/FcXjCrX0UVMLPBHGnBFMQstMapF6HJsC5TT++TxS8gFv2Cuv+
-	JgKOwTBGYOidzDlxxSNswhRz1qHaNHl4RbSJToXQ1/NkvqFwRztLCPGg2gONOJl4jik3iVe4ku/
-	X8nU8hJBef7whhXCb4EYC/t/Zv1aFpVH39+YS91siPb/Xa30yvQGsH7S4+gD0Uf6AjKJ5aPm423
-	aG8qzWPW54+JtGzredTOh8BnHu4JQzYcxC0MJKfC88O5MIsKXXpUb90dWpbjfrXkumpTkCqn6Zl
-	hYK5PDEN97cTJKF9tIT9PxSqHTVkSr3ibkMIK9o2LYBacD302MsVQb7VtYFcvUqVQ1wW6sUQPyS
-	FlOTFIXa4gS8Z8d8t2Y361IW5hT67eu6F2GHu3ilm5FM4ZetWb3ogJDxdaDcdfQaOxn6nzMrMOL
-	6/Q==
-X-Received: by 2002:a17:906:397:b0:c41:26b8:c49d with SMTP id a640c23a62f3a-c513aab9965mr1801011266b.38.1795890305789;
-        Sat, 28 Nov 2026 10:25:05 -0800 (PST)
-Received: from localhost.localdomain (87-205-122-125.dynamic.inetia.pl. [87.205.122.125])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afe01a0sm999074466b.68.2026.11.28.10.25.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:25:05 -0800 (PST)
-From: Kyrylo Biryuk <illofspeed@gmail.com>
-To: dm-devel@lists.linux.dev
-Cc: mpatocka@redhat.com,
-	snitzer@kernel.org,
-	agk@redhat.com,
-	bmarzins@redhat.com,
-	dlemoal@kernel.org,
-	hare@kernel.org,
-	hare@suse.de,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8] dm zoned: keep polling for idle reclaim after a reclaim pass
-Date: Sat, 28 Nov 2026 19:25:03 +0100
-Message-ID: <20261128182503.1466284-1-illofspeed@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KG8f418A
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FD281F000C1;
+	Sat, 28 Nov 2026 21:56:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795902996;
+	bh=6lPFlx1bCMWXbDcix9RrcESWrijkmwIfSIvdYYVpF1I=;
+	h=From:To:Cc:Subject:Date;
+	b=KG8f418AlkcGEQoHvTWiLVbKVcZWQfrwSpvYlSFTA+rRA3sD/chZhdh1ecH5eXBtX
+	 WFfIakj8aXJTHHWOly2oc72JrTOa93VvhaE+eTDc71Q2IW4E1gacPWh0gwX+CcqzSs
+	 VpFWfkMjCNHjdqoKZQWkVkzC53pz+0vynSg4Fw246Qc6rUvvovukkK5iPvpBaiZDqA
+	 OHfJnbhM80z/E8upFInNB24IaRtbYZd5SKsJZ38Qhpbo0TqlSwYgUF/Ze+1/ZCk60S
+	 6hAtc9Y5TkakY9x2y0TFI7QfxUqZLiIuT3PylP3NnRNfkIiO0W5O1qYSw2Lk1mT0in
+	 h7RQRLEku1lyQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Date: Sat, 28 Nov 2026 23:56:02 +0200
+Message-ID: <20261128215621.2253928-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -99,156 +90,209 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dmz_reclaim_work() re-arms its DMZ_IDLE_PERIOD poll only when
-dmz_should_reclaim() returns false at the start of a pass, or when a
-pass fails with -ENOSPC or -EBUSY. After a pass it calls
-dmz_schedule_reclaim(), which queues the work only if reclaim is needed
-right now. When a pass ends while the target is still busy and has
-enough free zones, nothing is queued at all. Once the target goes idle,
-nothing re-evaluates dmz_should_reclaim() until another zone allocation,
-a "reclaim" message or a resume schedules the work, so the random or
-cache zones that filled up under load remain occupied.
+OVERVIEW
+========
 
-Seen on md RAID5 members on 27 TB host-managed drives: after heavy
-writes the random zones remained occupied for hours on idle targets;
-the workaround was a timer sending "dmsetup message <dev> 0 reclaim".
+Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+(OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+(NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+key_type_trusted. In addition, extend TPMKey support to derive a
+transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+hierarchy handles (such as TPM2_RH_OWNER).
 
-When reclaim is not needed right now, make dmz_schedule_reclaim() queue
-the idle poll, so the work stays queued after every pass. It uses
-queue_delayed_work(), which leaves already pending work alone, so the
-other callers (zone allocation and the "reclaim" message) neither
-postpone a pending poll nor delay a pending immediate reclaim.
+This allows provisioning an asymmetric key whose private portion stays
+sealed to the TPM rather than sitting in plaintext on disk or in kernel
+memory, while letting privileged setup load the blob into a keyring and
+grant signing or decryption access via KEYCTL_PKEY_* without exposing
+/dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+can have its X.509 certificate enrolled into MokList while its private
+key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+network daemons such as iwd can similarly authenticate with TPM-bound
+client keys.
 
-This change requires commit 9bb1d14877f4 ("dm zoned: back off when
-reclaim cannot make progress"): without it, keeping the poll armed
-would restart the idle -EBUSY loop described there in every idle
-period.
+Earlier iterations ([2], [3]) added a separate subtype under
+key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
+CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
+key_type_trusted, reusing trusted-key backend selection, authorization
+options, and TPM2 HMAC bus sessions without enabling software asymmetric
+private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
+tpm2-sessions and tpm-buf cleanups from [4] are folded in.
 
-Tested on 7.4-rc3, on a scsi_debug host-managed drive: after a reclaim
-pass that ended while the target was busy with 33% of its random zones
-free, the unpatched kernel ran no reclaim pass in the following 600
-seconds; with this patch, idle reclaim resumed and all random zones
-were free about 10 seconds after writes stopped.
-With three such drives as md RAID5 members, the first two write/idle
-cycles reached all random zones free 23 and 13 seconds after the start
-of each write, without a "reclaim" message; without this patch the
-first cycle did not drain. The planned ten-cycle run stopped after
-cycle 2 because trim did not restore sequential capacity.
+[1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+[2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
+[3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
+[4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
----
-For 7.5. This was patch 3 of v4/v5 of "dm zoned: fix idle reclaim busy
-loops"; it was split out after Mikulas asked to separate bugfixes from
-enhancements. The two fixes went in as v7 and are in 7.4-rc3: commit
-9bb1d14877f4 ("dm zoned: back off when reclaim cannot make progress"),
-which this patch requires, and commit dab527d83462 ("dm zoned: do not
-reclaim a random zone into another random zone").
+CHANGES
+=======
 
-v8: split out of the series, rebased on v7.4-rc3 and retested there
-(the test paragraphs above have the new numbers); no code change.
+v6:
+- docs: Move asymmetric trusted-key documentation into modular
+  kernel-doc sections and struct/callback comments in
+  include/keys/trusted-type.h, include/keys/trusted_tpm.h,
+  trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
+  provisioning and signing example, and include them from
+  Documentation/security/keys/trusted-encrypted.rst.
+- Describe motivation and add base-commit metadata.
 
-Damien's Reviewed-by is from v4 3/3 (2026-10-13); the code of this
-patch is unchanged since then. The back-off fix underneath it changed since
-v4: it now also backs off when there is no zone to reclaim (-EBUSY), so
-with both applied an idle target with nothing to reclaim runs one
-no-op pass per DMZ_IDLE_PERIOD. The Fixes tag of the earlier versions is
-dropped: this is an enhancement for 7.5, not a stable fix.
+v5:
+- tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
+  patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
+  Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
+  and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
+  tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
+- trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
+  into a framework patch ("KEYS: trusted: Add asymmetric key
+  operations", adding optional asym_* callbacks on struct
+  trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
+  patch.
+- trusted: Move "KEYS: trusted: Validate public_len before reading key
+  attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
 
-Hannes, on 2026-10-21 you replied to v3 3/3 and suggested simply
-rescheduling with no delay at the end of dmz_reclaim_work(), because
-its start evaluates dmz_should_reclaim() and re-arms the poll anyway.
-That code was already gone by then: v4 (2026-10-13) had moved the idle
-poll into dmz_schedule_reclaim(), as Damien asked on the same patch,
-and he reviewed that form. It avoids one extra run of
-the work after a pass that leaves reclaim not needed; if you prefer the
-unconditional reschedule, please say so and I will change it.
+v4:
+- KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
+  subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
+  asymmetric keys, and switch TURRIS_SIGNING_KEY,
+  TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
+  CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
+- trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
+  CONFIG_KEYCTL_PKEY.
+- trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
+  separate patches for public_len bounds checking, the private backend
+  pointer in trusted_key_payload, and TPM2 blob loading.
 
-Also tested on three 27 TB host-managed SATA drives (single-device
-dm-zoned targets, 998 random zones of 256 MiB each, as md RAID5
-members under dm-crypt and XFS), with this patch built out of tree for
-7.2.10 on top of the two fixes and compared with the fixes alone; one
-run each, kprobes attached throughout, the drives behind a SATA port
-multiplier on a Marvell 88SE9235, with two other drives on the same
-controller being zero-filled at about 218 MB/s:
-- after a reclaim pass that ended while the target was busy with 31%
-  of the random zones free, then 600 s without test I/O: with the
-  fixes alone no pass ran and the zones stayed in use; with this patch
-  all random zones were free again within about 260 s;
-- ten cycles of new data written into 32 fresh chunks followed by idle
-  (on the emulated drives this test stopped after two cycles because
-  trim did not restore sequential capacity): every cycle drained
-  without intervention, in 2-4 minutes each; with the fixes alone (and
-  with the stock module) random zones were still in use after the
-  first cycle's 600 s;
-- idle for 300 s with all random zones free: 29-30 passes per worker;
-- 300 s of single-threaded random 4 KiB O_DIRECT overwrites with
-  dm-zoned's free random zone percentage at or below 30 (at most 309
-  of 998 free) in 66-73% of the samples, but at most 299 free in only
-  2-10% of them (fixes alone: 22-31%): 2,925 writes, 99th percentile
-  0.38 s (fixes alone: 2,395 writes, 0.48 s);
-- a target suspend with the array running, removal of one member's
-  dm-zoned target after the array was stopped, and a "reclaim"
-  message, each during a full-zone copy (one occurrence each): suspend
-  and removal waited for the copy to end (10-17 s), the copy under the
-  message completed without error, no hang or kernel warning;
-- sha256 of all written data, read back at the end of the run: no
-  mismatch; md parity checks of every stripe of the suspend/removal
-  test and of a random sample (about 4%) of the other written stripes:
-  no mismatch.
+v3:
+- KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
+  and make it an off-by-default prompt instead of selecting it from
+  CONFIG_ASYMMETRIC_KEY_TYPE.
+- trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
+  CONFIG_KEYCTL_PKEY instead of selecting it.
+- trusted: Use unsigned int instead of u16 for data_len and min_len in
+  tpm2_unseal_cmd().
+- asn1: The reason for not supporting implicit tags was that it follows
+  what other functions do in asn1_encoder.c, and is that way coherent.
 
-Not tested (this list covers the two fixes and this patch together):
-the back-off under write load (every reclaim pass of the overwrite
-test copied a zone); single-device -ENOSPC back-off
-without cache zones; recovery after freeing a sequential zone;
-the effect of the cache-to-random fallback (6 copies ran while the
-two-device target was filled, but its own test could not establish its
-starting state).
+v2:
+- lib/asn1_encoder: Remove unreachable !bytes_len branch in
+  asn1_encode_integer_bytes().
+- tpm: Bounds-check ECC coordinates, defer state updates until after
+  validation, and verify subsequent TPM2_RH_NULL primaries against
+  chip->null_key_name in tpm2_parse_create_primary().
+- trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
+  tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
+- trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
+  and tpm2_asym_parse_signature().
 
-Reboot and power-off, on 7.4-rc3 with this patch loaded (three
-scsi_debug host-managed drives as dm-zoned targets under md RAID5 and
-XFS): one reboot after the targets had been idle with all random zones
-free for at least 25 s, one reboot and one power-off right after a
-write that left 1-2 of 6 random zones free on each target. All three
-completed (1.6 s, 1.8 s and 4.9 s from the command to "Restarting
-system" or "Power down"): the array was stopped, systemd-shutdown
-detached all DM devices, and the console showed no warning or hang.
-Whether a zone copy was in flight at that moment was not established.
+VERSIONS
+========
 
-The Assisted-by tag is gone, following commit 1e035297ffda ("docs:
-remove Assisted-by references").
-I used LLM coding assistants for root-cause analysis, drafts of the code
-and changelog, the test harnesses and reviews. I reviewed the code and
-changed it where needed, and I am responsible for this patch.
+v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
+v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
+v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
+v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
+v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
 
- drivers/md/dm-zoned-reclaim.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Cc: dm-devel@lists.linux.dev
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: Alasdair Kergon <agk@redhat.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: David Gstir <david@sigma-star.at>
+Cc: David Howells <dhowells@redhat.com>
+Cc: David Laight <david.laight.linux@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Ignat Korchagin <ignat@linux.win>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: James Prestwood <prestwoj@gmail.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Jonathan McDowell <noodles@meta.com>
+Cc: Lukas Wunner <lukas@wunner.de>
+Cc: Marek Behún <kabel@kernel.org>
+Cc: Mike Snitzer <snitzer@kernel.org>
+Cc: Mikulas Patocka <mpatocka@redhat.com>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
 
-diff --git a/drivers/md/dm-zoned-reclaim.c b/drivers/md/dm-zoned-reclaim.c
-index 152cb878811..3a4e3a6e4ff 100644
---- a/drivers/md/dm-zoned-reclaim.c
-+++ b/drivers/md/dm-zoned-reclaim.c
-@@ -643,7 +643,8 @@ void dmz_reclaim_bio_acc(struct dmz_reclaim *zrc)
- }
- 
- /*
-- * Start reclaim if necessary.
-+ * Start reclaim if necessary. Otherwise make sure that an idle poll stays
-+ * queued, without delaying work that is already pending.
-  */
- void dmz_schedule_reclaim(struct dmz_reclaim *zrc)
- {
-@@ -651,4 +652,6 @@ void dmz_schedule_reclaim(struct dmz_reclaim *zrc)
- 
- 	if (dmz_should_reclaim(zrc, p_unmap))
- 		mod_delayed_work(zrc->wq, &zrc->work, 0);
-+	else
-+		queue_delayed_work(zrc->wq, &zrc->work, DMZ_IDLE_PERIOD);
- }
+Jarkko Sakkinen (18):
+  KEYS: trusted: Validate public_len before reading key attributes
+  KEYS: Factor out KEYCTL_PKEY
+  tpm2-sessions: Drop TPM2_NAME_SIZE
+  KEYS: trusted: Open code tpm2_buf_append_auth()
+  KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
+  tpm2-sessions: Re-orchestrate tpm2_read_public() use
+  tpm-buf: Make tpm_buf_read*() fallible
+  KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+  lib/asn1_encoder: Add asn1_encode_integer_bytes()
+  tpm: Export tpm2_create_primary()
+  tpm: Add persistent hierarchies to tpm2_create_primary()
+  KEYS: trusted: Extend TPMKey support
+  KEYS: trusted: Reject zero-length keys in symmetric consumers
+  KEYS: trusted: Add private backend data to trusted_key_payload
+  KEYS: trusted: Factor out TPM2 blob loading
+  KEYS: trusted: Add asymmetric key operations
+  KEYS: trusted: Add asymmetric key support for TPM2
+  docs: trusted-encrypted: Document asymmetric trusted keys
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+ .../security/keys/trusted-encrypted.rst       |   77 +-
+ crypto/af_alg.c                               |    2 +
+ crypto/asymmetric_keys/Kconfig                |   11 +
+ crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
+ crypto/asymmetric_keys/asymmetric_type.c      |    4 +
+ drivers/char/tpm/Kconfig                      |    2 +-
+ drivers/char/tpm/tpm-buf.c                    |   56 +-
+ drivers/char/tpm/tpm-sysfs.c                  |    2 +-
+ drivers/char/tpm/tpm2-cmd.c                   |    9 +-
+ drivers/char/tpm/tpm2-sessions.c              |  523 +++---
+ drivers/firmware/Kconfig                      |    1 -
+ drivers/md/dm-crypt.c                         |    2 +-
+ drivers/platform/cznic/Kconfig                |    3 +-
+ include/keys/trusted-type.h                   |   67 +-
+ include/keys/trusted_tpm.h                    |   45 +-
+ include/linux/asn1_encoder.h                  |    3 +
+ include/linux/tpm.h                           |   20 +-
+ include/linux/tpm_buf.h                       |    6 +-
+ include/linux/tpm_command.h                   |   13 +
+ lib/asn1_encoder.c                            |   56 +
+ security/keys/Kconfig                         |    3 +
+ security/keys/Makefile                        |    2 +-
+ .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
+ security/keys/internal.h                      |    2 +-
+ security/keys/keyctl.c                        |    2 +-
+ security/keys/trusted-keys/Kconfig            |   15 +
+ security/keys/trusted-keys/tpm2key.asn1       |   19 +
+ security/keys/trusted-keys/trusted_core.c     |  141 +-
+ security/keys/trusted-keys/trusted_tpm1.c     |   24 +
+ security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
+ 30 files changed, 2159 insertions(+), 425 deletions(-)
+
+
+base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
+prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
+prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
+prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
+prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
+--
+2.47.3
 
