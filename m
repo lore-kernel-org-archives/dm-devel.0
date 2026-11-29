@@ -1,68 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937821;
-	b=o1SDKe7ALuZi0mHhSMy9xYVzxnQCsOQaSGJ1ueqIjQ3QA59vdy9n4uj/qWbJwqFkOMgL
-	 84loMzdmCO420IGN2imX6lls4M4Bl6SQ+H9R9GQy5qqLfmsjzVRwGv/zWQl43+50KWfXq
-	 vuijJQhT2BRbsHMB+0hkio+OlQla4p7bl2GEsPZ8l+ki5/8VI09knmUHJtmq4lw+TEztb
-	 4azpr5p7KEnK2Rtsgg1awX8HsJkbR8eJyrsp+bbnNQ6KudZo01opgeWcX/oo4EW24Ylo+
-	 SLZV6j/4OaAYtXz2mpOJosmg0euC4tjyIcTQ7zWsc5KIRMwQFaM8IDqZc0g96L73/3g==
+	t=1795955031;
+	b=WtDKq6aVqUrvErdwhjyEex1dwc1shoyGrjPHEHb1maDAluP4g4CkNUEy647EISLOlcMJ
+	 Wmuj4z7AZ8/xu3bO6R7qOFIQ+EIpO9jdKcerbXbOHKzJQ0oJtdlhC8giSzgnWGgWnilhz
+	 u7j1ZDwmZ7+aYqoC9MRXWHR4lE+8VItbQWy5Ie3NAqYm/VyPRjIS8J3sZ8hN1u2GMlgsK
+	 hbC3KW7azJaTAnrHOfBmZcqHKLWyvG58GDL21FpCYHRNRK/mA9GDrcXpCclR/tmD4Bt98
+	 u9yNld0aPieKR9C9haR7nRRBpEZ5Wqo0nT341b9cau2aqH0qogdrTw7lhr7xIvUKJNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937821;
-	h=DMARC-Filter:DKIM-Signature:Cc:Subject:In-Reply-To:Received:
-	 Message-Id:X-Original-From:X-Lms-Return-Path:Reply-To:Date:
-	 Content-Type:User-Agent:Content-Transfer-Encoding:To:From:
-	 Mime-Version:References;
-	bh=a1dLIjLNNbrD97va3FbO4TATuCiNDR2HfyZmG907lWo=;
-	b=oAyWdoEkVoX40TkLPuUJvUQR1RxOWMvCPg0z0/VCi9s1ItUYkCm1dKrrDiNlKAOZB02P
-	 UQk4gTswGSvFiB4c7H49jFHdr539EcLOxhpUgTE2pycz7zc857T796mTvbf8dwJFoefJe
-	 U93Rb/7IwgYNf8I2LWvjIUTaZ0PMIEVqcMTmoUgKf8nDiQqmRlx62/WZ58kBznWturRFr
-	 FaLawEuQm3xXogzLPMTzNWLgNXNVNeNYEiOVyf9CFIYbn0z0mTw5LzHd1VwZHt0lnzAYT
-	 TOIupUM5tgxB7Awgctg8KMV1K0ISwxTYJX2dgO4FEmWa6YBQe+dPSwGurGzml68LuNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955031;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=L+Ihd8/tdq4avvOeMIHnCzt/3W1zNc0qMG57SeYwdgU=;
+	b=O8upbbxHPv5KCwdIzr8DV6Gw3LjbQGghQoQtn9ufbXLZ3tmUVDFcG6iMzOEMvrxVjhZn
+	 Ej2LMZWRhOHRmc67C69kWPuVcUBHjM3vZOFtq/Hq1jFMCx0xG4E+eUFcnVMfqjeebuafS
+	 i2bmIR9Bxi+YAe0q+efOsncFMtl0Jk8zRUsFw8tv0d9wXJODLS4GbUldQ6kVvYmgmjJJH
+	 awxli2+shgygwuaZ8+kmgvcEqKg2PTMcycHcv4D1Wk/cflhMVEL37kQbjRpr1ESFSNR3b
+	 hOP8iRLl1PCgB2nosfkz5/MTRu3rSbCUX8STzcCNp3hEA4DcLeZ/1M6UsROC5quZ1Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gEVkMGVr;
-	arc=none smtp.remote-ip=209.127.231.56
-Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQQpddxT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4691606A31C
-	for <dm-devel@lists.linux.dev>; Sun, 29 Nov 2026 07:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4691606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EBF3A606A31C;
+	Sun, 29 Nov 2026 12:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gEVkMGVr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795937814;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=a1dLIjLNNbrD97va3FbO4TATuCiNDR2HfyZmG907lWo=;
- b=gEVkMGVrd55r0NrzOztwvF6Dl3ryu3+ZXmHlRTUWfmD1sDd29zdgGbMPugGE8w7OHpuxA8
- Y0LAxkKXzW8t8mQrymWmj3pazSFXj2DR+/rSnBQibd8aCG1liSNsbxOONAqEWki0PufCF/
- D4N4Usc7b9d6fVcKWGefaXL4qkDj64Ej5mNZtJ4E/LvNqyCKvY3CTdXaRnWa/UhoVD718m
- 02LT4iAJG3cxpT6fSsFtwnrQltL5ahPN2IRtmD+lbt+i5WTsMu9ZFoBdKzlRpl7pkf8R4L
- FXYaxCTcO+hf+T6fsGQG80/W6zwFD7RK0glgp3tTDhkGgTrmz1qBloonjYy/lg==
-Cc: <dm-devel@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
-	<magiclinan@didiglobal.com>, <xiao@kernel.org>, <neil@brown.name>, 
-	<agk@redhat.com>, <snitzer@kernel.org>, <mpatocka@redhat.com>, 
-	<bmarzins@redhat.com>, 
-	<syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com>
-Subject: Re: [PATCH v2 2/2] md/raid10: Preserve recovery flags on reshape abort
-In-Reply-To: <20261120111757.4705-3-nenkov2004@gmail.com>
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 07:36:53 +0000
-Message-Id: <d490c53f-01f2-44e3-af60-066b076a9028@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-X-Lms-Return-Path: <lba+26b0bd616+b556e9+lists.linux.dev+yukuai@fygo.io>
-Reply-To: yukuai@fygo.io
-Date: Sun, 29 Nov 2026 15:36:49 +0800
-Content-Type: text/plain; charset=UTF-8
-User-Agent: Mozilla Thunderbird
-Content-Transfer-Encoding: quoted-printable
-To: <nenkov2004@gmail.com>, <linux-raid@vger.kernel.org>, <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-From: "yu kuai" <yukuai@fygo.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQQpddxT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D22341F00898;
+	Sun, 29 Nov 2026 12:23:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795955030;
+	bh=L+Ihd8/tdq4avvOeMIHnCzt/3W1zNc0qMG57SeYwdgU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TQQpddxTmahKMQzn8Y1Wh82llWun717x1l+EF1u93ggnS56Zzb/7/P487KLybX3Xi
+	 HQTzqHxLCZs+/orw4/+p8P/Yq9lzoVkuuuyeVVa74vNMSwM5sBx2zbke91A43r0177
+	 RkxhL/iwp3w95xa0GYjnBEIc3xTWLk8RAe9ZO8LKaVGQRk6sQHBnY4Ng4jPhof43qs
+	 OmpjMdxb7qXYCJUDdSPE0tkqHMsd8YqmeXHe6hP4zV0leSMSrZVI+XyTTqGRdDl/Us
+	 yVSh7GzmPzTMww/j2hnBCl65mT5SncFKIAucHzhnVtbB4nTgm+McY3CeCv7+9447JT
+	 f1y7C2yQcWVNw==
+Date: Sun, 29 Nov 2026 14:23:46 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Matthew Garrett <mjg59@srcf.ucam.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <awwZUkqkzxLZ-LZy@kernel.org>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -71,30 +85,221 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com> <20261120111757.4705-3-nenkov2004@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 
-=E5=9C=A8 2026/11/20 19:17, nenkov2004@gmail.com =E5=86=99=E9=81=93:
+On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> key_type_trusted. In addition, extend TPMKey support to derive a
+> transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> hierarchy handles (such as TPM2_RH_OWNER).
+> 
+> This allows provisioning an asymmetric key whose private portion stays
+> sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> memory, while letting privileged setup load the blob into a keyring and
+> grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> can have its X.509 certificate enrolled into MokList while its private
+> key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> network daemons such as iwd can similarly authenticate with TPM-bound
+> client keys.
+> 
+> Earlier iterations ([2], [3]) added a separate subtype under
+> key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
+> CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
+> key_type_trusted, reusing trusted-key backend selection, authorization
+> options, and TPM2 HMAC bus sessions without enabling software asymmetric
+> private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
+> tpm2-sessions and tpm-buf cleanups from [4] are folded in.
+> 
+> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
+> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
+> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
+> 
+> CHANGES
+> =======
+> 
+> v6:
+> - docs: Move asymmetric trusted-key documentation into modular
+>   kernel-doc sections and struct/callback comments in
+>   include/keys/trusted-type.h, include/keys/trusted_tpm.h,
+>   trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
+>   provisioning and signing example, and include them from
+>   Documentation/security/keys/trusted-encrypted.rst.
+> - Describe motivation and add base-commit metadata.
+> 
+> v5:
+> - tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
+>   patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
+>   Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
+>   and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
+>   tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
+> - trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
+>   into a framework patch ("KEYS: trusted: Add asymmetric key
+>   operations", adding optional asym_* callbacks on struct
+>   trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
+>   patch.
+> - trusted: Move "KEYS: trusted: Validate public_len before reading key
+>   attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
+> 
+> v4:
+> - KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
+>   subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
+>   asymmetric keys, and switch TURRIS_SIGNING_KEY,
+>   TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
+>   CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
+> - trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
+>   CONFIG_KEYCTL_PKEY.
+> - trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
+>   separate patches for public_len bounds checking, the private backend
+>   pointer in trusted_key_payload, and TPM2 blob loading.
+> 
+> v3:
+> - KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
+>   and make it an off-by-default prompt instead of selecting it from
+>   CONFIG_ASYMMETRIC_KEY_TYPE.
+> - trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
+>   CONFIG_KEYCTL_PKEY instead of selecting it.
+> - trusted: Use unsigned int instead of u16 for data_len and min_len in
+>   tpm2_unseal_cmd().
+> - asn1: The reason for not supporting implicit tags was that it follows
+>   what other functions do in asn1_encoder.c, and is that way coherent.
+> 
+> v2:
+> - lib/asn1_encoder: Remove unreachable !bytes_len branch in
+>   asn1_encode_integer_bytes().
+> - tpm: Bounds-check ECC coordinates, defer state updates until after
+>   validation, and verify subsequent TPM2_RH_NULL primaries against
+>   chip->null_key_name in tpm2_parse_create_primary().
+> - trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
+>   tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
+> - trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
+>   and tpm2_asym_parse_signature().
+> 
+> VERSIONS
+> ========
+> 
+> v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
+> v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
+> v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
+> v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
+> v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
+> 
+> Cc: dm-devel@lists.linux.dev
+> Cc: keyrings@vger.kernel.org
+> Cc: linux-crypto@vger.kernel.org
+> Cc: linux-doc@vger.kernel.org
+> Cc: linux-integrity@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-security-module@vger.kernel.org
+> Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
+> Cc: Alasdair Kergon <agk@redhat.com>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Benjamin Marzinski <bmarzins@redhat.com>
+> Cc: David Gstir <david@sigma-star.at>
+> Cc: David Howells <dhowells@redhat.com>
+> Cc: David Laight <david.laight.linux@gmail.com>
+> Cc: "David S. Miller" <davem@davemloft.net>
+> Cc: David Woodhouse <dwmw2@infradead.org>
+> Cc: Eric Biggers <ebiggers@kernel.org>
+> Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> Cc: Ignat Korchagin <ignat@linux.win>
+> Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: James Prestwood <prestwoj@gmail.com>
+> Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Jonathan Corbet <corbet@lwn.net>
+> Cc: Jonathan McDowell <noodles@meta.com>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: Marek Behún <kabel@kernel.org>
+> Cc: Mike Snitzer <snitzer@kernel.org>
+> Cc: Mikulas Patocka <mpatocka@redhat.com>
+> Cc: Mimi Zohar <zohar@linux.ibm.com>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: Peter Huewe <peterhuewe@gmx.de>
+> Cc: Randy Dunlap <rdunlap@infradead.org>
+> Cc: "Serge E. Hallyn" <serge@hallyn.com>
+> Cc: Shuah Khan <skhan@linuxfoundation.org>
+> Cc: Sumit Garg <sumit.garg@kernel.org>
+> 
+> Jarkko Sakkinen (18):
+>   KEYS: trusted: Validate public_len before reading key attributes
+>   KEYS: Factor out KEYCTL_PKEY
+>   tpm2-sessions: Drop TPM2_NAME_SIZE
+>   KEYS: trusted: Open code tpm2_buf_append_auth()
+>   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
+>   tpm2-sessions: Re-orchestrate tpm2_read_public() use
+>   tpm-buf: Make tpm_buf_read*() fallible
+>   KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+>   lib/asn1_encoder: Add asn1_encode_integer_bytes()
+>   tpm: Export tpm2_create_primary()
+>   tpm: Add persistent hierarchies to tpm2_create_primary()
+>   KEYS: trusted: Extend TPMKey support
+>   KEYS: trusted: Reject zero-length keys in symmetric consumers
+>   KEYS: trusted: Add private backend data to trusted_key_payload
+>   KEYS: trusted: Factor out TPM2 blob loading
+>   KEYS: trusted: Add asymmetric key operations
+>   KEYS: trusted: Add asymmetric key support for TPM2
+>   docs: trusted-encrypted: Document asymmetric trusted keys
+> 
+>  .../security/keys/trusted-encrypted.rst       |   77 +-
+>  crypto/af_alg.c                               |    2 +
+>  crypto/asymmetric_keys/Kconfig                |   11 +
+>  crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
+>  crypto/asymmetric_keys/asymmetric_type.c      |    4 +
+>  drivers/char/tpm/Kconfig                      |    2 +-
+>  drivers/char/tpm/tpm-buf.c                    |   56 +-
+>  drivers/char/tpm/tpm-sysfs.c                  |    2 +-
+>  drivers/char/tpm/tpm2-cmd.c                   |    9 +-
+>  drivers/char/tpm/tpm2-sessions.c              |  523 +++---
+>  drivers/firmware/Kconfig                      |    1 -
+>  drivers/md/dm-crypt.c                         |    2 +-
+>  drivers/platform/cznic/Kconfig                |    3 +-
+>  include/keys/trusted-type.h                   |   67 +-
+>  include/keys/trusted_tpm.h                    |   45 +-
+>  include/linux/asn1_encoder.h                  |    3 +
+>  include/linux/tpm.h                           |   20 +-
+>  include/linux/tpm_buf.h                       |    6 +-
+>  include/linux/tpm_command.h                   |   13 +
+>  lib/asn1_encoder.c                            |   56 +
+>  security/keys/Kconfig                         |    3 +
+>  security/keys/Makefile                        |    2 +-
+>  .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
+>  security/keys/internal.h                      |    2 +-
+>  security/keys/keyctl.c                        |    2 +-
+>  security/keys/trusted-keys/Kconfig            |   15 +
+>  security/keys/trusted-keys/tpm2key.asn1       |   19 +
+>  security/keys/trusted-keys/trusted_core.c     |  141 +-
+>  security/keys/trusted-keys/trusted_tpm1.c     |   24 +
+>  security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
+>  30 files changed, 2159 insertions(+), 425 deletions(-)
+> 
+> 
+> base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+> prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
+> prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
+> prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
+> prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
+> prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
+> --
+> 2.47.3
+> 
+> 
 
-> raid10_start_reshape() can fail before it updates the recovery flags.
-> Its abort path clears the entire recovery word, including the
-> MD_RECOVERY_FROZEN bit that dm-raid requires until raid_resume().
->
-> Keep the recovery word intact when rolling back reshape setup. The
-> preceding dm-raid change clears MD_RECOVERY_WAIT on failure in the
-> caller that set it.
->
-> Fixes: bb63a7019df9 ("md/raid10: resize bitmap when required during resha=
-pe.")
-> Reported-by:syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com
-> Closes:https://syzkaller.appspot.com/bug?extid=3D8b22a0459202f76b4096
-> Signed-off-by: Hristos Nenkov<nenkov2004@gmail.com>
-> ---
->   drivers/md/raid10.c | 1 -
->   1 file changed, 1 deletion(-)
+Cc: Matthew Garrett <mjg59@srcf.ucam.org>
 
-Applied patch 2.
+This has some intersection to lockdown-hibernate mostly doing likely
+useful initial shoehorning in terms of exporting functions and stuff.
 
---=20
-Thanks,
-Kuai
+Br, Jarkko
