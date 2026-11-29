@@ -1,54 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795992368;
-	b=t3NzhdYZO0p0bZilRp1Yu/r6vElkxl2nvc6R48dU+kf7054grCZvPlXMqS+2SyQWOdmx
-	 rzaVmFb+PmlFlKSNc7NGZQxZ/Bcr8bWmhMKlaHV5suL48jDEXqHjxUuVkfayI4fcWe6gL
-	 i7r5m0ZgCRoNO6ARACAqE4ejxhktsgm2sGDwmeu5rc9LqVG2rFOQYVO5YzA3GJhv+eH0F
-	 PF9rrYLTwzz7dPGlI6NqXwd0kDdclBYFO1tdJeap0spHrzxU57cwfhZkUMkyHOUt3o9kL
-	 RBY6D7TQ0KGz/GwIdhHcRR1cPQ0aWp3WZfdujx5d6+DuaEWY4mucz1vi8Po0fxLeaHQ==
+	t=1795994603;
+	b=bpPdZxKO+kP4N0FOklMJ5mGFg0mdOg930zIicjPeuEEeK/72RZLG9Ys5O812fGDAZGVW
+	 yo+JQ7lHaU1qW8V7Yd+7+iVuRPenMM842eWhCBofSKlwVFc7xELIQUd3mnVgwOuA376HX
+	 m5YwQd0gvqi8oJUO/OEs0tYrBtA3m/tH3Vfd0WNYT1tYEbtHJZ/+vLQ65jQumQ3XL4L6d
+	 fp7T1xfuhMzam6bYIaw0hXokHXHooPOFwcVuvtIe1jMOVNXLTm4l903cvwK9b1HpSy+aL
+	 XmVSH9s0wO93Jg8E2qfSfNoucp9wUXTpcUBYhUiZj/GeMJ7j9RWuIRu94QMjLeFuBQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795992368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994603;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c+iM767iVfS5t7Vkc4EOR5dr/2d1PxUvQ1drvE590xg=;
-	b=XrJKJ5Ae36PtqpsqrqfQXinwHZvCSNT60XUsTb6p3frMOiiuOJHgmDdSQhlNStijZrW9
-	 5Q8aX6O2HTHuUwU6w1ac3hUNCqb3Z9EvPEb8TtOdKdeAfB2AVhotP4Kv0TmSOoBI92D/d
-	 PLqt3cYkLHMjU0CS+bTHaOKu89exzwJ6llGN6LW5VVMzInUlpY5+Lq53K9oUheCg0KoMS
-	 X2MZbN5ok0jVfmQlqWbe2D6ugrhyYoLUhV7WUgqZKDxE8SHLEqPsIPyPGYI0oIUhDbIYk
-	 bwpcFqRRcXNe0/W0RYQQVd67QVRNrSQDsJ4xs6ZZbTqkBnyOs25AqYX8ryRVFJJejeg==
+	bh=J9Rmwxhkk6rL/3Lh/RkutHdOyWa8ipkuO/LfxtnJh24=;
+	b=QzfB0lrYANNxB/ZkPkeFAmw/fQoNSO2CBCPTkHtZCXcI2F1p8J4jKlJZ7FVQuOgnLR1x
+	 8uuAqZ7mYKLfrN4PwiD+azdryCbOUuvQhGSE7x5GSPt7oDAJ2/muK2I1nqLNVISYXOHZ5
+	 MqOKFhX69838BNH/VR1pMcu09+/5XpZcyBU33mWSqHIym9+rO1Bw6BfpoqlF7XXdbMch9
+	 yC1Fuq3WIZKCUhTFUNbvO5tqj4FLnPAa+vBaK2y2fIp/7htsXlDjHyRIr37hUiE443JQv
+	 rnfdtPkJEo0y64WPsCc3xwJcMPwxhpeKlJxF9L7xjqbCbn8JAcGc4Nt3u5IyZdwiHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXn5pHbj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz5zgHmw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E90606A325;
-	Sun, 29 Nov 2026 22:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF94A606A327;
+	Sun, 29 Nov 2026 23:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PXn5pHbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149C61F00897;
-	Sun, 29 Nov 2026 22:46:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz5zgHmw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C031F0089B;
+	Sun, 29 Nov 2026 23:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795992368;
-	bh=c+iM767iVfS5t7Vkc4EOR5dr/2d1PxUvQ1drvE590xg=;
+	s=k20260515; t=1795994603;
+	bh=J9Rmwxhkk6rL/3Lh/RkutHdOyWa8ipkuO/LfxtnJh24=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PXn5pHbj+49nK/TA1yGoRCyJzFkajnwe7Q6kiSRYJccUd0oYn36UjVfvvLRgYrBNA
-	 zubS6FJhXc5Aef6kRVbac2Q7QCsJMu1MSg60XdFIgtdjRLa3P2mtAl7bJEmCkXi+Qa
-	 nQp1Oej4tIBgws/sDaShCGo0fJDvm7DLnz0oxlBt2jNIT3MliquNv0LsfEx6bCGn0p
-	 O0zW5l/qIKQaYAmFVBJKouNuw8DBFt1xmm1ASBA0HUhT1IQqu/ZV+6rGIdPL2/AhWh
-	 2Ez96q9pcuHgyCt+AhaH/EXbhidAKhvJ1okI1IzbeqZ8A9HI0ZXtbY0VHGQ8+8fSV3
-	 KJ3hYrs+OcSbQ==
-Date: Sun, 29 Nov 2026 14:46:06 -0800
+	b=Tz5zgHmwTljgp4W7ziy1Za4WVKAge99+qtLxiWNUCIG3jr5UrbnLWBRefHwz0+FfJ
+	 OP5gvGEjvEobQF0maaEOSNQZ/kHptf+znv5W8+wcnDNNjQNQ0bHt17cQF1z5T8uskR
+	 a7S0qCj3OeH4LE4HujOU3wenGi3E2WvLPXK0Qtr0WANlKGUjy/7SX+ob2Ky/oCXu/N
+	 wg5Un/gGtEW9f2uYd8FpRNN5nTjykGjdmShpCwd9UvEkAW4WKiSdi57vbHBji0OgcE
+	 paUNIxDaLHPhnlebbWyzSzVQ6klYyyQkeIHiWy/NQdDpZ0PcClEPgpvC8SlcKVSsz1
+	 2xXUULh+NM3Yg==
+Date: Sun, 29 Nov 2026 15:23:20 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: dickson.wu@certik.com
-Cc: stable@vger.kernel.org, Mikulas Patocka <mpatocka@redhat.com>,
-	dm-devel@lists.linux.dev
-Subject: Re: [PATCH 6.1.y] dm-verity-fec: fix reading parity bytes split
- across blocks (take 3)
-Message-ID: <20261129224606.GB2118@sol>
-References: <2026051205-secular-hazing-d19e@gregkh>
- <20261129-dmverity-fec-61-v1-1-89985e68573a@certik.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <20261129232320.GC2118@sol>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -60,60 +86,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129-dmverity-fec-61-v1-1-89985e68573a@certik.com>
+In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 
-On Sun, Nov 29, 2026 at 05:29:23AM +0000, Dickson Wu via B4 Relay wrote:
-> From: Eric Biggers <ebiggers@kernel.org>
+On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
 > 
-> commit 430a05cb926f6bdf53e81460a2c3a553257f3f61 upstream.
+> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> key_type_trusted. In addition, extend TPMKey support to derive a
+> transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> hierarchy handles (such as TPM2_RH_OWNER).
 > 
-> fec_decode_bufs() assumes that the parity bytes of the first RS codeword
-> it decodes are never split across parity blocks.
-> 
-> This assumption is false.  Consider v->fec->block_size == 4096 &&
-> v->fec->roots == 17 && fio->nbufs == 1, for example.  In that case, each
-> call to fec_decode_bufs() consumes v->fec->roots * (fio->nbufs <<
-> DM_VERITY_FEC_BUF_RS_BITS) = 272 parity bytes.
-> 
-> Considering that the parity data for each message block starts on a
-> block boundary, the byte alignment in the parity data will iterate
-> through 272*i mod 4096 until the 3 parity blocks have been consumed.  On
-> the 16th call (i=15), the alignment will be 4080 bytes into the first
-> block.  Only 16 bytes remain in that block, but 17 parity bytes will be
-> needed.  The code reads out-of-bounds from the parity block buffer.
-> 
-> Fortunately this doesn't normally happen, since it can occur only for
-> certain non-default values of fec_roots *and* when the maximum number of
-> buffers couldn't be allocated due to low memory.  For example with
-> block_size=4096 only the following cases are affected:
-> 
->     fec_roots=17: nbufs in [1, 3, 5, 15]
->     fec_roots=19: nbufs in [1, 229]
->     fec_roots=21: nbufs in [1, 3, 5, 13, 15, 39, 65, 195]
->     fec_roots=23: nbufs in [1, 89]
-> 
-> Regardless, fix it by refactoring how the parity blocks are read.
-> 
-> Fixes: 6df90c02bae4 ("dm-verity FEC: Fix RS FEC repair for roots unaligned to block size (take 2)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-> Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-> [ adapted to 6.1.y: use dm_bufio_read and the u8 parity buffer ]
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-> ---
-> 6.1 has no dm_bufio_read_with_ioprio() and keeps parity in a u8 buffer,
-> so this uses dm_bufio_read() and memcpy, the same as the 6.6.y backport
-> 03348b440f69.
-> 
-> Tested on v6.1.193: W=1 build of drivers/md/dm-verity-fec.o, base vs
-> patched, no new warnings. In a KVM guest, an FEC-enabled verity mapping
-> read and authenticated all 16 blocks on both kernels. The data was
-> valid, so the parity recovery path itself was not exercised.
-> 
-> The backport and the test runs were prepared with AI coding tools
-> (OpenAI Codex agents, with review by Claude). I went over the result
-> before signing off.
+> This allows provisioning an asymmetric key whose private portion stays
+> sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> memory, while letting privileged setup load the blob into a keyring and
+> grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> can have its X.509 certificate enrolled into MokList while its private
+> key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> network daemons such as iwd can similarly authenticate with TPM-bound
+> client keys.
 
-Acked-by: Eric Biggers <ebiggers@kernel.org>
+Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
+unprivileged attack surface.  Unprivileged processes will be able to do
+add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
+operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
+
+At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
+just like CONFIG_ASYMMETRIC_KEY_PKEY.
+
+But the motivation (over using the existing /dev/tpm*) seems suspect.
+Is anyone actually planning to use this, and if so, why?  And why does
+the entire flow including add_key() need to be usable by an unprivileged
+user, and even support things like public key operations that do not
+need the TPM at all?
 
 - Eric
