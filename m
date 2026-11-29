@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929795;
-	b=aMsPYPl4X90OydgFt/mGlgclm9ZrnZZ9XK9Xy0kB5wqKiNAvWQbh+oOtJHVkOyoxnCWx
-	 a99BlwyziGegx+kt+xvvBOuIRgTKNlKLMgXYMPRBa1gL7g4qG9ysJEjahrsOTgEQIUcKK
-	 owmI0IuszpMc00KVkc5eAnq88aMbqw5vpeIlxBCHM2xO2pUsdWpObGpNVNTz5bYPf8Kf9
-	 jjBM2/AdkCQAS4DiJeq9HBFOoVR4NbE3MXPKxLCcRidhYK8rNPvYyIODpI0vDO0DpHsQp
-	 jNjDJKLhNY8FcfGDzzXKMnQ6B3IdHLGNmgUx24EuxZ2puSaOyb/TNCJbQzdGOko5Jcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929795;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:References:X-Lms-Return-Path:
-	 In-Reply-To:Cc:Date:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Subject:User-Agent:Reply-To:To:From:X-Original-From:
-	 Received;
-	bh=zA/3VUS7dUFb8+nulEdiwj86vnohFXrprw6bK7nWDlE=;
-	b=YXqD+6oVlxqe//rOF8C2fJ/+kD2OEnA1dmtGy/luenb9RkmUwIAHApLIA7eswpZ/rxMU
-	 n8VEZaeopQ5dc40KV74AzftzKJf/TncIQCN8gGDUTE+Y2Dd13DNzqRYSFj7Lbe9Byn2Y1
-	 JRQvXPtizoYZL89tHMjtl+cOC/+lmRox8qoRF9aCTHjstQMm8gzmV95Wl1QfQddP42Oxo
-	 n1Gwt+Ljou7uBOxot4OCTygT/UFOU3a88Hx2eJ3NKGI1qBYLbaqDzIi3zeBYLxHxZ7kaq
-	 aN8BsGcmqku8/8PAKmfmCPkybEuX7tSwUEllGHtSwJxdlI8zBqjcwuq2KBRxjrkQQrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=bDXFzWD5;
-	arc=none smtp.remote-ip=209.127.231.41
-Received: from va-2-41.ptr.blmpb.com (va-2-41.ptr.blmpb.com [209.127.231.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795930721;
+	b=bYb1QLSagf3Z3Vxr4DcpP4MOG3L64EXBnqk72LWJNTYhGKQoypXUvZcGeduSSjXD2DrG
+	 C2558JpwLcl43gBe96eNjZlqupRrG+PZ2jaCA+H+T0T79eDDDQtWybMVngZ4a4ovRXrJn
+	 ISAvon02VD2tQA2BBmTS6xDiqwt3dqnZ4AnUNnLVGxrfLUt4lOFSnUMLk7f1/CGJc3y9S
+	 L2eEDzmXkmGSr9NlZVl994vyxmPJ6QlP3z24JUbX8Vuvliqog4P/QKDmnvg2i06uSQXH6
+	 qWaI5gv2qHuEiWjMoRXtuRLyhM3QmmUQAQTaoAxu33TDHwHZwACdM2522eXBvKh9uNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930721;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=CWOwrItBwG2+IWrsBsR3AsElydNP/Hw5uJUF1Pgc0wc=;
+	b=xi1J1r5WFaGqBA8C0xbcEhwETTsoU3uracM0GSzbaA38jdt/jQ75jqh0aTx6Cb0ov4Cq
+	 rFfzX2F8cOFXSWRJPQnD3vQzp6fJkItB0Z1W5eTZ9j3jUSh92uASHPjTw4Z3A1B5bd7GY
+	 ZS5LD2GXeGBaydRhsE/8yB51X2YUYGZAmG3hggMI1qC+FppioSeT2CcsCn4Yj8YXKd54e
+	 vr86VtHyIispBewedUEib5TWjs30PyK025/h07LGkpyES/dL8CP1pW3L4z0mnWVMN+GMx
+	 2VCJJrqRMNR1cTD954ssoruYa7Y8ecvPsYSXFNMWkOtDVHchCC8WPwcO3iTd57VDG3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fNTB/QF5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398DD606A326;
+	Sun, 29 Nov 2026 05:38:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNTB/QF5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795930720;
+	b=LHiCPTmU6Ylc1f71TgKAq4cvO0k2n31W1Mam6EOPEYjUzWlxVItzrUxvaPWchZhWDjhb
+	 Nft6LLrWNOfrVzwu+c4+56XK+5Ek3UyH2a7bCy9XiBEV10Zz0AJDkxAIHWLeUNWnpMh7o
+	 WgYVWqds1QNRMxSXYu+d/XKyJHgIvZGdGaZaCMJ5Y1sO+K5dSmwJfRNxhmYikw2khPVgN
+	 knW+B0urXg+AVaVxX5KbrlhzStG3EeAt0nkezwUluXZxg77w0NBrJ1dYx5XF9fOzRDpqm
+	 b9vBCLcUksoaIEmYFQMh2kbHLvzDM8sG50Fz+xfS3BBj8ozOSpaRjqjx+juqZBYh5vA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795930720;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=CWOwrItBwG2+IWrsBsR3AsElydNP/Hw5uJUF1Pgc0wc=;
+	b=hHz4P0O2V0GkA/OmxRAH67/GXgrQ2uiq3NkmqDrRKmyl/ime7IhSV3p8F1ndO0de9oVJ
+	 NkdIgy7BW971j0lfl3SSYnH659wC/udGZHcG5iKe6TuSUDcW4SX+AsKXDByq27lP5PeEt
+	 noYXzJH8N8zcZDebluqcDCxuRdBWCHERs+6FVflL0ElznRn+XOO3HSvmwqvP2YENmgkMO
+	 fYQkCAuUjp4MrZyjowu5uOTk5hrpahW1zfHxhcIgaJAJd5CcoCOR7/8cGMEDH8keItgIu
+	 kuS8eXFf4GcnNhQEq/zVDHa6FYxLDRbpiL1OzDe5yA9R8M9M2HLJR1NdR2HPCA23hAA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187B9606A31C
-	for <dm-devel@lists.linux.dev>; Sun, 29 Nov 2026 05:23:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187B9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=bDXFzWD5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795929789;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=zA/3VUS7dUFb8+nulEdiwj86vnohFXrprw6bK7nWDlE=;
- b=bDXFzWD57iUC9MNZ/30P2y+gFPsenKmXtP/b35klM5v2H2Nnsja/c6IO7TwaWDTcLRbUNe
- yB0UraSml1eVmdZapPK+agEe5bljT1fByQSv7XM37nK+f1ZWB4IGeKVN1jBf3w9LvjL/3z
- UkqJZx8kUAKk0iYTL9b96gUz7GBuT6YlyBSKswBWXC2gfEU/zj4ygU7k+oEapu+I1J9q3G
- NINHmhoAFgybKx3+yvY4+ID12DWjkWSsuQBQZCAphBXRHkJOJs3qEur1CyttM0qv/vOgd5
- ku6klGWAZjbl2y1jR8s832j1ZYb15/Qwue3my99vWqJZrv62Hc0m3YdiM2Hhig==
-Message-Id: <08b4204b-6468-4a28-994b-26a325735930@fygo.io>
-References: <20261126083210.210866-1-dayou5941@163.com>
-X-Lms-Return-Path: <lba+26b0bb6bc+a0503a+lists.linux.dev+yukuai@fygo.io>
-In-Reply-To: <20261126083210.210866-1-dayou5941@163.com>
-Cc: <magiclinan@didiglobal.com>, <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <dm-devel@lists.linux.dev>, 
-	<linux-kernel@vger.kernel.org>, 
-	<syzbot+a53c2918175b36cfd601@syzkaller.appspotmail.com>, 
-	<liyouhong@kylinos.cn>
-Date: Sun, 29 Nov 2026 13:23:04 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 7461A1F0089C;
+	Sun, 29 Nov 2026 05:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795930720;
+	bh=CWOwrItBwG2+IWrsBsR3AsElydNP/Hw5uJUF1Pgc0wc=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=fNTB/QF5ifyqpI69r3zkQ9pBw6/zlnpH+QyM85DfHXMaYlNkMpw5Lu+vgI23jVapL
+	 eNJPcJOdOu281bEoqttPuOCNGaQCBscFB4cCyIv5dEBxdyYiFBIaZlh+AtQqXdphnF
+	 R1Wts31ODBfnbPTmHR97PRa4f+djGCoyc76bptd6g67Bk9FQ9FbHdBcRXP7Ibo2/gR
+	 +m8tgCvgQBCIlZPT9LEsXOThsbTxN7G9UrqFcwMp2mon1pySu9sGlq46JC+EMmaFBv
+	 268LfFAl255HaQvxnOyCBycSWc9w6j7Mx2T31itoXB3DJIdLYhkJhtTrA4a3mSEhLG
+	 Fe0ZLHLJneONA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 01C6C4E330;
+	Sun, 29 Nov 2026 05:38:25 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 29 Nov 2026 05:29:23 +0000
+Subject: [PATCH 6.1.y] dm-verity-fec: fix reading parity bytes split across
+ blocks (take 3)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -62,96 +83,225 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Subject: Re: [PATCH v7 0/2] md: fix sync_work vs array teardown races
-User-Agent: Mozilla Thunderbird
-Reply-To: yukuai@fygo.io
-To: "Li Youhong" <dayou5941@163.com>, <song@kernel.org>, <agk@redhat.com>, 
-	<snitzer@kernel.org>, <mpatocka@redhat.com>, <bmarzins@redhat.com>, 
-	"yu kuai" <yukuai@fygo.io>
-From: "yu kuai" <yukuai@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 05:23:07 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-dmverity-fec-61-v1-1-89985e68573a@certik.com>
+X-B4-Tracking: v=1; b=H4sIADK4C2sC/12Nyw7CIBREf6W5a28F0qD1V4wLHheLUTCAjU3Tf
+ xd053JO5syskCl5ynDqVkg0++xjqIHvOjCTCldCb2sGwYTkXIxoH3M1yoKODEqOA3NMjHo46CN
+ BtZ6JnH9/F88ge94vcPnh/NI3MqWttaJWmVAnFczUUKZgS4x3bHz/9wLb9gEQIgKFqgAAAA==
+X-Change-ID: 20261129-dmverity-fec-61-40f029b47b8e
+In-Reply-To: <2026051205-secular-hazing-d19e@gregkh>
+References: <2026051205-secular-hazing-d19e@gregkh>
+To: stable@vger.kernel.org
+Cc: Eric Biggers <ebiggers@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, dm-devel@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795930162; l=7359;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=yzH/jUe1QVGOIA1Fv2fHKJaVgMzNsbvW8yAlzI4q2CQ=;
+ b=kD2Sd94/flDt8UeY6MX6uSko46fMjIo0ZxecE5YNfF9TCgSFrXGsukDwG9Nc5oTVMFmIRU6iH
+ IRE3DXG99tsBDtrqAR7nR606gxT5HN5L3UWUwqYBFgqY427WMCtgeGe
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-=E5=9C=A8 2026/11/26 16:32, Li Youhong =E5=86=99=E9=81=93:
+From: Eric Biggers <ebiggers@kernel.org>
 
-> From: Li Youhong <liyouhong@kylinos.cn>
->
-> dm-raid tears down arrays via md_stop(), which cleared mddev->pers
-> without waiting for previously queued sync_work. That work could
-> then call remove_spares() with pers =3D=3D NULL, or keep using mddev
-> after raid_dtr() frees it.
->
-> do_md_stop()/md_stop_writes() already call stop_sync_thread() before
-> teardown. md_stop() needs the same wait, plus a few related holes
-> around work_busy(), MD_RECOVERY_FROZEN on the read-only path, and
-> event_work on the raid_ctr() error path.
->
-> This series splits the previous combined fix so the work_pending ->
-> work_busy change can land on its own.
->
-> Li Youhong (2):
->    md: use work_busy() to flush sync_work in stop_sync_thread()
->    md: fix sync_work vs array teardown races
->
->   drivers/md/dm-raid.c |  7 +++++++
->   drivers/md/md.c      | 39 +++++++++++++++++++++++++++++----------
->   2 files changed, 36 insertions(+), 10 deletions(-)
-Applied
->
-> ---
-> v7:
-> - Resend v6; the previous v6 mails were not posted as one continuous
->    dependent series. Please ignore that v6 and use this one instead.
-> - No code change since v6.
-> - v6: https://lore.kernel.org/linux-raid/20261126080821.144057-1-dayou594=
-1@163.com/
->
-> v6:
-> - Split into two patches per review:
->    1/2: only replace work_pending() with work_busy() when flushing
->         sync_work in stop_sync_thread(); Fixes: f52f5c71f3d4.
->    2/2: remaining changes (md_stop wait, idle early-return gated by
->         work_busy(), INTR only when RUNNING, RO FROZEN check,
->         flush event_work on raid_ctr() error path).
-> - Keep if (work_busy()) flush_work() in 2/2; do not turn it into an
->    unconditional flush (that would make 1/2 pointless).
-> - v5: https://lore.kernel.org/linux-raid/20261112013523.120428-1-dayou594=
-1@163.com/
->
-> v5:
-> - Restore idle early-return in stop_sync_thread() gated by work_busy(),
->    so locked callers keep reconfig_mutex and do not race with do_md_run()=
-.
-> - Flush event_work before raid_set_free() on the raid_ctr error path
->    (md_stop() may drop the mutex and let md_reap queue it).
-> - v4: https://lore.kernel.org/linux-raid/20261111015027.4029184-1-dayou59=
-41@163.com
->
-> v4:
-> - Always flush_work(&sync_work) in stop_sync_thread(); do not delay
->    clearing MD_RECOVERY_RUNNING (that can drop MD_RECOVERY_NEEDED via
->    md_check_recovery, and does not cover the successful sync_thread
->    registration path).
-> - v3: https://lore.kernel.org/linux-raid/20261110063045.912703-1-dayou594=
-1@163.com
->
-> v3:
-> - Honour MD_RECOVERY_FROZEN before queueing sync_work on the
->    read-only md_check_recovery() path.
-> - (superseded) delayed MD_RECOVERY_RUNNING clear on not_running.
-> - v2: https://lore.kernel.org/linux-raid/20261109023055.2164333-1-dayou59=
-41@163.com
->
-> v2:
-> - Drop the pers NULL check in md_start_sync().
-> - Call stop_sync_thread() from md_stop() before clearing pers,
->    matching do_md_stop()/md_stop_writes().
-> - v1: https://lore.kernel.org/linux-raid/20261106083543.249267-1-dayou594=
-1@163.com
+commit 430a05cb926f6bdf53e81460a2c3a553257f3f61 upstream.
 
---=20
-Thanks,
-Kuai
+fec_decode_bufs() assumes that the parity bytes of the first RS codeword
+it decodes are never split across parity blocks.
+
+This assumption is false.  Consider v->fec->block_size == 4096 &&
+v->fec->roots == 17 && fio->nbufs == 1, for example.  In that case, each
+call to fec_decode_bufs() consumes v->fec->roots * (fio->nbufs <<
+DM_VERITY_FEC_BUF_RS_BITS) = 272 parity bytes.
+
+Considering that the parity data for each message block starts on a
+block boundary, the byte alignment in the parity data will iterate
+through 272*i mod 4096 until the 3 parity blocks have been consumed.  On
+the 16th call (i=15), the alignment will be 4080 bytes into the first
+block.  Only 16 bytes remain in that block, but 17 parity bytes will be
+needed.  The code reads out-of-bounds from the parity block buffer.
+
+Fortunately this doesn't normally happen, since it can occur only for
+certain non-default values of fec_roots *and* when the maximum number of
+buffers couldn't be allocated due to low memory.  For example with
+block_size=4096 only the following cases are affected:
+
+    fec_roots=17: nbufs in [1, 3, 5, 15]
+    fec_roots=19: nbufs in [1, 229]
+    fec_roots=21: nbufs in [1, 3, 5, 13, 15, 39, 65, 195]
+    fec_roots=23: nbufs in [1, 89]
+
+Regardless, fix it by refactoring how the parity blocks are read.
+
+Fixes: 6df90c02bae4 ("dm-verity FEC: Fix RS FEC repair for roots unaligned to block size (take 2)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+[ adapted to 6.1.y: use dm_bufio_read and the u8 parity buffer ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+6.1 has no dm_bufio_read_with_ioprio() and keeps parity in a u8 buffer,
+so this uses dm_bufio_read() and memcpy, the same as the 6.6.y backport
+03348b440f69.
+
+Tested on v6.1.193: W=1 build of drivers/md/dm-verity-fec.o, base vs
+patched, no new warnings. In a KVM guest, an FEC-enabled verity mapping
+read and authenticated all 16 blocks on both kernels. The data was
+valid, so the parity recovery path itself was not exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/md/dm-verity-fec.c | 97 ++++++++++++++++++++--------------------------
+ 1 file changed, 43 insertions(+), 54 deletions(-)
+
+diff --git a/drivers/md/dm-verity-fec.c b/drivers/md/dm-verity-fec.c
+index b5b70cb522ac..47305ab92508 100644
+--- a/drivers/md/dm-verity-fec.c
++++ b/drivers/md/dm-verity-fec.c
+@@ -55,36 +55,6 @@ static int fec_decode_rs8(struct dm_verity *v, struct dm_verity_fec_io *fio,
+ 			  fio->erasures, 0, NULL);
+ }
+ 
+-/*
+- * Read error-correcting codes for the requested RS block. Returns a pointer
+- * to the data block. Caller is responsible for releasing buf.
+- */
+-static u8 *fec_read_parity(struct dm_verity *v, u64 rsb, int index,
+-			   unsigned int *offset, unsigned int par_buf_offset,
+-			  struct dm_buffer **buf)
+-{
+-	u64 position, block, rem;
+-	u8 *res;
+-
+-	/* We have already part of parity bytes read, skip to the next block */
+-	if (par_buf_offset)
+-		index++;
+-
+-	position = (index + rsb) * v->fec->roots;
+-	block = div64_u64_rem(position, v->fec->io_size, &rem);
+-	*offset = par_buf_offset ? 0 : (unsigned int)rem;
+-
+-	res = dm_bufio_read(v->fec->bufio, block, buf);
+-	if (IS_ERR(res)) {
+-		DMERR("%s: FEC %llu: parity read failed (block %llu): %ld",
+-		      v->data_dev->name, (unsigned long long)rsb,
+-		      (unsigned long long)block, PTR_ERR(res));
+-		*buf = NULL;
+-	}
+-
+-	return res;
+-}
+-
+ /* Loop over each preallocated buffer slot. */
+ #define fec_for_each_prealloc_buffer(__i) \
+ 	for (__i = 0; __i < DM_VERITY_FEC_BUF_PREALLOC; __i++)
+@@ -132,13 +102,27 @@ static int fec_decode_bufs(struct dm_verity *v, struct dm_verity_fec_io *fio,
+ {
+ 	int r, corrected = 0, res;
+ 	struct dm_buffer *buf;
+-	unsigned int n, i, offset, par_buf_offset = 0;
++	unsigned int n, i, parity_pos, to_copy;
+ 	u8 *par, *block, par_buf[DM_VERITY_FEC_RSM - DM_VERITY_FEC_MIN_RSN];
++	u64 parity_block;
+ 
+-	par = fec_read_parity(v, rsb, block_offset, &offset,
+-			      par_buf_offset, &buf);
+-	if (IS_ERR(par))
++	/*
++	 * Compute the index of the first parity block that will be needed and
++	 * the starting position in that block.  Then read that block.
++	 *
++	 * io_size is always a power of 2, but roots might not be.  Note that
++	 * when it's not, a codeword's parity bytes can span a block boundary.
++	 */
++	parity_block = (rsb + block_offset) * v->fec->roots;
++	parity_pos = parity_block & (v->fec->io_size - 1);
++	parity_block >>= v->data_dev_block_bits;
++	par = dm_bufio_read(v->fec->bufio, parity_block, &buf);
++	if (IS_ERR(par)) {
++		DMERR("%s: FEC %llu: parity read failed (block %llu): %ld",
++		      v->data_dev->name, (unsigned long long)rsb,
++		      (unsigned long long)parity_block, PTR_ERR(par));
+ 		return PTR_ERR(par);
++	}
+ 
+ 	/*
+ 	 * Decode the RS blocks we have in bufs. Each RS block results in
+@@ -146,7 +130,31 @@ static int fec_decode_bufs(struct dm_verity *v, struct dm_verity_fec_io *fio,
+ 	 */
+ 	fec_for_each_buffer_rs_block(fio, n, i) {
+ 		block = fec_buffer_rs_block(v, fio, n, i);
+-		memcpy(&par_buf[par_buf_offset], &par[offset], v->fec->roots - par_buf_offset);
++
++		/*
++		 * Copy the next 'roots' parity bytes to 'par_buf', reading
++		 * another parity block if needed.
++		 */
++		to_copy = min(v->fec->io_size - parity_pos, v->fec->roots);
++		memcpy(par_buf, &par[parity_pos], to_copy);
++		parity_pos += to_copy;
++		if (to_copy < v->fec->roots) {
++			parity_block++;
++			parity_pos = 0;
++
++			dm_bufio_release(buf);
++			par = dm_bufio_read(v->fec->bufio, parity_block, &buf);
++			if (IS_ERR(par)) {
++				DMERR("%s: FEC %llu: parity read failed (block %llu): %ld",
++				      v->data_dev->name, (unsigned long long)rsb,
++				      (unsigned long long)parity_block,
++				      PTR_ERR(par));
++				return PTR_ERR(par);
++			}
++			memcpy(&par_buf[to_copy], par, v->fec->roots - to_copy);
++			parity_pos = v->fec->roots - to_copy;
++		}
++
+ 		res = fec_decode_rs8(v, fio, block, par_buf, neras);
+ 		if (res < 0) {
+ 			r = res;
+@@ -159,25 +167,6 @@ static int fec_decode_bufs(struct dm_verity *v, struct dm_verity_fec_io *fio,
+ 		block_offset++;
+ 		if (block_offset >= 1 << v->data_dev_block_bits)
+ 			goto done;
+-
+-		/* Read the next block when we run out of parity bytes */
+-		offset += (v->fec->roots - par_buf_offset);
+-		/* Check if parity bytes are split between blocks */
+-		if (offset < v->fec->io_size && (offset + v->fec->roots) > v->fec->io_size) {
+-			par_buf_offset = v->fec->io_size - offset;
+-			memcpy(par_buf, &par[offset], par_buf_offset);
+-			offset += par_buf_offset;
+-		} else
+-			par_buf_offset = 0;
+-
+-		if (offset >= v->fec->io_size) {
+-			dm_bufio_release(buf);
+-
+-			par = fec_read_parity(v, rsb, block_offset, &offset,
+-					      par_buf_offset, &buf);
+-			if (IS_ERR(par))
+-				return PTR_ERR(par);
+-		}
+ 	}
+ done:
+ 	r = corrected;
+
+---
+base-commit: 1ca1436ccc68275d0b43b6a730b3940fcc46b7c2
+change-id: 20261129-dmverity-fec-61-40f029b47b8e
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
