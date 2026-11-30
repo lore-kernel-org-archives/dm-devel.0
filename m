@@ -1,82 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001250;
-	b=MGrPyaGb319Pacacggqa3hBZvaELAPD3CScYYLJAYO9zmXxZfsQ9XxxQuQBoflTNlP5p
-	 kjDh5j+IUcXn8DrwMJcP8HVH8saj6oNr56HBXWPlP51rCV5XD2WBvkKDQDPhJHtzDHeqv
-	 MuxHET7TYwHso0weYZ+3uWWeHJv/IS53FLwU/sfFY4yymUP4AgVlgNvL+gTj/hSTZNGl8
-	 xYPwvnnUVvxrHeNHB32iCoxAgrD7yizfwkeuEMHjRoy5Uv5g4LyhDIcKBmid5NNXNBcOV
-	 9T/QgCi/nR4050hiuepqWOIyFqw8zOOce3Hr7kPZr0CD4bASiuDiw8CpRncpm/jifTQ==
+	t=1796008638;
+	b=hfVyEbk921RVxqRjXgQhMSKXCGDSktYwj0g61d6G/on4KJoO3iUfU1BfmSCVPywD+aoo
+	 MzQHHMisgP3H8mf2l1pD76GFjgkMHihJLRV/9ei6kcMEFEVG+3TZlivYIQ6L6zX7Of8va
+	 yfcFUoN6fRveTrP2jRwQgZhe4LZya4/J7ul+fW8k8R/H5yPREOnU59QDnzsWtZZIm7Dla
+	 iZjDwoyttAIyz9QjHIOK//9PBVqbvSjjIGepJUq3tIVHRRVVGRWTkZX7opvTt+Kfh4kMI
+	 6KJq1NuaIVi2YDVHul84nMN4P8NLWcqbJTiZejOkn3lBKuTNsdNIApXPfZgLG0GivVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001250;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NRc2nuUtY44K7ipw4JplCjw1ZacrqzAE+F2kQ+Z0/u0=;
-	b=rP7B7nWU5AOTTzqF4n3CS4dubzP+nh94dxa6As66yjuwgRW1j8voSSd2KA+g3J81f9hA
-	 Y/D0tZZ4LdjIx7Zn1nEPF2xQn4tvugL+FV+hhwJIzl1o3kc8e4DvxOdyLhhiQWsW5xhbB
-	 OeACc3aucfbH9XdUxi+kaWcrKiZ+vEaLULP2sQUsqGxnxoloG5cBXYpA2jMzjfhNewFiT
-	 JbgSVyPTxoK256V0aP0cEedKa3gl+1cNiW9Uh/nQP7x8lDWVRxQq/7gPpfDBEEdtqZySy
-	 MxXAFxHArxKllXHCfkY7eZnl7uDJQpHwtJHaKyghPItSetUyzxfPMF6ZQMLc14JunLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008638;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-Id:Date:X-Mailer:
+	 Content-Transfer-Encoding:Content-Type:Cc:Subject:X-Original-From:To:
+	 From:Mime-Version:X-Lms-Return-Path:Feedback-Id:Received;
+	bh=0Hb6wfxQ3yRfolx0xvfmdkQxI1d2VKCMVjT//KAP+Pk=;
+	b=KNl2anOpbSAaNDwfndwk8dHtYAwdAIVX5MNKCoZiAGsCz5qb9VljIb70zxfAJ/7BwbGf
+	 qxV2BQN+y/W1jqxZHyccRKExDz8XCDq+thcFnNqxhrguWUI7ZOMsQDo3HJd6HixsdvXsO
+	 czZCmZ2uEM0mOStRGZqeLMhrsoUFfiLB4DY4776crI2gnEZYl2i6OjfRhao25ovvghrQZ
+	 nQ9cSCOLtxSHZr0tHGI0vppjhzMztaODYhGfimrwmTQ3zfQE/yla94t9n25SASBIALdBY
+	 tPvEvcis1aHay+qTRneMSB7fPVqmWTrVO31nQ9GMHsdVaZZQ6SmuPQTrIB6JxZTsbww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TisrLYeR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.103
+Received: from out28-103.mail.aliyun.com (out28-103.mail.aliyun.com [115.124.28.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCCFA606A31C;
-	Mon, 30 Nov 2026 01:14:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TisrLYeR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 64A661F00899;
-	Mon, 30 Nov 2026 01:14:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001250;
-	bh=NRc2nuUtY44K7ipw4JplCjw1ZacrqzAE+F2kQ+Z0/u0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TisrLYeRM3dC9iE1lzvdxUsHNaO7yZinXQ9x+n5MRJdrfi7O5wZU35dlT3/oCM614
-	 zVHtYNbpFZWUU2in7sDMxwgduYJIwNYX2DWPE4joiyaEywluLeedkAB5/sfgh4GF4c
-	 TuDv1vA9glc/js43eodAi7/pjGbYRaQgdb8j9aC2fBWFS9AixfaJweg7Y94SbzaThN
-	 TC4Yhod5vAoAs8MStLMm/N7P/o0HwPx2QViS36MhU1Y5dlEuVrXXXyy3UJZ7JgwZ9z
-	 o6Lr/DnKUq4o260ty2A8aY8eGIu/VF7ioeoUTQU8VrTnKDacYL8e8uSQ1TguZULt2H
-	 OHX/NkiZVRGnw==
-Date: Mon, 30 Nov 2026 03:14:06 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <awzN3mJnVJWckleF@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261129232320.GC2118@sol>
- <awzLfoBjOrymaUmx@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08409606A325
+	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 03:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08409606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08790646|-1;BR=01201311R101S27rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.000151726-1.9302e-05-0.999829;FP=16813023143967348346|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=haoruiqiang@kaihong.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kCubdLJ_1796008627;
+Received: from localhost(mailfrom:haoruiqiang@kaihong.com fp:SMTPD_---.kCubdLJ_1796008627 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 11:17:07 +0800
+Message-Id: <20261130031700.2643027-1-haoruiqiang@kaihong.com>
+Date: Mon, 30 Nov 2026 11:17:00 +0800
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Cc: <dm-devel@lists.linux.dev>, "Ruiqiang Hao" <haoruiqiang@kaihong.com>, 
+	<stable@vger.kernel.org>
+Subject: [PATCH] dm-pcache: print a re-loadable "data_crc" option in the table status
+X-Original-From: Ruiqiang Hao <haoruiqiang@kaihong.com>
+To: "Dongsheng Yang" <dongsheng.yang@linux.dev>, 
+	"Zheng Gu" <cengku@gmail.com>
+From: "Ruiqiang Hao" <haoruiqiang@kaihong.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -85,86 +54,63 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awzLfoBjOrymaUmx@kernel.org>
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b0ceab1+3ededa+gmail.com+haoruiqiang@kaihong.com>
+Feedback-Id: kaihong.com:2:all:larkmailservice
+Received: from ubuntu24-dev.. ([219.142.21.190]) by smtp.feishu.cn with ESMTPS; Mon, 30 Nov 2026 11:17:04 +0800
 
-On Mon, Nov 30, 2026 at 03:04:03AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
-> > On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > > key_type_trusted. In addition, extend TPMKey support to derive a
-> > > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > > hierarchy handles (such as TPM2_RH_OWNER).
-> > > 
-> > > This allows provisioning an asymmetric key whose private portion stays
-> > > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > > memory, while letting privileged setup load the blob into a keyring and
-> > > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > > can have its X.509 certificate enrolled into MokList while its private
-> > > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > > network daemons such as iwd can similarly authenticate with TPM-bound
-> > > client keys.
-> > 
-> > Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
-> > unprivileged attack surface.  Unprivileged processes will be able to do
-> > add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
-> > operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
-> 
-> I don't mind restricting these. It's just that I neither found any cap
-> check from the pre-existing trusted keys either. Except in pcrlock().
-> 
-> > 
-> > At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
-> > just like CONFIG_ASYMMETRIC_KEY_PKEY.
-> 
-> I'm open to that but I don't think that the wider problem is just
-> asymmetric keys.
-> 
-> > 
-> > But the motivation (over using the existing /dev/tpm*) seems suspect.
-> > Is anyone actually planning to use this, and if so, why?  And why does
-> > the entire flow including add_key() need to be usable by an unprivileged
-> > user, and even support things like public key operations that do not
-> > need the TPM at all?
-> 
-> I do see benefits for daemons that use keyring for certificate logins
-> and MOK keys. Remains to be seen and however it is, it is fine by me.
-> This is still very reusable code.
-> 
-> Uninvestigated and possibly wrong but it is at least within odds that
-> tpm2-sessions and lockdown-hibernate could be bended also to use trusted
-> key instances instead of ad-hoc protocol code.
-> 
-> Patch 1 and 2 can be applied regardless of how this goes.
+dm_pcache_status(STATUSTYPE_TABLE) emits "crc %s", but pcache_parse_args()
+only recognizes "data_crc". The string produced by STATUSTYPE_TABLE is what
+`dmsetup table` prints and what userspace feeds back to reload or restore a
+mapping (dmsetup create/load, initramfs generators, LVM metadata). Because
+the two spellings differ, a pcache mapping cannot be restored:
 
-This one cherry-picked would be really nice too:
+  device-mapper: table: 252:0: pcache: Unrecognised cache option requested
 
-    KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+Documentation/admin-guide/device-mapper/dm-pcache.rst documents the option
+as "data_crc true|false", and the parser and the docs agree; only the status
+output is wrong. Print "data_crc" so the status is re-loadable.
 
-    tpm2_unseal_cmd() rejects unsealed payloads shorter than MIN_KEY_SIZE (32
-    bytes) with -EFAULT even when loading an ASN.1 TPMKey (OID_TPMSealedData,
-    2.23.133.10.1.5) blob.
+Reproducer, on a kernel with CONFIG_DM_PCACHE=m and a DAX-capable device:
 
-    While kernel-generated trusted keys ("new <keylen>") and legacy old_format
-    blobs are at least 32 bytes long, external TPM2 tools allow sealing any
-    non-empty payload up to 128 bytes.
+  dmsetup create pc --table "0 524288 pcache /dev/pmem0 /dev/vda 4 \
+                             cache_mode writeback data_crc true"
+  dmsetup table pc
+    -> 0 524288 pcache 259:0 253:0 4 cache_mode writeback crc true
+  dmsetup remove pc
+  dmsetup create pc2 --table "0 524288 pcache 259:0 253:0 4 \
+                             cache_mode writeback crc true"
+    -> Unrecognised cache option requested
 
-    Keep MIN_KEY_SIZE for legacy old_format blobs and accept 1..MAX_KEY_SIZE
-    bytes for ASN.1 TPMKey sealed blobs.
+Tested in QEMU (virtio-pmem + virtio-blk, KASAN kernel):
+  before: step 4 fails with -EINVAL
+  after:  step 4 succeeds, mapping is active, direct I/O to the mapping
+          works in both directions
 
-    Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Fixes: 1d57628ff95b ("dm-pcache: add persistent cache target in device-mapper")
+Cc: stable@vger.kernel.org
+Assisted-by: Hermes: Deepseek v4
+Signed-off-by: Ruiqiang Hao <haoruiqiang@kaihong.com>
+---
+ drivers/md/dm-pcache/dm_pcache.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Makes user space tooling compatible across the board. Or I actually
-would use this. I only now realized that it should be probably like 
-patch number 3.
-
-Br, Jarkko
+diff --git a/drivers/md/dm-pcache/dm_pcache.c b/drivers/md/dm-pcache/dm_pcache.c
+index 645fc27d82ba..5d26aa6bcf0b 100644
+--- a/drivers/md/dm-pcache/dm_pcache.c
++++ b/drivers/md/dm-pcache/dm_pcache.c
+@@ -424,7 +424,11 @@ static void dm_pcache_status(struct dm_target *ti, status_type_t type,
+ 		       cache->key_tail.seg_off);
+ 		break;
+ 	case STATUSTYPE_TABLE:
+-		DMEMIT("%s %s 4 cache_mode writeback crc %s",
++		/*
++		 * Must be re-loadable by pcache_parse_args(), which accepts
++		 * "data_crc", not "crc".
++		 */
++		DMEMIT("%s %s 4 cache_mode writeback data_crc %s",
+ 		       cache_dev->dm_dev->name,
+ 		       backing_dev->dm_dev->name,
+ 		       cache_data_crc_on(cache) ? "true" : "false");
+-- 
+2.43.0
