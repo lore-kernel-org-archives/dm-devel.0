@@ -1,51 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008638;
-	b=hfVyEbk921RVxqRjXgQhMSKXCGDSktYwj0g61d6G/on4KJoO3iUfU1BfmSCVPywD+aoo
-	 MzQHHMisgP3H8mf2l1pD76GFjgkMHihJLRV/9ei6kcMEFEVG+3TZlivYIQ6L6zX7Of8va
-	 yfcFUoN6fRveTrP2jRwQgZhe4LZya4/J7ul+fW8k8R/H5yPREOnU59QDnzsWtZZIm7Dla
-	 iZjDwoyttAIyz9QjHIOK//9PBVqbvSjjIGepJUq3tIVHRRVVGRWTkZX7opvTt+Kfh4kMI
-	 6KJq1NuaIVi2YDVHul84nMN4P8NLWcqbJTiZejOkn3lBKuTNsdNIApXPfZgLG0GivVg==
+	t=1796023413;
+	b=ZxHwNzO+ULYu6yTgsXulyvQ/sEaEOJsGISZ8sHAcB0l7gpleijzig95p5LIgvj3W8YKh
+	 tWJlqVmwMEfElLRf9C2aFIHKAIVbAFYojM0Ep6Vmq2TZUeonnFwkzxZ4XcbN2C7MY15cF
+	 aWTukZOpcJzGxLau6lOG/9Rs8KuccU6ielagCCEJNudplXNCFskFTe/i2XRYVURQ1Ajt3
+	 Us0oYc2i5uPxz2FwX8c62u1+z1YGfuv2IZ7V7zTF4jxt5Mz4VZYJrc+6NXGFmiPt7WO+t
+	 ugwWbVc6mQsS4AA180tMdYKk0zJPv/K1W/6LEMa8TYNb2z+nLXk/hr96a9mmYjxyRkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008638;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-Id:Date:X-Mailer:
-	 Content-Transfer-Encoding:Content-Type:Cc:Subject:X-Original-From:To:
-	 From:Mime-Version:X-Lms-Return-Path:Feedback-Id:Received;
-	bh=0Hb6wfxQ3yRfolx0xvfmdkQxI1d2VKCMVjT//KAP+Pk=;
-	b=KNl2anOpbSAaNDwfndwk8dHtYAwdAIVX5MNKCoZiAGsCz5qb9VljIb70zxfAJ/7BwbGf
-	 qxV2BQN+y/W1jqxZHyccRKExDz8XCDq+thcFnNqxhrguWUI7ZOMsQDo3HJd6HixsdvXsO
-	 czZCmZ2uEM0mOStRGZqeLMhrsoUFfiLB4DY4776crI2gnEZYl2i6OjfRhao25ovvghrQZ
-	 nQ9cSCOLtxSHZr0tHGI0vppjhzMztaODYhGfimrwmTQ3zfQE/yla94t9n25SASBIALdBY
-	 tPvEvcis1aHay+qTRneMSB7fPVqmWTrVO31nQ9GMHsdVaZZQ6SmuPQTrIB6JxZTsbww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023413;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pArk1QvrlJPlhH3JlHcdlTf1+diC9MBl9kwnN3Ml6Ns=;
+	b=CHzrunKmvzOVVX1rgYcjcTYdnjG/POIwjinQw1KgcCx0zg8+dYtUiTBvQhlanLN9PJF1
+	 ONbh/hA9XU17m6lC+KkEvRFMIQKxzCFPtWDIjM6Ytp34bAnZV4wLpAN8e+WL2jMhC67cw
+	 8EEVpxLQbvmem9KQtkbI6EJoQqGVvJfNAuJmA4srwXEhnSE5EyGRRFveVAvYVmw+F6gMB
+	 cNmtB125SqRYlqDqxJhx/TH2iCNYjJeLcZ6/4YlU++R7lBXKZy0p1J2sqI4zE7YRs5UyS
+	 NPIqZ+dMaYUUCTgdrzSDWDsLYV8rp8P/AYPw6ZH8F2FDMTKt8RLPdmKIvhJIW/TKTlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.103
-Received: from out28-103.mail.aliyun.com (out28-103.mail.aliyun.com [115.124.28.103])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OIwZ94c7;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08409606A325
-	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 03:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08409606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08790646|-1;BR=01201311R101S27rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.000151726-1.9302e-05-0.999829;FP=16813023143967348346|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=haoruiqiang@kaihong.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kCubdLJ_1796008627;
-Received: from localhost(mailfrom:haoruiqiang@kaihong.com fp:SMTPD_---.kCubdLJ_1796008627 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 11:17:07 +0800
-Message-Id: <20261130031700.2643027-1-haoruiqiang@kaihong.com>
-Date: Mon, 30 Nov 2026 11:17:00 +0800
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-Cc: <dm-devel@lists.linux.dev>, "Ruiqiang Hao" <haoruiqiang@kaihong.com>, 
-	<stable@vger.kernel.org>
-Subject: [PATCH] dm-pcache: print a re-loadable "data_crc" option in the table status
-X-Original-From: Ruiqiang Hao <haoruiqiang@kaihong.com>
-To: "Dongsheng Yang" <dongsheng.yang@linux.dev>, 
-	"Zheng Gu" <cengku@gmail.com>
-From: "Ruiqiang Hao" <haoruiqiang@kaihong.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A60606A31C
+	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 07:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A60606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OIwZ94c7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796023411;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pArk1QvrlJPlhH3JlHcdlTf1+diC9MBl9kwnN3Ml6Ns=;
+	b=OIwZ94c7ZqJ1YUgqspg+sQL/RBsyddvExG8ZR0Sma0XABHrdXqpDyV+njyEQvcU76ZB7MC
+	EAgu+v8wyPBatKSnaD0FX+6L8r8nwsWjlOh5fNZqxYhqkeH/yGItshY/U8VauAXRFckqEN
+	/kW4keyJof1K3uW5IbVx8zHNRCpydXg=
+X-MC-Rep: binary re single
+Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com
+ [209.85.208.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-169-K_fhbut_PlW-hKiacPDM1Q-1; Mon, 30 Nov 2026 07:23:25 +0000
+X-MC-Unique: K_fhbut_PlW-hKiacPDM1Q-1
+X-Mimecast-MFC-AGG-ID: K_fhbut_PlW-hKiacPDM1Q_1796023404
+Received: by mail-lj1-f199.google.com with SMTP id 38308e7fff4ca-3adfcaea19aso45891541fa.1
+        for <dm-devel@lists.linux.dev>; Sun, 29 Nov 2026 23:23:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796023403; x=1796628203;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pArk1QvrlJPlhH3JlHcdlTf1+diC9MBl9kwnN3Ml6Ns=;
+        b=d017YaxfScdHjSu/kQRBaE9cx6RNW51M9opl5E3ye01cPSgmt34Vu7Lmh1GR119AcF
+         Wbs0/NgisxNVjPK0/EIK1mbCF61C0tYyIXVsm7tOhROsFibisQYY48S51yQaFam6E/A+
+         vjVSLZUn+1M7c8kCURbM41ja3NeQxOaQ2Q1DjbA3YdeMzwjGlqNxSfc56KSVRrVTY/HL
+         SWmx0l5muHIQxyveArbCOD86iW3hMBuGD2UaPrjwVp9Fxr3+y7bul1iiKHn65I2w/QCM
+         qrLYBZxMtfQ//MkxKdg21Ws22gZC3wPIxY7w6wqzMiU6jbV25b98u/ae8DfVDcMKDSRO
+         4TXw==
+X-Forwarded-Encrypted: i=1; AL+hErH1WGfzF2mFomJPtSw12VKDrTP1PkBl+Q6/INiKA36c1iXUmym5lcO6aLCCNcmy4bctWVw8l+YqBA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8xKrRHFUE958fed4Z5wjaE881jNLlguklADRlGScqXCE820cw1
+	WPdAnie2l83dxPQvuSsaz2km/kZec0E5HLgLgqcItGnGRoIAepdn4H/Xcn1PAc+rjCXMqjJt8F+
+	4BrwsOOVF6dSbz64Ds38LzfphCfb1A+uXdpe2+xZ5k9xM041uWT6VKHg3FMYFz739FmsAaDbH+F
+	qwhxbvzSfwYwP/9jYN6aW6J+2qXpxZm9HMhg==
+X-Gm-Gg: AZFdTZe6b5e97u3U4Beo8GlSh4do/7bLhuosdMMjL4ZQZ/LbDGiCOZg7SFgUu5VyUKg
+	FIHA7LNHUxX+tXtg2nWq9qq+c4oiiIoWVXRghL086ZpQt83rZjDWM6m7ImhVVe1/aKY7fo+QcY9
+	qCybhRmmm9k/gU1WpbTo5b7rHN/yOW8vdvrfbG8k2msAXsikWhpJ+aozITDtv+wL3z3x83RAanE
+	vcj9HhUwIASf3uLZh22LFnsiIJqFmUdKf3MtxUkyMkCo29XWiM=
+X-Received: by 2002:a05:651c:2214:b0:3ab:41c8:fc15 with SMTP id 38308e7fff4ca-3ae7f9d964fmr91770971fa.12.1796023403549;
+        Sun, 29 Nov 2026 23:23:23 -0800 (PST)
+X-Received: by 2002:a05:651c:2214:b0:3ab:41c8:fc15 with SMTP id
+ 38308e7fff4ca-3ae7f9d964fmr91770921fa.12.1796023403201; Sun, 29 Nov 2026
+ 23:23:23 -0800 (PST)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -54,63 +91,65 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b0ceab1+3ededa+gmail.com+haoruiqiang@kaihong.com>
-Feedback-Id: kaihong.com:2:all:larkmailservice
-Received: from ubuntu24-dev.. ([219.142.21.190]) by smtp.feishu.cn with ESMTPS; Mon, 30 Nov 2026 11:17:04 +0800
+MIME-Version: 1.0
+References: <66133e69-7c3f-74bf-32b0-fdc9f0fd836c@redhat.com>
+In-Reply-To: <66133e69-7c3f-74bf-32b0-fdc9f0fd836c@redhat.com>
+From: Ming Hung Tsai <mtsai@redhat.com>
+Date: Mon, 30 Nov 2026 15:23:11 +0800
+X-Gm-Features: Aa3M54q54Am7x6x3DFsHaVulkRt5eccIcEXSooy8FTv0U0h-cIpfTR0kN5BZqu4
+Message-ID: <CALjSBEvos1TmfmA88bnzx-AuJNgjQe2qCKB3fgBEd_haVPN5vg@mail.gmail.com>
+Subject: Re: [PATCH] dm persistent data: assign new_root only when removal succeeds
+To: Mikulas Patocka <mpatocka@redhat.com>
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+	Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 0_lianDmPlei8jAMQOSwEvhKFHEkbvJCBwgm-CayysE_1796023404
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-dm_pcache_status(STATUSTYPE_TABLE) emits "crc %s", but pcache_parse_args()
-only recognizes "data_crc". The string produced by STATUSTYPE_TABLE is what
-`dmsetup table` prints and what userspace feeds back to reload or restore a
-mapping (dmsetup create/load, initramfs generators, LVM metadata). Because
-the two spellings differ, a pcache mapping cannot be restored:
+On Tue, Nov 24, 2026 at 4:56=E2=80=AFAM Mikulas Patocka <mpatocka@redhat.co=
+m> wrote:
+>
+> The commit b6e58b5466b2 ("dm btree remove: assign new_root only when
+> removal succeeds") fixed a crash when removal failed due to I/O error.
+> This commit overlooked a similar problem in remove_one. This problem is
+> latent because it is only reachable from __remove_range ignores new_root
+> on error, but it still wrong to read uninitialized memory.
+>
+> Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+> Assisted-by: Claude:claude-opus-5
+>
+> ---
+>  drivers/md/persistent-data/dm-btree-remove.c |    3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> Index: linux-2.6/drivers/md/persistent-data/dm-btree-remove.c
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> --- linux-2.6.orig/drivers/md/persistent-data/dm-btree-remove.c
+> +++ linux-2.6/drivers/md/persistent-data/dm-btree-remove.c
+> @@ -755,7 +755,8 @@ static int remove_one(struct dm_btree_in
+>                 r =3D -ENODATA;
+>
+>  out:
+> -       *new_root =3D shadow_root(&spine);
+> +       if (!r)
+> +               *new_root =3D shadow_root(&spine);
+>         exit_shadow_spine(&spine);
+>
+>         return r;
+>
 
-  device-mapper: table: 252:0: pcache: Unrecognised cache option requested
+Unlike dm_btree_remove(), which removes an existing thin device entry,
+remove_one() discards a single data mapping from the given key range,
+so -ENODATA is acceptable here. I'd take Sashiko's suggestion as a
+best-effort fix for now and address other -ENODATA corner cases later,
+as they are hard to reach.
 
-Documentation/admin-guide/device-mapper/dm-pcache.rst documents the option
-as "data_crc true|false", and the parser and the docs agree; only the status
-output is wrong. Print "data_crc" so the status is re-loadable.
+    if (!r || r =3D=3D -ENODATA)
+        *new_root =3D shadow_root(&spine);
 
-Reproducer, on a kernel with CONFIG_DM_PCACHE=m and a DAX-capable device:
 
-  dmsetup create pc --table "0 524288 pcache /dev/pmem0 /dev/vda 4 \
-                             cache_mode writeback data_crc true"
-  dmsetup table pc
-    -> 0 524288 pcache 259:0 253:0 4 cache_mode writeback crc true
-  dmsetup remove pc
-  dmsetup create pc2 --table "0 524288 pcache 259:0 253:0 4 \
-                             cache_mode writeback crc true"
-    -> Unrecognised cache option requested
-
-Tested in QEMU (virtio-pmem + virtio-blk, KASAN kernel):
-  before: step 4 fails with -EINVAL
-  after:  step 4 succeeds, mapping is active, direct I/O to the mapping
-          works in both directions
-
-Fixes: 1d57628ff95b ("dm-pcache: add persistent cache target in device-mapper")
-Cc: stable@vger.kernel.org
-Assisted-by: Hermes: Deepseek v4
-Signed-off-by: Ruiqiang Hao <haoruiqiang@kaihong.com>
----
- drivers/md/dm-pcache/dm_pcache.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/md/dm-pcache/dm_pcache.c b/drivers/md/dm-pcache/dm_pcache.c
-index 645fc27d82ba..5d26aa6bcf0b 100644
---- a/drivers/md/dm-pcache/dm_pcache.c
-+++ b/drivers/md/dm-pcache/dm_pcache.c
-@@ -424,7 +424,11 @@ static void dm_pcache_status(struct dm_target *ti, status_type_t type,
- 		       cache->key_tail.seg_off);
- 		break;
- 	case STATUSTYPE_TABLE:
--		DMEMIT("%s %s 4 cache_mode writeback crc %s",
-+		/*
-+		 * Must be re-loadable by pcache_parse_args(), which accepts
-+		 * "data_crc", not "crc".
-+		 */
-+		DMEMIT("%s %s 4 cache_mode writeback data_crc %s",
- 		       cache_dev->dm_dev->name,
- 		       backing_dev->dm_dev->name,
- 		       cache_data_crc_on(cache) ? "true" : "false");
--- 
-2.43.0
+Hank
