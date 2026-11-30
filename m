@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032347;
-	b=oDXy/tLYBTPlIR9VPU1DEAnZgiO0ifzg4CwuPKAajusHEFODY3V9jdQ/+ArgCkcPcZUj
-	 JwnX5D6Mxr1REfRqGhwgu+FnYZwMrd3cwqEZ67uMdkbPo8sPv3y2N4bi6XaI9p9j1BPFT
-	 ACET24bcMLDbpBBOG+/3pQvnRvtVmSP65y4ESBetHS+UxO2wejkpOh5DrGcrw0/P5K8u4
-	 ZTEWdN81gKwPsE4OrNdnUNScKdPSEtz7hyGFFWkEoV0GNQQlZHVVU9nY2U5+8Se3fpgRa
-	 n83KW32u/Ol16Mgr6yCfHxBc/2Z5br32RyM61E3wc0oaTIOiNWU2XWgag7v4S69zNGw==
+	t=1796039557;
+	b=1NoIJJqJ4EvP7fdY9gF++SaqpGpfh5H8GgmyZKmqy+hrot2t6b2rSSJuFdnfT8HT/vUe
+	 jrUpHu446R/3I+DbX2TM6VvSV1grKGGSyIjJS7S4ZFGgTTNn+kjf6v7oeB4rOK5I9oT31
+	 0qxPXOAI7Xj4n+Spicfz8DrH0gS+1y9Tf4EtkOcAtcd9FRGm4CDB4Y2HA7rvYiEhLiYQN
+	 2ydVdl0OZZKxgF8pePjS2d6CLBDDxaSyXBY252WWIj6Sh9XgJo8pQoMvFmqRzbFi0hph2
+	 DMcck3vtkgmfFhNTutt9cjnLobesJlLQ9xOLLV9MebrAphYsyr7Zw+jiIxpLR8G0cmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032347;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PaS2C4gWSRF1NZkvLGFtCy8MlFWsC8Vcq2a93T/BRp4=;
-	b=o7vqwUypD9HVmGJzK4GDBnd0y0Qduwwuk/ru7eKS+mCYrV9i6eLuqizyKhTclhZ45hcq
-	 Ws5vKl5lz4pMBnP1CWRG50fFqZ2oxxePadSDJ0XZ5L6deIB1bxRN1yhReta+jybD90pr/
-	 xnMJ8eJh0p/jBcBp4nCSJx9qj3pqHtHH3iB+40qpARu5rp/4lPaoJ5DGUSbVoP+4HZ1kJ
-	 zVBbV8y/q+sXOQPDqUgtrtHkjLentW3fsfo6tR488qYz0t89h9+r7kSm5pujP45Fo8XiX
-	 aZn2hE+tVaAi7321b+NQosaDiskBf1Kha6uA80gB583PwcShrPBfEl8L0p/AiYxQC3w==
+	bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
+	b=VnehNolTe9fS9DZdh7lIZySufBFamxWFTxoQ8tUU8m9E4VmjVrhzLe32SyCY1Q4Cz9c4
+	 0UXev92sKauGqjcvjoWDHLWA64DCJOVrD22NfC20INYzBjc1xGpQMc2KwVzk9tuyi/god
+	 NLLQOdLr2KWXSyihXQqrwQei2iR/h4XwQpIPTo6PKzeCCm5XeTBoRPPruaP69cpORuw3Q
+	 Kyr+IeIAT4jL7CT/wUKJLi+o1loXUqnjJkFVSJG3VQmFbnTlbCGDxTSo++34IzEiAb9Q9
+	 siceMdwqrSefrq+4Q/5Uhbei95dB6rVjFIkP+o9lvWUrtMjwEeqUZmJPUnnIgQ/5A1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H9dh51By;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q7JngsUq;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF17A606A325
-	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 09:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF17A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A3F606A68F
+	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 11:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A3F606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H9dh51By
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796032345;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PaS2C4gWSRF1NZkvLGFtCy8MlFWsC8Vcq2a93T/BRp4=;
-	b=H9dh51ByORb1iHyJ5ymp3dEgMxtpJtGUCX4rMN3FF6lsAMf32HbPyQCxRZri7k3b6ogeoI
-	opbJdxJU7DYDqMJWZPxO1ggp6lb2nCQVn9O10z4+z2LFtISo5DP/ppR+KQnSAF177DTf1Y
-	voQ+vkocFWgI4hSdSCTs/qbft+dCFN4=
-X-MC-Rep: binary re single
-Received: from mail-lj1-f197.google.com (mail-lj1-f197.google.com
- [209.85.208.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-304-JC6Sjqm8PJO6QPsXxTiMdQ-1; Mon, 30 Nov 2026 09:52:23 +0000
-X-MC-Unique: JC6Sjqm8PJO6QPsXxTiMdQ-1
-X-Mimecast-MFC-AGG-ID: JC6Sjqm8PJO6QPsXxTiMdQ_1796032342
-Received: by mail-lj1-f197.google.com with SMTP id 38308e7fff4ca-3adf57a6f70so41372081fa.3
-        for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 01:52:23 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032342; x=1796637142;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q7JngsUq
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdec1c95fa2so459111a12.3
+        for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 03:52:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796039557; x=1796644357; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PaS2C4gWSRF1NZkvLGFtCy8MlFWsC8Vcq2a93T/BRp4=;
-        b=ENggC+O0OKjwvkdyG0GvEmFHtJLF7Bv8zIsfJ1AKGYtxFSSJCAqZkPZ9nD9yiZcvHD
-         d1bajzoJiUkwF0IOxUOC+dXgvYal8EsOk11unQMvfRWeR0PHqFdPKQ32d2OG5gHfJLW+
-         4+8Rwayn0nSB8te7DXLCSWYtWyDJfcjQZ7UUjCNc6gaJ5mSX836xIJGLGrJeyWHm4fEF
-         HQmZz3gNP3juo3WHvTQDCfoSFMn4t8uK5AyYoVByzZad6PMQ9bik0FB6BBwmhyAIIidu
-         u/xe+JqONPIRrv7+BrooNDyHSmoKnNHgyBTnzciO5Lqm88WZHjM/8csfZN5kHWnt7lSG
-         YMKw==
-X-Forwarded-Encrypted: i=1; AL+hErEQDlzel0e4o+igfYZUIw4euquUedcNISDQyDa6+Hn/HchnaEBNEEG+V3VRxDboLtEnoFbBYtf6pg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8Pog2lO0BsRU2rXIqm1JOKejD94vA4KQ2St5O9pXhGk41SlUeE
-	+kkzazJUJJUTOUspiXr8QOp6QjAkasOIlph8y69fKhvJc3thFOjnvvtzeDsKmEdTCcd7FrVrSiE
-	97x8Ls2uuqegrO5w18Xuo86NxjadBPq1NPh+JB5Nc/YvS/HEOYN7ajRW3k+geIxIuew68EExQCD
-	YU4bUIS1335O0TpLQP1cUBTffBaSGDttXiOw==
-X-Gm-Gg: AZFdTZcsbvuVeQPEzHjzeDWc1c3l+ncumyVvFrxYB4qtJD+IFiUeS0W2h/aUL7/S7Dc
-	5CDbKPITaVf56GMmg8vVUaGyTLPaiwiecAV6Ko25qXh7z6KZ+fE8D/zJxz/lPnmjIVDb3gWbV4v
-	+n8O2UaMJfRQ0PgYHUtOOMNpcQCghJSh//vckZV2Qhbdx6ALZIjbF57IU+dsxaRG/ELGKVjxFiG
-	IySM0akBzXDNLB5OvWBQzN7wajMvpDtaqLXlO0kioY1WRABKA0=
-X-Received: by 2002:a05:6512:1052:b0:5c1:5703:8b36 with SMTP id 2adb3069b0e04-5c1bc7168a8mr9457167e87.9.1796032341993;
-        Mon, 30 Nov 2026 01:52:21 -0800 (PST)
-X-Received: by 2002:a05:6512:1052:b0:5c1:5703:8b36 with SMTP id
- 2adb3069b0e04-5c1bc7168a8mr9457158e87.9.1796032341581; Mon, 30 Nov 2026
- 01:52:21 -0800 (PST)
+        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
+        b=q7JngsUqEy9LPhp4lA3T1YSxtFAQwfRIbpdmiMoqrJuklTffddntp+MV2cfLSUo0EM
+         VLt8ily3OOt72EKcebyccojdia0oLnx+jym8+WnPCDKGdeTkYoGQEdL0ip9ek+WXvVuJ
+         tAo1kivV3EcKz6P7LLXaFqWadgo7jXbXlHjackduUgkrRh6eIwiPSlWxmmM/bmA66Nu9
+         w9J+K+oVkfhKfdEVsSf+323PQQKpw2waRvPvX7WACZe7tJzNVArFwYnVmlXoHs+akftF
+         L0xrKJzaeLdHzOVjB4jGKISUB1Dc4ZYDc6si47lvOXiernpy1oFYRYfKVdDY4TiwttNi
+         n3ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796039557; x=1796644357;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
+        b=pvT3lM+HkOBLmkQrvS85mREdNuvqWRQ/YUe7DtYh3IFqzwdObw8705ANeh80L0pacr
+         9GmEnXiAZ2xX0H7yxIdM63I3SSS8TB9LeO/a32N8bdJxFtnKk9dNvWoO3jUB4w0+dod5
+         4ggQRxR4jk2dSQXye0F9Z7e3V9zoTr0mqs5Uey20z4hBDqAcNPcv6O9Gf61gl6spG7aF
+         jxFg2aQ+WhdpBEKKNRGD3LsdFPlwTBQVVee9bof29dOUZi1L+hwxcuHNrJkAGd5xOyfB
+         AnJAI5xV6QucADP8qefZstcAQN/3+/Z3FlJV1LPTCCeUBc2x5FCduEBHyXY6F2Njy3bN
+         sxQg==
+X-Forwarded-Encrypted: i=1; AL+hErHrujb/koopHVUzy4sH8Y2J7blhDGNulnoH7Dk6UgezbNT4QLNvj9CDEHe5O3WVR9LkjfWmzT5uuw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+jmShPYDLBHmhb8nQDsVLFX4CjzCtI++o95G2lSihAk5pz6J+G
+	ykxP/sCUHsu9gHnsCqbPvVbpNGdGPZiqUnEcuSM9tobcrOI2neWw5wbS
+X-Gm-Gg: AZFdTZcxkdyel31LLe20fSveU03fWtxKacw4rct4mB6uHps1FK5NeiFEgOCb7KiCJa/
+	FYegqVbOm8lb18OwJcWEcdTmhFHqojC1HPEzqsa4Nf9zHxmpFeErBnUdF1SoFinl0EJqco918Wo
+	2rBLDB1YqDWGpSRbrD/Yh/9XaNN0Imq7JkSefJkaZUHT3o+sLQgfkVSbGFv/TB8mpzJwvRq8XVN
+	6zkMj2a3GtuCEJxNqJGjBQEa30gNNrVAhQlbgJ18FP/e3K8zgqS1VtJ8557OvZfIIqaFUfQLYlL
+	emf7tS6G5CxyXn4bryMn4qYhVg4ERJKtXEiB5Gnxr3dYgz0U43xrBUysO9jQigRwoJMGuWEVnUh
+	uu/DnfcH97v1yQCMfEuEwZv5HYiPmSGWkqP8IvxRRVZNJZjvEImaJeVXKasn4WCzNMbOeofZxk/
+	6957hYYlpyTCG/ls+tzT/TNYAXxorCvQbgb0ghJT1eZqxISTyG2C5M52Vd0n5iiiTr5iPrgJ3eC
+	MLqR0xkfmrfpcnBawqH4vnlwafFjB4m0nFNUsmIc3f+QVYcSVpyAaWKAarvjZdVYHDht05Ns3Ou
+	9vR9lcdWkRJ3xo5ArEzNsGAjh52Kinp1sPpko95D3IBy79Ns/E+nFUyQX1TwiFpdRWBT9PM=
+X-Received: by 2002:a05:6a21:6e4a:b0:3f6:5137:c3ee with SMTP id adf61e73a8af0-40145f24282mr51990451637.0.1796039556682;
+        Mon, 30 Nov 2026 03:52:36 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm18102619b3a.4.2026.11.30.03.52.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:52:36 -0800 (PST)
+From: Yu Junzhe <junzheyu1@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] blk_update_request: NULL integrity complete_fn on loop via dm-crypt integrity:none
+Date: Mon, 30 Nov 2026 11:52:22 +0000
+Message-ID: <20261130115222.174-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -92,97 +100,72 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <80363388-6be5-c75c-652c-8b99096c5cd1@redhat.com>
-In-Reply-To: <80363388-6be5-c75c-652c-8b99096c5cd1@redhat.com>
-From: Ming Hung Tsai <mtsai@redhat.com>
-Date: Mon, 30 Nov 2026 17:52:10 +0800
-X-Gm-Features: Aa3M54pPHNjjxVkQgMuBXSvnmiNngN1dMJSBC7kFCIVnY1HVeqJat6h32e961OA
-Message-ID: <CALjSBEt40iPPsG87gPCoNgnDbqBP1wG9Z5ZhswptA28Ozey4Ng@mail.gmail.com>
-Subject: Re: [PATCH] dm-cache: delete unused dm_cache_metadata_set_read_write
-To: Mikulas Patocka <mpatocka@redhat.com>
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
-	Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: XuSQ8qNaOGlb_w4AVqly5We0B2FTRfxg_RVCKlpz-FI_1796032342
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 4:54=E2=80=AFAM Mikulas Patocka <mpatocka@redhat.co=
-m> wrote:
->
-> dm_cache_metadata_set_read_write can't change the state from read-only to
-> read-write - the macro WRITE_LOCK_VOID returns if the device is
-> read-only, thus dm_bm_set_read_write is not executed.
->
-> Luckily, this doesn't cause any user-visible bug because the change from
-> read-only to read-write is never requested. So, we can just delete the
-> non-working code.
->
-> Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-> Assisted-by: Claude:claude-opus-5
->
-> ---
->  drivers/md/dm-cache-metadata.c |    7 -------
->  drivers/md/dm-cache-metadata.h |    1 -
->  drivers/md/dm-cache-target.c   |    1 -
->  3 files changed, 9 deletions(-)
->
-> Index: linux-2.6/drivers/md/dm-cache-metadata.c
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> --- linux-2.6.orig/drivers/md/dm-cache-metadata.c
-> +++ linux-2.6/drivers/md/dm-cache-metadata.c
-> @@ -1729,13 +1729,6 @@ void dm_cache_metadata_set_read_only(str
->         WRITE_UNLOCK(cmd);
->  }
->
-> -void dm_cache_metadata_set_read_write(struct dm_cache_metadata *cmd)
-> -{
-> -       WRITE_LOCK_VOID(cmd);
-> -       dm_bm_set_read_write(cmd->bm);
-> -       WRITE_UNLOCK(cmd);
-> -}
-> -
->  int dm_cache_metadata_set_needs_check(struct dm_cache_metadata *cmd)
->  {
->         int r;
-> Index: linux-2.6/drivers/md/dm-cache-metadata.h
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> --- linux-2.6.orig/drivers/md/dm-cache-metadata.h
-> +++ linux-2.6/drivers/md/dm-cache-metadata.h
-> @@ -138,7 +138,6 @@ int dm_cache_write_hints(struct dm_cache
->  int dm_cache_metadata_needs_check(struct dm_cache_metadata *cmd, bool *r=
-esult);
->  int dm_cache_metadata_set_needs_check(struct dm_cache_metadata *cmd);
->  void dm_cache_metadata_set_read_only(struct dm_cache_metadata *cmd);
-> -void dm_cache_metadata_set_read_write(struct dm_cache_metadata *cmd);
->  int dm_cache_metadata_abort(struct dm_cache_metadata *cmd);
->
->  /*
-> Index: linux-2.6/drivers/md/dm-cache-target.c
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> --- linux-2.6.orig/drivers/md/dm-cache-target.c
-> +++ linux-2.6/drivers/md/dm-cache-target.c
-> @@ -904,7 +904,6 @@ static void set_cache_mode(struct cache
->                 break;
->
->         case CM_WRITE:
-> -               dm_cache_metadata_set_read_write(cache->cmd);
->                 break;
->         }
->
->
+Hello,
 
-I plan to make it work properly in the read-only mode series, which is
-currently in planning, so keeping it avoids re-adding it later. If
-you'd prefer not to carry a no-op call in the meantime, I'm happy to
-drop it here and re-introduce the updated logic with that series.
+I am reporting a NULL-pointer dereference in blk_update_request() on a
+successful REQ_INTEGRITY read. The request flag is set by dm-crypt
+"integrity:<bytes>:none" and the request completes on a loop queue that
+never registered an integrity profile.
 
+Summary
+=======
 
-Hank
+On 6.6, blk_update_request() does:
+
+  if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
+      error == BLK_STS_OK)
+          req->q->integrity.profile->complete_fn(req, nr_bytes);
+
+blk_integrity_rq() tests only rq->cmd_flags & REQ_INTEGRITY. The same
+unguarded call is in blk_complete_request().
+
+dm-crypt "integrity:16:none" sets on_disk_tag_size. crypt_integrity_ctr(),
+which requires an underlying DM-DIF-EXT-TAG profile, runs only for AEAD
+or an integrity IV, so "none" loads on a plain loop device. On a read,
+kcryptd_io_read() clones the bio onto that loop device and
+dm_crypt_integrity_io_alloc() calls bio_integrity_alloc(), which sets
+REQ_INTEGRITY. Loop never calls blk_integrity_register(), so
+q->integrity.profile is NULL and the completion faults at offset 0x18.
+
+Affected
+========
+
+Same PoC (loop + dm-crypt integrity:16:none + read), KASAN, 2026-11-30:
+
+- Crashes: 6.6.163, 6.1.193, 5.15.226, 5.10.275
+  (RIP in blk_update_request, KASAN range [0x18-0x1f], profile pointer 0)
+- Does not crash: 7.4-rc5, 6.18.65, 6.12.119
+  (crypt table loads, 32 reads return, no oops)
+- First seen on 6.6.144 (campaign crash 7b701911f170e96193541cff13ccd4729c7fc5b6)
+- v6.11 removed struct blk_integrity_profile
+  (e9f5f44ad372 "block: remove the blk_integrity_profile structure").
+  On 6.12 and later, integrity:N:none also leaves tuple_size at 0, so
+  the read is not tagged REQ_INTEGRITY.
+- Files: block/blk-mq.c, drivers/md/dm-crypt.c
+- Config: CONFIG_BLK_DEV_INTEGRITY=y, CONFIG_DM_CRYPT=y, CONFIG_BLK_DEV_LOOP=y
+- Needs CAP_SYS_ADMIN
+
+Crash excerpt (packaged PoC, Linux 6.6.163 #1, ksoftirqd)
+==========================================================
+
+KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+CPU: 1 PID: 21 Comm: ksoftirqd/1 Not tainted 6.6.163 #1
+RIP: 0010:blk_update_request+0xa5d/0x1190
+Call Trace:
+ <TASK>
+  blk_mq_end_request
+  blk_complete_reqs
+  handle_softirqs
+  run_ksoftirqd
+ </TASK>
+
+A self-contained reproducer creates a loop device, loads one dm-crypt
+table ("aes-cbc-plain … integrity:16:none") over it, and preads the
+mapped device. I can send the Docker/QEMU package or test a patch.
+
+Thanks,
+Yu Junzhe
+FuzzAnything <fuzzanything@gmail.com>
