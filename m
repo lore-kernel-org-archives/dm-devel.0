@@ -1,63 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796066726;
-	b=wOUI3sKE4gF6HbfUDLaklDNqZjKQWu0hL/ZvISZ1xm96/WCZ8wIrDnQTqctFE5WZNfyh
-	 vWhfU3JKBvlNSj2zGw4WuiRPS0M/gkZGeWC+gzNfl00X7QLKBihUn73fxsMkxuIGXFUFu
-	 BCcTBKyMm/jgERc0ROEQFtr4sl/+V5fzVLBuQIDNMoBAnT9a9+ZNovgpqqi94p9wrnR/S
-	 DTYj2M2tAAxepxun6fCHhbzm+5H2KvNY16emYGfN1fq34rNgvOUDRmXyTcSUqCkSwVi1P
-	 dRMSG3PHzH7zQK22ECeNOp291hMvV/bbG2gnoSnMyaRRt4A2xopsf7fALuW8RMehofg==
+	t=1796070370;
+	b=QjiV/Rt52KO0aYOSTevevtffvhvTkQDz3h32t7K+xFTHgAKPTkn4gm/ZyCXU8HSwbhqR
+	 hJhnkJ9rzhpPP9ENX3R5FXJ1UE8yNMlIQjUWttLutQhqHRyi1pdvZvHrPm8WNFLIs/8W2
+	 tYYu2NTnvKXI9nWcA8J6nFeZwkO1zyHYQs8RYZqBRkhsOi7XwcE19aIrm8Lw+739tsnKm
+	 KAX4svUr7rcuNHj/DNsVNmj3JS5SPeWonV9JyRP3S1L1DrTPyDPnqeQuxlc+kTl1d5K1N
+	 Cs7CTghloKhuqfDUR3fvM6vfCIawAApuep/oV3N7sH6Ar62W34s2V17LvnekEeWZ6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066726;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:X-Change-ID:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id;
-	bh=bSx/8nlbf6lfyOXaEPC61hG3LAn9yKEbHGuVGU82i2I=;
-	b=FBtMllMq/9kKXETfJWK8f0boNOQAy4PZXW5SpYa67e6wddNsru2lKWMg66Q3tRo1thG8
-	 kgYEUkrS2US/pCFNwgbGO6gl8LDzqlJ0PizmE2igjRa3WgIbL7yt44jkkniiUGCa7BD9h
-	 UE4VILhn8ocUc76P7uGCyowvBGf530j0lOhfbZstp1OfiqVQ2FzczQcIYFIZYhmbhoLHE
-	 sizibI/x4hN3v/V9brqdzY4oo70k8luK/Y9JS7mKUeKoDwly39wBfnFNZQu2PauFMYVvK
-	 HxMGAbhBUHwN8TijBoBn1YsE60g5jrr4Weqdq2/SoCLGJwbo9F6mHarIEuo806ZaFTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+lCHWieErSVBIq1EnvyCn6N4Y+2mO1YA6VQfnbqJw4I=;
+	b=ORv6wxsnqbE1K9brLv8VLZvDn8WqWilP6dBzHlEo8K6lS/ZzbsMsbn29Rg1b4SrmtcUj
+	 gHaYpfguArxLiLzOykGiu3mGwpqG+B2HnFOii/Zqs1OTCNnjYby7ZNhS7q/4PLKdZPlKS
+	 XEMmLwHJR1DTTYMVQP3FYXfhpJOSg6eVqnxAX8iopIVbreyhSijdACbj9vVJer/IMI/yy
+	 eSywVFvO+yJxN04bf3MV1XFShCM4pNjHQPtZb/15Kqi+pI/tegyEX0GYlC4I3BdZQ3stV
+	 oNsWzg+fnUaXuUhnY+5z1mga5+7Vokbvvgy6wedjMAiKE3wzPLlY7JT086iU3wh6/wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=EN9QrxRt;
-	arc=none smtp.remote-ip=91.218.175.192
-Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=TRbGE675;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC221606A320
-	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 19:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC221606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D8F606A320
+	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 20:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D8F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=EN9QrxRt
-X-Envelope-To: dm-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=TG4ZKn6/uOu0XlxMM9PhS9IuRfAj2MIj/m3FMv4RUek=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796066722; v=1; x=1796671522;
- b=EN9QrxRtDs4uqYV03uyXRxwKbh4BcYYTNcs9TLoz6sqHQ9kH8CeLMFLhbIdOw7Rq5CJqRySt
- NxCm9knqmrlpRnfItmiZq17dVVit/JdrSlYpPLN7LzjDkrTej94pNz/lsvRxYFP2q3MrOTzxCTt
- 0nCJuvCptsifWBHg5PiaagMw7mUAIBwVpUxeIPgOrELsQaD6ve6Rk+5aj0n72JBQhbx2wflYoLs
- oNwPdkvU+0LeHfo7fnz4fwQAhFWVdzfHroBEq6S9Sw8tO2V2Nn5MIR4mGPHBQIrIAvcZApHy5gk
- D9DMQ/4gf396qdIgsxp/wVVnQPOiMfckqBwzgx+pGLZHQ==
-X-Envelope-To: dm-devel@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 92e8945128196b7a;
-	Mon, 30 Nov 2026 19:25:21 +0000
-X-Mizu-Trace-ID: 92e8945128196b7a
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH] dm-crypt: check the tcw key size before setting the key
-X-Change-ID: 20261112-dm-crypt-tcw-check-40c734a01331
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>, Milan Broz <gmazyland@gmail.com>, 
- Vashek Matyas <matyas@fi.muni.cz>, Ondrej Mosnacek <omosnacek@gmail.com>
-Cc: Mike Snitzer <snitzer@redhat.com>, dm-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=TRbGE675
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4473961eec.0
+        for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 12:26:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1796070368; x=1796675168; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+lCHWieErSVBIq1EnvyCn6N4Y+2mO1YA6VQfnbqJw4I=;
+        b=TRbGE675HHa26tG+RvjhrfkOQVruC4NFl6c3GVowkwqLEJ8sFmjhtCegKP1w5KYKcq
+         fCb9QTfF+ZVgUqnXXWALRYuKdCHe1cI/eAv/P8ylq6hX3uPwwANEkD7xuinMUcO9WCxs
+         LhLXxi1Iq2eQfgOiVeoWF3ij43qKgqHBNCt7MiLYgrGrNnXGs804XMn145yrOL/qCAUK
+         TVJytCq8QVERKYTQCQlzWAePaXezhrJeXdU5TsKDShY1TaszZ2CqXUsk61SyX77vSgNc
+         FykOG1RAK5I8TYBampK+VhcnHrNPkF0SiUhYKrFvpVUdgaZWJxF/4c42kQ81de5BYgJL
+         GERg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796070368; x=1796675168;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+lCHWieErSVBIq1EnvyCn6N4Y+2mO1YA6VQfnbqJw4I=;
+        b=R/emAXmZN36P05mdbPxx+urlvXIlGrGwPGhq4CnRTvcMDR0uwReDELyxKoYlgVvKR5
+         8u0+4YF5fpaWH+TpdnF5A9AWNvWEUZo2fk/WNpB9lbKL2cUeLikGIU+zRsCTpFsE6hdh
+         FSA1tiV8ufSTlRN/CIlxfzKqRDJWC9ZoaulXMhrplJ2LczkfVQ/BomZTdN00VmyZS0dZ
+         hb+JMbpNRilLV/YTZwOPZyDcwHuapxesDdb8pi/F73TzW8U6KTiI0WOBy9BI9pCzfhJ6
+         91L6YaVu7EVlqdXEMVzVUwCsOiezAfLKDtKGUIYHsFwRQ+6PIoP0wLnVGz67nxqaXFAM
+         ixTA==
+X-Gm-Message-State: APuU4Z+zjV6gMwzuh2DMV3s347297ug2iRiNhfKOaHSMt67gz9nbAP/1
+	4PxOU/V7kGF59ZVxthA4U81xlhOLy7cJnSGc+aqfaiiX+im0DN3kryPc4vF0ilj/B7SoJmMuJ4H
+	bciKKUFMIJruJ3Z7AIoV03+qyzO2JM7oSmZKSUZJOaaNcs9UhdSaKWYo+GuSkDdFo+Ldn02e9x/
+	IjEfCLqV36UyvAO8Z3TlYDhQv05LAb0bg4B5Tb8l9G9KiyzIM=
+X-Gm-Gg: AZFdTZdm6o2H/MgeguyVZuft7Xqwzmo3eCRKchM1IF6fXgEGRmCwAPa1UZz2DNYzC4r
+	pcksRiVmGHxPvkRp7zqBXegrL920mQ2Zqj8lY1PWKYg5J3rVmsdK7hsWhhHSzcpRhsiMi3qN8vB
+	kLPBV0R+tR0UAFR2baf9Z0la+TaOE8A46gVutXS3/4xCYBBTL5wRsm37v1ZsFo/rOzTZMoSHduQ
+	0jRCQTfOlkvX7Dy/QGmCfuXn3Qgb3Uh9+SMt8mtfKR8kmv9CckGcPw2EbY/k+2dCLEC2T+184C8
+	kgvnJ0oRLH8fZVNh310RxfQFVdJgdVooNSMWO3ErQO2MsbedlVIHnB8mi+YoHLpq5yCpS0dh32G
+	yjRWo/JR+2/3zKzklBqwwEQYCCrEOjA8LTAyWiYSe8llQlnluE9llFsHPep1X0G9XMtCzYoGwqm
+	sRPihPvjIf3uTZJKnT69DaUSTQ+xc8hgmg2QZ3JNHQw3KVC2EIvyabT/N7eRQYs1RxIGMFfj1Nz
+	hOy9ICqXsJ/CpFJglmtvLXDfUVnpcswf72rlgkb1tks6C2ZlY5UlR2C/kKL/phQBu15T4ryxaLu
+	g9c1PmP2wyzFVcFKj5fVWmD6zWaVIP/2uvQ35tQeqNPinxv7CVdT7LalHuyR6IQFh4VvHB+wX13
+	4H/O1+W/8rNnFXCOTJNPaDtZSpqaZw17IMHT2wHVGTVxJm1wLraiwURp//uaP10SqDwqGVSGwRj
+	aMcafj85+WBBXa13rdP8l4IIn60g==
+X-Received: by 2002:a05:7301:160e:b0:384:c1bd:aa5d with SMTP id 5a478bee46e88-386a87f00a6mr27710126eec.30.1796070367749;
+        Mon, 30 Nov 2026 12:26:07 -0800 (PST)
+Received: from brian--MacBookPro18.purestorage.com ([170.85.204.103])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm31332814eec.4.2026.11.30.12.26.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 12:26:07 -0800 (PST)
+From: Brian Bunker <brian@purestorage.com>
+To: dm-devel@lists.linux.dev
+Cc: Benjamin Marzinski <bmarzins@redhat.com>,
+	Martin Wilck <mwilck@suse.com>,
+	Christophe Varoqui <christophe.varoqui@opensvc.com>
+Subject: [PATCH v5 0/1] multipathd: recheck WWIDs of re-added paths with the device
+Date: Mon, 30 Nov 2026 12:25:57 -0800
+Message-ID: <20261130202558.28849-1-brian@purestorage.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -67,75 +97,61 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Mon, 30 Nov 2026 11:25:04 -0800
-Message-Id: <20261130-dm-crypt-tcw-check-v1-1-8224a4d22d2b@cressey.dev>
+Content-Transfer-Encoding: 8bit
 
-Loading a table that pairs an authenc() cipher with the tcw IV mode and
-a short key causes an oops. The tcw mode reserves key_extra_size bytes
-of the key, and crypt_subkey_size subtracts them from key_size. For a
-key shorter than key_extra_size, the unsigned subtraction wraps, and
-crypt_copy_authenckey tries to copy about 4 GiB into authenc_key.
-Triggering this requires CAP_SYS_ADMIN.
+During an array controller failover on an iSCSI host, multipathd
+briefly put a path to one LUN into the map of another LUN, and I/O
+meant for the first LUN landed on the second. See the v1 cover letter
+for the full sequence.
 
-The key size check in crypt_iv_tcw_ctr comes too late, because it runs
-after crypt_set_key. Move the check into crypt_ctr_ivmode, which runs
-before crypt_set_key.
+In short: a change uevent reported the wrong WWID for one path. The
+removal of the path from its map then blocked for 4.4 seconds while
+the map was suspended, and the re-add used that same, by then 4.4
+second old, uevent to put the path into the wrong map. The next
+INQUIRY on the path, 140 ms after the re-add, returned the correct
+WWID.
 
-Found by LLM-assisted review.
+Changes in v5, after Martin's and Ben's review of v4:
 
-Fixes: ef43aa38063a ("dm crypt: add cryptographic data integrity protection (authenticated encryption)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
-The patch applies to 6.18.y and 7.3.y. 6.12.y needs a context fix in
-crypt_iv_tcw_ctr, and older trees were not checked.
+- The check only runs for paths that are up, as Ben suggested. A path
+  that isn't up is checked by recheck_wwid when it comes up, so this
+  is no riskier than the existing recheck_wwid checks.
 
-Moving the check has a side effect. A key that the check refuses no
-longer reaches crypt_set_key, so its hex string in the ioctl buffer is
-wiped only if the caller sets DM_SECURE_DATA_FLAG. Other errors before
-crypt_set_key, such as an invalid IV mode, behave the same way.
+- PATH_ADD_REINIT is passed only when udev reported a changed WWID.
+  The re-add after a udev retrigger (INIT_REQUESTED_UDEV) takes the
+  normal path, so the fresh udev data is trusted and a persistently
+  wrong ID_SERIAL isn't checked over and over.
 
-Tested under QEMU TCG on x86_64 with KASAN. A table with an authenc()
-cipher and a short tcw key is now refused with "Wrong key size for TCW".
-Tables with a valid tcw key size, with or without an AEAD cipher, still
-load and pass I/O. For arm64, dm-crypt.o was built but not run.
+- If the device doesn't confirm the new WWID, or its WWID can't be
+  read, the path is left out. v4 kept the path when the SG_IO read
+  failed. check_path_wwid() now reports a mismatch and a failure
+  separately; check_path_wwid_change() still returns true only on a
+  mismatch, so its other callers behave as before.
 
-Code and text developed with LLM assistance.
----
- drivers/md/dm-crypt.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+- When the path is left out, pp->tick is set to retrigger_delay, as
+  pathinfo() does, and the message is logged at level 2 instead of 0.
 
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index a7655bba7ce3..da0f90bb906f 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -616,11 +616,6 @@ static int crypt_iv_tcw_ctr(struct crypt_config *cc, struct dm_target *ti,
- 		return -EINVAL;
- 	}
- 
--	if (cc->key_size <= (cc->iv_size + TCW_WHITENING_SIZE)) {
--		ti->error = "Wrong key size for TCW";
--		return -EINVAL;
--	}
--
- 	tcw->iv_seed = kzalloc(cc->iv_size, GFP_KERNEL);
- 	tcw->whitening = kzalloc(TCW_WHITENING_SIZE, GFP_KERNEL);
- 	if (!tcw->iv_seed || !tcw->whitening) {
-@@ -2825,6 +2820,10 @@ static int crypt_ctr_ivmode(struct dm_target *ti, const char *ivmode)
- 		cc->iv_gen_ops = &crypt_iv_tcw_ops;
- 		cc->key_parts += 2; /* IV + whitening */
- 		cc->key_extra_size = cc->iv_size + TCW_WHITENING_SIZE;
-+		if (cc->key_size <= cc->key_extra_size) {
-+			ti->error = "Wrong key size for TCW";
-+			return -EINVAL;
-+		}
- 	} else if (strcmp(ivmode, "random") == 0) {
- 		cc->iv_gen_ops = &crypt_iv_random_ops;
- 		/* Need storage space in integrity fields. */
+- multipath.conf(5) now says that the check is for up paths and that
+  an unreadable WWID counts as unconfirmed.
 
----
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261112-dm-crypt-tcw-check-40c734a01331
+Left for follow-ups, as discussed in the v4 thread: resetting
+pp->retriggers once a path has a confirmed WWID, rescanning the path
+(possibly asynchronously) when its WWID changed, and a mode in which
+multipathd never trusts udev for the WWID.
+
+We've seen the problem once and haven't reproduced it. We have been
+running a v1-style patch on our test initiators since then without a
+recurrence, which at this rate doesn't prove much either way.
+
+Brian Bunker (1):
+  multipathd: recheck WWIDs of re-added paths with the device
+
+ multipath/multipath.conf.5.in |  8 ++--
+ multipathd/cli_handlers.c     |  2 +-
+ multipathd/main.c             | 74 +++++++++++++++++++++++++++--------
+ multipathd/main.h             | 13 +++++-
+ 4 files changed, 75 insertions(+), 22 deletions(-)
+
+-- 
+2.56.0
 
