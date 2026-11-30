@@ -1,76 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047028;
-	b=1m2TniJWngYSkOadDgcelb4ih4t57Xk0i5hqsqfsli7JFcr0veuHOd7vWslI3/LP24g+
-	 alzELdwEnuBhMcB1lW7jGzta8Yxj2g2rT0TX83gNmN4eGbkWtSwW9pz/hTJhZSCNNS/0k
-	 Ea80RxTWTECDOR9DhordiJc8izECB50VuqRnrdTFCxtk5UCiBAVC3No41SAGpUBC6iE36
-	 DJJ2bhQPNWSXMl664mli/OpWs+FzRqXwWHH7vxIa13OCctNHhn7iXZbY8ap/01fn423g8
-	 FBBOYGhsVTOZhdXY79rAMlgqeVPgHyoneqid6TEmGX24lNKS0cercG9+Js6fLMX9+Gw==
+	t=1796054168;
+	b=idbqslszPm6kI8nyEpl5Vp8liB6KFOCra9OxAg4ya3TVanOtzCHzS0Y4MwqTRifC8mqs
+	 4qzqZltuOTyH9OHPquAvDezsAc08/mZ++prvqEw/uqG6WKZhOkGSY/t/JWRLv8SjsH8nn
+	 LT7/hBYcH8Opmw8NI4YUFp3qrpCczrF+B8YjlElVNhCMbL6Ig2U18JXbL8/Vbz9Q+kOpY
+	 7lpqd3YlUEywgWUvmc7TWJL6FGUS8mF1+wfi0NwTbzMotfsRDbD9K+5Z+wvqvmWDwxVVS
+	 wMojna2t8U5RTrvphNcee3GDj0TsFFcxEaB4sLAMGSUjAe8M7w+Vsu6ODWLzyMsyt5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054168;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:cc:Subject:
-	 In-Reply-To:Message-ID:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
-	bh=zIj32VwThA4G+wPutZ5Md2QYJbyDQ8nJTB07NHSdtWk=;
-	b=Kk01v4fAYc4pHUUiJOXSyrpg8FqUVKyFvuovmOWMI4mV8z5LvE1pntpyK3LVKd7pUWqz
-	 1EBef/SAEdNcgkBXe5Sr7fAylsWxWkfrFEGZakbA2I/JtNcEe4pNf9LLQec8wBKhwRuJ1
-	 Y/duUSCuqbtaUqw13pqBcIXtt2HTXe7ufaA9PWUg2Pfzg1ofX1J7JIgPrsH4Cs5zEpF7f
-	 THcLh6fdbGwqWiKTwknOxmC2o6GDz7NuxJZ9E+weP4WatX1CmLrJtrC6ZSUqOK5L5JoA7
-	 774rbeVRbtfvo2glzfCH75NelvGvlza4lsluP5ZaloaRvJpNPk8r4JK0FLLaRC2BO3A==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
+	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=2kFKtj3WPx1XVxZinBZl/qSC6MomIUc2mCeBbCGGJMQ=;
+	b=MrOdBydtQiEHm/H48wD0qYMbUK0TdOaCkOu5vgRVzBoZWaNCOQBFN6tykGinLjw2QSID
+	 +9tdnxshpRXqNrxY20LApTC3iJbWtUvEDlrtNbL0otSU7Mw4V4Kyj0pnOMF1ALzlVg/0c
+	 yLyZ5svmosxsLFmezpxj8H0X9/rt91lrbcdteaT6c1zmE/WnAmiuEkrTUq+tz8Jd/Ij1U
+	 RiYNRYLhqgIWWrTIARIvqz23WUeQp9Qaf3xMjYI49Spo/qS2aO0+28o9fSDIQ7dKHn87n
+	 VJSRW/H4aP2Fszomv0wpOT+PgB5etVbq4JH8JuMGNUbAKdi/bDp5FPSfqXp1sGngkmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bmHfOk5T;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Db+q1c0n;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F24606A32E
-	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 13:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F24606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17137606A329
+	for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 15:56:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17137606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bmHfOk5T
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Db+q1c0n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796047024;
+	s=mimecast20190719; t=1796054168;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zIj32VwThA4G+wPutZ5Md2QYJbyDQ8nJTB07NHSdtWk=;
-	b=bmHfOk5T9v7cP3a6UpuniploRXIEy/HRGBG9FqdRKr8jGUPilPjUolLckWwsDOgK/0InZI
-	oJTAv3SyMuBXuo8jIMZyd3fjnDR+fHjTssu8M1b6nAvsuGarhB2mz9J1fifdySVs++xJvm
-	9cNGsMNaqzV95SfybHqGOWt9rfbADVo=
+	bh=2kFKtj3WPx1XVxZinBZl/qSC6MomIUc2mCeBbCGGJMQ=;
+	b=Db+q1c0nw8z9BJ1MqaCX50HuPGeEnLdoSntWHvsnKpLgp863utCeHkUjYpCcXc+Kq55K+W
+	I1siaawrozu6JJgwewKwFIEaunC9MkbFCyFh3IFQHxn+0UwRH8NZlLhEhAIJdeWL31kTEz
+	0jEc57mA2UZlD1xB9wyjFZ9qCihzcAo=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-106-msISpUeiNR2CTfpR2ZnXdQ-1; Mon,
- 30 Nov 2026 13:56:59 +0000
-X-MC-Unique: msISpUeiNR2CTfpR2ZnXdQ-1
-X-Mimecast-MFC-AGG-ID: msISpUeiNR2CTfpR2ZnXdQ_1796047018
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-62-Jpr1s9WbPQqi70Ci-vHSRg-1; Mon,
+ 30 Nov 2026 15:56:02 +0000
+X-MC-Unique: Jpr1s9WbPQqi70Ci-vHSRg-1
+X-Mimecast-MFC-AGG-ID: Jpr1s9WbPQqi70Ci-vHSRg_1796054159
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 16E7F1800C34;
-	Mon, 30 Nov 2026 13:56:58 +0000 (UTC)
-Received: from mpatocka-thinkpadx1carbongen12.rmtcz.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 33C4D1800543;
-	Mon, 30 Nov 2026 13:56:55 +0000 (UTC)
-Date: Mon, 30 Nov 2026 14:56:53 +0100 (CET)
-From: Mikulas Patocka <mpatocka@redhat.com>
-To: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
-cc: Dongsheng Yang <dongsheng.yang@linux.dev>, Zheng Gu <cengku@gmail.com>, 
-    dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH] dm-pcache: fix use-after-free of cache segments on
- teardown
-In-Reply-To: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com>
-Message-ID: <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
-References: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com>
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 065D61944A8F;
+	Mon, 30 Nov 2026 15:55:42 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9F71D30002D7;
+	Mon, 30 Nov 2026 15:55:41 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6AUFtexx3454806
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 10:55:40 -0500
+Received: (from bmarzins@localhost)
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6AUFteFp3454805;
+	Mon, 30 Nov 2026 10:55:40 -0500
+Date: Mon, 30 Nov 2026 10:55:40 -0500
+From: Benjamin Marzinski <bmarzins@redhat.com>
+To: Martin Wilck <mwilck@suse.com>
+Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
+        Christophe Varoqui <christophe.varoqui@opensvc.com>,
+        DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Subject: Re: [PATCH 5/7] multipath-tools: multipathc: print version string on
+ startup
+Message-ID: <aw2cfMcolZ6cAGyV@redhat.com>
+References: <20261125102605.82009-1-xose.vazquez@gmail.com>
+ <20261125102605.82009-6-xose.vazquez@gmail.com>
+ <e187be141dc1e65cb643fc5ba77c4a1cff536f99.camel@suse.com>
+ <206823f9-af78-4838-bd42-dd5e7b2c8093@gmail.com>
+ <8b4ea279ac2533e66eccd31e49af8bdb9a79ccb9.camel@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -80,98 +93,53 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: 7fbwrhagroladakWXXXfvrKc4NhES1XNBZs-xMWMpFw_1796047018
+In-Reply-To: <8b4ea279ac2533e66eccd31e49af8bdb9a79ccb9.camel@suse.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: XmHzD0SQuz2Te2y0WPRcdKH7cFvTyyiPOvDTGP9qndA_1796054159
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi
+On Wed, Nov 25, 2026 at 06:23:01PM +0100, Martin Wilck wrote:
+> On Wed, 2026-11-25 at 13:58 +0100, Xose Vazquez Perez wrote:
+> > On 11/25/26 12:42 PM, Martin Wilck wrote:
+> > 
+> > > What for? I'd prefer multipathd not to be chatty, and I fail to see
+> > > the
+> > > benefit of this unsolicited output.
+> > > 
+> > > It would be nice to have a "show version" command that would print
+> > > not
+> > > only the multipath-tools version but also the versions of relevant
+> > > other componenents (libdm, kernel dm, kernel mpath). But that's a
+> > > different thing.
+> > Since the "help" command isn't implemented either, even though it's
+> > documented in the multipathc man page, this is a quick way to show
+> > which version is running.
+> 
+> I don't want this startup message, sorry. multipathc may be used in
+> scripts which I don't want to confuse with stderr output which will
+> be pointless in 90% of cases.
+> 
+> Implementtation of "help" would of course be a welcome addition.
 
-I accepted the patch, but it is quite a bad practice to have two static 
-functions cache_exit that do the same thing. So, I made the function 
-cache_exit non-static and deleted the second definition.
+I agree with Martin on this.
 
-Mikulas
+Also technically, "help" does show all the commands like the man page
+says (so does entering "hlep", or any other unrecognized keyword).
 
+-Ben
 
-
-On Fri, 27 Nov 2026, tongzhiwei wrote:
-
-> NOTE: this fix is found by LLM but reviewed by human.
 > 
-> pcache_cache_stop() (called from dm_pcache_dtr() BEFORE
-> backing_dev_stop()) freed cache->segments via cache_exit().  An
-> inflight KMEM writeback completion can still be in flight then: its
-> late callback path
+> Regards,
+> Martin
 > 
->   req_complete_fn -> backing_dev_req_end -> writeback_end_req ->
->   writeback_ctx_end -> cache_pos_advance
-> 
-> dereferences dirty_tail.cache_seg (== &cache->segments[id]), already
-> freed -> use-after-free.  backing_dev_stop() is the authoritative
-> drain (wait_event(inflight_reqs == 0) + flush_work(req_complete_work))
-> but ran after the free.
-> 
-> Drop the cache_exit() call from pcache_cache_stop() and free
-> segments/seg_map from dm_pcache_dtr() instead, after backing_dev_stop().
-> The free is a local static cache_exit() in dm_pcache.c (not exported);
-> cache.c's static cache_exit() is left untouched for the start-failure
-> error path (pcache_cache_start's cache_exit: label, reached only when
-> cache_init() succeeded).
-> 
-> The other resources the late completion touches (cache_dev mapping,
-> req/bvec pools, task_wq, backing dm_dev) are already released after
-> the drain, so relocating segments/seg_map closes the only UAF window.
-> 
-> Fixes: 1d57628ff95b ("dm-pcache: add persistent cache target in device-mapper")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
-> ---
->  drivers/md/dm-pcache/cache.c     | 2 +-
->  drivers/md/dm-pcache/dm_pcache.c | 7 +++++++
->  2 files changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/md/dm-pcache/cache.c b/drivers/md/dm-pcache/cache.c
-> index b0b3e21677de..c41f7b7d1d04 100644
-> --- a/drivers/md/dm-pcache/cache.c
-> +++ b/drivers/md/dm-pcache/cache.c
-> @@ -453,7 +453,7 @@ void pcache_cache_stop(struct dm_pcache *pcache)
->  	if (cache->req_key_tree.n_subtrees)
->  		cache_destroy_req_keys(cache);
->  
-> -	cache_exit(cache);
-> +	/* cache_exit() is called from dm_pcache_dtr() after backing_dev_stop(). */
->  }
->  
->  struct workqueue_struct *cache_get_wq(struct pcache_cache *cache)
-> diff --git a/drivers/md/dm-pcache/dm_pcache.c b/drivers/md/dm-pcache/dm_pcache.c
-> index 645fc27d82ba..b7abe585098e 100644
-> --- a/drivers/md/dm-pcache/dm_pcache.c
-> +++ b/drivers/md/dm-pcache/dm_pcache.c
-> @@ -351,6 +351,12 @@ static void defer_req_stop(struct dm_pcache *pcache)
->  	}
->  }
->  
-> +static void cache_exit(struct pcache_cache *cache)
-> +{
-> +	kvfree(cache->seg_map);
-> +	kvfree(cache->segments);
-> +}
-> +
->  static void dm_pcache_dtr(struct dm_target *ti)
->  {
->  	struct dm_pcache *pcache;
-> @@ -364,6 +370,7 @@ static void dm_pcache_dtr(struct dm_target *ti)
->  
->  	pcache_cache_stop(pcache);
->  	backing_dev_stop(pcache);
-> +	cache_exit(&pcache->cache);
->  	cache_dev_stop(pcache);
->  
->  	pcache_destroy_args(pcache);
 > -- 
-> 2.43.0
-> 
-> 
-> 
+> Dr. Martin Wilck <mwilck@suse.com>
+> SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 Nürnberg,
+> Germany
+> Geschäftsführer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+> 36809,AG Nürnberg)
 
