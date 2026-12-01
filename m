@@ -1,90 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099406;
-	b=iA9bpvUEKgePVNgueSf79OiZPdA0FIPA4zbohYDrLcRiDdNXH9FGvx0Q1qvP7aguNTXx
-	 mDLC/6Jjw0XrKr/V03CcOIP3P+9mSoWwyVaitYjk2zRZumpwJm3mhdsnEdcv4ktlkluRK
-	 dPhBqw8J6du+V7N0nzZNybSg4iTfTR9wWYQXzH7IxsxwBMQesQfJso/M5g7NWsE6WAUJq
-	 CZm7r3+9vmfk01SdJ4kvgUsXyIhjO7WZpm45kXEry/3aGwPqH12FU1vQs3txTZhiyvYoK
-	 hUB+80a7r6Kqn4YOBHHMEutbmQrltSDo4+Wf9Qzn/2tm30vVrYWiJm1dWidx8rhczkg==
+	t=1796109951;
+	b=BByqynpQW6yx2kFn8mq6UTTUPPSBEG42t1w1PUj0KyDjflHMzZxF/BRCSrLcAahY52m3
+	 SlSw4FtkKUsPbJLm6J53Ia/lnzW2982fqvN73urYVX6pLB5l8Ur7l81kReTb2mt7n68zp
+	 kk3rKf+GIMQDnETpBAiEQyXhb/eFWFFmhp3j/XPsOi8Qc/bmT0hTGvstDWWfZvJ49poxY
+	 3F0xFS9davMBR1giRuZev45VC1tNd1DVS3ERAiNJQ50J3Sxgr/t/sc73QAOmktrzzfsEV
+	 vwKihaWMgpecGQXQvxS2YZ2HSQ1I+o8oShgBkpVjv2z1DKrUWT5Kij6Fv9r7eUyXqTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2Sl4kCAjUaWUZd+DHpSR3da8g1n9TvcAkwPnFIGA/Lg=;
-	b=xVvDA/3SnJ8V0goudBzOzyYg9PT8HS3+cKMx1621wF1KdC15BB8Un30SOoScHqrqJqSs
-	 MQ/bFjM1XwXXrardT8WHXRonODzQF0CSCt5qTWy7ko86+GfnOSriGHQ1dzmb1Kg552zS9
-	 4QbQi750TQ7FveD1bwpd5uWnM+3tGNEilr3cKxXWh0qiH/AgyC7vwxFYAy4lkpjcfCgkZ
-	 /24/qdOrQc1xnvD8gQ0cizM1lWCYPt92hDcpUlrabU3l+U9zUAmKWP19FdORBf/mQhwBJ
-	 Bx0X6KS69dCLtcrYvfK/z4GzAVroHoMbDocd3o+sC8J+ZZVeUd+EcV+IZdoZUC3mWMw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d4eYHofutZhlgZG6YwZmo4UQKF6PgzIGT0Us1p0TH84=;
+	b=MKzbKUgCIsQFIOj442LkKpQFxj8rKtBTwC7Zz5UY1VmMfJTCl7W41/J7KFKKfBGUPHSL
+	 PpZ608Ilu4zSr0b4xrbGVB6aysNr3fXNRcbLgQfFCA5+FcXVujw/TO7xiorpRQtXz1e+0
+	 WrsPUbbYSj1398ZHDL+R5oj3RXlgp+VLr74xyKZ7h38lxPU1rhTtQp2NkPz0Y3eoMdJnG
+	 x2K4enMM9RfZe8eTXB3dXwdJx3gYMLMAoMrpmbUINyyC8BeQmI9o+ljyFbZmtBH0DMHhG
+	 itrm9s5hJMFqPr6+KGG7QZzf8NYQ6aXh4+OjEFsPXEKs+kWvpSX//K9RyVsuZ991EPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKydlQAa;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMgH79cL;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAA6606A32D
-	for <dm-devel@lists.linux.dev>; Tue,  1 Dec 2026 04:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DAA6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A96606A68D
+	for <dm-devel@lists.linux.dev>; Tue,  1 Dec 2026 07:25:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A96606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKydlQAa
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b77e464208so1116318b3a.2
-        for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 20:30:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMgH79cL
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cde827b7b95so4022995a12.0
+        for <dm-devel@lists.linux.dev>; Mon, 30 Nov 2026 23:25:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796099406; x=1796704206; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796109947; x=1796714747; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Sl4kCAjUaWUZd+DHpSR3da8g1n9TvcAkwPnFIGA/Lg=;
-        b=PKydlQAa1sJ2ymUdWTkSxWxcH11YSLlLSXtUAZJkKN8j1e34wkSNMusDJ/pOxKd5z8
-         SgZlyGQXKKUnjd9CXxBd8I/P/LUbhib5uy5hznDYD/+k4EIVP0GMr/z7Qy0WFFSVH55Y
-         iRkFVWK6ZF4zGzGq1+drPKZvoUr+bJD+gxbiO3mTa9lkV6vqwVKoc4WypDTsL/36QOK/
-         4Fca9XtaIIEL9KNdpPEYHK3uB82TeEqKF4Z69UkeQFFNItI8CgTRkemEwEJ58kIIY4Ta
-         A7ZHzUys0NZOcGk3BR0xT23wqgKaui3cNzn7LI/VALl+6IMtWpQG26vuhQLGPJSOnnCU
-         cJRQ==
+        bh=d4eYHofutZhlgZG6YwZmo4UQKF6PgzIGT0Us1p0TH84=;
+        b=NMgH79cLbngJ0gboIthehbAUUQKpUDBioWYj6zAvCNwmotPwUeQTli3ZL5DXOsXjkn
+         c8F60ynyp5DaROwV+3mlXlZQuip3Kn6QMwICByQLnUibDou2Ex1y5QaHigdqC+x9X4Ow
+         xaBfp+iuUQt4o5L84nRRqs//yx+pO4imUEFhUVt4ubI4Qk4yi/GPcXso56PFGWwjR4DJ
+         coKYanE23I0kOfQsIkfEqUZAZ8Xzluv7nyhSR7DC07DBZWHXR+EpC+yf4kV8WWUzV9DI
+         kLxegiioGzOy+eFPkqWy47Hyx9jS3uOurvKo75ytil2mOeW2K5g1nKi+3o9sbg9jTqfO
+         3gvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796099406; x=1796704206;
+        d=1e100.net; s=20260707; t=1796109947; x=1796714747;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2Sl4kCAjUaWUZd+DHpSR3da8g1n9TvcAkwPnFIGA/Lg=;
-        b=ayBfWb3ixOGn9Kamt6hljoXObZnKg+uihaN2KS9l+rv2YE4Ruk1Fpcbodolhm/RnWi
-         EvmICkRSqtWEhblcE0G/Cd1LVJ+FwGchX597ukZXlCrtEFr2kDRrwGy9f8ssKN+RCZI2
-         s+J2i4QPQrYY+PHeCb+ollPxqDwMz0n/5RybHOECXVzFTa1e7OBhJlSCC2nNXWrP0R3u
-         1AFOiiluoFytGCwo9IdbpoJexsGyYH+2+6SWGNlVQb/kv37CbZ+WYJuJ7DoAKicAES4/
-         SvogYiOgm7Z2bm3N17FCvyayqTtJTuQPyS7TqvdAJD++l2ld2KsXXVude1o/KeMK7tsh
-         PH3w==
-X-Gm-Message-State: APuU4Z+SsIJG1LJ8bGXB0pjrCOn0A/XAzSLX4xiINF6KBaTK3GDFqcWF
-	I+EFWw4gRb9I/SAm0i8g73vYNXsS4RUlcwJ/oFxphdO1Dj5yT0v+6yL1
-X-Gm-Gg: AZFdTZf987bQvmYbGlrPf6D9Nx3t1C+mua849rgKGjn7FLH4kyD8ZPTk1Acb/0Ag+24
-	3jZ8GL+1Rh8tqad2X7pWaICZbBkz1xuIB1cKUYPS5JLV5eX7pB1PqMb3F2Evt0I2KclMNzd3Xks
-	fug6m7he/NgWGlOjUansYyJj620ZDmcUF5ZyqKygMO5ovpJ+Wm36AhqkL0Ka7WS7E3YEhOx60ev
-	2POYYfAn9WUFhysurAfoyc7bw1bhJah0FglFKq2mki5aI3TfhdRB89WK8MEpF8GEmnkqLBAOBF2
-	zWXGIBV8/bmiFAKD3G1nVG4ETz9kC4PZVsWbOQyt+vvsPrd6NgKEIGtFSiqSD1Z7r7isksCv+C2
-	+tuyeGzOaw3hazMhK+XEe4Bxc9CrzPlvng8j7kVYYjq6TfR9qeLfShndGfQB05cO84tBBrulODN
-	KioxbEO+oPbShDq7RBAYPKsEVK+RJP8f47lcBM6j6tPQlW92k62B7t4acjnS1SriD8jNJ0lYNum
-	uq2E6cXbLYmk2ro3u5XshrCRUhD/88ZTQZD4Y5I8c+DwUKOVF0wqmxTmtaovBAeaAlTe0zlun6f
-	Sc1UcyQRThLzcHpgd3z5KU3ndOJ7YyoFYKTkQUTIFbRffe543A==
-X-Received: by 2002:a05:6a20:c10:b0:3ed:b9c5:df15 with SMTP id adf61e73a8af0-4014aa6ed25mr45415309637.1.1796099405736;
-        Mon, 30 Nov 2026 20:30:05 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b889sm19246647b3a.42.2026.11.30.20.30.03
+        bh=d4eYHofutZhlgZG6YwZmo4UQKF6PgzIGT0Us1p0TH84=;
+        b=plPWJUHyOJcfmHC97qCxRQ1mEGZiakNCKzQNfhgvwaGwPrbtGN1PUgVEHABo+FUdjh
+         Kq8xinyzoDQbKcePISeWuaVQtJB3bzt0aEKEQYhrrfLAN6r4BpVuPNnQWr0s3JzceHN+
+         am2ox/sKkyYnPndJgMrsw95dH9ON44tazpPnIs9IH/takBtl+Hzm7iDZNp2PRkB2pxk9
+         poSXZmy252pgDFfhUvkE35gjJ6McYuYW4m9F0UEdYsQwHw57aHzLgNd9t5D+4sV0uQVs
+         S2uKAQfiLrtEAPE3jNWeYXRGmr1r7fzgIExl8EcQC+UAMmk2izhulYfMDipix4COVcmk
+         qaWA==
+X-Forwarded-Encrypted: i=1; AL+hErFXZKiUPhfpGrMNUECpsw2lF3lF6NIA302oQG5qlHibWnBofpbgobRHH1UOVfSFsH0sPkiFutA81A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/uG5+oobAz8xoq6bWjn5D233QBA4dppLkkIv+36V9eVwGGsyuc
+	8akFfjmlluRCOmtW7AgD3cwhatsOEHpdgUsCRg5vPICnvCVtsd4DYVtr
+X-Gm-Gg: AZFdTZeVmKB75bJ3/yvRqRrl2PaR/y/w3kP5ppPjfQV/Yv4ta1zH65Bu2E7YZegKP4C
+	j4o4KhFiHB7Ru0zmP/H5UGXqJ14H8FMMqXha3aJfcDKCDw/M30rJCFjvjnAPp0RNl6gaTDtqWsO
+	TH2J5A40NtXore3yJGTTP9BdjIRoBLgVBxq6ILJKC5bi4BE7qBA+JHAXlgzJkOcm1AO896MSCuj
+	N5kxEqs6jVd/1+lbJ0Pse8nnKE00huBwXVVhSKgyjLP4mlM1XBEY3mHq2bzjbG5yAdhsNPpiRAI
+	yocP4MwaCgrspXgYHTXjTp1uOg4KOGJAFTxdGGsiFre7R4rz5aLHWBLUxEo92eBNylzgHeoWjaG
+	ag4iG/7kQFay0DU5u3FN96+v3LjXdLksiDREzzBC38Ec63dY5dFElxuTUulPtRI8/R/N0aMJIMV
+	9EUX3uGfRsvT/sIF4jHM5QIWQ8FmrItQAl3hjONIihQ5Zh4g75AGkEjJTDgYY35fCBWlOHuG/li
+	rPpJq89qr+FIr6SWjm8o+d/kylKBm2wazuY5OfaJ1+L95MpzD3GGsGAI6RMZzvHXSEZamR2OeTt
+	3X+oom/yAHefg4mP8P9LFaCgyafcFxK1wOKJi/Rd3iMNXZ4VgaDeA3KNoJw+XKEwPYFd+mjiqyn
+	WoaxjlW3I5QY411gte6ccy7xjPXkwHPw2CETnNa5le1Q2oMTKYCTAUVn69sUL/mhgEZZKTkrGjx
+	h7ZV2SgRW/nBiPyFwBckudkWfCAJSjBUDLLQLxeUllNB352V6fcwiEllQX9vockjIsAKSoX5eML
+	U9tFDpYnLTaTbVDQAmWfSggzGF09JvRm8Q=
+X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr32583663a91.4.1796109946834;
+        Mon, 30 Nov 2026 23:25:46 -0800 (PST)
+Received: from yupeng-Desktop-AMD-Ryzen-AI-Max-300-Series.. (c-73-169-192-12.hsd1.wa.comcast.net. [73.169.192.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b53479b149sm22660472a91.6.2026.11.30.23.25.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:30:05 -0800 (PST)
-From: Yu Junzhe <junzheyu1@gmail.com>
+        Mon, 30 Nov 2026 23:25:46 -0800 (PST)
+From: Peng Yu <yupeng0921@gmail.com>
 To: Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
 	Mikulas Patocka <mpatocka@redhat.com>,
 	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] dm-crypt: eboiv/elephant sleeps in softirq with no_read_workqueue
-Date: Tue,  1 Dec 2026 04:30:01 +0000
-Message-ID: <20261201043001.269-1-junzheyu1@gmail.com>
+Cc: Joe Thornber <ejt@redhat.com>,
+	dm-devel@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Peng Yu <yupeng0921@gmail.com>
+Subject: [PATCH v2 0/2] dm thin: complete writes only after the metadata commit
+Date: Mon, 30 Nov 2026 23:25:30 -0800
+Message-ID: <20261201072532.68398-1-yupeng0921@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
@@ -97,73 +105,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+This series adds a new option to the dm thin pool: wait_for_commit. When
+wait_for_commit is enabled, a write or a discard will return after the
+metadata is committed. By default, wait_for_commit is disabled, and the
+option changes nothing for the thin pool.
 
-I am reporting scheduling-while-atomic in dm-crypt IV generation. With
-no_read_workqueue, a read is decrypted in the bio completion softirq, and
-crypt_iv_eboiv_gen() allocates with GFP_NOIO.
+Patch 1 is a bug fix that does not depend on the option. After a failed
+metadata commit, a FLUSH or FUA write could succeed although the thin
+device had lost changes. Sashiko's review of v1 pointed to it. Patch 2
+relies on it for what happens after a failed commit.
 
-Summary
-=======
+Why we need wait_for_commit:
 
-kcryptd_queue_crypt() calls kcryptd_crypt() inline when no_read_workqueue
-is set and the caller is not in hardirq and irqs are enabled. Softirq
-completion matches that test.
+Assume there is a server A, and the underlying device of its thin pool
+is an NVMe-oF device. Server A creates a thin device and exports the
+thin device to a remote host via NVMe-oF too. When server A fails, a
+control plane will rebuild the pool and thin device on a standby
+server B, and server B will export the thin device to the same remote
+host. When the remote host issues a FLUSH, server A fails, so the
+metadata are not committed to the pool. The thin pool fails over to
+server B, and then the NVMe-oF multipath resends the FLUSH to B.
+B receives the command and finds nothing to flush. In this case, some
+uncommitted data are lost, but the remote host can't get any error.
 
-crypt_iv_eboiv_gen() does:
+As the dm thin pool doc says: "the thin-provisioning target behaves like
+a physical disk that has a volatile write cache". If the underlying disk
+of a thin pool is a remote disk and we want to fail over the thin pool
+from server A to server B, the "volatile write cache" is only on
+server A, and server B doesn't know about it, so we will get a
+consistency issue. The wait_for_commit option could fix this issue with
+a performance penalty.
 
-  req = kmalloc(reqsize + cc->iv_size, GFP_NOIO);
-  err = crypto_wait_req(crypto_skcipher_encrypt(req), &wait);
+Below is a performance test on my laptop. We got the results in a VM on
+loop devices. The numbers are the ones of v1. I did not measure them
+again, because v2 does not change the write paths that they exercise.
 
-GFP_NOIO can sleep in direct reclaim. crypt_iv_elephant_gen() calls
-crypt_iv_eboiv_gen() on every read.
+1 MiB sequential first writes (no zero fill)
+|                      | 1 job, depth 1           | 8 jobs, depth 8          |
+|                      | MiB/s | mean ms | p99 ms | MiB/s | mean ms | p99 ms |
+| no wait_for_commit   | 1307  | 0.65    | 1.59   | 1596  | 39.7    | 276    |
+| with wait_for_commit | 131   | 7.57    | 17.7   | 776   | 78.2    | 148    |
 
-On 6.18.65 the hardirq fallback queues that work to system_bh_wq, which
-also cannot sleep. A checkout at v7.1-rc5-6-ge8c2f9fdadee still has the
-GFP_NOIO allocation and the softirq inline.
+4 KiB random writes, mostly to new blocks (allocation and zero fill)
+|                      | 1 job, depth 1, 2000 writes | 8 jobs, depth 2, 10000 writes |
+|                      | s       | IOPS   | p99 ms   | s       | IOPS    | p99 ms    |
+| no wait_for_commit   | 1.16    | 1723   | 0.97     | 4.96    | 2066    | 15.3      |
+| with wait_for_commit | 10.5    | 195    | 11.6     | 15.1    | 673     | 49.5      |
 
-Affected
-========
+4 KiB random overwrites of mapped blocks, 4 jobs, depth 16
+|                      | IOPS   | mean ms | p99 ms |
+| no wait_for_commit   | 202095 | 0.31    | 1.12   |
+| with wait_for_commit | 203293 | 0.31    | 1.13   |
 
-Campaign hit on Linux 6.6.144 (KASAN), crash
-70886c5a803fe30fe412ffc7b50c4ffa50b9a801, preempt_count 0x00000101:
+Changes since v1:
+* New patch 1: keep the changed flags of the thin devices until the
+  commit has succeeded. It replaces v1's patch 1, whose commit_failed
+  flag worked around the same problem for plain writes only.
+* Patch 2: a plain write is now tested exactly like a FUA write, a
+  discard keeps its cell until the commit, and the worker is woken after
+  the waiting discards are completed. The notes of patch 2 have the
+  reasons for the findings of Sashiko's review that did not lead to a
+  change.
+* Rebased on the for-next branch of linux-dm.git.
 
-  BUG: scheduling while atomic: kworker/1:1H/69/0x00000101
-  Workqueue: kblockd blk_mq_run_work_fn
-  schedule_timeout
-  should_reclaim_retry
-  kmalloc
-  crypt_iv_eboiv_gen+0x1f1/0x780 drivers/md/dm-crypt.c:762
-  crypt_iv_elephant_gen drivers/md/dm-crypt.c:1038
-  kcryptd_queue_crypt
-  crypt_endio
+v1: https://lore.kernel.org/all/20261125043325.138351-1-yupeng0921@gmail.com/
+Sashiko's review of v1 patch 1: https://lore.kernel.org/all/sashiko-outbox-232598@kernel.org/
+Sashiko's review of v1 patch 2: https://lore.kernel.org/all/sashiko-outbox-232600@kernel.org/
 
-The same kmalloc(GFP_NOIO) is at drivers/md/dm-crypt.c:762 on 6.6.163
-and at line 786 on 6.18.65.
+Peng Yu (2):
+  dm thin metadata: keep the changed flags until the commit succeeds
+  dm thin: add wait_for_commit pool feature
 
-Reproducer
-==========
+ .../device-mapper/thin-provisioning.rst       |  18 ++-
+ drivers/md/dm-thin-metadata.c                 |  32 +++-
+ drivers/md/dm-thin-metadata.h                 |   6 +
+ drivers/md/dm-thin.c                          | 153 +++++++++++++++---
+ 4 files changed, 182 insertions(+), 27 deletions(-)
 
-On Linux 6.6.163 #1 (KASAN, 2048 MB, 2 CPUs) the same warning printed
-from ksoftirqd while it was running BLOCK_SOFTIRQ:
 
-  BUG: scheduling while atomic: ksoftirqd/0/15/0x00000101
-  schedule_timeout
-  __alloc_pages_slowpath+0x13c0
-  kmalloc
-  crypt_iv_eboiv_gen+0x1ea/0x740
-  crypt_convert
-  kcryptd_crypt_read_convert
-  blk_complete_reqs
-  run_ksoftirqd
+base-commit: 5feb56b402e9827d599b4076da9ad71c374b9ef5
+-- 
+2.43.0
 
-That offset is schedule_timeout_uninterruptible() in
-__alloc_pages_may_oom() after mutex_trylock(&oom_lock) fails. The
-program loads aes-cbc-eboiv with no_read_workqueue on a loop device,
-mlocks 1100 MiB, and sets min_free_kbytes above MemFree so the eboiv
-slab allocation enters the slow path. The OOM killer ran in the same
-window and held oom_lock. The campaign hit is the other sleep in that
-slow path, should_reclaim_retry(), on kblockd. Both sleep from
-crypt_iv_eboiv_gen()'s GFP_NOIO allocation in softirq.
-
-Yu Junzhe / FuzzAnything <fuzzanything@gmail.com>
