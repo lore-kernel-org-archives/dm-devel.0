@@ -1,89 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143808;
-	b=A1mbex+2gxdWV5QZ84RC7SFFnD0U3XS4L4KykALr+UlIXz0uM35C31+yU4rNCtRB2JV/
-	 COZL6ryP/D+Xsadno9yAst7naEyPr+7fgbpNRr4UvmS4lMmXIMDmh+4pc4I0imn4YRHTo
-	 R9dYs4ajyhhLM9FrmEwUbk+kAzl7hMMTrrVo1vJdYqSBeItWy+rVoh7zKJWQWAixE7DNb
-	 kpWlAXyu056o5220NvdgbIo/gOsVRBvrEX6SfabWBSF/OqO39kxXIp1EYC7eulL8NLwP1
-	 NQ8aPqp85J5n+PBuqmBbr8Zh5uTgMHlM/Tj9B4/GaOWFqEq5HkfZJ32ONNFtzUBkdOA==
+	t=1796150540;
+	b=YzZRx0pha9PNqx6KnzbGFa1zFaB5KFvJxtVD0I3xS2IHCWLQV+4avzKAT7S3++pYYBQH
+	 xBSw6onnL6r7kQxrK6In6nDGwKuhDpNHDQSBHL1eBZDziDjta0ZfA5cGUYz4RIxnX3NYN
+	 i7tPEVZVgoTfd1zgrrT3zS7OH6MxUbH4LSar1/m/Vyx78oifunmVY/5wn1SIAninNh8zx
+	 jWdsfXOEpllXpOWeUNDbNoRU2LpTrT5dCz804hP7wxLI0xDPYLe6ckLRtsxmHEWQho6QX
+	 2nnMJb/66dDSL/71aPCFo4iCd2iEfKsvMrmH1TZYtRNpyUjMY1pVe7eViR/cnwKDYgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143808;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
-	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=XwYNZLkq8ACPEegI+wRHcjvsimYU4ZWnUPrDUC+QxIY=;
-	b=NOO+/pfjkBm2cC8eW7lkhwM6pEQZyDLakgOfD9VNhJtbOiP9b3cDPkzU0HGWR560lDuC
-	 vtcBLeOVEkdkWT0QMimYZdyoOlJMKHFm9TWFQZEZMCSSRUHMeg65I1tZeCy52jpv1ggAK
-	 HXcY1o/6LUSLzUGjA8jgmBML1wpXpN0Jq4sPGlQ/SISmwbrPAw1eRdSYk68PH5QddjgJK
-	 9ZAqWuth/bgmgV4ICUE7HCI4U0ThgIWVJKDC+AAxhTkFIjpR/3KumO4UZBFHxOGMXqi0F
-	 wCMrh9zLOSLBeL6rex2Y3xtxxdt8HAUrXjJh5CDkrBYrI7O8BeRlMl2nj1FW68r4tEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GbGIuL5p6bGfUlLT17C8EjQdpaWXpvXdKZsNmAjIZ5I=;
+	b=AxAApEcGGsTOVCocc3oVmXIhkse6g8wTSD5KrqAR3Dq9Tjim/qKPoVNzSnSGGs3vSWLY
+	 1f6WWUroW+S++K9TjMeVH5wPvhigV5zwLXPhb7Y1G466u8/Jp101hQSOhpPtSvnzFlCef
+	 9Vlfalk+H2XcCTITH1wTssMR3mUyUBnKTXZh2y2F1hOtDKn4bBKLUfh9q3/KPiND3yV95
+	 wfsR0780JqT8z8MlYWAkS39zn7bbO97LLE+0idy9c4aTXe8AJIQUYeGSkDsy9bmV3h+Px
+	 ty1lrmMgs+cTb74b3/ubokLoGIx3tOxWg8UEjIzhyNM9BlUwvdudG3nK1w9pctx0Eqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LDKqYOhU;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=b0J+cBtQ;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC881606A31A
-	for <dm-devel@lists.linux.dev>; Tue,  1 Dec 2026 16:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC881606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1236A606A31A
+	for <dm-devel@lists.linux.dev>; Tue,  1 Dec 2026 18:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1236A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LDKqYOhU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796143806;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XwYNZLkq8ACPEegI+wRHcjvsimYU4ZWnUPrDUC+QxIY=;
-	b=LDKqYOhUMETutVDmmgo/DjYwQbUFlrmWm/Db5hdCPpwv9EW862WkHDafr5Z6j/gOM0dt6T
-	dy92XWXJxgE55lL+GncEZGphWVKlk+FV40z61FK0Tn/LyfZFDMAJFX5ZuvbqEbjpeRO8lw
-	gmgx2V74ZeHOpsz9/v6eITT6Jmu1UPI=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-633-ZFfPItE5Nkqgy3n3bp_cuA-1; Tue,
- 1 Dec 2026 16:50:03 +0000
-X-MC-Unique: ZFfPItE5Nkqgy3n3bp_cuA-1
-X-Mimecast-MFC-AGG-ID: ZFfPItE5Nkqgy3n3bp_cuA_1796143802
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C34A7180AE03;
-	Tue,  1 Dec 2026 16:50:01 +0000 (UTC)
-Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 58ABD1801A7E;
-	Tue,  1 Dec 2026 16:50:01 +0000 (UTC)
-Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B1Go0am4094963
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 1 Dec 2026 11:50:00 -0500
-Received: (from bmarzins@localhost)
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B1GnxPx4094960;
-	Tue, 1 Dec 2026 11:49:59 -0500
-Date: Tue, 1 Dec 2026 11:49:59 -0500
-From: Benjamin Marzinski <bmarzins@redhat.com>
-To: Xose Vazquez Perez <xose.vazquez@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=b0J+cBtQ
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so18578673c88.0
+        for <dm-devel@lists.linux.dev>; Tue, 01 Dec 2026 10:42:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1796150539; x=1796755339; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GbGIuL5p6bGfUlLT17C8EjQdpaWXpvXdKZsNmAjIZ5I=;
+        b=b0J+cBtQhnPNFjjfyFgLKPMT3n1hwQkouIgYIZBPYzxcvIw/Z/slDUgoVsKQV246oU
+         qiYr+BgYkNAfiAx8vVn8A69jYH5pskFej1n2gJ1B3KKRTFcTEqa6TAPilQpi+vEwk4NV
+         /m3GpCP+8htk6hT8tyjKT11od2p4nHnECJ/sfcMiCbxhNOugfYHYy/7vqMBZOHw1SPPE
+         06n86DU7yFnVNA+t4LCWFT+bV7rEPnLGbJYB7fkKT9ErjVd1QcTTKARHaJ/eev8wt1D7
+         ZPqIEzN5A6Ih+n5++WL3TrNWGkgzSSRzqxiW3OYzRcVALncbO8N6tuq8gwFnyLVcdXQv
+         CB5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796150539; x=1796755339;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GbGIuL5p6bGfUlLT17C8EjQdpaWXpvXdKZsNmAjIZ5I=;
+        b=iAXHUTNk3zrTfNMSj84oCJlD/K5j1tBZawyPXFd1xJCTLpuQH/StjLf9cvoO6IiW/9
+         cy5xDgAUrk0wLz4PENHlQW0KQt0UsDfuXH62RKAyQjwNGoziPRosooCLN8HaUcbgyRro
+         M7KkcFA1WpqnpQ6kw7sTT7K0CQuj7NVK2pY6mwEH5vXvL0ab7fKmUzjJ93Kwv5mPrVY1
+         Ymqikgnr6RH8e+l96DSTl5uZ+IE98MSq+fCpJm6Ef6F5gtcVmpyKeZGdQWdC2no0yCHY
+         ESkV+UfhnXhmebkZum0H25IlcE7ytklA9mADYSNej+x2Sy0cArLjK+0qcE0M4Ea0/JHe
+         zxUA==
+X-Forwarded-Encrypted: i=1; AL+hErEzdHztwGB2lVVG1zfrytDI7jD52uNd9VZk5dpGT19ud0l3SttwOMiSCT39HBk59v8lD4vkFAk3Wg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+RPbbb33U4yF2dsiSSr+v8jVBfL0W815WF+Y+3rmq3dPWLd1RO
+	dvJeAF9bB1xpaPkZc77P6BNN7SlLEKXvnE7Gp8RSCFxXOGwqSdybraH988aABa+5j5c=
+X-Gm-Gg: AZFdTZej0kBVXIca+eXBhXOYkCzfk83wfXpYOwpzbkIaDxLuGBZIf2/qGMfqJqZbla8
+	7J0gwgINhkbIf+w5fu179xd6SkBi1pq7w51riv1ahoKkCWEnjj3sNqJfzwq7rg62uzysnauCEPE
+	PUStjBnza30TrACI/l1oDguVlku2ZUSU4BEjNclCiy3eu4z66WI1C/nP0Dx4+IHmcl3hsCPXpZC
+	zCERIo2gEXaBY6NU3wo6coVByftqdGe+wUk/KZoGS3Zm0fUlBWuNlbq1r4Ha8F32VcmzR8m8k+L
+	8l6Y9ZuNpiiDJMjzt2dU6hjJBPebQYtjRxH2C/FD6H3N2ZJGZXfy36sA9RxXP1tM/1nIexM3ajb
+	wTfSuz7ZRCmA1P6MTFurreH4KsKsqJtUu7eAI7F7L4tBkrvOQaDZS0hQn4e/vMWFYkECge9rkWM
+	Es+2xDYGoLyOxsLdnxhCU0bDCpih8VVSHzH694yUEd5j5fKraxfVj8PPIM6Wjw4xb4i336MeZWz
+	O9XAREi3jEGnbP74ZAV2sHfCQL2XnAJLFW2XvB1LJVEkW3HFablTjNZsEbaIjH+ZN3lky2oUrVw
+	+Vjlbmb9HHe74VqJAPB+I7NFHmO0QFAUQry95dLNydiKKXL5hwqRGw8mx9r9E7K2bRjAP11StfW
+	ZCSl0EqSUaXvaWEUU5pRX+87UCR++xJWqlrwjtd5VJXLrOEQTRAU9D+s1YmxopgQICOSAcsCAlM
+	Pni6Wgb5/KJdz4SbVq+A+S3hqbMAzTrRBtZnPN/NW6eRRygHQ=
+X-Received: by 2002:a05:693c:414b:10b0:386:9e32:a65b with SMTP id 5a478bee46e88-3869e32aac6mr35665141eec.1.1796150538744;
+        Tue, 01 Dec 2026 10:42:18 -0800 (PST)
+Received: from brian--MacBookPro18.purestorage.com ([170.85.204.103])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm123937996eec.21.2026.12.01.10.42.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 10:42:18 -0800 (PST)
+From: Brian Bunker <brian@purestorage.com>
+To: Benjamin Marzinski <bmarzins@redhat.com>
 Cc: Martin Wilck <mwilck@suse.com>,
-        Christophe Varoqui <christophe.varoqui@opensvc.com>,
-        DM_DEVEL-ML <dm-devel@lists.linux.dev>
-Subject: Re: [PATCH 5/7] multipath-tools: multipathc: print version string on
- startup
-Message-ID: <aw76t2P5BsNzng_W@redhat.com>
-References: <20261125102605.82009-1-xose.vazquez@gmail.com>
- <20261125102605.82009-6-xose.vazquez@gmail.com>
- <e187be141dc1e65cb643fc5ba77c4a1cff536f99.camel@suse.com>
- <206823f9-af78-4838-bd42-dd5e7b2c8093@gmail.com>
- <8b4ea279ac2533e66eccd31e49af8bdb9a79ccb9.camel@suse.com>
- <aw2cfMcolZ6cAGyV@redhat.com>
- <d438d2cb-3ad8-4048-b361-ebe6016b56ec@gmail.com>
+	Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	dm-devel@lists.linux.dev
+Subject: Re: [PATCH v5 1/1] multipathd: recheck WWIDs of re-added paths with the device
+Date: Tue,  1 Dec 2026 10:41:11 -0800
+Message-ID: <20261201184111.19059-1-brian@purestorage.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <aw4hyKRMjnLFt6uo@redhat.com>
+References: <20261130202558.28849-1-brian@purestorage.com> <20261130202558.28849-2-brian@purestorage.com> <aw4hyKRMjnLFt6uo@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -93,47 +100,22 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <d438d2cb-3ad8-4048-b361-ebe6016b56ec@gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 3nU77sEI3ntqn2erv1RcaddG8iKaZTdO1evzFDOQCGM_1796143802
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 05:28:56PM +0100, Xose Vazquez Perez wrote:
-> On 11/30/26 4:55 PM, Benjamin Marzinski wrote:
-> 
-> > On Wed, Nov 25, 2026 at 06:23:01PM +0100, Martin Wilck wrote:
-> > > I don't want this startup message, sorry. multipathc may be used in
-> > > scripts which I don't want to confuse with stderr output which will
-> > > be pointless in 90% of cases.
-> > > 
-> > > Implementtation of "help" would of course be a welcome addition.
-> > 
-> > I agree with Martin on this.
-> > 
-> > Also technically, "help" does show all the commands like the man page
-> > says (so does entering "hlep", or any other unrecognized keyword).
-> 
-> Fair enough, drop this patch.
-> Still, it feels a bit odd having to rely on that trick just to see
-> the version or help:
+On Mon, 2026-11-30, Benjamin Marzinski wrote:
+> Since we're tracking the reinit_mode with a path_add_mode enum, it seems
+> to me like needs_reinit is unnecessary. We could just default
+> reinit_mode to PATH_ADD_NO_MAP, and either set it to PATH_ADD_MAP for a
+> INIT_REQUESTED_UDEV path or PATH_ADD_REINIT for a changed wwid path.
 
-Yeah, I agree that we should have an actual help command that doesn't
-return an error. I was just jokingly pointing out that it does do what
-the documentation says. If you enter "help", multipathd does print out
-all the available commands as part of the error message.
+It would work, but I'd rather keep needs_reinit. PATH_ADD_NO_MAP already
+means "add the path but don't create the map" for the merged uevents.
+Using it here to mean "don't add the path" would give the same value two
+meanings in the same file.
 
--Ben
+If Martin prefers it, or if a respin is needed anyway, I'm happy to fold
+it in.
 
-> 
-> # multipathc
-> multipathd> help
-> fail
-> help: not found
-> multipath-tools v0.14.3 (02/05, 2026)
-> CLI commands reference:
->  list|show paths
->  [...]
+Thanks for the review.
 
+Brian
