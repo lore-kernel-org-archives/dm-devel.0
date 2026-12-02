@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203961;
-	b=XFKF+n6WlTNHrhQf+qIPrpNYY5GpIve5PUcXiNIousETzhgr4C1ePahPzUBAiTDAMbtH
-	 GLkQDWeZlzVNRQipDNVLIpSLc07PkG/DRkPDJO1ADbLq6tXOW8lUUGPKfyiOOZ2u33rCa
-	 cN70WzVwTA9ZsioycstrzeT33WqsdRPoKL3WG0ElMP3aBwVFhtPVVjICm2+fe9WmSm/2w
-	 UtZ/M3O9gWb8vehun4kTV+7FY/R77e3IREb+RCzKPuOhJKkjrbIfCQaVPQ8yZ+tzDIHK3
-	 A3pOJzv6zwO2q9zlj4A+51kxYfyXmVHbQtdenHHKX+0fu082r19IAJIaVKL7AEPZAtA==
+	t=1796208889;
+	b=q2R9y3PBpaL2CY6G6VZxzVul959m81wO8Eopn3O7XU4hqtCveEswC/3wY4rLWJpt5a3w
+	 3tiksj1A+bQSaUmBPDcIiW/UjbFYLnX2DwytwBmzb/+sC8c3jIfLbxbSCwD4oTpAowkSz
+	 qCkBTF1Wiih4qPy+LzQ8lmdMxoUhUg/7lyc6hpAHnpo/OhxRHltZs35amO8W4gPXtd71b
+	 bK1JFHy8aa68L0M/XPGKx2mkBQzA0w1HK4aSwQ59JPVVWgoHXBGGZVBzbh5kd9heFsAPT
+	 1YBPxvUwobA6I92YmUOmoC0NOAUNmvEOPfbjrLcGQdG4+Kj75ewfxB2TuUnOhaEbhrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208889;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
-	 To:Cc:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GBccpgLUtgVvcXj21mkqVNPN9k06ZPeSz8jg27KknFI=;
-	b=xcW3RJCDEQIavWIE+uPpX1xRhGUVNRHiN2mH8NB0MFNaddCQ4iXA+4yzIvx+hNcuERSA
-	 Wk8HXq7plWu283pOqu8wtfc3qECmzLHG9CPMbPXdL6y84XbGOvblF+J7IpHtXU18WmGae
-	 4pM4R45OoFmYBR7iyjNup6or0UfgYBYYEU0OfQs5F9F+2KLatEidyqn6V5kBrvb1C9jBR
-	 Fy4jQs6jWSonC7B1ryn7fNz8iDYbKk++Oh8AQbTn1KctzvmxpWGqv575NOZTbIIs06L3j
-	 TeSilygBhcKYrwz89GsQwmF8061YxHw8p11pENdwvNtBoiu/VBakxc0F0myVlv8NZyQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wPFtnUgfm3e+G24b6gft8j5C0X0CUHl4metcXIosFHA=;
+	b=two4YqUSAOtZUeXGW840GYAFeqBnhOf0EZkBkYpIILSUcEGsG5JFdVSRXxboKM7KmsQd
+	 WHZ09f+b2c5pILoaF3bpHc6E9UtfZUqNJA0H0G3nw+0cP1ujk/shYwwMZL+NkcNreR1ZE
+	 asX6/5T92jP6Iuc56NzJfXKvd6GvlfrwXLYMxbPSXe+Fz1tBMoTpKxCI8RPWySrHJPoTd
+	 ODtDBuPZ8YkecrlEqZPuwoPu9Je4UzPvejsyqNf3cdrObN2Ud0aUoUUOzOOkGX9OdQzUQ
+	 tx5sS9LPLy5/ECOwsXrokLl8pxiasq/0XVYCf/imTknnENAFbuAWHPK9Am69hl+URPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=D3161xGe;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukMuDLZw;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69473606A31A
-	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 09:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69473606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA074606A329
+	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 10:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA074606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=D3161xGe
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-384d74c9dfdso2204227eec.1
-        for <dm-devel@lists.linux.dev>; Wed, 02 Dec 2026 01:32:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukMuDLZw
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd8b2b817fdso711066a12.3
+        for <dm-devel@lists.linux.dev>; Wed, 02 Dec 2026 02:54:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1796203960; x=1796808760; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GBccpgLUtgVvcXj21mkqVNPN9k06ZPeSz8jg27KknFI=;
-        b=D3161xGeI2X9852wgKG4qXtn20funznJ+TaNJ0mp2dHHy1wCWBOH0iQ7AfGIG4I2Qw
-         VxwkdvEMCjrztHKD8DHIqogk0JIbmRoqmfb9evurSfpini8p1km7mqyf/oEaGcfymtRN
-         R7TPBY1BigDfuPTSw1O0QaGgmsyVmujLPXY4TrI+rR1CFWN+7dlaoscR6UxfEOBU/FIu
-         C73jx/mnzwpA/YPaTYuChD0VIZ686qM3kvQBYRy7KUhy4ePJfT79Dw0e15PiFVAIUAFf
-         KyFml5VkcttLTkS34qdqJVBVxUix/Sr39X6L5Viedy2SGG/xWvr6Hi2YY3rhaPh+LP5t
-         5hcw==
+        d=gmail.com; s=20260707; t=1796208888; x=1796813688; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wPFtnUgfm3e+G24b6gft8j5C0X0CUHl4metcXIosFHA=;
+        b=ukMuDLZwejgseg3SxvneWeLfANTVjhsegJRn3+VtZGnDZLgQuJ9/qP2NcJXV6sqeiO
+         vJNq6tD2GFjYFW4CZ93VnN5GPB4EzsUWzHzE5XXqz04Q60/bzpUeHKtvd9KZFIrmhJwd
+         WEBvDM9U+9CmBNo/Do9RsZvSVTiR3SqFzpILlJgVtPI1QUZEzi0YhqMUNqyRG69JZd6C
+         OLB1jeEb7EmPj0mfqKjbGSXKGXEQ/YATP0GkEV8rVCij9pCp93iq64ZuI/pz1GB5zmKT
+         Z25WpOiREO09Lpv/Qrp0ZepIrn61IzfFli0x0YPqEGsUEkBSQ2lNWhT8a1Uoxsd9kx8+
+         8QYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203960; x=1796808760;
-        h=content-transfer-encoding:content-type:mime-version:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GBccpgLUtgVvcXj21mkqVNPN9k06ZPeSz8jg27KknFI=;
-        b=iEgBdT3/a6+1hFFDYehXeEh4gSmy4oucYrftoGs29MYzyym9ils05bqmbuKz01ISGo
-         WOgT5/IHw9YMSMwUHIJzWu/dSGhZlXV/+mvtk1oQuq+6VexgwKwKIpE1ef4cddoCgbBI
-         6Y9IGtuCSBr3Pd4wJRwchQkLANbt0HSKkbwqkS/F4FwKyXyKXlykUuX8mnrkUlT12qKb
-         nzyzIfrcgMXsSFWCWQHMktlXhRGR9ZhlY1loIjoW7kuEkYdPB6L3B9r4d87luQAtrFfV
-         dnRYqxGAK2kI8jHgS7/EPB7ZMnrESDffmxi/r+KAWsfE0ITvu+ZNlEFaPQ3UUNvpWC3m
-         FEUw==
-X-Gm-Message-State: APuU4Z8er3oopZY8017lEh81qvR7i8D0wDV17CMrZaK0B03OaMXGcSHc
-	A8Hq2wHRo+MrUUskzPBz28bL92HHCgguoa1SyQQ37urxo5uJJUzX4sSEkEi826orCw==
-X-Gm-Gg: AZFdTZefM7YPAUTyGpnn/AWanA26Gii4TAl+TWvH36rgQ/QrkQDKksuplWEAQrCw5yQ
-	O2rzfZUJR/NAVPA8yPxASdGPjnGD5SP22c/IS7ke7Pfe9cqCAmlbCZC2s/bWSyp40XqlcWDwrL2
-	xCT73QZ28JzudBDRzhl3RCbQL5IblHUqUsm/Ut3QD/+j5pZk7mNuYJD8vVSVYuRCE08VQNdM/NO
-	CAx8KSoHep18C8zbgnciVsOzxi2VoCw2/BW62meb5gqlmGXM6lQ8/7SdvUQuy9H62ozSer2T+2v
-	R0WgoS5eWZ2Ew85d71aexu8NHkMLu+XjJgobtI8xrlpeoB+IJvA+gcV/Pv3zEs/zPY1Qwm5BZvH
-	I+cs1gFtCzwJHKwYplwshV7V5PVREVbXPdXXWE5QCzfCd7o2FWwvBHdc9iQgfhoLYn1JlW9Tnpi
-	kSY+f/BkAcxwbtTJFijO8DpheT48n95VqA67pLh5aXRM0Wz0Ec7kcw7Jw0eTh/ilYXl1M4QSRTU
-	6ti16Qq2f7HQ7Auz9MoMpBzVtU4+7mIEVPDPjY5tADolDkmv+fUauzFyU9iswTwjujwqIgVLxfz
-	qxQHL+PMplUe8IQoba9CkZ06ud5j+g==
-X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id a92af1059eb24-1b556850746mr55525376c88.1.1796203960373;
-        Wed, 02 Dec 2026 01:32:40 -0800 (PST)
-Received: from 03-dm-crypt-key-string.eml ([2607:fb91:4185:7cd1:cb94:a89d:255b:5c40])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm91784173c88.12.2026.12.02.01.32.39
+        d=1e100.net; s=20260707; t=1796208888; x=1796813688;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wPFtnUgfm3e+G24b6gft8j5C0X0CUHl4metcXIosFHA=;
+        b=VRx83bTrikPMuj8YyNht58b2YRf+CgLEN5ufCx5zVjL5kHT4zCPxWA2tAweVfc2e4X
+         0Zk6pAdUdASxLKc9cvtOAZ07pekr3D1rIPtXLoGsEqw2sWe0avJhP2cvxGQ+9w0o21t7
+         g/7acAkHZQHmeW/P1DeECFUVblyXjT+NJgwFoHEzMETraN6spk4UQTO67YThYi1shO+4
+         R1zSqzh1YOJ02erWWG7ndQGAhBaLg68yAF9qRhy0TGjxnXPwxwfBqG+BtNqYD1626Gyo
+         KZRYbsduqot9shcysmx4/rYdvUetr4ynm5P89ubJXbNETa+XiPqUzXcyNEDqeyPHrnMd
+         qk4w==
+X-Forwarded-Encrypted: i=1; AL+hErF5nw4zXZXs1YZTeEmlOQSPRWJ4pzXfOkp/soTG8JNEqzCp18TzjDhmixFY6rRXr8mXnYlQb0mjZQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/0Pba7Vk/xIUstOGtk/EyMmj6w98k+qmYXiTZyG1k2UgLqTdiI
+	OAEpZdFmYH1R2ckySfGbx8rEZnMu2jTbzg9U6DmEEuLhlI7xFs/2joc+
+X-Gm-Gg: AZFdTZerGBqnKOYPAV5wKoPaOLj53HeJ6SqR3em+qRIRa1SC8hI3zrep8af6+QUM5SG
+	eKvrjWAQPt6t8CLnQ+XprCi4piujEQO7mP8olDfgIlliAvxbdE59oosFUZc34kYUOF11QVHsi6e
+	UVUEeTj/hVyZOYd0O0DrGPhrKbsXkUNiBgpfpIdvwOKIN6ZmByLMhDt4GtWg6iqtamDjs1wHlQz
+	4VzyJ5XYrLNDSbgpOJQY4Qf6riXw/aTR63yGLpbEwuqoefBCY3r8Z+tjzFYTygj/ry02oW1Jz1W
+	Ue3ntrCuReQNfhRJN2DYE1rrA9FR0THtxr0+KYaricX6/dZldTdRQ97zo6ILfMuzOEzo1SCNQed
+	Qr/+mvJwvTC76uAcZvls106+H0KIOGTPDEGVkyMMRcuMGqRhkoC7GSXzRgWiGgtw3z9DMTvcdKU
+	q4D1sOzCZa8QOJqLo3/TG6B2t0AOLOAg2XtsFxzjEUbfkF/eXMOsIrtZiygK8XQGOZSK1g7v7Lb
+	Z5wuxBGzA/HelQOEnb+QiBwkHK6yc3r+zkAxlViIpbw6iRlXumUapFIhIN6TGI7ZjAAEvXc3emK
+	0AZ/NBICyWcovCKKwNmDqJq19GuVQuwy4dU2AAVYDSbOfJsjYw==
+X-Received: by 2002:a05:6a00:198d:b0:8a0:8822:e6b1 with SMTP id d2e1a72fcca58-8c87b9cf815mr62425573b3a.3.1796208887887;
+        Wed, 02 Dec 2026 02:54:47 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8db19a1e4d8sm1483288b3a.46.2026.12.02.02.54.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:32:39 -0800 (PST)
-Message-ID: <6b0fe5b7.5bfb57e8.1d4746.834e@mx.google.com>
-Date: Wed, 02 Dec 2026 01:32:39 -0800 (PST)
-From: Rahul Priolkar <rahul.priolkar@asu.edu>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
- Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev
-Subject: [PATCH] dm-crypt: serialize key updates and status reads
+        Wed, 02 Dec 2026 02:54:47 -0800 (PST)
+From: Yu Junzhe <junzheyu1@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [BUG] blk_update_request: NULL integrity complete_fn on loop via dm-crypt integrity:none
+Date: Wed,  2 Dec 2026 10:54:43 +0000
+Message-ID: <20261202105443.403-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202091517.367-1-junzheyu1@gmail.com>
+References: <20261202091517.367-1-junzheyu1@gmail.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -93,91 +104,15 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 Hello,
 
-Please review this fix for two key-description lifetime bugs we observed
-in dm-crypt on v7.4-rc5.
+Adding the stable and regression tracking lists because the same reproducer also crashes on 6.6.163, 6.1.193, 5.15.226, and 5.10.275.
 
--- >8 --
+The reproducer does not crash on 6.12.119, 6.18.65, or 7.4-rc5. Please assess whether a fix or backport is needed for the affected stable/LTS branches.
 
-A live table reference keeps the dm-crypt target alive, but it does not
-protect the lifetime of cc->key_string. Key updates can free the same
-description twice, and crypt_status() can read a freed description.
+The original report and reproducer are in the parent message.
 
-On v7.4-rc5 (fe6ff8d5d675), KASAN reported a double free in
-crypt_set_key(). In a separate 120-second run, 472 table status lines
-returned an incorrect key field.
-
-Add a per-target mutex covering key updates and the key portion of
-table status. On an rc5 build with the candidate fixes applied together,
-we saw no KASAN reports or incorrect status lines in 120 seconds per
-test.
-
-Fixes: c538f6ec9f56 ("dm crypt: add ability to use keys from the kernel key retention service")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rahul Priolkar <rahul.priolkar@asu.edu>
----
- drivers/md/dm-crypt.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 02038a9cd..de44a550c 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -232,6 +232,8 @@ struct crypt_config {
- 
- 	struct bio_set bs;
- 	struct mutex bio_alloc_lock;
-+	/* serializes key messages (set/wipe) and the key part of the table status */
-+	struct mutex key_lock;
- 
- 	u8 *authenc_key; /* space for keys in authenc() format (if used) */
- 	u8 key[] __counted_by(key_size);
-@@ -2755,6 +2757,7 @@ static void crypt_dtr(struct dm_target *ti)
- 	kfree_sensitive(cc->authenc_key);
- 
- 	mutex_destroy(&cc->bio_alloc_lock);
-+	mutex_destroy(&cc->key_lock);
- 
- 	/* Must zero key material before freeing */
- 	kfree_sensitive(cc);
-@@ -3317,6 +3320,7 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
- 	}
- 
- 	mutex_init(&cc->bio_alloc_lock);
-+	mutex_init(&cc->key_lock);
- 
- 	ret = -EINVAL;
- 	if ((sscanf(argv[2], "%llu%c", &tmpll, &dummy) != 1) ||
-@@ -3549,6 +3553,8 @@ static void crypt_status(struct dm_target *ti, status_type_t type,
- 		DMEMIT("%s ", cc->cipher_string);
- 
- 		if (cc->key_size > 0) {
-+			/* a "key set/wipe" message may replace key_string and key */
-+			mutex_lock(&cc->key_lock);
- 			if (cc->key_string)
- 				DMEMIT(":%u:%s", cc->key_size, cc->key_string);
- 			else {
-@@ -3557,6 +3563,7 @@ static void crypt_status(struct dm_target *ti, status_type_t type,
- 					       hex2asc(cc->key[i] & 0xf));
- 				}
- 			}
-+			mutex_unlock(&cc->key_lock);
- 		} else
- 			DMEMIT("-");
- 
-@@ -3669,6 +3676,8 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
- 		goto error;
- 
- 	if (!strcasecmp(argv[0], "key")) {
-+		/* DM_TARGET_MSG calls are not serialized: two key messages free the same key_string */
-+		guard(mutex)(&cc->key_lock);
- 		if (!test_bit(DM_CRYPT_SUSPENDED, &cc->flags)) {
- 			DMWARN("not suspended during key manipulation.");
- 			return -EINVAL;
--- 
-2.56.0
-
+Thanks,
+Yu Junzhe
