@@ -1,97 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181441;
-	b=HG+k7MSlduvqXnTWHRqlSv7KioiG/W3kmUAJYQA73Sc23YFb3Rf7y2OuVJDQ0Nn+bmZh
-	 8nZuTaq4j8SJstxy9iikFEyT7u9wsJXeuYQEadp4LcVQZYSDIMIe3VfNB897A0ckMsAAX
-	 AAqbCbPu9uPQ8/nLeOAfef6aWQyIF+WImMCeluHzSRiHtUyuxSaWpdTmK4Xu+lyaR5Yyk
-	 D46qL1xZRJpmVlXz0iR2X7ldPMUdvIBG2QXRfmrdXFg+tBUbKWFjItxoYPcFhTh1gh6Pc
-	 rS7AJ+pGpTL027woXqJyYUnsVve9D1xmQwgJukeZp5q/UQDuK7RpXHf+h05VbPjmhrQ==
+	t=1796187567;
+	b=thuVeh4mi3Rsi+zcPXTSosysYiLY/SIStuJrfIJ6G7hreyVSvBzu2QfhyZ+qgNC/4Ewc
+	 x0r+P0sWeEtUQph0WNKPqEg7QL2pidpBuJKTwE6V6juPvwwf84GuaQnC48QFFFFbT51Oe
+	 627v0Kp/MOrOlqqP/fTnB72txg/KZnzvJ2tY/o6TPdEXS/uydIoHrjRiH5EMkEoKwg/xd
+	 0jgnIt7QJST/g4dMADHSVW/CWvuE4zPPK+V2cuaxVMGco6Y27zxp3XGYKVvwgICj2HxXQ
+	 zhDXlrHo3HbHOnpodPQZmj6BxtulHzD1A8o/DWZ0bROODqa7OKCWi3IR1lTgZUXfPpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qgiP4k6BjedDifTzWKwOPNUd0hCoyCU7pgJRsc4ljjc=;
-	b=eD7AQ6iOjak48YlT66P41AR9etB334x5X811kOOGlyViU5hRu4OKFzKrVvYikdqTRbRE
-	 r+B/2W9FUAs9V142EDmfdFCRSld0sYYejDHyBIzOqjHhSZ3WW+LtcDoUZiaAk2ZBBkb9f
-	 M20wzdFyxCvXNzKcB3HK+nE7Fe7e48jxs3q597JBnnqdT+ILr9IAd2gWZcbuvY7aCniXM
-	 guC1QMH7Yyjai5ws0npkMsvof6MOOwoVuhUC4iuMOxCAyP5AIg16IrpHyRDuOVMXtoufN
-	 QXN/8ZXBT0EGPpL4BRtmQ+DZs31T2A3VXdL9cPVGOQFV6gWaCM/CYmtwHEiwhU8dazw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187567;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
+	bh=UTtkxdnaFNxDX28PgCHwS6oF67POMqHljiccP6tEdoc=;
+	b=gwfi8noKAJyrOgiHCLcNYX+iBEL60AcAf4JLfFJRkImv1aWmFg2kov5ZnTG5gO5RruQc
+	 Me/kvZiAhLVHfCMed8z7cunz6GhMj/rfqyy6tx7l5S6goxUvN8O3cLB3hHrY3+XSP4WhY
+	 6OToZ4e7fBmxWuY66KpJE/mTaJkaspiv54fOM0YLLuRyvFkqrfAYL3F3ZGOSHEAd351sR
+	 K36vH3wu3vCPNqGkmhIwFKxfcw9YG7CYKCkAirldabd7gYN4J8am3bqiqQ3bkxmukTE7k
+	 HLUDNWNuHry44j67ky64p62OvxHvbXWF/eF7A0weuFDRzy4VIrSi4b0A1OvWLYw42pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iA85Dfa/";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="L/sjPKxt";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EE860A2636
-	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 03:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9EE860A2636
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314B6606A31A
+	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 04:59:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314B6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iA85Dfa/
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so105161245e9.0
-        for <dm-devel@lists.linux.dev>; Tue, 01 Dec 2026 19:17:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181439; x=1796786239; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qgiP4k6BjedDifTzWKwOPNUd0hCoyCU7pgJRsc4ljjc=;
-        b=iA85Dfa/MRhv4muUmPTTJh9R28a0gHmQevn++tXtBBoc66pV1T8ctC/gqW+6bJCV9h
-         QQhu1PZ8i3l3JG5Y7dmlVW9FtXoyeazS/IhEPvyHjx9uPeNDHGaQslHKft9L03ryldjH
-         zwMXnrpmt1fPTl6liqL5J6TC7b7Qo7Ozmz8Ch7KbK4TQqZO5j8PJ9t+Hn6nY301+duzQ
-         rJYbMWP+IfNpVvZlY3c9PEeg5IdHTF2EL5V3pcO+Hu58Vh9wTArRF4WVmmF/FGxlKPb2
-         lixFkQ5BbYdxzR0udNoeX27tRPWMopxBnNcaCIBsKFkcs2wdVBZVQ/1S3pi4tk/E04/H
-         hlrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181439; x=1796786239;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qgiP4k6BjedDifTzWKwOPNUd0hCoyCU7pgJRsc4ljjc=;
-        b=sW8RVsvbtmzRptPpWZ/7KfPO6QS6R2iNNC74Sy6IMKbtx82uRFJVjP8O25lgihkk9h
-         8Lch/3LInI645/fxZ26ksYfEzp3iymcudRY711ot6dLPnix7zFk491L9V2iYNtfhb+mW
-         gR21vlAbQRZxtqn9hZVLy+eSBTXvAUxZOLu4ZzVa8uggI8Au4QjHwWGiHCsiYUNCPXu9
-         pt2jUs+foUyX2jX7h/0DNc66mssfnZvVBVQER9VOA/oWSzjUtRUX0DzMZ4vfxHmBmSbJ
-         Eo1xMLPhMz3DTvY7aJcUR73ZhfttQuArpubN2lr1tXblwALZfIPAeHuXSl7FTPbs6OxH
-         yIpQ==
-X-Forwarded-Encrypted: i=1; AL+hErHRDwJKhfUre5Jbhc6hVKSNuLIyK1x6hpB+K5ahgBKhf6YyXf4SRhJJQgT4V4w7+D3r/ZFfGockhw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+zBy1gAfqQkT9/pXYlAOJbTshLdTU1dUTG76LtHTRARowVABa6
-	fYFmFyl7AmEnR99MAukGx4XnYKE1wzDZgSXSD/rITnEdZLUGeAlNMl2U
-X-Gm-Gg: AZFdTZfjkQNkXkX9UpRcqGWWPjXAzc8IN54VUiTNFnfkDQH4CZt8hnSlGQVmJ4qQarB
-	l8viZVQ0juh/mulQNiK7gx//L8Mok/P0r14IbIBelSSxbQUYvyWgywEEtHx/vwxYeAGFc8v4gMi
-	hKJYJSy61fftl4c9AMwI3g1mJUTyRU+/VQulLu8uilqpdhyUuCu+R6sSuKJejTl/ea68lrl84p1
-	nVy/LqfEl2+hWcfvuCPhgUJXihqZ+cspH011GvJxzGPcJTVeSK9kO9zgNu52WAREA3OMNcph8um
-	BIhdNf8RgqCmV6bWxgvBuivRwI4GUiBisqEWKeMj/xbkLcya6Y/XKaH9Yuy1dPLHYACWm8PRwHo
-	DDlWilZ4kJHfuqsS8GyWYwWKv2xmH0gzudlzzU33v/pfspRzGzhi0DB2rJ6F1mxJHPjaKE8yvaq
-	UfRK1CZZJfcm1nsPCbJbdII+ku5pf0zfCgz1a9lvYEnOjJXyv7QBTECF9C3EWba7TEpsKg64fw4
-	fENo0gh5rVJcnN5Z9FnS8luVSnIy4lRW/z22Qxip9cWyFMcdyQJ/03tDT02EW4rhlMJo7UoItXP
-	E64+nsqQwyAIlfUaTbwo408Sq2n5s86KqNS9XA==
-X-Received: by 2002:a05:600c:848d:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bb8880fd0amr768523365e9.16.1796181439158;
-        Tue, 01 Dec 2026 19:17:19 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:18 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	dm-devel@lists.linux.dev
-Subject: [RFC PATCH v2 10/13] dm: Initialise swap_bios from the runtime PAGE_SIZE
-Date: Wed,  2 Dec 2026 03:16:31 +0000
-Message-ID: <20261202031647.1690622-11-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
-References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L/sjPKxt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796187567;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UTtkxdnaFNxDX28PgCHwS6oF67POMqHljiccP6tEdoc=;
+	b=L/sjPKxts4KDrt7uMYppeY+NrAEH1Sk5x0CekDnCBFwfcKabGQYqhTtlIdHK1HPpOj2fpV
+	f6YVri5bezB+DGizMFuNdV7hA9Mg3ZLyfL8fREHJhWRgCjtF5YZWDoSdQ0ePObHDlD6pJ7
+	qtaTi9CQ/iAsNAyzWtjs4RZzRhzYSig=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-43-LGL6FEm5Nf25l9HVEDySiA-1; Wed,
+ 2 Dec 2026 04:59:23 +0000
+X-MC-Unique: LGL6FEm5Nf25l9HVEDySiA-1
+X-Mimecast-MFC-AGG-ID: LGL6FEm5Nf25l9HVEDySiA_1796187563
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F18A11933B60;
+	Wed,  2 Dec 2026 04:59:22 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A25411944B32;
+	Wed,  2 Dec 2026 04:59:22 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B24xLj3224422
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 1 Dec 2026 23:59:21 -0500
+Received: (from bmarzins@localhost)
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B24xL6Z224421;
+	Tue, 1 Dec 2026 23:59:21 -0500
+From: Benjamin Marzinski <bmarzins@redhat.com>
+To: Christophe Varoqui <christophe.varoqui@opensvc.com>
+Cc: device-mapper development <dm-devel@lists.linux.dev>,
+        Martin Wilck <Martin.Wilck@suse.com>
+Subject: [PATCH v2 1/4] multipathd: make the wakeup and drain idle_fd code generic
+Date: Tue,  1 Dec 2026 23:59:15 -0500
+Message-ID: <20261202045918.224384-2-bmarzins@redhat.com>
+In-Reply-To: <20261202045918.224384-1-bmarzins@redhat.com>
+References: <20261202045918.224384-1-bmarzins@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -101,34 +87,74 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: Rpu6PstYOQJOroJtrlbuA5unXpsE8AqsaBSmmpxg7hg_1796187563
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+A future patch will add a new eventfd. Make the code to wake up
+and drain an eventfd generic, so it can be reused.
 
-DEFAULT_SWAP_BIOS is computed from PAGE_SIZE, so with arm64 boot-time
-page size selection it is not a compile-time constant and cannot be used
-as a static initialiser for swap_bios.
-
-Define swap_bios with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which keeps a
-plain initialiser for a fixed page size and otherwise assigns the
-default once the page size is known at boot.
-
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
 ---
- drivers/md/dm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ multipathd/uxlsnr.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-index 38eaae8ac9b4..d47412e0b957 100644
---- a/drivers/md/dm.c
-+++ b/drivers/md/dm.c
-@@ -126,7 +126,7 @@ EXPORT_SYMBOL_GPL(dm_bio_get_target_bio_nr);
- static int dm_numa_node = DM_NUMA_NODE;
+diff --git a/multipathd/uxlsnr.c b/multipathd/uxlsnr.c
+index b8207306..e92784e5 100644
+--- a/multipathd/uxlsnr.c
++++ b/multipathd/uxlsnr.c
+@@ -384,21 +384,25 @@ static int execute_handler(struct client *c, struct vectors *vecs)
+ 	return c->handler->fn(c->cmdvec, &c->reply, vecs);
+ }
  
- #define DEFAULT_SWAP_BIOS	(8 * 1048576 / PAGE_SIZE)
--static int swap_bios = DEFAULT_SWAP_BIOS;
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR(int, swap_bios, DEFAULT_SWAP_BIOS);
- static int get_swap_bios(void)
+-static void wakeup_listener(void)
++static void wakeup_listener(int event_fd)
  {
- 	int latch = READ_ONCE(swap_bios);
+ 	uint64_t one = 1;
+ 
+-	if (idle_fd != -1 &&
+-	    write(idle_fd, &one, sizeof(one)) != sizeof(one))
++	if (event_fd != -1 && write(event_fd, &one, sizeof(one)) != sizeof(one))
+ 		condlog(1, "%s: failed", __func__);
+ }
+ 
+-static void drain_idle_fd(int fd)
++static void wakeup_idle_listener(void)
++{
++	wakeup_listener(idle_fd);
++}
++
++static void drain_event_fd(int event_fd)
+ {
+ 	uint64_t val;
+ 	int rc;
+ 
+-	rc = read(fd, &val, sizeof(val));
++	rc = read(event_fd, &val, sizeof(val));
+ 	condlog(4, "%s: %d, %"PRIu64, __func__, rc, val);
+ }
+ 
+@@ -665,7 +669,7 @@ void *uxsock_listen(int n_socks, long *ux_sock_in, void *trigger_data)
+ 		condlog(1, "failed to create idle fd");
+ 		exit_daemon();
+ 	} else
+-		set_wakeup_fn(&vecs->lock, wakeup_listener);
++		set_wakeup_fn(&vecs->lock, wakeup_idle_listener);
+ 
+ 	sigfillset(&mask);
+ 	sigdelset(&mask, SIGINT);
+@@ -769,7 +773,7 @@ void *uxsock_listen(int n_socks, long *ux_sock_in, void *trigger_data)
+ 
+ 		if (polls[POLLFD_IDLE].fd != -1 &&
+ 		    polls[POLLFD_IDLE].revents & POLLIN)
+-			drain_idle_fd(idle_fd);
++			drain_event_fd(idle_fd);
+ 
+ 		/* see if a client needs handling */
+ 		list_for_each_entry_safe(c, tmp, &clients, node) {
+-- 
+2.56.0
+
