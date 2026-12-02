@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796179250;
-	b=yJ6PoSGlZJldCRUM12HX1mTdNMsq4EazCucpai53YVPQs0mvGajc9JBYiaUpWmytGIF7
-	 BBYVXusG3nUnifA9z3zK2fU3C3gXo4eO9fcYb8L8AFoiBB9ivGdarpGyVpUNpsEMxxeG4
-	 SOnyn4oNHaAoKBmOo1Xx1/dlpRUO3eUPnFN/3/j5Xi+cy6OWYQLmpttmn99g2vCln5SEO
-	 NzJopVHuq0cmYW7rB/qum9B/F7dG/kejL64QKykub7093LYz97GozORSjTbsyj4+Fk8qJ
-	 vkHxy/CGYeX0SFTrcMGWfO8zeuT/l5DKdaN7O0ZyxKqP24V32PngWhsDqgcIOWh1hDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179250;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796181411;
+	b=R8cTVz7uUEgu5klzzYcKARX95ivlDW/MfP85kyvWVojIskhtrqfbWIW29TDLbQRKjRCk
+	 0rvvIHBc0/wVc6Im7rEPnKRhldTJQApxsVfKhvcqsZJhVnfX4Kq89YMi0vpQ1wJHMDVDc
+	 aeRiuRtkkG2jGCq5Ve9H2D0Y/NmOai+Sw1Wstt6G4Bwd99lHtnJWZ/ZKL+QsCpoBbMJS7
+	 0FmxZZ+/RPMcoX8Q2eOybyFmTm+joOMal/r10cOS1HveW5qhJBbDvwJDtNZVoJzacJjH/
+	 UcSPrzx9w5DULirlopB8ev94NM07A0oW5vxltVs4P24YIedQBEZdRp5WgB68XCQ8sBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
-	b=OdJdkNNQxoTi9M5pUqBtgkUhotVz9IVe/Xgt9WJEdJO0Zuus29VV/mcpfTYlMi3fJsSE
-	 mvXYC5Jtv5RdKAEVEEdY6MOG08vam7/I+7qjoS4DehnD6WNK8dqB2Ix1Lu7zpMwHxsyYt
-	 jQO5A9Asr6DbYHDkdzAbyu4ab6VCOSyi+oo+dcWD5xPGmXEmUgVeK95yTn3bdS4U6JkT3
-	 658agT2VVH3cNrZq+Fg9UlJEU31xKb/qQN0jQldUmajsRHYbk7djjilxWhDEP79xhF8Ga
-	 2QWK7FJGOLi3Y/IQkZwr6GhMkYmD2HpfnGomW7uIJBZBX7BHRPrLK3o8VoFPFpYwa4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+	b=aHouR8iZ015FIl2AF2PvTnXJkP7uKKfyBQemE2BfJK4CLgj0yvmoY5byjP7jVo9xBzY+
+	 3e9nlslUHBGN8W0sThPUbDZuoX4tIJBWv4ty5+QM8tJd0J4v9ZPy0bHfnBQbUq9i3575G
+	 J7nvUr5j1IJKZfRY7+sJjS1XQ4IFbSNWvtIFF8lobJLwsMA/2wmztwwL7SLoAJj1e51AL
+	 FDUPiW+Iivz1QzirGJ1xVkwbejyD/LPA2Yq/VImDYYaczbiP2I7SM62JUV+nlKnhyMA0h
+	 ZmYgSLqWAki1qY4S3Es8m9ViUKO+p5XzRj7vj7snkeWecOMW0KtrQqBqw2JnRhQkd9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1DHLTwk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
-Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kKy6hzPR;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D64606A680
-	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 02:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D64606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F9F606A32F
+	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 03:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F9F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1DHLTwk
-Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4d02cee5554so1942927fac.3
-        for <dm-devel@lists.linux.dev>; Tue, 01 Dec 2026 18:40:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796179248; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OK0lai24msxp43hlyx0rwrrsPl+rPkwWgWypvVAnYwbHw1hs3tSuhkzID9a22J5b/b
-         /duXsyMF165MrDT7fI5H1GSKun7r7Su53/JFsxmeibUhMe6ERksD0mWvHbA4WS+IRrsz
-         h2HSr0CZFD2lmTYGfTk2sQVAVaDTw1OoqoQeXBV4KMK9qcBQ+/t9OCr32oWomLmGp2r9
-         HKxnM0lB1j4fcDsiEj/L5L3+n+kTDQc6Il8H0iKeDa/ArP5HOwUzRlh/YrGuPpfYZx/Z
-         Nj2on5AUyoXXvcCUQX5/8s7U6ZktnZO/yW1/dcNOyArAaRuo4KHcor10GoKaOUh1qiRW
-         6cLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
-        fh=L7zUZHHyDnMF9J8CYRix+uSeTFlD6O59pPnMzPPPFzU=;
-        b=A+i8lvR0xt8j0mzRf0Q9qUUJWLStEyROSLCmibTlHkbEPQGv8NRBDLGpT+LrDNR9VY
-         x+zC89Ro+4fEuoF5pI8r6Vn+QDMxrsjU/pyUkHdkJMqCHmRN4gtTwv9axha/zOm3nImN
-         ug0erg1S+Rr5ibg5dPm5vDzzhzrVmfUwCis+j62TkZQp7WuliXGwtMSmA9fJobtYXmAY
-         1Ot7dsAXNZRPijivHpT5IhNCjfErlAEue5Dho8bzWNKYUxVvzlNRGzd+vxUtjuH6oMJs
-         4blzH+W9Xm/KxqlAj7/35p18umV/nEzVRPdl3rG2IpHP9uGvK+BDXtlYGdCYa7jcOl9Z
-         IJ4w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kKy6hzPR
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso153532375e9.1
+        for <dm-devel@lists.linux.dev>; Tue, 01 Dec 2026 19:16:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796179248; x=1796784048; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
-        b=M1DHLTwkRqFNs28xIitCWSs52AXNErn3/mfGHNDoB6OTwH/MqgvEciTGobg5P55jwZ
-         znMxoWiM/7pC9F4XPXMnMP6E9AOFyvTvs+G61yX6T1vIIS+ydsBcDGcJZtYWuouP261F
-         G9D77OlUO8ZtOdzNFOvJPcbGeGN1AynR9/FGrnmbJETDuEzRHHS6nfl7ResdXhyGR9aD
-         rEa2dPNoBWwiKuHkQs4+f0KUasQYrBN3qDhN+TNXR74pSeTVkt4PBG9MGUAjwHsqb2Hk
-         hrkL5OXe/63rp3DHZNXXaqLhQrzXR8n6FVatkHKOqFVMp1qQh3k695XRZSa+ZuqJh4eE
-         tHbA==
+        d=gmail.com; s=20260707; t=1796181410; x=1796786210; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+        b=kKy6hzPR/XHR08R8RkSQedxH1ZYrpeKvl2UhZpWbbINC/LscBwgLMmfxvsM4WWiCIV
+         e107DkQ2SzFw/6x8spDUiq7LIb0YhE/5Fjf66C5FbylMfO5ErOqNZn4FO97rIHj82AuB
+         iU0yZTT4MURIhjhJwwfYsEqqQR3+x5gIY4uqnsrdffltr4b+OD8ym8+ylrAsguZeQ8+g
+         iyAMxFPamm1WNk2KI5u8VnFxxFE/NR1NyGv4EjNMGmldssz/NzFjAaSUJtYmJ+mkCgbu
+         kHj8CO0RhHOkEMcnEh5Y8lcrSduflRVYGeQecsDg2YVItyJeilIQOX7LRd8lV3J8gT+V
+         Bsdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179248; x=1796784048;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
-        b=WkeFXg2JxnaBKgXTQqQkv9SHfZfCyu/qaLO6068XG/nHHTa5cvGRSlUU/bhLZSymZc
-         bQdMTezW1WzhVdwcNUgEIdYMuuDkFZZhce+rHFQOr85OqH7Z3R7M5GuexWmzObC5wu4H
-         q08qqxyi1iPqJKyYX4Ba4hJDewn7S+XF8peRKpxRwd/Hgytomj/RUqtxxHhUYncZjVia
-         Ii6JAQtNyeWGYKwnycVTBQCJ2hLZT6jFs4hkbqQLiSWErxkkQGpDgwot73+/us2KUqdX
-         YWxqbV8V1YY5jjy/MzA6I+sIeE/J6Yi+Y5LJ22lhwN8Ks1ltfSfz2d9WQffc3RJm0lI6
-         FW8g==
-X-Forwarded-Encrypted: i=1; AL+hErE7zj2X7Z4cOHf0r8iYzGkYovDtXcA7kMSnriM/jWsDHVB0NfLuZPk8C4hormDyJ0/0cDLkUrv4rA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8Gr3kpTmOnxXElHW8jIDS5rXdA5wdDtoIVyb46/AvvoZmli71u
-	Z7991A8luFACePzChFN338r60+WoIbM2XW1HRL7o8YVYLJH8cBKxTXuO+exNuE04cNFwR+YLdhX
-	f+ELCtTwisDBBzVnEQRG/A9ehPBajsBs=
-X-Gm-Gg: AZFdTZe5Qtc9s8zmteesV20X3+a483PX1SIXuZurswz1Zocc3SmJDNviY67oLlH21l3
-	cOzVuiR2rTNAA/vYUf9EeP5xycY2OuI4lmJFfaje3tK/aGWDB5vw56Ir53I6jsOPAmqgMeDqsbB
-	XCx1DRpWKHSOvSRSaAJHaGoDdOnsgMOdNAtrasLn2TffcND8YXuZ8rbm9nGJZKwArcU31oM46U2
-	knJLIDigUPrCp5cpj+Pi1UR6PF9ArfYAhpFKlWQFCP9GXHkFAt8xMpvanpSOxIoWDdhVYi52pyc
-	/9b0xl41nOgEunqvn6UNx2aWke6USz1mz10VJHOsN+W59NGderx/+7zkpJ533bhWuF+fx6W35TB
-	1DEUcSlNkg+MaKvCJmHuBRACjuznudgzE3fJO/YcUVXbGjyxB5dRwbtmZI4MOpARyTZrGFUqmyY
-	wPu9TIrwZpWSPmzmk2n6wpVLDQ534dEuN6Ay8NmQRX2FrRJs2sgvPhq0OwJcfq2E4KTcO2o1t1V
-	AZ0JecA3KX0nIWoLfLIJQ3fhl1GGOn0YYc=
-X-Received: by 2002:a05:6808:c236:b0:568:39f2:1254 with SMTP id
- 5614622812f47-57a0b6512b7mr39311563b6e.47.1796179248596; Tue, 01 Dec 2026
- 18:40:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796181410; x=1796786210;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+        b=F1LRapA5D6ghnQppUsoNls+eX6pDj2afc5b5u8p4GrctTFwTPTuFnWR6IfeaikgpDh
+         L3jZCdO7Z9q8eFwuj1TY+jugqDBwejJPPT++4cxX3FYAeckdWhPGn0k2cAkEsh9be1Ur
+         bMuqfXzPxej90CmQVjFq4BRDqFEGjEUxcPCagDD7NLXeVqG2d9HjngSUVN6IGnrxEMWp
+         cciF7RARVTsGFX5RWEnpCvSd6lPDilQEj3zMyByOX3mN9R6x7BevwvtBX0huPeYBWL7D
+         folMBItZbyYwpHiekf/+YMwK7TN7A0goc9TZu8O4hx3fe3EsjFJnVcb87bwOU9lnh/9R
+         hs8Q==
+X-Forwarded-Encrypted: i=1; AL+hErH03GkJB5+Tgexp3yabT3jrY2Fw60itp/Cq4A/qE6idXLqct3zc3dwuG0omLQVXcSf8SesallAKVQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8FBPKqLVPVljs0mEAGEODU+TGLrMYYq48bdePtjtJHsxs8bShx
+	9qPQoxvd2qfy2kucaKW7LEbaCJn2DLs3auULQznvRTSelur4U18o4xtN
+X-Gm-Gg: AZFdTZcKuEC8gN4+uPOm9Nk7JsQMRhLAmy0qCs5GCuHGKLWm2dZwwqn1HQt9D9hlT0N
+	eOXMG7ksvNPrca/yuc83iY0uoukorSwiHJAE4OtgF0lNoypmdzFLh5pjscfXE35kZ34LaYWgnWb
+	7v52cwhf6qHZGlPc3Q6hdxMOvos1u+tzZj7YY7Lh+hfl1oMyz8VvwEutV77qxg9OkhJ3BuIwSjG
+	fdYd2usBmxTSOCUIs0v2opmitMKA3QFEFUAR/+A7xKfiNGEbnCOiz3yzEqMVsRymtGIMnTrxRbS
+	PDvZiS33rOwtXTT/kbpWAvoKJrbYTS+BrJPiPAGye4QzgBNnycXfKQfxkMl6lXK4NGzeVqiZe64
+	cS7lHx9/Ntggl4kL8czeXe92k35UNOtt8ciH/i+LFYbhgLSOkfw9I3ZS62SzWd/ny/oh0uWlnzp
+	pah63dvSI7xj/Ltbj3g5giFJ4R4yTSOUaNeSp1hx5wOe6lB8LI9VTANpuceFIGJmWAAtxzJ0TgP
+	O3zJfALZv1BkIZUVC6PUrjOQsNEZTeM9OELpaSIL+AhxMC7l8BM73VPXuN2cvjshJ/bKqPSguB2
+	FXkIB3JQmacA9plh+WjiXCPeHIDaeAEtE0ygCA==
+X-Received: by 2002:a05:600d:8402:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bb88806287mr629318895e9.14.1796181409549;
+        Tue, 01 Dec 2026 19:16:49 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:16:49 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	cgroups@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-block@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-mtd@lists.infradead.org,
+	nvdimm@lists.linux.dev,
+	v9fs@lists.linux.dev,
+	virtualization@lists.linux.dev
+Subject: [RFC PATCH v2 00/13] block/storage: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:16:21 +0000
+Message-ID: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -106,117 +105,52 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201072532.68398-1-yupeng0921@gmail.com> <20261201072532.68398-3-yupeng0921@gmail.com>
- <sashiko-outbox-242797@kernel.org>
-In-Reply-To: <sashiko-outbox-242797@kernel.org>
-From: peng yu <yupeng0921@gmail.com>
-Date: Tue, 1 Dec 2026 18:40:37 -0800
-X-Gm-Features: Aa3M54pAXoFhUY6nGhscEYU5i4Ydkdtb3l5ev-idGzvEsHaSp9pI90Z3X2L-Gn4
-Message-ID: <CAG3TDc1n48h-uh4E9hEATaeSgV+dzc_ZLA-LrZZGH+4q15bLqQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] dm thin: add wait_for_commit pool feature
-To: sashiko-reviews@lists.linux.dev
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
-	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, Joe Thornber <ejt@redhat.com>, 
-	dm-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:52=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dm thin: unreachable aborted-changes check in
->   complete_discard_mapping()
-> --
->
-> commit 6186cc8a4374967ef907958ccb4e31311f078113
-> Author: Peng Yu <yupeng0921@gmail.com>
->
-> dm thin: add wait_for_commit pool feature
->
-> This commit adds the wait_for_commit pool feature so that writes and
-> discards on thin devices with uncommitted metadata changes only complete
-> after the metadata transaction is committed.
->
-> > diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
-> > index e695fc356c4dc..6485c19506e4d 100644
-> > --- a/drivers/md/dm-thin.c
-> > +++ b/drivers/md/dm-thin.c
-> [ ... ]
-> > @@ -1065,6 +1085,40 @@ static void process_prepared_discard_success(str=
-uct dm_thin_new_mapping *m)
-> >       free_discard_mapping(m);
-> >  }
-> >
-> > +/*
-> > + * The metadata work of the discard is done.  With the wait_for_commit
-> > + * feature the discard is completed, and its cell released, only after=
- the
-> > + * commit: until then no other IO to the range may see the discard.
-> > + */
-> > +static void complete_discard_mapping(struct dm_thin_new_mapping *m)
-> > +{
-> > +     struct thin_c *tc =3D m->tc;
-> > +     struct pool *pool =3D tc->pool;
-> > +
-> > +     if (!pool->pf.wait_for_commit ||
-> > +         !dm_thin_changed_this_transaction(tc->td)) {
-> > +             process_prepared_discard_success(m);
-> > +             return;
-> > +     }
-> > +
-> > +     /*
-> > +      * As for a FUA write: fail the discard if earlier changes to the
-> > +      * metadata could not be committed.
-> > +      */
-> > +     if (dm_thin_aborted_changes(tc->td)) {
-> > +             process_prepared_discard_fail(m);
-> > +             return;
-> > +     }
->
-> [Severity: Medium]
-> Can dm_thin_aborted_changes(tc->td) ever be reached here when true, or do
-> discards instead complete with success after an aborted transaction?
->
-> td->aborted_with_changes is only set by dm_pool_abort_metadata() via
-> metadata_operation_failed() -> abort_transaction(), which immediately
-> switches the pool to PM_READ_ONLY:
->
-> drivers/md/dm-thin.c:set_pool_mode() {
->     ...
->         case PM_OUT_OF_METADATA_SPACE:
->         case PM_READ_ONLY:
->                 dm_pool_metadata_read_only(pool->pmd);
->                 pool->process_bio =3D process_bio_read_only;
->                 pool->process_discard =3D process_bio_success;
->                 pool->process_cell =3D process_cell_read_only;
->                 pool->process_discard_cell =3D process_cell_success;
->                 pool->process_prepared_mapping =3D process_prepared_mappi=
-ng_fail;
->                 pool->process_prepared_discard =3D process_prepared_disca=
-rd_success;
->     ...
-> }
->
-> Because complete_discard_mapping() is only called after
-> dm_thin_remove_range() or dm_pool_dec_data_range() succeeds, and both fai=
-l
-> once the metadata block manager is marked read-only, this check is dead
-> code.  Meanwhile, any discards processed in PM_READ_ONLY or
-> PM_OUT_OF_METADATA_SPACE mode are completed with BLK_STS_OK by
-> process_bio_success(), process_cell_success(), and
-> process_prepared_discard_success(), even when wait_for_commit is enabled
-> and their mapping removals were never committed.
+From: Eric Curtin <eric.curtin@docker.com>
 
-Per my understanding, the check is not dead code. It might be true when a u=
-ser
-sends a pool message.
-If a discard is processed in PM_READ_ONLY or
-PM_OUT_OF_METADATA_SPACE mode, the metadata is in read only mode, so
-we don't need to worry about the uncommitted mappings.
-So I think they are not problems.
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
+The patches here convert block, MD, NVMe, SCSI, ATA, MTD and MMC code. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201072532.68=
-398-1-yupeng0921@gmail.com?part=3D2
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
+
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
+
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
+
+Eric Curtin (8):
+  scsi: core: Add dma_boundary_page for page-size DMA boundaries
+  mtd: mtdswap: Initialise mtdswap_ops with a page size variable
+  mmc: mmc_test: Allocate the scratch buffer with the test buffer
+  md: Remove compile-time PAGE_SIZE use in md, dm and bcache
+  zram: Remove PAGE_SIZE use in preprocessor conditionals
+  xen/blkback: Size indirect_pages for the largest page size
+  null_blk: Size the nullb_page bitmap for PAGE_SIZE_MAX
+  drbd: Use PAGE_SHIFT_MIN in preprocessor checks
+
+Ryan Roberts (5):
+  nvme: Check the DSM range buffer against PAGE_SIZE_MIN
+  dm: Initialise swap_bios from the runtime PAGE_SIZE
+  virtio: Handle boot-time PAGE_SIZE in balloon, blk and 9p transport
+  ata: sata_sil24: Use flexible arrays for the command block SGEs
+  mm: Use PAGE_SIZE_MIN/MAX where a compile-time constant is required
+
