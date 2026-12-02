@@ -1,85 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168789;
-	b=dWiBbXtFteU6+fpZvxg1afqs3ppPRn5QnZZoy+fE2svIsmR27qIZRjC0+KYD6C3228WJ
-	 QZKZGdHWu3AJFF6Pz+pG41EG2T89+HhhzB9cMN3xTAYzLJyu9C2ab/fr2HNbDlaWDLB+w
-	 LtPtrR+clTNJP5C6/XUnSCRqLsp3cbDj95UVO7ZOdOgFhyTFIblJUzHLh+BFlGaYhri9i
-	 xSk9NXJq2kGkwCyeKPZcotFT/Vz08QM2C/FYpANXZu9cSqWM8QTs0MNfrEI0HqXPwtRhC
-	 n5G3KTVLBTks98dWJ5SpPmnjuS7HVCjmwTkEtM1isceOMRqPuMs7YO+X2lbEtgPwhog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168789;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
-	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=fDDYE0OrAjYGYzWeCRitK6OKkMLQTipMf0BWk6KuDUs=;
-	b=wOATA9a1aJRf9HYUKt2gIJ6Tlz7Pw46ViqfSx9MG0Gs7uN4dMQvrfWZClBlup6PTl5oU
-	 kO6GP9jdmPddvUWq07rKSCxwDegAX6Am+BMm4be4wR1UZ/PpCbOklxNf9D8lE8adh3XFu
-	 m2PwyGvn3ZE95oX1RBQzwohOYVH1BUy6FdrZSDIMMImX0T/YIyRZv9iWCITfIFt078Crv
-	 0zoGErjyKrTxyxm81j0V7E757OtD+FU0zjMVY+rimlF4dbpS9Nx9PXr+VUOYbtJWZa2cm
-	 gRU2wkA63031+85aYHxCLZvI7wytxxxpIS3yBV/KljB15Sauy4eAOJsfYM6u5AWa3pA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LBp2ShrN;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796179250;
+	b=yJ6PoSGlZJldCRUM12HX1mTdNMsq4EazCucpai53YVPQs0mvGajc9JBYiaUpWmytGIF7
+	 BBYVXusG3nUnifA9z3zK2fU3C3gXo4eO9fcYb8L8AFoiBB9ivGdarpGyVpUNpsEMxxeG4
+	 SOnyn4oNHaAoKBmOo1Xx1/dlpRUO3eUPnFN/3/j5Xi+cy6OWYQLmpttmn99g2vCln5SEO
+	 NzJopVHuq0cmYW7rB/qum9B/F7dG/kejL64QKykub7093LYz97GozORSjTbsyj4+Fk8qJ
+	 vkHxy/CGYeX0SFTrcMGWfO8zeuT/l5DKdaN7O0ZyxKqP24V32PngWhsDqgcIOWh1hDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179250;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
+	b=OdJdkNNQxoTi9M5pUqBtgkUhotVz9IVe/Xgt9WJEdJO0Zuus29VV/mcpfTYlMi3fJsSE
+	 mvXYC5Jtv5RdKAEVEEdY6MOG08vam7/I+7qjoS4DehnD6WNK8dqB2Ix1Lu7zpMwHxsyYt
+	 jQO5A9Asr6DbYHDkdzAbyu4ab6VCOSyi+oo+dcWD5xPGmXEmUgVeK95yTn3bdS4U6JkT3
+	 658agT2VVH3cNrZq+Fg9UlJEU31xKb/qQN0jQldUmajsRHYbk7djjilxWhDEP79xhF8Ga
+	 2QWK7FJGOLi3Y/IQkZwr6GhMkYmD2HpfnGomW7uIJBZBX7BHRPrLK3o8VoFPFpYwa4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1DHLTwk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF55D606A31A
-	for <dm-devel@lists.linux.dev>; Tue,  1 Dec 2026 23:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF55D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D64606A680
+	for <dm-devel@lists.linux.dev>; Wed,  2 Dec 2026 02:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D64606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LBp2ShrN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796168787;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fDDYE0OrAjYGYzWeCRitK6OKkMLQTipMf0BWk6KuDUs=;
-	b=LBp2ShrN1naixsEI5Uu33R8AH/3iK+ifM1l9EWyY50HT1lClK2HNLsDsTDAX8MXB/4aDH5
-	3CE7YDnydgXrwT9qYSCkWKPQQWmEVMxcTor3tljUqM/Z6VHhPrIFtXGyJZky9j+DR4jbMn
-	VCd+cPCbftJwJvS5lhBsTWK2mM4N0pE=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-626-NP-nS7EiMwu9Br2WUpWJrw-1; Tue,
- 1 Dec 2026 23:46:24 +0000
-X-MC-Unique: NP-nS7EiMwu9Br2WUpWJrw-1
-X-Mimecast-MFC-AGG-ID: NP-nS7EiMwu9Br2WUpWJrw_1796168783
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 124E3192C581;
-	Tue,  1 Dec 2026 23:46:23 +0000 (UTC)
-Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A6BBB195421A;
-	Tue,  1 Dec 2026 23:46:22 +0000 (UTC)
-Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B1NkLeU084093
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 1 Dec 2026 18:46:21 -0500
-Received: (from bmarzins@localhost)
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B1NkIWV084071;
-	Tue, 1 Dec 2026 18:46:18 -0500
-Date: Tue, 1 Dec 2026 18:46:18 -0500
-From: Benjamin Marzinski <bmarzins@redhat.com>
-To: Martin Wilck <martin.wilck@suse.com>
-Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>,
-        device-mapper development <dm-devel@lists.linux.dev>
-Subject: Re: [PATCH 2/4] multipathd: add infrastructure for uxlsnr waiting on
- events
-Message-ID: <aw9cSjQfwyFJ3tVQ@redhat.com>
-References: <20261126052434.725762-1-bmarzins@redhat.com>
- <20261126052434.725762-3-bmarzins@redhat.com>
- <179569332052.310906.11503714620320054070.b4-review@b4>
- <aw2qaMZPG0gSeI8t@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1DHLTwk
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4d02cee5554so1942927fac.3
+        for <dm-devel@lists.linux.dev>; Tue, 01 Dec 2026 18:40:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796179248; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OK0lai24msxp43hlyx0rwrrsPl+rPkwWgWypvVAnYwbHw1hs3tSuhkzID9a22J5b/b
+         /duXsyMF165MrDT7fI5H1GSKun7r7Su53/JFsxmeibUhMe6ERksD0mWvHbA4WS+IRrsz
+         h2HSr0CZFD2lmTYGfTk2sQVAVaDTw1OoqoQeXBV4KMK9qcBQ+/t9OCr32oWomLmGp2r9
+         HKxnM0lB1j4fcDsiEj/L5L3+n+kTDQc6Il8H0iKeDa/ArP5HOwUzRlh/YrGuPpfYZx/Z
+         Nj2on5AUyoXXvcCUQX5/8s7U6ZktnZO/yW1/dcNOyArAaRuo4KHcor10GoKaOUh1qiRW
+         6cLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
+        fh=L7zUZHHyDnMF9J8CYRix+uSeTFlD6O59pPnMzPPPFzU=;
+        b=A+i8lvR0xt8j0mzRf0Q9qUUJWLStEyROSLCmibTlHkbEPQGv8NRBDLGpT+LrDNR9VY
+         x+zC89Ro+4fEuoF5pI8r6Vn+QDMxrsjU/pyUkHdkJMqCHmRN4gtTwv9axha/zOm3nImN
+         ug0erg1S+Rr5ibg5dPm5vDzzhzrVmfUwCis+j62TkZQp7WuliXGwtMSmA9fJobtYXmAY
+         1Ot7dsAXNZRPijivHpT5IhNCjfErlAEue5Dho8bzWNKYUxVvzlNRGzd+vxUtjuH6oMJs
+         4blzH+W9Xm/KxqlAj7/35p18umV/nEzVRPdl3rG2IpHP9uGvK+BDXtlYGdCYa7jcOl9Z
+         IJ4w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796179248; x=1796784048; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
+        b=M1DHLTwkRqFNs28xIitCWSs52AXNErn3/mfGHNDoB6OTwH/MqgvEciTGobg5P55jwZ
+         znMxoWiM/7pC9F4XPXMnMP6E9AOFyvTvs+G61yX6T1vIIS+ydsBcDGcJZtYWuouP261F
+         G9D77OlUO8ZtOdzNFOvJPcbGeGN1AynR9/FGrnmbJETDuEzRHHS6nfl7ResdXhyGR9aD
+         rEa2dPNoBWwiKuHkQs4+f0KUasQYrBN3qDhN+TNXR74pSeTVkt4PBG9MGUAjwHsqb2Hk
+         hrkL5OXe/63rp3DHZNXXaqLhQrzXR8n6FVatkHKOqFVMp1qQh3k695XRZSa+ZuqJh4eE
+         tHbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179248; x=1796784048;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YEriiBzk/M+B1XO+eN1IfanT/OymCrAXxDk9todHgrE=;
+        b=WkeFXg2JxnaBKgXTQqQkv9SHfZfCyu/qaLO6068XG/nHHTa5cvGRSlUU/bhLZSymZc
+         bQdMTezW1WzhVdwcNUgEIdYMuuDkFZZhce+rHFQOr85OqH7Z3R7M5GuexWmzObC5wu4H
+         q08qqxyi1iPqJKyYX4Ba4hJDewn7S+XF8peRKpxRwd/Hgytomj/RUqtxxHhUYncZjVia
+         Ii6JAQtNyeWGYKwnycVTBQCJ2hLZT6jFs4hkbqQLiSWErxkkQGpDgwot73+/us2KUqdX
+         YWxqbV8V1YY5jjy/MzA6I+sIeE/J6Yi+Y5LJ22lhwN8Ks1ltfSfz2d9WQffc3RJm0lI6
+         FW8g==
+X-Forwarded-Encrypted: i=1; AL+hErE7zj2X7Z4cOHf0r8iYzGkYovDtXcA7kMSnriM/jWsDHVB0NfLuZPk8C4hormDyJ0/0cDLkUrv4rA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Gr3kpTmOnxXElHW8jIDS5rXdA5wdDtoIVyb46/AvvoZmli71u
+	Z7991A8luFACePzChFN338r60+WoIbM2XW1HRL7o8YVYLJH8cBKxTXuO+exNuE04cNFwR+YLdhX
+	f+ELCtTwisDBBzVnEQRG/A9ehPBajsBs=
+X-Gm-Gg: AZFdTZe5Qtc9s8zmteesV20X3+a483PX1SIXuZurswz1Zocc3SmJDNviY67oLlH21l3
+	cOzVuiR2rTNAA/vYUf9EeP5xycY2OuI4lmJFfaje3tK/aGWDB5vw56Ir53I6jsOPAmqgMeDqsbB
+	XCx1DRpWKHSOvSRSaAJHaGoDdOnsgMOdNAtrasLn2TffcND8YXuZ8rbm9nGJZKwArcU31oM46U2
+	knJLIDigUPrCp5cpj+Pi1UR6PF9ArfYAhpFKlWQFCP9GXHkFAt8xMpvanpSOxIoWDdhVYi52pyc
+	/9b0xl41nOgEunqvn6UNx2aWke6USz1mz10VJHOsN+W59NGderx/+7zkpJ533bhWuF+fx6W35TB
+	1DEUcSlNkg+MaKvCJmHuBRACjuznudgzE3fJO/YcUVXbGjyxB5dRwbtmZI4MOpARyTZrGFUqmyY
+	wPu9TIrwZpWSPmzmk2n6wpVLDQ534dEuN6Ay8NmQRX2FrRJs2sgvPhq0OwJcfq2E4KTcO2o1t1V
+	AZ0JecA3KX0nIWoLfLIJQ3fhl1GGOn0YYc=
+X-Received: by 2002:a05:6808:c236:b0:568:39f2:1254 with SMTP id
+ 5614622812f47-57a0b6512b7mr39311563b6e.47.1796179248596; Tue, 01 Dec 2026
+ 18:40:48 -0800 (PST)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -89,51 +106,117 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <aw2qaMZPG0gSeI8t@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: HgMW6f2sCMswbI6ZPlbEPyVpxiFX80XTEsExTIsqTKA_1796168783
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261201072532.68398-1-yupeng0921@gmail.com> <20261201072532.68398-3-yupeng0921@gmail.com>
+ <sashiko-outbox-242797@kernel.org>
+In-Reply-To: <sashiko-outbox-242797@kernel.org>
+From: peng yu <yupeng0921@gmail.com>
+Date: Tue, 1 Dec 2026 18:40:37 -0800
+X-Gm-Features: Aa3M54pAXoFhUY6nGhscEYU5i4Ydkdtb3l5ev-idGzvEsHaSp9pI90Z3X2L-Gn4
+Message-ID: <CAG3TDc1n48h-uh4E9hEATaeSgV+dzc_ZLA-LrZZGH+4q15bLqQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] dm thin: add wait_for_commit pool feature
+To: sashiko-reviews@lists.linux.dev
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, Joe Thornber <ejt@redhat.com>, 
+	dm-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 11:55:04AM -0500, Benjamin Marzinski wrote:
-> On Thu, Nov 26, 2026 at 12:42:00PM +0100, Martin Wilck wrote:
-> > > +/* must only be called by uxlsnr_thr */
-> > > +static void stop_waiting_for_event(struct client *c)
-> > > +{
-> > > +	/*
-> > > +	 * As long as clients will only be added to wait lists by uxlsnr_thr
-> > > +	 * and only removed with list_del_init(), it is safe to check if
-> > > +	 * wait_node is empty without holding client_wait_lock. uxlsnr_thr
-> > > +	 * can't miss a client being added to the list, since a process is
-> > > +	 * guaranteed to see all memory changes it did. It can miss a client
-> > > +	 * being removed from the list or see a torn write from a concurrent
-> > > +	 * removal, but this will just cause it to unnecessarily grab the lock
-> > > +	 * and redo the removal.
-> > > +	 */
-> > > +	if (!list_empty(&c->wait_node)) {
-> > 
-> > Tbh, I don't like this super-smart optimization. I would prefer just taking
-> > the lock. If we find this to hurt performance, we could  change the
-> > implementation to RCU.
-> 
-> It just seems wrong to grab the lock every time any client exits. Would
-> you be o.k. with having a special return value from the client handler
-> functions to signal that the client needs to wait and a flag that
-> clients can set when they get this return? Clients who haven't set the
-> flag can skip the lock, just like with the current list empty code. Only
-> the uxlsnr thread would set and check the flag, so there's no locking
-> needed.
+On Mon, Nov 30, 2026 at 11:52=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] dm thin: unreachable aborted-changes check in
+>   complete_discard_mapping()
+> --
+>
+> commit 6186cc8a4374967ef907958ccb4e31311f078113
+> Author: Peng Yu <yupeng0921@gmail.com>
+>
+> dm thin: add wait_for_commit pool feature
+>
+> This commit adds the wait_for_commit pool feature so that writes and
+> discards on thin devices with uncommitted metadata changes only complete
+> after the metadata transaction is committed.
+>
+> > diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
+> > index e695fc356c4dc..6485c19506e4d 100644
+> > --- a/drivers/md/dm-thin.c
+> > +++ b/drivers/md/dm-thin.c
+> [ ... ]
+> > @@ -1065,6 +1085,40 @@ static void process_prepared_discard_success(str=
+uct dm_thin_new_mapping *m)
+> >       free_discard_mapping(m);
+> >  }
+> >
+> > +/*
+> > + * The metadata work of the discard is done.  With the wait_for_commit
+> > + * feature the discard is completed, and its cell released, only after=
+ the
+> > + * commit: until then no other IO to the range may see the discard.
+> > + */
+> > +static void complete_discard_mapping(struct dm_thin_new_mapping *m)
+> > +{
+> > +     struct thin_c *tc =3D m->tc;
+> > +     struct pool *pool =3D tc->pool;
+> > +
+> > +     if (!pool->pf.wait_for_commit ||
+> > +         !dm_thin_changed_this_transaction(tc->td)) {
+> > +             process_prepared_discard_success(m);
+> > +             return;
+> > +     }
+> > +
+> > +     /*
+> > +      * As for a FUA write: fail the discard if earlier changes to the
+> > +      * metadata could not be committed.
+> > +      */
+> > +     if (dm_thin_aborted_changes(tc->td)) {
+> > +             process_prepared_discard_fail(m);
+> > +             return;
+> > +     }
+>
+> [Severity: Medium]
+> Can dm_thin_aborted_changes(tc->td) ever be reached here when true, or do
+> discards instead complete with success after an aborted transaction?
+>
+> td->aborted_with_changes is only set by dm_pool_abort_metadata() via
+> metadata_operation_failed() -> abort_transaction(), which immediately
+> switches the pool to PM_READ_ONLY:
+>
+> drivers/md/dm-thin.c:set_pool_mode() {
+>     ...
+>         case PM_OUT_OF_METADATA_SPACE:
+>         case PM_READ_ONLY:
+>                 dm_pool_metadata_read_only(pool->pmd);
+>                 pool->process_bio =3D process_bio_read_only;
+>                 pool->process_discard =3D process_bio_success;
+>                 pool->process_cell =3D process_cell_read_only;
+>                 pool->process_discard_cell =3D process_cell_success;
+>                 pool->process_prepared_mapping =3D process_prepared_mappi=
+ng_fail;
+>                 pool->process_prepared_discard =3D process_prepared_disca=
+rd_success;
+>     ...
+> }
+>
+> Because complete_discard_mapping() is only called after
+> dm_thin_remove_range() or dm_pool_dec_data_range() succeeds, and both fai=
+l
+> once the metadata block manager is marked read-only, this check is dead
+> code.  Meanwhile, any discards processed in PM_READ_ONLY or
+> PM_OUT_OF_METADATA_SPACE mode are completed with BLK_STS_OK by
+> process_bio_success(), process_cell_success(), and
+> process_prepared_discard_success(), even when wait_for_commit is enabled
+> and their mapping removals were never committed.
 
-O.k. so that specific idea won't work. If the uxlsnr thread gets
-cancelled between when the wait_node got added to the list and when the
-cli_handler returned, the flag wouldn't be set and thus dead_client()
-wouldn't remove the client from the wait list. That opens a small window
-where another thread could be accessing the freed memory while calling
-wakeup_event_waiter(). Instead, I could just set the flag directly when
-the client's wait_node is added to the list in wait_for_event(). The
-rest of the argument is the same. 
+Per my understanding, the check is not dead code. It might be true when a u=
+ser
+sends a pool message.
+If a discard is processed in PM_READ_ONLY or
+PM_OUT_OF_METADATA_SPACE mode, the metadata is in read only mode, so
+we don't need to worry about the uncommitted mappings.
+So I think they are not problems.
 
--Ben 
 
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201072532.68=
+398-1-yupeng0921@gmail.com?part=3D2
