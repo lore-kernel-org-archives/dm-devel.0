@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325527;
-	b=EKSO7i1QxMBwnd1VzN1c0CRuxY8/J3tlRfj7du8+0ytqmvURmOgb5h5aEQAemIIwfh3r
-	 uOb7o9MmMN12yrfQILySHTuuaPfAQ2f8B4AIT5TB2jg1u1VOa03snfp0324LXE3Nt2tiR
-	 mST9rkCdzIcBV67ylwwmeeetz7xwJmHV2K0YVWQLpktZV9cgKlXmZmBTZnR4FCgcta137
-	 EUasSws6JTIc4U3LOfyaoKxTWY5OwKkNcjmcWCKvcAOVmDdpTyfoUpiRV2hpZWD3v1Y+q
-	 ExZpZFl5ZseE4cGRPCMGSbAEPGEsu+vINdFRvEbkXaDUBMiOgYCCA4fIniLIj8rOSyw==
+	t=1796325545;
+	b=cK19NOEjwNCK9qwxcypC9+en9Im2MI6npnRtOaKenGUJ710rcOvgwrFB/UynGDw4LuIm
+	 KvoB1a7eYWz2miYUh0GL+bXpnBim525r9cqw83KPJFFFpm8Z6WrKaW7xysfY30eSaynah
+	 Errbwqp/2kbPTz6xBJ/1dpn2MV3ONBxp1GXzRjhtbfucQUXCpCeT9ntU27JF/E7Ag76wa
+	 XaAdYbEDkgY1O6vjAD5QnYdTz2GUxZwB+M4SJjrstB3W9wUG3oXS8S/cYpk60t3NdHz4Z
+	 sKvFdwz3Kq2buxw++nrkC2/qFOS+c2oiO6kuY6saNvLKv1hYtqRJizBu388kqv1Rx1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325545;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Transfer-Encoding:content-type;
-	bh=Nsm6SBPS82dhn11YJi9dwqZ0WDzpPqV9j8xOMbJt1tU=;
-	b=lJp7XXISBb/1CQrwTcauykvyR7exHI4patXoaye8ZT/XNHra0+IFo48ZEWApn82FEp7i
-	 tEspEs1hX/59Tft0DJkRA1GOjt8c/o5nWgVXnUyo9gqUwK+IapgPfYQ5n+JKuf4PIQQME
-	 3crNu4+IsBKZXJht/OKaGLuz4QESsYctff8z4sFpGXETymCb6ozOo2bQhXDEfMlx7/ItA
-	 7p21xBlOKtSqEZnGjhB2baFU7w3I5ArHY2BWG5QzleVrUg3g0Hv3EcaS57+N7LcoC1t7J
-	 saASrHpSacn4Ve7Y5OEDpSRFUV7M+5m79STIMr4vddukb04HZlkA9CwO6e7/N/Qt18g==
+	bh=+Jw5kSMbMCnu7b8ZA3ijYYXSoVF6foFiw7e6wFROozY=;
+	b=lo4VHt7hO1HneBBz9VDQJfWzNyXSxWKmvpiNkz0h5f5dbAm8pKFND2n+ZstLS2asaCCC
+	 8I5hTWNHreuAIsdOQjhik+kMjQRIRClDi/a7kpz/oAHsYwfuDisjwn4WciE1q0E7Qxq4k
+	 jNCWOUpNTwl6zPcyfeYfJCQlnpSlIwU5UFeZE6HDUOzjJO7yWJ+PbKqlLkL6sNgShvrvz
+	 i3ojMRrVE6DH4TO79JPMLWgzCBwJXVCe1xmKYjLBC6zldqu78fshHEWj0Da5SBWFGbyfX
+	 oYNgC3GQlDdsu2TeeblkQ5J9M3Cwwr9GE0es5B3D+RH7t28uGgaQM6isWKwLMRi5ePQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTTl1UMj;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iGEmx487;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D85606A682
-	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 19:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66D85606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC62606A6A8
+	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 19:19:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC62606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTTl1UMj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iGEmx487
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796325525;
+	s=mimecast20190719; t=1796325543;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Nsm6SBPS82dhn11YJi9dwqZ0WDzpPqV9j8xOMbJt1tU=;
-	b=RTTl1UMjUHN9r9EThBiB29MXJCtpTX1TZb8IxUMs3RC63a2j0tQRx13SoyWuHA9FUFYVVK
-	uxEpzRtK8HENtmPSgDEWVTyxPM4ldxQRNYjeXxPUxTmgE9DUwI3pqezRAt2dUuhImGBiXE
-	JCZT6l4y+6F1yG5lxJD2i801OFjGCuk=
+	bh=+Jw5kSMbMCnu7b8ZA3ijYYXSoVF6foFiw7e6wFROozY=;
+	b=iGEmx487UGClsH2aljYRj99FFHecEnfBTBTp1P5J8+/yIou/kmp80eyLmK6BtYaga/XUVb
+	mfKfDzrUrNB/XJHPab0hENdFpb4szs7I8L/BcI1EOQw/5UB/oFaf8Ls7akseuEl1JSryBJ
+	/fk1lsnDh9gIblEyCZ5P2X/zjDWvofY=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-55-SFbNeBWDNbaobog4pYlF7w-1; Thu,
- 3 Dec 2026 19:18:40 +0000
-X-MC-Unique: SFbNeBWDNbaobog4pYlF7w-1
-X-Mimecast-MFC-AGG-ID: SFbNeBWDNbaobog4pYlF7w_1796325519
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-519-eKCK7tljOpqMwueXc0ktUA-1; Thu,
+ 3 Dec 2026 19:19:00 +0000
+X-MC-Unique: eKCK7tljOpqMwueXc0ktUA-1
+X-Mimecast-MFC-AGG-ID: eKCK7tljOpqMwueXc0ktUA_1796325539
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 48BC318FE27B;
-	Thu,  3 Dec 2026 19:18:39 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 49B6C189F3BC;
+	Thu,  3 Dec 2026 19:18:59 +0000 (UTC)
 Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E4D77195605B;
-	Thu,  3 Dec 2026 19:18:36 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E3F11195605B;
+	Thu,  3 Dec 2026 19:18:56 +0000 (UTC)
 From: Ming-Hung Tsai <mtsai@redhat.com>
 To: dm-devel@lists.linux.dev
 Cc: Mikulas Patocka <mpatocka@redhat.com>,
 	Ben Marzinski <bmarzins@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
 	Ming-Hung Tsai <mtsai@redhat.com>
-Subject: [PATCH 2/3] dm: keep one dm_dev_internal per device and mode
-Date: Fri,  4 Dec 2026 03:18:02 +0800
-Message-ID: <20261203191803.33349-3-mtsai@redhat.com>
+Subject: [PATCH 3/3] dm: freeze the devices list of a complete table
+Date: Fri,  4 Dec 2026 03:18:03 +0800
+Message-ID: <20261203191803.33349-4-mtsai@redhat.com>
 In-Reply-To: <20261203191803.33349-1-mtsai@redhat.com>
 References: <20261203191803.33349-1-mtsai@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -84,283 +84,90 @@ Precedence: list
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: YymVw4ytoiepK76RDPI37oSda72Iw1eMhqSxEfYKW0I_1796325519
+X-Mimecast-MFC-PROC-ID: EXjIrA5Hehay_ZORrR3Jv4qtmVhmtFx4Z-ID_UmJFxA_1796325539
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-Commit c834161ded1a ("dm: fix use-after-free when dm_get_device()
-widens the open mode") lets a table open a device with more than one
-mode. It keeps one dm_dev_internal per device, and nests a list of
-struct dm_dev_ref inside it, one per mode. The nesting costs a second
-allocation for every device of every table, nested loops in
-dm_put_device() and free_devices(), and a block_device pointer in
-dm_dev_internal that must match the opens below it.
+dm_table_complete() builds t->bdevs once, assuming that the devices
+list does not change afterwards. Nothing enforces this rule.
+multipath_message() broke it by calling dm_get_device() and
+dm_put_device() on a live table, until commit a48f6b82c5c4 ("dm mpath:
+don't call dm_get_device in multipath_message") removed those calls.
 
-Since the previous patch, the users that need distinct devices read
-t->bdevs, so t->devices no longer needs one entry per device. Remove
-the nesting and key the entries by device and mode, like the
-table_devices of a mapped_device:
-
-- dm_get_device() reuses an entry of the same device when the entry's
-  mode covers the requested mode. Otherwise, it adds a new entry that
-  opens the device with the requested mode. It never reopens or frees a
-  dm_dev that it has returned, so each dm_dev stays valid until the
-  matching dm_put_device().
-- dm_put_device() and free_devices() go back to their code before
-  dm_dev_ref was added: a single loop over t->devices, and
-  dm_put_device() finds the entry by its dm_dev pointer.
-- dm_table_build_bdevs() skips duplicate block devices, because a
-  device can now have more than one entry.
-
-The reference counting of table_device does not change. Each
-dm_dev_internal maps to its own table_device, as each dm_dev_ref did
-before. So a table holds each table_device at most once, and
-table_device->count still counts the tables that use it. This corrects
-the note at the end of the commit message of c834161ded1a.
-
-No functional change intended. The DM_TABLE_DEPS output keeps the
-order that it had before c834161ded1a, except for a device that the
-table opens read-only and then read-write. That device now takes the
-position of its read-write entry.
+To catch similar problems, add a devices_frozen flag that marks a
+complete table, and make dm_get_device() and dm_put_device() warn and
+reject the call when the flag is set. dm_table_destroy() clears the
+flag first, so the target destructors can still put their devices.
 
 Assisted-by: Claude Code:claude-opus-5-5
 Signed-off-by: Ming-Hung Tsai <mtsai@redhat.com>
 ---
- drivers/md/dm-table.c | 129 ++++++++++++++++--------------------------
- drivers/md/dm.h       |  18 +-----
- 2 files changed, 49 insertions(+), 98 deletions(-)
+ drivers/md/dm-core.h  |  5 +++++
+ drivers/md/dm-table.c | 13 +++++++++++++
+ 2 files changed, 18 insertions(+)
 
+diff --git a/drivers/md/dm-core.h b/drivers/md/dm-core.h
+index 7309778d1273..933ed65f274c 100644
+--- a/drivers/md/dm-core.h
++++ b/drivers/md/dm-core.h
+@@ -206,6 +206,11 @@ struct dm_table {
+ 	bool singleton:1;
+ 	/* set if all the targets in the table have "flush_bypasses_map" set */
+ 	bool flush_bypasses_map:1;
++	/*
++	 * Set from dm_table_complete() until dm_table_destroy(). The devices
++	 * list doesn't change during this time.
++	 */
++	bool devices_frozen:1;
+ 
+ 	/*
+ 	 * Indicates the rw permissions for the new logical device.  This
 diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 23e8b5819b24..fbf46c37eafc 100644
+index fbf46c37eafc..d2b539bdd016 100644
 --- a/drivers/md/dm-table.c
 +++ b/drivers/md/dm-table.c
-@@ -165,16 +165,14 @@ int dm_table_create(struct dm_table **result, blk_mode_t mode,
+@@ -184,6 +184,9 @@ void dm_table_destroy(struct dm_table *t)
+ 	if (!t)
+ 		return;
  
- static void free_devices(struct list_head *devices, struct mapped_device *md)
- {
--	struct dm_dev_internal *dd, *dd_next;
--	struct dm_dev_ref *ref, *ref_next;
--
--	list_for_each_entry_safe(dd, dd_next, devices, list) {
--		list_for_each_entry_safe(ref, ref_next, &dd->refs, list) {
--			DMWARN("%s: dm_table_destroy: dm_put_device call missing for %s",
--			       dm_device_name(md), ref->dm_dev->name);
--			dm_put_table_device(md, ref->dm_dev);
--			kfree(ref);
--		}
-+	struct list_head *tmp, *next;
++	/* allow the destructors to put their devices */
++	t->devices_frozen = false;
 +
-+	list_for_each_safe(tmp, next, devices) {
-+		struct dm_dev_internal *dd =
-+		    list_entry(tmp, struct dm_dev_internal, list);
-+		DMWARN("%s: dm_table_destroy: dm_put_device call missing for %s",
-+		       dm_device_name(md), dd->dm_dev->name);
-+		dm_put_table_device(md, dd->dm_dev);
- 		kfree(dd);
- 	}
- }
-@@ -214,34 +212,22 @@ void dm_table_destroy(struct dm_table *t)
- }
- 
- /*
-- * See if we've already got a device in the list.
-+ * See if we've already got the device in the list, opened with a mode
-+ * that covers the requested one.
-  */
--static struct dm_dev_internal *find_device(struct list_head *l, dev_t dev)
-+static struct dm_dev_internal *find_device(struct list_head *l, dev_t dev,
-+					   blk_mode_t mode)
- {
- 	struct dm_dev_internal *dd;
- 
- 	list_for_each_entry(dd, l, list)
--		if (dd->bdev->bd_dev == dev)
-+		if (dd->dm_dev->bdev->bd_dev == dev &&
-+		    (dd->dm_dev->mode & mode) == mode)
- 			return dd;
- 
- 	return NULL;
- }
- 
--/*
-- * See if the device is already open with a mode that covers the
-- * requested one.
-- */
--static struct dm_dev_ref *find_ref(struct dm_dev_internal *dd, blk_mode_t mode)
--{
--	struct dm_dev_ref *ref;
--
--	list_for_each_entry(ref, &dd->refs, list)
--		if ((ref->dm_dev->mode & mode) == mode)
--			return ref;
--
--	return NULL;
--}
--
- /*
-  * If possible, this checks an area of a destination device is invalid.
-  */
-@@ -363,7 +349,6 @@ int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
- 	int r;
- 	dev_t dev;
- 	struct dm_dev_internal *dd;
--	struct dm_dev_ref *ref;
- 	struct dm_table *t = ti->table;
+ 	/* free the indexes */
+ 	if (t->depth >= 2)
+ 		kvfree(t->index[t->depth - 2]);
+@@ -353,6 +356,10 @@ int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
  
  	BUG_ON(!t);
-@@ -375,47 +360,26 @@ int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
- 	if (dev == disk_devt(t->md->disk))
- 		return -EINVAL;
  
--	dd = find_device(&t->devices, dev);
--	if (dd) {
--		ref = find_ref(dd, mode);
--		if (ref) {
--			refcount_inc(&ref->count);
--			goto out;
--		}
--	} else {
-+	dd = find_device(&t->devices, dev, mode);
-+	if (!dd) {
- 		dd = kmalloc_obj(*dd);
- 		if (!dd)
- 			return -ENOMEM;
--		INIT_LIST_HEAD(&dd->refs);
--	}
--
--	ref = kmalloc_obj(*ref);
--	if (!ref) {
--		r = -ENOMEM;
--		goto bad;
--	}
- 
--	r = dm_get_table_device(t->md, dev, mode, &ref->dm_dev);
--	if (r) {
--		kfree(ref);
--		goto bad;
--	}
--	refcount_set(&ref->count, 1);
-+		r = dm_get_table_device(t->md, dev, mode, &dd->dm_dev);
-+		if (r) {
-+			kfree(dd);
-+			return r;
-+		}
- 
--	/* A device in the list always has at least one ref */
--	if (list_empty(&dd->refs)) {
--		dd->bdev = ref->dm_dev->bdev;
-+		refcount_set(&dd->count, 1);
- 		list_add(&dd->list, &t->devices);
-+		goto out;
- 	}
--	list_add_tail(&ref->list, &dd->refs);
-+	refcount_inc(&dd->count);
- out:
--	*result = ref->dm_dev;
-+	*result = dd->dm_dev;
- 	return 0;
--
--bad:
--	if (list_empty(&dd->refs))
--		kfree(dd);
--	return r;
- }
- EXPORT_SYMBOL(dm_get_device);
- 
-@@ -465,28 +429,23 @@ static int dm_set_device_limits(struct dm_target *ti, struct dm_dev *dev,
-  */
- void dm_put_device(struct dm_target *ti, struct dm_dev *d)
- {
-+	int found = 0;
++	/* t->bdevs doesn't change after the table is complete */
++	if (WARN_ON_ONCE(t->devices_frozen))
++		return -EINVAL;
++
+ 	r = dm_devt_from_path(path, &dev);
+ 	if (r)
+ 		return r;
+@@ -433,6 +440,10 @@ void dm_put_device(struct dm_target *ti, struct dm_dev *d)
  	struct list_head *devices = &ti->table->devices;
  	struct dm_dev_internal *dd;
--	struct dm_dev_ref *ref;
--
--	list_for_each_entry(dd, devices, list)
--		list_for_each_entry(ref, &dd->refs, list)
--			if (ref->dm_dev == d)
--				goto found;
  
--	DMERR("%s: device %s not in table devices list",
--	      dm_device_name(ti->table->md), d->name);
--	return;
--
--found:
--	if (!refcount_dec_and_test(&ref->count))
-+	list_for_each_entry(dd, devices, list) {
-+		if (dd->dm_dev == d) {
-+			found = 1;
-+			break;
-+		}
-+	}
-+	if (!found) {
-+		DMERR("%s: device %s not in table devices list",
-+		      dm_device_name(ti->table->md), d->name);
- 		return;
--
--	dm_put_table_device(ti->table->md, d);
--	list_del(&ref->list);
--	kfree(ref);
--
--	if (list_empty(&dd->refs)) {
-+	}
-+	if (refcount_dec_and_test(&dd->count)) {
-+		dm_put_table_device(ti->table->md, d);
- 		list_del(&dd->list);
- 		kfree(dd);
- 	}
-@@ -1534,8 +1493,16 @@ static int dm_table_build_bdevs(struct dm_table *t)
- 	if (!t->bdevs)
- 		return -ENOMEM;
- 
--	list_for_each_entry(dd, &t->devices, list)
--		t->bdevs[t->num_bdevs++] = dd->bdev;
-+	list_for_each_entry(dd, &t->devices, list) {
-+		struct block_device *bdev = dd->dm_dev->bdev;
-+		unsigned int i;
++	/* t->bdevs doesn't change after the table is complete */
++	if (WARN_ON_ONCE(ti->table->devices_frozen))
++		return;
 +
-+		for (i = 0; i < t->num_bdevs; i++)
-+			if (t->bdevs[i] == bdev)
-+				break;
-+		if (i == t->num_bdevs)
-+			t->bdevs[t->num_bdevs++] = bdev;
-+	}
+ 	list_for_each_entry(dd, devices, list) {
+ 		if (dd->dm_dev == d) {
+ 			found = 1;
+@@ -1515,6 +1526,8 @@ int dm_table_complete(struct dm_table *t)
+ {
+ 	int r;
  
- 	return 0;
- }
-diff --git a/drivers/md/dm.h b/drivers/md/dm.h
-index 34f58060243f..7a795979ec72 100644
---- a/drivers/md/dm.h
-+++ b/drivers/md/dm.h
-@@ -37,26 +37,10 @@
- 
- /*
-  * List of devices that a metadevice uses and should open/close.
-- * There is one dm_dev_internal per device. It holds one dm_dev_ref
-- * for each mode that the targets opened the device with.
-  */
- struct dm_dev_internal {
- 	struct list_head list;
--	struct block_device *bdev;
--	struct list_head refs;
--};
--
--/*
-- * One open of a device with one mode, shared by the targets of a table.
-- * dm_get_device() reuses a dm_dev_ref whose mode covers the requested
-- * mode, and adds a new one only when none does. So the dm_dev_refs of
-- * a device have different modes, and a table holds each table_device
-- * at most once. table_device->count is still the number of tables that
-- * use the table_device.
-- */
--struct dm_dev_ref {
--	struct list_head list;
--	refcount_t count;	/* dm_get_device() calls that returned dm_dev */
-+	refcount_t count;
- 	struct dm_dev *dm_dev;
- };
- 
++	t->devices_frozen = true;
++
+ 	r = dm_table_build_bdevs(t);
+ 	if (r) {
+ 		DMERR("unable to allocate block device array");
 -- 
 2.49.0
 
