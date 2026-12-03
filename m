@@ -1,102 +1,102 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284701;
-	b=bXjO+7j4R98B4yYIiwWLEIxj2m6yODJJssn1TeLMFzouLlSb1X8eZidV5mlstPdlzRRF
-	 21VfJs8uZU2DEa1Oh5I4h6OXr1ueqUb9kfh4CwdkbnHD5SpdXPOitYT4ZIQIVXcXvdhHE
-	 S1/xOF9SIkxHv3cuaJFFD5/YQuHLCKqLNGQ0YCW70sjeJCWxph3uwhdNkb7czAGl798Tk
-	 mBmzAYUq9jj5iF4lJcgwFWAImxvwKL0VX8WN7XvdDCGxatE/3JaGGderbnFV2gBxQYCSq
-	 TJdUI2rOjja3T2oHGjTc2m2GMcit+4RgrPkPBImabwGL842TTusbBqsMQWZqm37RXig==
+	t=1796284883;
+	b=bYysZBAwPbJ8DTnzz5aQLQJfPSRwTxT4cDmqxKJ/ts0FVBm9I0clthIbLdBtYx+ittcN
+	 m2GwnmW6Yz6jVC1EZU+GKdsfhU+eYkNtiNdxqe0++TdOA7JBIAnIAfHZvxCLQR6KoAh5Y
+	 MbTqbu4HGqOL+Uu+8o0heWgus+2ge13wju4h1GLp+J+iujcxKNn5O5vgkYtAm+0Dd/dpe
+	 Iy93nsI4QCkVcpxcLWtaunCORC3NNqc+PjToGxnouAsnpU0iqgtVQ3xZOi4SRsewuoLzn
+	 ff+IxuWOwBUdFsrA5zy6OVUxXHAoWHIHCm7NzpdR9nS/pHUQ6fMmMJNRrJQIrrpKjOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284883;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
 	 X-Spamd-Result:X-Spam-Score;
-	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
-	b=1LWVOgKafHchtKU0hT388le/Bx+Os0Yj0+7m32K10/xyyD64vX32Tq1xpuqSDKd1/Xsj
-	 hWey3jqt5uNKjrYc6x1c/zQzys0BuPb2KYJCouU6lu2qzvvycXejv0zLvUdF0f9c98kSb
-	 1V1RSU/qUU2KqwQ+O7OA6PKSzeQqyo6yFIwXd9WjjaPSxUctOGLIxOeDSQvLSNM5CYbmn
-	 NReiWt8tdHbzVZXLWoCPImG//ix5WXogTFaDA1dSULe2i4k5U5V0ZZB9LwXHgurcapudX
-	 cXL4dmQWtX6i8icU3XOL4K+Y5QDtCbbCyy5rzDm6HbEylaTqN+dvfhyfmmMq9Ns+Upw==
+	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
+	b=WdI0a47d/lWh9OCR/OgLhuSmnzPba+8wYj65M39QNanrI5lXWNTmJMhKSp4PI6BEBAz4
+	 /Z4uTedIcdXPohXjX2a3Jgej1keSEttLUDSgQkvq9lK2SA6O3NMe1jn5wEn4LKMOfUIGh
+	 LLM54PQbdJk7yInDnWwTmXVcd0rx4IUtQHXt5CygCkUY7fJATf7wzrY1A1FD5K8UBR5fE
+	 hNFE9QODXl5IVkEz8qrakhW+xnngAv966etYTOlwVFcobnTjyA52yxb6ec098hjU0dtp/
+	 9vNSnVo2HZMF8VjSJJW2nE37ZDTlhM1EOr9nqz1iDCf9oxPprH/7Cq7zJDs+cj9BtXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gcpIthNd;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=luqCa3Un;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=W7K6Xi2Q;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XhGISvHZ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E13D606A32C
-	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 07:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E13D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF25606A322
+	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 08:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF25606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gcpIthNd;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=luqCa3Un;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=W7K6Xi2Q;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XhGISvHZ
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zqAYtpQa;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RkgcOrUS
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id EE9E820517;
-	Thu,  3 Dec 2026 07:58:17 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 9B37D5C781;
+	Thu,  3 Dec 2026 08:01:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284699; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796284880; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
-	b=gcpIthNdjz3YlxVKbN2MBhdQzaO2O3fsWosh+VbkJZztNB4brh09BkF/DjuOtxQSKlkj++
-	LLuv4l0lxv9rqs/HAPrQkH5ssPiSHK9Kj2CHyHHdhg60xR75hNPtz1S1T2OcDopL51LTpq
-	xkhlL13K3znj/E6AQheAmYFlfJnhCfM=
+	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
+	b=zqAYtpQayufskrFUs5UXmjjLrE5zwXai1v/+0dfmiu5Fcx6YfurDy/8pwK2Tz1Bih8ZujC
+	f58A4yt0D3tFfTpuQ3QMJSgax4roZRbCen5vxPna90QL5/p2Fz62WkiBxK1hY500tezKH4
+	FbTcssEI5hbhewcbwqSYbAYeC3Gk6OY=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284699;
+	s=susede2_ed25519; t=1796284880;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
-	b=luqCa3UnBrLX3wJcOSh9Ojqb4ZzKC3LjicHKEq5jw2zhWeNB0Cr/WYLyyXZXca8OuFrDZw
-	fnsSfCIVONAu+HBQ==
+	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
+	b=RkgcOrUSzCUTeBxKIx5tjOvXkCvREX3F1rJC7A6DYLizKFVsVDnGCI4IhfbXPsxztT6ZJH
+	sLbqBcj7sYfvGcCg==
 Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284697; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796284880; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
-	b=W7K6Xi2QWc1APTagPN0BC7YdcD8Y4NkCjMXQHFZT5dH2nxzFkxX1ChUkAHkaBrxC6fMlr5
-	uHQ0C0qeWTEmYEklG4Epe9rMOHMvzSrVMuM/z5uKz8v9sIluOEVEJVXoLEcoFM/lnpim5p
-	XkUmpcgLL6QwgRbxMS/LsAMdnwmvgVs=
+	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
+	b=zqAYtpQayufskrFUs5UXmjjLrE5zwXai1v/+0dfmiu5Fcx6YfurDy/8pwK2Tz1Bih8ZujC
+	f58A4yt0D3tFfTpuQ3QMJSgax4roZRbCen5vxPna90QL5/p2Fz62WkiBxK1hY500tezKH4
+	FbTcssEI5hbhewcbwqSYbAYeC3Gk6OY=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284697;
+	s=susede2_ed25519; t=1796284880;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=fuUSnFQj3U3Ypl1MB1ilfJ28HDaxKrt0wUdE+x7yOGU=;
-	b=XhGISvHZAXTtCZb3NrT6YaQO5Z593zyfuffgwosmne3Zr+0TKLCQnUBZ/shu9XjG6R/axs
-	R5c0jND1xxRFBAAA==
+	bh=CiYGLEeSKR7UmQxQdQdY6HQVoO+uYqkR33diqPeSwWQ=;
+	b=RkgcOrUSzCUTeBxKIx5tjOvXkCvREX3F1rJC7A6DYLizKFVsVDnGCI4IhfbXPsxztT6ZJH
+	sLbqBcj7sYfvGcCg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7DF4A134F6;
-	Thu,  3 Dec 2026 07:58:17 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 239C2134F6;
+	Thu,  3 Dec 2026 08:01:20 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id jDbYERkhEWubAgAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:58:17 +0000
-Message-ID: <2a90a1ed-2e16-4c73-aeec-8e985f7681b6@suse.de>
-Date: Thu, 3 Dec 2026 08:58:16 +0100
+	id 6ayCOc8hEWv5BQAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 08:01:20 +0000
+Message-ID: <900973fd-f91a-4645-817e-b9f7b308c3cf@suse.de>
+Date: Thu, 3 Dec 2026 09:01:19 +0100
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -107,8 +107,8 @@ List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] dm zoned: fix invalid free when reading a tertiary
- superblock fails
+Subject: Re: [PATCH 2/3] dm zoned: check the metadata zones before recovering
+ a metadata set
 To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
  Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
  Benjamin Marzinski <bmarzins@redhat.com>
@@ -117,10 +117,10 @@ Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
  Damien Le Moal <dlemoal@kernel.org>, Dan Carpenter <error27@gmail.com>,
  "stable@vger.kernel.org" <stable@vger.kernel.org>
 References: <20261130161425.3535695-1-x-professor@outlook.com>
- <20261130161700.3536656-1-x-professor@outlook.com>
+ <20261130161707.3536733-1-x-professor@outlook.com>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261130161700.3536656-1-x-professor@outlook.com>
+In-Reply-To: <20261130161707.3536733-1-x-professor@outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spam-Flag: NO
@@ -132,69 +132,118 @@ X-Spamd-Result: default: False [-13.29 / 50.00];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	XM_UA_NO_VERSION(0.01)[];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_EQ_ADDR_SOME(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[outlook.com,redhat.com,kernel.org];
-	MID_RHS_MATCH_FROM(0.00)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,outlook.com:email,suse.de:email];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[outlook.com,redhat.com,kernel.org];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_EQ_ADDR_SOME(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	FREEMAIL_CC(0.00)[lists.linux.dev,vger.kernel.org,kernel.org,gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,outlook.com:email]
+	RCPT_COUNT_SEVEN(0.00)[10];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[outlook.com:email,imap1.dmz-prg2.suse.org:helo,suse.de:email]
 X-Spam-Score: -13.29
 
 On 11/30/26 5:17 PM, Yingjie Wang wrote:
-> dmz_get_sb() does not leave a block to free when it fails.  If the read
-> fails, it frees the block and sets sb->mblk to NULL.  If the allocation
-> fails, it does not touch sb->mblk, which is either NULL or, after the
-> first iteration of the loop, points to the block that was freed by the
-> previous one.
+> dmz_ctr_metadata() verifies that the zones of both metadata sets exist
+> and are random or cache zones, but only after dmz_load_sb() has
+> returned.  By then, dmz_recover_mblocks() may already have written to
+> these zones.
 > 
-> dmz_load_sb() nevertheless calls dmz_free_mblock() in this case.  A
-> read error on the first block of a zoned device therefore results in a
-> NULL pointer dereference:
+> The position of the secondary superblock is not checked against the
+> number of metadata zones it describes either.  If
+> dmz_lookup_secondary_sb() finds it in the first zone searched and it
+> describes two metadata zones per set, for example, recovering the
+> primary set overwrites the secondary superblock that it is recovering
+> from, and the table is loaded.
 > 
->    (zoned1): Read tertiary super block failed
->    KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
+> Move the zone checks to dmz_check_sb(), and also check there that the
+> zones are on the device that holds the metadata and that the secondary
+> superblock is where it is expected to be.  Volumes formatted with dmzadm
+> are not affected, because it places the secondary set right after the
+> primary one and requires both to fit on that device.
 > 
-> An allocation failure can result in a double free, as reported by
-> Smatch.
+> This is needed before fixing dmz_lookup_secondary_sb().  Otherwise, more
+> superblocks would be found and used for recovery without these checks.
 > 
-> Remove the bogus dmz_free_mblock() call.
-> 
-> Fixes: 5d2c74f3ddc0 ("dm zoned: allocate temporary superblock for tertiary devices")
-> Reported-by: Dan Carpenter <error27@gmail.com>
-> Closes: https://lore.kernel.org/dm-devel/ahrruAVoUpDmh6Cf@stanley.mountain/
-> Suggested-by: Dan Carpenter <error27@gmail.com>
+> Fixes: 3b1a94c88b79 ("dm zoned: drive-managed zoned block device target")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yingjie Wang <x-professor@outlook.com>
 > ---
->   drivers/md/dm-zoned-metadata.c | 1 -
->   1 file changed, 1 deletion(-)
+>   drivers/md/dm-zoned-metadata.c | 35 +++++++++++++++++++++-------------
+>   1 file changed, 22 insertions(+), 13 deletions(-)
 > 
 > diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
-> index f7aa04954d2f..1168537bb70d 100644
+> index 1168537bb70d..91cc8d28e524 100644
 > --- a/drivers/md/dm-zoned-metadata.c
 > +++ b/drivers/md/dm-zoned-metadata.c
-> @@ -1327,7 +1327,6 @@ static int dmz_load_sb(struct dmz_metadata *zmd)
->   			if (ret) {
->   				dmz_dev_err(sb->dev,
->   					    "Read tertiary super block failed");
-> -				dmz_free_mblock(zmd, sb->mblk);
->   				goto out_kfree;
->   			}
->   			ret = dmz_check_sb(zmd, sb, true);
-> 
+> @@ -974,7 +974,7 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
+>   {
+>   	struct dmz_super *sb = dsb->sb;
+>   	struct dmz_dev *dev = dsb->dev;
+> -	unsigned int nr_meta_zones, nr_data_zones;
+> +	unsigned int nr_meta_zones, nr_data_zones, i;
+>   	u32 crc, stored_crc;
+>   	u64 gen, sb_block;
+>   
+> @@ -1059,6 +1059,27 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
+>   		return -ENXIO;
+>   	}
+>   
+> +	/* The secondary set immediately follows the primary set */
+> +	if (dsb == &zmd->sb[1] &&
+> +	    dsb->zone->id != zmd->sb[0].zone->id + nr_meta_zones) {
+> +		dmz_dev_err(dev, "Invalid secondary superblock zone %u",
+> +			    dsb->zone->id);
+> +		return -ENXIO;
+> +	}
+> +
+> +	for (i = 0; i < nr_meta_zones << 1; i++) {
+> +		struct dm_zone *zone = dmz_get(zmd, zmd->sb[0].zone->id + i);
+> +
+> +		if (!zone || zone->dev != dev) {
+> +			dmz_dev_err(dev, "metadata zone %u not present", i);
+> +			return -ENXIO;
+> +		}
+> +		if (!dmz_is_rnd(zone) && !dmz_is_cache(zone)) {
+> +			dmz_dev_err(dev, "metadata zone %u is not random", i);
+> +			return -ENXIO;
+> +		}
+> +	}
+> +
+>   	if (!le32_to_cpu(sb->nr_reserved_seq) ||
+>   	    le32_to_cpu(sb->nr_reserved_seq) >= (zmd->nr_useable_zones - nr_meta_zones)) {
+>   		dmz_dev_err(dev, "Invalid number of reserved sequential zones");
+> @@ -2900,18 +2921,6 @@ int dmz_ctr_metadata(struct dmz_dev *dev, int num_dev,
+>   	/* Set metadata zones starting from sb_zone */
+>   	for (i = 0; i < zmd->nr_meta_zones << 1; i++) {
+>   		zone = dmz_get(zmd, zmd->sb[0].zone->id + i);
+> -		if (!zone) {
+> -			dmz_zmd_err(zmd,
+> -				    "metadata zone %u not present", i);
+> -			ret = -ENXIO;
+> -			goto err;
+> -		}
+> -		if (!dmz_is_rnd(zone) && !dmz_is_cache(zone)) {
+> -			dmz_zmd_err(zmd,
+> -				    "metadata zone %d is not random", i);
+> -			ret = -ENXIO;
+> -			goto err;
+> -		}
+>   		set_bit(DMZ_META, &zone->flags);
+>   	}
+>   	/* Load mapping table */
 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+But now the second iteration looks odd. Surely dmz_get() can fail here, 
+no? But can't we move the 'set_bit' call in the first iteration?
 
 Cheers,
 
