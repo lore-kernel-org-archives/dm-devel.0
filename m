@@ -1,85 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316459;
-	b=V3Fti+oYcUMzE7y0G/nsfJ8V+41tJtN1Dx3yPdy9uNXlKWltd7x1BN3Cxu4ipYej/Ldf
-	 w2/mSaHy1YxnoH+dFBswwh3XDFZhiQd9zyToE1jFcMc8vSLIMwQjAtV+0FP9kzEj0bSI8
-	 dCW1QzMmFAfwXy3/T3RawqillMokFMM094/Mi2+2ewryW9R4PqVnPg7HOaFRNgstpBGdY
-	 rkIRVhCSO6uQ8+pguoAWHeIDr1QHysXB7Lci52ZmpPojTPwHwPxtulaNZTp8Ef0cRPXJr
-	 SlQk27OyRAQjReqAzCNs8LPxLRiMSWl0mtwmaraQCQQmQxpn0EQAyISIoMBKr6x7knw==
+	t=1796319889;
+	b=m8J+KdIut23Jq0PI5AFLdIqfbb132iQZgtn2YJNf3j0ULGl9onsrVLfLMCrdqAdzltTs
+	 57kSZH4Fh+k9uAVRzARTbggBg+O6+jcHA1B6+vaD34JJiI3LD8tZAUCR+WqDtXi9UhECt
+	 Il8KOPJMNZ5G9/2P77AO5pP5JDtUTQqCTaIIIvcJHJUoI8DEwYTAS4NUTt/tFneoILoY1
+	 eICw5w6eLX4cxYjfoPvo0udj+tLwgSYie0bpI68PY/Jl4+vxDqQ4lsdreURmnqwKh8u8c
+	 V5zfl1GnwdzhVSOo4HL0VAH7i8KhJCILY+D+z9hTm+O1R0cp94Yrp9kQ9BazQBHU0LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316459;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u16kE+gVD20jMhG76ePxu9pHa2+Z2nXTUkqP0wnA4oA=;
-	b=Zrt9vrlYmamd/XbUdLDD+Pez8dYBtwsquQWjEVoNGT+90npwCJR1HHK5meVDqnaEbL2S
-	 OqLhmPHu3VmJ/cQNbc3xv1nZnUumCYjfgRTQW32sm31svlZCglKu+DSz9XWFvH8dPYlFQ
-	 Ouos6MjElrZhVC9dHxNgUFT5cIK6PlM7sec8gli4kQyqoAeV7ycAeXYVwdfhdkix9aBJI
-	 n9YRe66EuCNBcKnFGfNQ47ZXlWJUlvaRMHpviX4GxfRe0YCxANXD96b3JisODYH10wrho
-	 qJ8nQBlwLRxtoxlDNVYUgOQk8s6ADiPA5vQV6ZhZZmKwAJDEGKbFoffgGP2pNv408xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319889;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=1/M54RlSKPMtxYsQf3tbfJKj8vJRefe0Q3e5PcogQPM=;
+	b=gRoVwP8T2ps/RUYwqIwoBNhex/RIwVnrEUiIaQS0vY1O16+eMYLpN28DqA70z4DzLbsD
+	 1BTP36IBc5SQqpfo4EuoZFxXmmrOlm2pdBtXFnf0W/Qmtutcj3JxCraReFR/SkbCT2o/u
+	 6x5wu9eT7k1q3Y3wP4KTcLdIzOQfRGUjBoBMH4hrC0VUy9LQyCafZ+R3RKgp5nefDk5yC
+	 h3kkIjCyRWHL8lYqQPTaallKI1/4n3pKHpVz14jFN+EcC9nKV4OEvBC1QSEgT+tdpuzHZ
+	 vchzQVd+8QAyMSs+w/at5eGKUfnY5OYBJNU++VSN+Jkf2VHsiNQ+KKhyvaaJdoqLLZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m;
-	arc=none smtp.remote-ip=125.209.209.78
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=WikBiUrd;
+	arc=none smtp.remote-ip=188.68.63.98
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5800E606A32F
-	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 16:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5800E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFD9606A32C;
+	Thu,  3 Dec 2026 17:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEFD9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316450;
-	bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=MUrC838LlIlyAq0vtgE+/QPI78wXfqmb9eniZ+JVapzUggokTNn0FgMxlw7BF46QW
-	 06uSBIl7L9ZVlps01XL01g2uFiAmAvWDlAU6Jg0TqCcXlJpCvdjgb9S7iGlxVqh6EC
-	 MJK3Ibbu5Tc/zD0+fkqTLKuTdlN8tWeDafhuKVJvDQoJLmqaa5EL2a3i4/Ac/H1B09
-	 tXr1vb5WlkyCDWRrY9QQ/3pUjqqSR999YWN4qXR4d8w9JI8+cx9rK46lvNQ2kfeOpz
-	 xA5B0BEXK9VGzmlQZO6zvxkqEAx8HUX/BzAnNvKIxH2VfMd2gs9AxDqOkBidU0thsp
-	 Jg75iwv8yETMg==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id QcJMuwMkSfm7Yej4PWnL5Q
-  for <dm-devel@lists.linux.dev>;
-  Thu, 03 Dec 2026 16:47:30 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316450; bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=TQWdCT9m2XFw3i/8Ib9bOWrIcCWMeeReoUgSF5Fv+M526YEVw8hQ4gYLCGBQaecnn
-	 MfmWdXat21biySLrq355amSHCgDVRGrehy6qu9MEoU72W3ZZpaL6pbIYBs0xR2hwFt
-	 v6SyZx4R8GI/StRpg08a82hRq6mdzEdDc3mWRuTi9wODyoSdgIj7s+ykuo0Ob/W6gm
-	 3rM+BLf6IGVTa0M1BWQZE9T7P02yGT0n6mrYGaF/VV/+uw96lG4yzTUFSDzkyk3i1Z
-	 3Ds90EEzSgL6bxcugNbqK3AAH2yGYhLAqO1kGTNy1W0E7RZ8fF/BFesXCQfXahxCft
-	 LMXcKXxFMnUTg==
-X-Session-ID: Fuwzyg7zTdSrNsrv4OjC7Q
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: Iwb/KoMlFqJZ+HmmFxgd+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Fuwzyg7zTdSrNsrv4OjC7Q
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:47:30 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Milan Broz <gmazyland@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dm crypt: validate TCW IV size
-Date: Fri,  4 Dec 2026 01:47:29 +0900
-Message-ID: <179614474316.1073624.12868478681785690474@skku.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=WikBiUrd
+Received: from mors-relay-2501.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jgMSD1TVCz6FkQ;
+	Thu,  3 Dec 2026 18:43:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796319836;
+	bh=OQHdK9Rk0uP65mEPQ5LFq5nGezMt7Sp/kdltxMT5CVk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WikBiUrdUR4j1Zt8+3dzhPIIbHmLUvqObH/EOUp4Do6iwzPeYOP169WutA1oB8vW6
+	 /rR2uJBNUVfyw9Wny1gvEEdfMP2vDpGs/92yqEixKjO7OYRKlM39Re5AI+T1Ba1kPj
+	 bgjgCRQtz+zqoY5Cv4VCnROfZXMIqLft4162PI5gEi3qOd0vXpam2zEeG+X/iv9u+K
+	 0YK7nbznJqR2JwFP+/Z/IoYLFgu07oVnUD3HurZ8ODIUiv4VNHTY5WvqJK1PHHOMZc
+	 bY2jJKv0LKnPNQURk4MRS2+EYKgEYrZBHtvS0y/L5Jf3uLmihcr/h+uyQcyrWXEzfp
+	 qc07Q+a9wDGtQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jgMRp4KJqz4xyF;
+	Thu,  3 Dec 2026 18:43:34 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgMRn4Zsyz8sb7;
+	Thu,  3 Dec 2026 18:43:33 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8C8605FA02;
+	Thu,  3 Dec 2026 18:43:28 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <785ea6f1-e016-4bb8-95f6-acd7961f0769@leemhuis.info>
+Date: Thu, 3 Dec 2026 18:43:27 +0100
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -89,63 +74,41 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] blk_update_request: NULL integrity complete_fn on loop via
+ dm-crypt integrity:none
+To: Yu Junzhe <junzheyu1@gmail.com>, Jens Axboe <axboe@kernel.dk>,
+ Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+ Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <20261202091517.367-1-junzheyu1@gmail.com>
+ <20261202105443.403-1-junzheyu1@gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261202105443.403-1-junzheyu1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179631980906.3473408.15573439008719590166@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 8C8605FA02
+X-NC-CID: ALpE1wlBUKUsq4hbYwR0c4gLL+vj0GJCE+eoObWb+MvKYF59v2w=
 
-The TCW IV generator always XORs an eight-byte sector number into the IV.
-It repeats the same eight bytes when the IV is wider than eight bytes, but
-uses cc->iv_size - 8 as the length of that second XOR.
+Thx for the report.
 
-The capi cipher parser can pair TCW with ciphers whose IV size is outside
-the eight- and sixteen-byte sizes used by the legacy TCRYPT format.  A
-wider IV makes the second XOR read beyond the sector variable on the
-stack:
+On 12/2/26 11:54, Yu Junzhe wrote:
+> 
+> Adding the stable and regression tracking lists because the same reproducer also crashes on 6.6.163, 6.1.193, 5.15.226, and 5.10.275.
 
-  BUG: KASAN: stack-out-of-bounds in __crypto_xor
-  Read of size 8 by task kworker/u8:0/13
-  Call Trace:
-   __crypto_xor (lib/crypto/utils.c:45)
-   crypt_iv_tcw_gen (drivers/md/dm-crypt.c:698)
-   crypt_convert (drivers/md/dm-crypt.c:1560)
-   kcryptd_crypt_read_convert (drivers/md/dm-crypt.c:2164)
-   process_one_work (kernel/workqueue.c:3497)
+FWIW, those 5.x.y versions are now EOL.
+> The reproducer does not crash on 6.12.119, 6.18.65, or 7.4-rc5. Please assess whether a fix or backport is needed for the affected stable/LTS branches.
+> 
+> The original report and reproducer are in the parent message.
+Given that you called this a regression, I assume it was not in earlier
+6.6.y versions? So did you bisect? That likely will be needed unless
+somebody comes around soon with an idea what's wrong.
 
-  The buggy address is at offset 40 in crypt_iv_tcw_gen(), whose frame
-  has one object: [32, 40) 'sector'.
-
-An IV narrower than eight bytes would also make the first XOR overrun the
-IV buffer.  Accept only the two IV sizes supported by TCW.  The issue was
-found by an LLM-guided test generator.
-
-Fixes: ed04d98169f1 ("dm crypt: add TCW IV mode for old CBC TCRYPT containers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found while testing dm-crypt table combinations from a
-research prototype.  The reproducer creates a TCW target with a capi
-XChaCha20 cipher and issues a read.  With the patch target construction
-rejects the unsupported IV size with -EINVAL before I/O can begin.
-
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN); the
-patch is against the device-mapper for-next tree at 2ee78e96ca18.
-
- drivers/md/dm-crypt.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 010a72020803..853f6e5af7ba 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -615,6 +615,11 @@ static int crypt_iv_tcw_ctr(struct crypt_config *cc, struct dm_target *ti,
- 		ti->error = "Unsupported sector size for TCW";
- 		return -EINVAL;
- 	}
-+	if (cc->iv_size != sizeof(u64) &&
-+	    cc->iv_size != TCW_WHITENING_SIZE) {
-+		ti->error = "Unsupported IV size for TCW";
-+		return -EINVAL;
-+	}
- 
- 	tcw->iv_seed = kzalloc(cc->iv_size, GFP_KERNEL);
- 	tcw->whitening = kzalloc(TCW_WHITENING_SIZE, GFP_KERNEL);
--- 
-2.43.0
-
+Ciao, Thorsten
