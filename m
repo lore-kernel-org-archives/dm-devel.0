@@ -1,103 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296052;
-	b=R8z0pSUohx+fR86670Yde351YFJBnFlivwN5dBhnOh9X4CE4CnyLdAwadD8kDTYhfXSN
-	 FGM9W17S+2MOo+E0++5Il9mMkKye7iBQn94Fwwotxc7/7Pszxk9n34O9KvWK6Drx1++rw
-	 0Icbg/XH+c1ts+JeFj0EMrl7hH+bVMScuKMfkkYdFJtLCZNBgEfOZulFV0omZWywyeKMY
-	 oKTe+HeHc2cQQvpjimUqs6nwDR8erRhAG57E16HHpZ0nh2vhwFMerRvUCAeYd1PrlqlfH
-	 /uFi8+wC8ESq2oti8QVaNrdS9PN0fKlJkBbuMqgYwR6sibddwfYmlQsGJg06J8vtswQ==
+	t=1796316459;
+	b=V3Fti+oYcUMzE7y0G/nsfJ8V+41tJtN1Dx3yPdy9uNXlKWltd7x1BN3Cxu4ipYej/Ldf
+	 w2/mSaHy1YxnoH+dFBswwh3XDFZhiQd9zyToE1jFcMc8vSLIMwQjAtV+0FP9kzEj0bSI8
+	 dCW1QzMmFAfwXy3/T3RawqillMokFMM094/Mi2+2ewryW9R4PqVnPg7HOaFRNgstpBGdY
+	 rkIRVhCSO6uQ8+pguoAWHeIDr1QHysXB7Lci52ZmpPojTPwHwPxtulaNZTp8Ef0cRPXJr
+	 SlQk27OyRAQjReqAzCNs8LPxLRiMSWl0mtwmaraQCQQmQxpn0EQAyISIoMBKr6x7knw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296052;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-exchange-transport-fromentityheader:x-originating-ip:
-	 Content-Type:Content-ID:Content-Transfer-Encoding:MIME-Version:X-MAIL:
-	 DKIM-Signature;
-	bh=iNEmcMhiiEbUHx0DeWm3EbSbnpLSTCakjC1TFWcmLvc=;
-	b=y2y+cfQchlhjsyAFWSqxdjkEsUZFGVIi28mYOuXmgSNX48IzlKNH1cXf509S7nZ7IYB+
-	 qWpocjeqVKJ3kcHjDCCLihmeg01V/rHteeFxmPuHOQPnXxIT0aE3nlOOgaSqihBRdCZrS
-	 dkwit5LulyQosGIi5rpPqglFkkRH6NU1FW3yTCz6gcEDq4Y96Ri4GRMl43HTiE/3fLuN/
-	 sM2NtBqXdllRgOSBAOGSGLprdGEta/duYomq3d4Vgswhc+ObuRuoSj0Z6xJ6IR0WqmpHB
-	 P6yS9ZImOQ6HvEY9RqhpnJ9jjHYKZfllyWG5nsm/yPAo5Hl8Ac7FNzS4Dp57LqdJj7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316459;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u16kE+gVD20jMhG76ePxu9pHa2+Z2nXTUkqP0wnA4oA=;
+	b=Zrt9vrlYmamd/XbUdLDD+Pez8dYBtwsquQWjEVoNGT+90npwCJR1HHK5meVDqnaEbL2S
+	 OqLhmPHu3VmJ/cQNbc3xv1nZnUumCYjfgRTQW32sm31svlZCglKu+DSz9XWFvH8dPYlFQ
+	 Ouos6MjElrZhVC9dHxNgUFT5cIK6PlM7sec8gli4kQyqoAeV7ycAeXYVwdfhdkix9aBJI
+	 n9YRe66EuCNBcKnFGfNQ47ZXlWJUlvaRMHpviX4GxfRe0YCxANXD96b3JisODYH10wrho
+	 qJ8nQBlwLRxtoxlDNVYUgOQk8s6ADiPA5vQV6ZhZZmKwAJDEGKbFoffgGP2pNv408xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=unisoc.com;
-	spf=pass smtp.mailfrom=unisoc.com;
-	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=rqB+f7UL;
-	arc=none smtp.remote-ip=222.66.158.135
-Received: from SHSQR01.spreadtrum.com (mx1.unisoc.com [222.66.158.135])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m;
+	arc=none smtp.remote-ip=125.209.209.78
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8695E606A332
-	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 11:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8695E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5800E606A32F
+	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 16:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5800E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=rqB+f7UL
-Received: from dlp.unisoc.com ([10.29.3.83])
-	by SHSQR01.spreadtrum.com with ESMTPS id 6B3B79Ck032905
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 3 Dec 2026 19:07:09 +0800 (+08)
-	(envelope-from weijiang.zhou@unisoc.com)
-Received: from SHDLP.spreadtrum.com (unknown [10.29.3.70])
-	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jgBfB30HDz1VVX;
-	Thu,  3 Dec 2026 19:06:58 +0800 (CST)
-Received: from zeshmbx08.spreadtrum.com (10.29.3.106) by
- zeshmbx13.spreadtrum.com (10.29.3.70) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Thu, 3 Dec 2026 19:07:09 +0800
-Received: from zeshmbx08.spreadtrum.com ([fe80::e01e:2441:3a50:dadb]) by
- zeshmbx08.spreadtrum.com ([fe80::e01e:2441:3a50:dadb%17]) with mapi id
- 15.00.1497.048; Thu, 3 Dec 2026 19:07:09 +0800
-From: =?utf-8?B?5ZGo5Lyf5rGfIChXZWlqaWFuZyBaaG91KQ==?=
-	<weijiang.zhou@unisoc.com>
-To: Eric Biggers <ebiggers@kernel.org>
-CC: Mikulas Patocka <mpatocka@redhat.com>,
-        "dm-devel@lists.linux.dev"
-	<dm-devel@lists.linux.dev>,
-        "samitolvanen@google.com"
-	<samitolvanen@google.com>,
-        "agk@redhat.com" <agk@redhat.com>,
-        "snitzer@kernel.org" <snitzer@kernel.org>,
-        "bmarzins@redhat.com"
-	<bmarzins@redhat.com>,
-        =?utf-8?B?6YeR57qi5a6HIChIb25neXUgSmluKQ==?=
-	<hongyu.jin@unisoc.com>,
-        =?utf-8?B?5ZC056Wl56aEIChYaWFuZ2x1IFd1KQ==?=
-	<Xianglu.Wu@unisoc.com>,
-        =?utf-8?B?5ZC05ZGo6ZWcIChKdXN0aW4gV3Up?=
-	<Justin.Wu@unisoc.com>,
-        =?utf-8?B?6IC/5oWI54aZIChDaXhpIEdlbmcvMTAwMzkp?=
-	<Cixi.Geng1@unisoc.com>
-Subject: Re: [RFC PATCH v2 0/4] dm-verity: fix FEC turning I/O errors into
- corruption reports
-Thread-Topic: [RFC PATCH v2 0/4] dm-verity: fix FEC turning I/O errors into
- corruption reports
-Thread-Index: AQHdgs6IEyoEp7fDhEi97M5OIUstRLdLJ0RH
-Date: Thu, 3 Dec 2026 11:07:09 +0000
-Message-ID: <6e1ac631ecc44f41a38e8734cfffaca6@zeshmbx08.spreadtrum.com>
-References: <27b2dc50d3bb497ea3f3f84e7e4b271c@zeshmbx08.spreadtrum.com>
- <5188c1e8-c08a-2a56-7e4c-1d84aba4df35@redhat.com>
- <179436615557.34024.8414792860115638345@unisoc.com>
- <c610cc13-cffb-45eb-6750-40a814d60efd@redhat.com>
- <CABCJKucwN7yMAp_cgcyJaFJ=XjKPz-rZ5wc=nKe53Dk2dURVQg@mail.gmail.com>
- <20261113053639.GA76778@sol>
- <6b4ac19a42ce4297ae89ae0ae2fea674@zeshmbx08.spreadtrum.com>
- <f43b60591b5d49a4b815c5442233f105@zeshmbx08.spreadtrum.com>
- <20261202190429.GC338490@google.com>
- <35bcc428f6c0956f414a394d333e8e63@zeshmbx08.spreadtrum.com>
-In-Reply-To: <35bcc428f6c0956f414a394d333e8e63@zeshmbx08.spreadtrum.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-exchange-transport-fromentityheader: Hosted
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <21BCAA58970FC749BC6E1472688E6F4D@unisoc.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796316450;
+	bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=MUrC838LlIlyAq0vtgE+/QPI78wXfqmb9eniZ+JVapzUggokTNn0FgMxlw7BF46QW
+	 06uSBIl7L9ZVlps01XL01g2uFiAmAvWDlAU6Jg0TqCcXlJpCvdjgb9S7iGlxVqh6EC
+	 MJK3Ibbu5Tc/zD0+fkqTLKuTdlN8tWeDafhuKVJvDQoJLmqaa5EL2a3i4/Ac/H1B09
+	 tXr1vb5WlkyCDWRrY9QQ/3pUjqqSR999YWN4qXR4d8w9JI8+cx9rK46lvNQ2kfeOpz
+	 xA5B0BEXK9VGzmlQZO6zvxkqEAx8HUX/BzAnNvKIxH2VfMd2gs9AxDqOkBidU0thsp
+	 Jg75iwv8yETMg==
+Received: from kr1-hmac-real-0 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id QcJMuwMkSfm7Yej4PWnL5Q
+  for <dm-devel@lists.linux.dev>;
+  Thu, 03 Dec 2026 16:47:30 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796316450; bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=TQWdCT9m2XFw3i/8Ib9bOWrIcCWMeeReoUgSF5Fv+M526YEVw8hQ4gYLCGBQaecnn
+	 MfmWdXat21biySLrq355amSHCgDVRGrehy6qu9MEoU72W3ZZpaL6pbIYBs0xR2hwFt
+	 v6SyZx4R8GI/StRpg08a82hRq6mdzEdDc3mWRuTi9wODyoSdgIj7s+ykuo0Ob/W6gm
+	 3rM+BLf6IGVTa0M1BWQZE9T7P02yGT0n6mrYGaF/VV/+uw96lG4yzTUFSDzkyk3i1Z
+	 3Ds90EEzSgL6bxcugNbqK3AAH2yGYhLAqO1kGTNy1W0E7RZ8fF/BFesXCQfXahxCft
+	 LMXcKXxFMnUTg==
+X-Session-ID: Fuwzyg7zTdSrNsrv4OjC7Q
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: Iwb/KoMlFqJZ+HmmFxgd+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Fuwzyg7zTdSrNsrv4OjC7Q
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 03 Dec 2026 16:47:30 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Milan Broz <gmazyland@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dm crypt: validate TCW IV size
+Date: Fri,  4 Dec 2026 01:47:29 +0900
+Message-ID: <179614474316.1073624.12868478681785690474@skku.edu>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -107,28 +89,63 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MAIL:SHSQR01.spreadtrum.com 6B3B79Ck032905
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
-	s=default; t=1796296044;
-	bh=iNEmcMhiiEbUHx0DeWm3EbSbnpLSTCakjC1TFWcmLvc=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To;
-	b=rqB+f7ULjdGzC/Bexx/8knSitjHEiP5X8xUxq9MytUMWe51LdHRQ9BXh8PLjnBKm5
-	 trczJyivxQyKZPYK6rWjEt+bnTMZQMqGKKjivmofgtZ/rI0jwpwq7yyCcunCXN1d1z
-	 rTNAablVa1gGjep8e567Xtx58hYx4GU7Wws1DwrGOs/X4USNEjA8AoKa5bnpd5quAX
-	 OTWQ0D9fGmJDN3gDbot369MEQFdnP6wT1gZAAjBOI5XSyj/Wkxab9du0u64vQ72IkV
-	 IvLfhbw+zUpq6u0dXzggrF3skNnPUANcaH0uSxFCVvZQwVdRMQdTz/D8m8vgMBU/Xf
-	 LF3Q8K4wZDEHw==
+Content-Transfer-Encoding: 8bit
 
-SGkgRXJpYywKCkEgcXVpY2sgbm90ZSB0byBsZXQgeW91IGtub3cgdGhhdCB3ZSBoYXZlIHJlc2Vu
-dCB0aGUgc2VyaWVzIGFzCltSRkMgUEFUQ0ggdjIgMC80IC0gNC80XSAodGhpcyB0aHJlYWQpLCBp
-bmxpbmUgdGhpcyB0aW1lLCBmb2xsb3dpbmcKeW91ciBmZWVkYmFjayBvbiB0aGUgZm9ybWF0LiAg
-T3VyIG1haWwgdGVhbSBoYXMgYWxzbyByZW1vdmVkIHRoZQpjb3Jwb3JhdGUgZm9vdGVyIHRoYXQg
-YXNrZWQgcmVjaXBpZW50cyB0byBkZWxldGUgdGhlIGVtYWlscy4KCkNvdWxkIHlvdSBjb25maXJt
-IHRoZSBmaXZlIG1lc3NhZ2VzIGFycml2ZWQgaW50YWN0IC0gaS5lLiB0aGUgcGF0Y2hlcwphcHBs
-eSBjbGVhbmx5IGFuZCB0aGVyZSBhcmUgbm8gbGVmdG92ZXIgZm9ybWF0dGluZyBwcm9ibGVtcz8g
-IElmIHRoZQp3aGl0ZXNwYWNlIG9yIGFueXRoaW5nIGVsc2Ugc3RpbGwgbG9va3Mgb2ZmIG9uIHlv
-dXIgc2lkZSwgd2Ugd2lsbCBmaXgKaXQgcmlnaHQgYXdheS4KCk5vIHJ1c2ggb24gdGhlIHJldmll
-dyBpdHNlbGY7IGFzIGJlZm9yZSwgd2UgYXJlIGdsYWQgdG8gcmV3b3JrIHRoZQpzZXJpZXMgaW4g
-d2hpY2hldmVyIGRpcmVjdGlvbiB5b3UgcHJlZmVyLCBhbmQgd2UgaGF2ZSBkZXZpY2VzIHRoYXQK
-cmVwcm9kdWNlIHRoZSBwcm9ibGVtIGZvciB2ZXJpZmljYXRpb24uCgpUaGFua3MgYWdhaW4sCldl
-aWppYW5nIFpob3UK
+The TCW IV generator always XORs an eight-byte sector number into the IV.
+It repeats the same eight bytes when the IV is wider than eight bytes, but
+uses cc->iv_size - 8 as the length of that second XOR.
+
+The capi cipher parser can pair TCW with ciphers whose IV size is outside
+the eight- and sixteen-byte sizes used by the legacy TCRYPT format.  A
+wider IV makes the second XOR read beyond the sector variable on the
+stack:
+
+  BUG: KASAN: stack-out-of-bounds in __crypto_xor
+  Read of size 8 by task kworker/u8:0/13
+  Call Trace:
+   __crypto_xor (lib/crypto/utils.c:45)
+   crypt_iv_tcw_gen (drivers/md/dm-crypt.c:698)
+   crypt_convert (drivers/md/dm-crypt.c:1560)
+   kcryptd_crypt_read_convert (drivers/md/dm-crypt.c:2164)
+   process_one_work (kernel/workqueue.c:3497)
+
+  The buggy address is at offset 40 in crypt_iv_tcw_gen(), whose frame
+  has one object: [32, 40) 'sector'.
+
+An IV narrower than eight bytes would also make the first XOR overrun the
+IV buffer.  Accept only the two IV sizes supported by TCW.  The issue was
+found by an LLM-guided test generator.
+
+Fixes: ed04d98169f1 ("dm crypt: add TCW IV mode for old CBC TCRYPT containers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+The issue was found while testing dm-crypt table combinations from a
+research prototype.  The reproducer creates a TCW target with a capi
+XChaCha20 cipher and issues a read.  With the patch target construction
+rejects the unsupported IV size with -EINVAL before I/O can begin.
+
+Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN); the
+patch is against the device-mapper for-next tree at 2ee78e96ca18.
+
+ drivers/md/dm-crypt.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+index 010a72020803..853f6e5af7ba 100644
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -615,6 +615,11 @@ static int crypt_iv_tcw_ctr(struct crypt_config *cc, struct dm_target *ti,
+ 		ti->error = "Unsupported sector size for TCW";
+ 		return -EINVAL;
+ 	}
++	if (cc->iv_size != sizeof(u64) &&
++	    cc->iv_size != TCW_WHITENING_SIZE) {
++		ti->error = "Unsupported IV size for TCW";
++		return -EINVAL;
++	}
+ 
+ 	tcw->iv_seed = kzalloc(cc->iv_size, GFP_KERNEL);
+ 	tcw->whitening = kzalloc(TCW_WHITENING_SIZE, GFP_KERNEL);
+-- 
+2.43.0
+
