@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319889;
-	b=m8J+KdIut23Jq0PI5AFLdIqfbb132iQZgtn2YJNf3j0ULGl9onsrVLfLMCrdqAdzltTs
-	 57kSZH4Fh+k9uAVRzARTbggBg+O6+jcHA1B6+vaD34JJiI3LD8tZAUCR+WqDtXi9UhECt
-	 Il8KOPJMNZ5G9/2P77AO5pP5JDtUTQqCTaIIIvcJHJUoI8DEwYTAS4NUTt/tFneoILoY1
-	 eICw5w6eLX4cxYjfoPvo0udj+tLwgSYie0bpI68PY/Jl4+vxDqQ4lsdreURmnqwKh8u8c
-	 V5zfl1GnwdzhVSOo4HL0VAH7i8KhJCILY+D+z9hTm+O1R0cp94Yrp9kQ9BazQBHU0LA==
+	t=1796323308;
+	b=M3Dse2sQxNctZH178Wy7sBkG2cNDkcfQvla+/fqURv5vLfJSMZjIPX7G56jLP6QLTcJQ
+	 2NdK91Dy57uWctA1zJl+wsahkeIltdTZSZlagqTNMWjudJc6npYAtOBcNrajqGdnKBC0L
+	 QoCFRo2U3dqfuBbstYNtSsQ3DOdWh6H5SbDzqDJXeeca/iZXy39rFWG8q7EsCyiwBG4WO
+	 shI/C24vAJA8kiNgap7WrRgXmKL8kBhDU1MBGD8PFlvEybdA956AZPzqRvDaT0bQEVLuB
+	 ESJGUmS9+r6Cv8TQxtnUQC59IyWmD9bpvd7oczX4QxuVeucT7COi/GGhEcse9WDwoXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319889;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=1/M54RlSKPMtxYsQf3tbfJKj8vJRefe0Q3e5PcogQPM=;
-	b=gRoVwP8T2ps/RUYwqIwoBNhex/RIwVnrEUiIaQS0vY1O16+eMYLpN28DqA70z4DzLbsD
-	 1BTP36IBc5SQqpfo4EuoZFxXmmrOlm2pdBtXFnf0W/Qmtutcj3JxCraReFR/SkbCT2o/u
-	 6x5wu9eT7k1q3Y3wP4KTcLdIzOQfRGUjBoBMH4hrC0VUy9LQyCafZ+R3RKgp5nefDk5yC
-	 h3kkIjCyRWHL8lYqQPTaallKI1/4n3pKHpVz14jFN+EcC9nKV4OEvBC1QSEgT+tdpuzHZ
-	 vchzQVd+8QAyMSs+w/at5eGKUfnY5OYBJNU++VSN+Jkf2VHsiNQ+KKhyvaaJdoqLLZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323308;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Jvv7/arG11NLUWql3sngXP3qXo4lIR2c9CW/As6vPSY=;
+	b=exc6RB33d5gXHTCZraXYPrUh+tACOSvQKKHgPZRBwdKO9QCUE9Tf11qjGgvnFrQfy4+z
+	 PwJ9/T0rcq4WHEgB04+N7FdSwU9F9Qd6n0x2Jv9a6PvnW70wQ40oPpwBW0tK54xmdwmse
+	 zYFlU3k9+Wljry4WegX16frPQbtTEP+DfXfp3Yw+I226knz1Y5zLI+ZNAXsQwd+akVtSh
+	 D7io4aByZ0PEt27sQQCN7kHdxQwWifzQvDNN+UdcdYM15peuB1blDbFC89QzRRo2qC35W
+	 pIXis59/CVOSFCDzef22Yj7EEvsy61kw/3BH2YnZrdth3S0hlr11VYAsUa8iEtJg0zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=WikBiUrd;
-	arc=none smtp.remote-ip=188.68.63.98
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf7MQ6Vm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFD9606A32C;
-	Thu,  3 Dec 2026 17:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEFD9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F13F606A322
+	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 18:41:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=WikBiUrd
-Received: from mors-relay-2501.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jgMSD1TVCz6FkQ;
-	Thu,  3 Dec 2026 18:43:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796319836;
-	bh=OQHdK9Rk0uP65mEPQ5LFq5nGezMt7Sp/kdltxMT5CVk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WikBiUrdUR4j1Zt8+3dzhPIIbHmLUvqObH/EOUp4Do6iwzPeYOP169WutA1oB8vW6
-	 /rR2uJBNUVfyw9Wny1gvEEdfMP2vDpGs/92yqEixKjO7OYRKlM39Re5AI+T1Ba1kPj
-	 bgjgCRQtz+zqoY5Cv4VCnROfZXMIqLft4162PI5gEi3qOd0vXpam2zEeG+X/iv9u+K
-	 0YK7nbznJqR2JwFP+/Z/IoYLFgu07oVnUD3HurZ8ODIUiv4VNHTY5WvqJK1PHHOMZc
-	 bY2jJKv0LKnPNQURk4MRS2+EYKgEYrZBHtvS0y/L5Jf3uLmihcr/h+uyQcyrWXEzfp
-	 qc07Q+a9wDGtQ==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jgMRp4KJqz4xyF;
-	Thu,  3 Dec 2026 18:43:34 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgMRn4Zsyz8sb7;
-	Thu,  3 Dec 2026 18:43:33 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8C8605FA02;
-	Thu,  3 Dec 2026 18:43:28 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <785ea6f1-e016-4bb8-95f6-acd7961f0769@leemhuis.info>
-Date: Thu, 3 Dec 2026 18:43:27 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf7MQ6Vm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969161F000C1;
+	Thu,  3 Dec 2026 18:41:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323307;
+	bh=Jvv7/arG11NLUWql3sngXP3qXo4lIR2c9CW/As6vPSY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Bf7MQ6VmmoeO/QhIce3Zw7MWeu88TxFZ4WpXvS2UK//Ka6A+lLBFFSvRvt0bjnU1L
+	 H8oWxM3AJGjvMxs9mJHQk1QkjQhTmXKdlIgfitZMNAKu7cWr9bBLbx4qZQWaJdr7lM
+	 OYln9uGCLrefs92u5PVjr8LDXfvPEgR0m1nTCryYL8+byz6RVxCkDMuKyH1hLNmboy
+	 Wyl41fQANJAt56NUFqQtkKhpXkHy2M/PflegmJI7SPZONExyl3lGZ0/6+I77tK1tjI
+	 4JoasReYlV4+sDNFWRHhJHBpSZ7OuNSZHbUG9/G4pKdI97yWnVD2zeM50sGDZINMd7
+	 VUusjHuKNNGTQ==
+Date: Thu, 3 Dec 2026 10:41:46 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: =?utf-8?B?5ZGo5Lyf5rGfIChXZWlqaWFuZyBaaG91KQ==?= <weijiang.zhou@unisoc.com>
+Cc: Mikulas Patocka <mpatocka@redhat.com>,
+	"dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+	"samitolvanen@google.com" <samitolvanen@google.com>,
+	"agk@redhat.com" <agk@redhat.com>,
+	"snitzer@kernel.org" <snitzer@kernel.org>,
+	"bmarzins@redhat.com" <bmarzins@redhat.com>,
+	=?utf-8?B?6YeR57qi5a6HIChIb25neXUgSmluKQ==?= <hongyu.jin@unisoc.com>,
+	=?utf-8?B?5ZC056Wl56aEIChYaWFuZ2x1IFd1KQ==?= <Xianglu.Wu@unisoc.com>,
+	=?utf-8?B?5ZC05ZGo6ZWcIChKdXN0aW4gV3Up?= <Justin.Wu@unisoc.com>,
+	=?utf-8?B?6IC/5oWI54aZIChDaXhpIEdlbmcvMTAwMzkp?= <Cixi.Geng1@unisoc.com>
+Subject: Re: [RFC PATCH v2 0/4] dm-verity: fix FEC turning I/O errors into
+ corruption reports
+Message-ID: <20261203184146.GC2267@sol>
+References: <5188c1e8-c08a-2a56-7e4c-1d84aba4df35@redhat.com>
+ <179436615557.34024.8414792860115638345@unisoc.com>
+ <c610cc13-cffb-45eb-6750-40a814d60efd@redhat.com>
+ <CABCJKucwN7yMAp_cgcyJaFJ=XjKPz-rZ5wc=nKe53Dk2dURVQg@mail.gmail.com>
+ <20261113053639.GA76778@sol>
+ <6b4ac19a42ce4297ae89ae0ae2fea674@zeshmbx08.spreadtrum.com>
+ <f43b60591b5d49a4b815c5442233f105@zeshmbx08.spreadtrum.com>
+ <20261202190429.GC338490@google.com>
+ <35bcc428f6c0956f414a394d333e8e63@zeshmbx08.spreadtrum.com>
+ <6e1ac631ecc44f41a38e8734cfffaca6@zeshmbx08.spreadtrum.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -74,41 +75,40 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] blk_update_request: NULL integrity complete_fn on loop via
- dm-crypt integrity:none
-To: Yu Junzhe <junzheyu1@gmail.com>, Jens Axboe <axboe@kernel.dk>,
- Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
- Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- regressions@lists.linux.dev
-References: <20261202091517.367-1-junzheyu1@gmail.com>
- <20261202105443.403-1-junzheyu1@gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261202105443.403-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179631980906.3473408.15573439008719590166@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 8C8605FA02
-X-NC-CID: ALpE1wlBUKUsq4hbYwR0c4gLL+vj0GJCE+eoObWb+MvKYF59v2w=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <6e1ac631ecc44f41a38e8734cfffaca6@zeshmbx08.spreadtrum.com>
 
-Thx for the report.
-
-On 12/2/26 11:54, Yu Junzhe wrote:
+On Thu, Dec 03, 2026 at 11:07:09AM +0000, 周伟江 (Weijiang Zhou) wrote:
+> Hi Eric,
 > 
-> Adding the stable and regression tracking lists because the same reproducer also crashes on 6.6.163, 6.1.193, 5.15.226, and 5.10.275.
-
-FWIW, those 5.x.y versions are now EOL.
-> The reproducer does not crash on 6.12.119, 6.18.65, or 7.4-rc5. Please assess whether a fix or backport is needed for the affected stable/LTS branches.
+> A quick note to let you know that we have resent the series as
+> [RFC PATCH v2 0/4 - 4/4] (this thread), inline this time, following
+> your feedback on the format.  Our mail team has also removed the
+> corporate footer that asked recipients to delete the emails.
 > 
-> The original report and reproducer are in the parent message.
-Given that you called this a regression, I assume it was not in earlier
-6.6.y versions? So did you bisect? That likely will be needed unless
-somebody comes around soon with an idea what's wrong.
+> Could you confirm the five messages arrived intact - i.e. the patches
+> apply cleanly and there are no leftover formatting problems?  If the
+> whitespace or anything else still looks off on your side, we will fix
+> it right away.
+> 
+> No rush on the review itself; as before, we are glad to rework the
+> series in whichever direction you prefer, and we have devices that
+> reproduce the problem for verification.
+> 
+> Thanks again,
+> Weijiang Zhou
 
-Ciao, Thorsten
+Yes, they were received, since they are in the mailing list archive:
+https://lore.kernel.org/dm-devel/35bcc428f6c0956f414a394d333e8e63@zeshmbx08.spreadtrum.com/#r
+
+They don't apply to linux-dm/for-next or list a base-commit though,
+which makes them difficult to review.  Sashiko also failed to apply your
+patches, so it could not review them either.
+
+Could you rebase it against the for-next branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm.git
+, use that as the --base for 'git format-patch', and resend?  Thanks!
+
+- Eric
