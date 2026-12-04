@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325545;
-	b=cK19NOEjwNCK9qwxcypC9+en9Im2MI6npnRtOaKenGUJ710rcOvgwrFB/UynGDw4LuIm
-	 KvoB1a7eYWz2miYUh0GL+bXpnBim525r9cqw83KPJFFFpm8Z6WrKaW7xysfY30eSaynah
-	 Errbwqp/2kbPTz6xBJ/1dpn2MV3ONBxp1GXzRjhtbfucQUXCpCeT9ntU27JF/E7Ag76wa
-	 XaAdYbEDkgY1O6vjAD5QnYdTz2GUxZwB+M4SJjrstB3W9wUG3oXS8S/cYpk60t3NdHz4Z
-	 sKvFdwz3Kq2buxw++nrkC2/qFOS+c2oiO6kuY6saNvLKv1hYtqRJizBu388kqv1Rx1Q==
+	t=1796361565;
+	b=DqjgP/E/W/DHfCjG1cX+p8aZvnkIOVszdKPrVSvDK3kyHdCa8fhLlr2RuFWf9vTfpM5O
+	 chHz1nhM0CvQqRLEwdzsurAM++NAP0fkGvNYn9arjpOPJB7JIFr8MmMwUmnFDzuH7WiHX
+	 DjNtmcxuWsa+X16qXRSz3GYxlcZhGD5Uww9Vy1iOGTm8GmfATotSmHonRerQN1qIdFZUq
+	 4fEO4+oV7tehVqX9YPBbbos3V+bmQG/GJhyF+ujOeqaF28r3yLS4DEFE3VDWdl+8U2HZ3
+	 cD0ESWsCDgRaaPMQT/fG/fj7rxGwd+Fotd2q0I++WR14sZGrw7ZKXHUGQ0aN7bgJShw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325545;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=+Jw5kSMbMCnu7b8ZA3ijYYXSoVF6foFiw7e6wFROozY=;
-	b=lo4VHt7hO1HneBBz9VDQJfWzNyXSxWKmvpiNkz0h5f5dbAm8pKFND2n+ZstLS2asaCCC
-	 8I5hTWNHreuAIsdOQjhik+kMjQRIRClDi/a7kpz/oAHsYwfuDisjwn4WciE1q0E7Qxq4k
-	 jNCWOUpNTwl6zPcyfeYfJCQlnpSlIwU5UFeZE6HDUOzjJO7yWJ+PbKqlLkL6sNgShvrvz
-	 i3ojMRrVE6DH4TO79JPMLWgzCBwJXVCe1xmKYjLBC6zldqu78fshHEWj0Da5SBWFGbyfX
-	 oYNgC3GQlDdsu2TeeblkQ5J9M3Cwwr9GE0es5B3D+RH7t28uGgaQM6isWKwLMRi5ePQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361565;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-exchange-transport-fromentityheader:x-originating-ip:
+	 Content-Type:Content-ID:Content-Transfer-Encoding:MIME-Version:X-MAIL:
+	 DKIM-Signature;
+	bh=N9VpORqSCnV5CgiGcea5n4ALZrfI4/YMDmxtLbhja78=;
+	b=AZn0RXRadL+FIGVkIXtPyIBpIbyAlDR6L47oE40xN+2l9jUmoFjezSF9vS1XMrbENiQG
+	 7Wgg1jN8UtmlE0hfOuTgGKdEEX4ABCOOc2z/1tlt+R7O1+Ukz5sDj2LWvM8GrDfWUteqS
+	 DDaz+/S3L2l2kWAi2c04JOEsQaRJHYzjmn3T20AGGK2gpRo1yv9ABPRe+h9vSx1bcckYZ
+	 eTkPKXzE+dF9PDgzqF4ebacUX/fqMeC8KztqQRxXEtcqbIOG/ZDTsC9igT6iJTea96obH
+	 1Z7+1T/0jB0Z6urPRuy83i5XovVyMj7tpmiayYTXlgPaKGWPr67QmeK8ytxkWFPnJ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iGEmx487;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=unisoc.com;
+	spf=pass smtp.mailfrom=unisoc.com;
+	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=isl5QBGY;
+	arc=none smtp.remote-ip=222.66.158.135
+Received: from SHSQR01.spreadtrum.com (unknown [222.66.158.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC62606A6A8
-	for <dm-devel@lists.linux.dev>; Thu,  3 Dec 2026 19:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC62606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C36C8606A32C
+	for <dm-devel@lists.linux.dev>; Fri,  4 Dec 2026 05:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C36C8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iGEmx487
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796325543;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+Jw5kSMbMCnu7b8ZA3ijYYXSoVF6foFiw7e6wFROozY=;
-	b=iGEmx487UGClsH2aljYRj99FFHecEnfBTBTp1P5J8+/yIou/kmp80eyLmK6BtYaga/XUVb
-	mfKfDzrUrNB/XJHPab0hENdFpb4szs7I8L/BcI1EOQw/5UB/oFaf8Ls7akseuEl1JSryBJ
-	/fk1lsnDh9gIblEyCZ5P2X/zjDWvofY=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-519-eKCK7tljOpqMwueXc0ktUA-1; Thu,
- 3 Dec 2026 19:19:00 +0000
-X-MC-Unique: eKCK7tljOpqMwueXc0ktUA-1
-X-Mimecast-MFC-AGG-ID: eKCK7tljOpqMwueXc0ktUA_1796325539
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 49B6C189F3BC;
-	Thu,  3 Dec 2026 19:18:59 +0000 (UTC)
-Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E3F11195605B;
-	Thu,  3 Dec 2026 19:18:56 +0000 (UTC)
-From: Ming-Hung Tsai <mtsai@redhat.com>
-To: dm-devel@lists.linux.dev
-Cc: Mikulas Patocka <mpatocka@redhat.com>,
-	Ben Marzinski <bmarzins@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Ming-Hung Tsai <mtsai@redhat.com>
-Subject: [PATCH 3/3] dm: freeze the devices list of a complete table
-Date: Fri,  4 Dec 2026 03:18:03 +0800
-Message-ID: <20261203191803.33349-4-mtsai@redhat.com>
-In-Reply-To: <20261203191803.33349-1-mtsai@redhat.com>
-References: <20261203191803.33349-1-mtsai@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=isl5QBGY
+Received: from dlp.unisoc.com ([10.29.3.83])
+	by SHSQR01.spreadtrum.com with ESMTPS id 6B45J41p080196
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Fri, 4 Dec 2026 13:19:05 +0800 (+08)
+	(envelope-from weijiang.zhou@unisoc.com)
+Received: from SHDLP.spreadtrum.com (zeshmbx09.spreadtrum.com [10.29.3.107])
+	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jgft35HVrz1VVX;
+	Fri,  4 Dec 2026 13:18:51 +0800 (CST)
+Received: from zeshmbx08.spreadtrum.com (10.29.3.106) by
+ zeshmbx09.spreadtrum.com (10.29.3.107) with Microsoft SMTP Server (TLS) id
+ 15.0.1497.48; Fri, 4 Dec 2026 13:19:04 +0800
+Received: from zeshmbx08.spreadtrum.com ([fe80::e01e:2441:3a50:dadb]) by
+ zeshmbx08.spreadtrum.com ([fe80::e01e:2441:3a50:dadb%17]) with mapi id
+ 15.00.1497.048; Fri, 4 Dec 2026 13:19:04 +0800
+From: =?utf-8?B?5ZGo5Lyf5rGfIChXZWlqaWFuZyBaaG91KQ==?=
+	<weijiang.zhou@unisoc.com>
+To: Eric Biggers <ebiggers@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>
+CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+        "samitolvanen@google.com" <samitolvanen@google.com>,
+        "agk@redhat.com"
+	<agk@redhat.com>,
+        "snitzer@kernel.org" <snitzer@kernel.org>,
+        "bmarzins@redhat.com" <bmarzins@redhat.com>,
+        =?utf-8?B?6YeR57qi5a6HIChIb25neXUgSmluKQ==?= <hongyu.jin@unisoc.com>,
+        =?utf-8?B?5ZC056Wl56aEIChYaWFuZ2x1IFd1KQ==?= <Xianglu.Wu@unisoc.com>,
+        =?utf-8?B?5ZC05ZGo6ZWcIChKdXN0aW4gV3Up?= <Justin.Wu@unisoc.com>,
+        =?utf-8?B?6IC/5oWI54aZIChDaXhpIEdlbmcvMTAwMzkp?= <Cixi.Geng1@unisoc.com>
+Subject: [RFC PATCH v3 0/3] dm-verity: fix FEC recovery of hash blocks and
+ spurious corruption policy
+Thread-Topic: [RFC PATCH v3 0/3] dm-verity: fix FEC recovery of hash blocks
+ and spurious corruption policy
+Thread-Index: AQHdg676VGVXlOem9UyT4UDQ0hb17Q==
+Date: Fri, 4 Dec 2026 05:19:04 +0000
+Message-ID: <f55322e3a71277d927476ddb372064e0@zeshmbx08.spreadtrum.com>
+References: <5188c1e8-c08a-2a56-7e4c-1d84aba4df35@redhat.com>
+	<179436615557.34024.8414792860115638345@unisoc.com>
+	<c610cc13-cffb-45eb-6750-40a814d60efd@redhat.com>
+	<CABCJKucwN7yMAp_cgcyJaFJ=XjKPz-rZ5wc=nKe53Dk2dURVQg@mail.gmail.com>
+	<20261113053639.GA76778@sol>
+	<6b4ac19a42ce4297ae89ae0ae2fea674@zeshmbx08.spreadtrum.com>
+	<f43b60591b5d49a4b815c5442233f105@zeshmbx08.spreadtrum.com>
+	<20261202190429.GC338490@google.com>
+	<35bcc428f6c0956f414a394d333e8e63@zeshmbx08.spreadtrum.com>
+	<6e1ac631ecc44f41a38e8734cfffaca6@zeshmbx08.spreadtrum.com>
+	<20261203184146.GC2267@sol>
+In-Reply-To: <20261203184146.GC2267@sol>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-exchange-transport-fromentityheader: Hosted
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <6DB46A5E2F3DE84989CD82AB1790E79E@unisoc.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -82,92 +101,59 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: EXjIrA5Hehay_ZORrR3Jv4qtmVhmtFx4Z-ID_UmJFxA_1796325539
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+X-MAIL:SHSQR01.spreadtrum.com 6B45J41p080196
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
+	s=default; t=1796361552;
+	bh=N9VpORqSCnV5CgiGcea5n4ALZrfI4/YMDmxtLbhja78=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To;
+	b=isl5QBGYO34bQCo3dJhlrJtYk41W9ENuAwM79rKhG47b0iMfk5XjyB8r/qEeI7FJb
+	 41qUmPKTx5xlb6CuQ6flK5MYSYnBvXeXh93KI2cVTlEkGsl7NIBYltnt1dW/b31qoG
+	 KXr31v2fHsGv4lDn0hUvo9T3ysbAwo6bIXPgTay8eK7AbRKYb2zgOBZrGLmHltQHaq
+	 8kF5gr85ZxZwduZByxe48oYrFblMuM+kdVcyEFbs0VeaDbw/QRGuFB8ALczx8weA2K
+	 LZ2uuRyuxsVNecBEIyzOS6cJ0vN8Nsiiir4KBidzuqAJVCmJD8X2PXV54eBFivQ4fB
+	 ZGk8Fe9/Dt0Zg==
 
-dm_table_complete() builds t->bdevs once, assuming that the devices
-list does not change afterwards. Nothing enforces this rule.
-multipath_message() broke it by calling dm_get_device() and
-dm_put_device() on a live table, until commit a48f6b82c5c4 ("dm mpath:
-don't call dm_get_device in multipath_message") removed those calls.
-
-To catch similar problems, add a devices_frozen flag that marks a
-complete table, and make dm_get_device() and dm_put_device() warn and
-reject the call when the flag is set. dm_table_destroy() clears the
-flag first, so the target destructors can still put their devices.
-
-Assisted-by: Claude Code:claude-opus-5-5
-Signed-off-by: Ming-Hung Tsai <mtsai@redhat.com>
----
- drivers/md/dm-core.h  |  5 +++++
- drivers/md/dm-table.c | 13 +++++++++++++
- 2 files changed, 18 insertions(+)
-
-diff --git a/drivers/md/dm-core.h b/drivers/md/dm-core.h
-index 7309778d1273..933ed65f274c 100644
---- a/drivers/md/dm-core.h
-+++ b/drivers/md/dm-core.h
-@@ -206,6 +206,11 @@ struct dm_table {
- 	bool singleton:1;
- 	/* set if all the targets in the table have "flush_bypasses_map" set */
- 	bool flush_bypasses_map:1;
-+	/*
-+	 * Set from dm_table_complete() until dm_table_destroy(). The devices
-+	 * list doesn't change during this time.
-+	 */
-+	bool devices_frozen:1;
- 
- 	/*
- 	 * Indicates the rw permissions for the new logical device.  This
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index fbf46c37eafc..d2b539bdd016 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -184,6 +184,9 @@ void dm_table_destroy(struct dm_table *t)
- 	if (!t)
- 		return;
- 
-+	/* allow the destructors to put their devices */
-+	t->devices_frozen = false;
-+
- 	/* free the indexes */
- 	if (t->depth >= 2)
- 		kvfree(t->index[t->depth - 2]);
-@@ -353,6 +356,10 @@ int dm_get_device(struct dm_target *ti, const char *path, blk_mode_t mode,
- 
- 	BUG_ON(!t);
- 
-+	/* t->bdevs doesn't change after the table is complete */
-+	if (WARN_ON_ONCE(t->devices_frozen))
-+		return -EINVAL;
-+
- 	r = dm_devt_from_path(path, &dev);
- 	if (r)
- 		return r;
-@@ -433,6 +440,10 @@ void dm_put_device(struct dm_target *ti, struct dm_dev *d)
- 	struct list_head *devices = &ti->table->devices;
- 	struct dm_dev_internal *dd;
- 
-+	/* t->bdevs doesn't change after the table is complete */
-+	if (WARN_ON_ONCE(ti->table->devices_frozen))
-+		return;
-+
- 	list_for_each_entry(dd, devices, list) {
- 		if (dd->dm_dev == d) {
- 			found = 1;
-@@ -1515,6 +1526,8 @@ int dm_table_complete(struct dm_table *t)
- {
- 	int r;
- 
-+	t->devices_frozen = true;
-+
- 	r = dm_table_build_bdevs(t);
- 	if (r) {
- 		DMERR("unable to allocate block device array");
--- 
-2.49.0
-
+VGhpcyBzZXJpZXMgZml4ZXMgdHdvIHByb2JsZW1zIGluIGRtLXZlcml0eSdzIEZFQyBlcnJvciBy
+ZWNvdmVyeSB0aGF0IGNhbgp0dXJuIGEgcmVjb3ZlcmFibGUgSS9PIGVycm9yIGludG8gYSByZWJv
+b3Qgb3IgYSBwYW5pYy4KCjEuIENvbW1pdCA1MWJhMTRmYjM2OGUgKCJkbS12ZXJpdHk6IGRvIGZv
+cndhcmQgZXJyb3IgY29ycmVjdGlvbiBvbgogICBtZXRhZGF0YSBJL08gZXJyb3JzIikgcmVjb3Zl
+cnMgYSBmYWlsZWQgaGFzaCBibG9jayByZWFkIGJ5IGFsbG9jYXRpbmcKICAgdGhlIGJsb2NrIHdp
+dGggZG1fYnVmaW9fbmV3KCkgYW5kIGRlY29kaW5nIGludG8gaXQgd2l0aAogICB2ZXJpdHlfZmVj
+X2RlY29kZSgpLiAgZG1fYnVmaW9fbmV3KCkgaW5zZXJ0cyB0aGF0IGJ1ZmZlciBpbnRvIHRoZQog
+ICBjYWNoZSBiZWZvcmUgaXQgaXMgZmlsbGVkLCBzbyBhIGNvbmN1cnJlbnQgcmVhZGVyIC0gaW5j
+bHVkaW5nIEZFQydzIG93bgogICBlcmFzdXJlIGxvb2t1cHMgdGhyb3VnaCB0aGUgc2FtZSBidWZp
+byBjbGllbnQgLSBjYW4gaGFzaCB1bmluaXRpYWxpemVkCiAgIGNvbnRlbnRzIGFuZCByZXBvcnQg
+Y29ycnVwdGlvbiBmb3IgYSBtZXJlIEkvTyBlcnJvci4gIFBhdGNoIDEgYWRkcwogICBkbV9idWZp
+b19uZXdfZmlsbGVkKCksIHdoaWNoIHBvcHVsYXRlcyB0aGUgYnVmZmVyIGJlZm9yZSBpdCBiZWNv
+bWVzCiAgIHZpc2libGUgaW4gdGhlIGNhY2hlLCBhbmQgcGF0Y2ggMiBkZWNvZGVzIGludG8gdGhl
+IHBlci1JL08gcHJpdmF0ZQogICBvdXRwdXQgYnVmZmVyIGFuZCBwdWJsaXNoZXMgdGhlIGNvcnJl
+Y3RlZCBibG9jayB3aXRoCiAgIGRtX2J1ZmlvX25ld19maWxsZWQoKSBvbmx5IGFmdGVyIGl0IGhh
+cyBiZWVuIGRlY29kZWQgYW5kIGhhc2ggdmVyaWZpZWQuCgoyLiBmZWNfcmVhZF9idWZzKCkgd2Fs
+a3MgdGhlIGhhc2ggdHJlZSBvbmx5IHRvIGZpbmQgb3V0IHdoaWNoIGJsb2NrcyBvZgogICB0aGUg
+UlMgY29kZXdvcmQgYXJlIGVyYXN1cmVzLiAgVGhhdCB3YWxrIGlzIHNwZWN1bGF0aXZlLCB5ZXQg
+YQogICB2ZXJpZmljYXRpb24gZmFpbHVyZSBkdXJpbmcgaXQgZ29lcyB0aHJvdWdoIHZlcml0eV9o
+YW5kbGVfZXJyKCkgYW5kIGNhbgogICByZXN0YXJ0IG9yIHBhbmljIHRoZSBtYWNoaW5lIGluc3Rl
+YWQgb2YgZGVncmFkaW5nIHRvIGNvcnJlY3Rpb24KICAgd2l0aG91dCBlcmFzdXJlIGluZm9ybWF0
+aW9uLiAgUGF0Y2ggMyBzdXBwcmVzc2VzIHRoZSBjb3JydXB0aW9uIHBvbGljeQogICB3aGlsZSB0
+aGUgd2FsayBydW5zLgoKVGhlIHNlcmllcyBpcyByZWJhc2VkIG9uIGxpbnV4LWRtIGZvci1uZXh0
+ICgyZWU3OGU5NmNhMTgpIGFuZCBnZW5lcmF0ZWQKd2l0aCAnZ2l0IGZvcm1hdC1wYXRjaCAtLWJh
+c2UnLCBzbyB0aGUgYmFzZS1jb21taXQgaXMgcmVjb3JkZWQgYmVsb3cuICBJdApyZXBsYWNlcyB0
+aGUgdjIgc2VyaWVzOyB0aGUgc2h1dGRvd24gZml4IHRoYXQgd2FzIHBhcnQgb2YgdjIgaXMgbm93
+CnVwc3RyZWFtIGFzIDQ3OTMwZDEyMzZkMiAoImRtLXZlcml0eTogZG9uJ3QgcmVzdGFydCBvciBw
+YW5pYyBvbiBlcnJvcnMKZHVyaW5nIHN5c3RlbSBzaHV0ZG93biIpIGFuZCBpcyBkcm9wcGVkIGhl
+cmUuCgpDb21tZW50cyB3ZWxjb21lLiAgVGhlIHNlcmllcyBhcHBsaWVzIGNsZWFubHkgdG8gMmVl
+NzhlOTZjYTE4IGFuZCBidWlsZHMKd2l0aCBDT05GSUdfRE1fVkVSSVRZX0ZFQyBlbmFibGVkIGFu
+ZCBkaXNhYmxlZCAoeDg2XzY0LCBnY2MgMTEuNCwgVz0xLCBubwp3YXJuaW5ncykuICBJIGhhdmUg
+bm90IHJ1biBhIGZhdWx0LWluamVjdGlvbiB0ZXN0IG9uIGEgZGV2aWNlIHdpdGggRkVDCmVuYWJs
+ZWQuCgpXZWlqaWFuZyBaaG91ICgzKToKICBkbS1idWZpbzogc3VwcG9ydCBhdG9taWMgcHVibGlj
+YXRpb24gb2YgcHJlLWZpbGxlZCBidWZmZXJzCiAgZG0tdmVyaXR5OiBwcmV2ZW50IEZFQyBmcm9t
+IHB1Ymxpc2hpbmcgdW5pbml0aWFsaXplZCBoYXNoIGJsb2NrcwogIGRtLXZlcml0eTogYXZvaWQg
+Y29ycnVwdGlvbiBwb2xpY3kgZHVyaW5nIEZFQyBlcmFzdXJlIGxvb2t1cAoKIGRyaXZlcnMvbWQv
+ZG0tYnVmaW8uYyAgICAgICAgIHwgNTYgKysrKysrKysrKysrKysrKystLS0tCiBkcml2ZXJzL21k
+L2RtLXZlcml0eS1mZWMuYyAgICB8IDU1ICsrKysrKysrKysrKysrKy0tLS0tLQogZHJpdmVycy9t
+ZC9kbS12ZXJpdHktZmVjLmggICAgfCAgNyArKysKIGRyaXZlcnMvbWQvZG0tdmVyaXR5LXRhcmdl
+dC5jIHwgOTEgKysrKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0KIGRyaXZlcnMvbWQv
+ZG0tdmVyaXR5LmggICAgICAgIHwgIDcgKysrCiBpbmNsdWRlL2xpbnV4L2RtLWJ1ZmlvLmggICAg
+ICB8IDE3ICsrKysrKy0KIDYgZmlsZXMgY2hhbmdlZCwgMTkzIGluc2VydGlvbnMoKyksIDQwIGRl
+bGV0aW9ucygtKQoKCmJhc2UtY29tbWl0OiAyZWU3OGU5NmNhMTg5NGNiZmUwMGVmZjFlNGZmMjRh
+OTMyMTUzMzdmCi0tIAoyLjQzLjAud2luZG93cy4xCg==
