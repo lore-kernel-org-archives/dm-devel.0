@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796580386;
-	b=o61iHwkOJP3ifH/xGoJomFtMHRBUTc1jY+uEkaUcGf7Y1ANQMsGWu8DhpQrr9Nlu+6Jg
-	 4NjfpxEScoHvU1phHE0rdj+VPX9x5m9iNapRdFkvhZOH7FKn/XoUhXSC4pYXaCHe9so7/
-	 IzfKjsHWulfbUeW1rVuZAjAeefdWCn82+l9M9mZ6EPwX3pN77gkZ5jD6CkZ4cGCEwez3c
-	 smv9RNyM/5YVCZEXY13Oyn9p/C0+qrF5cTM9B+llEztKrJMsyZcrpcL1femxV6y8UQdas
-	 uVlOHiUpnjL7FHip9TRhYKkJmw3OQctZerX7yGLuzgrSywD5rs2Fq1JJr/WcLJA7REA==
+	t=1796580487;
+	b=QlLQzJvbAaSjmrnyss8e/nJzlhSPOhql6PZWbnVZ0fHrMzoeVI5InE12KwqTGDfJ3Rfa
+	 O5F9I4Oa0SK+djolpceA8Wh2Os/MG+kq1uOxAb3KydlDkNqxdzo0CbCQwA0LLPrLTWHVp
+	 v0GrBQxgkxbbT3d2ODRKhJirt6CWXCITVGMKiI48ToQSl7caO+EUuhxLeLhkMfO9KDo3n
+	 D4oXwpJp+piUecX1IolByyaV8LHokAUcdu8IrR1jm9nJf2i5OeXGN2R8gHBXnqqrWtjrC
+	 NQesg45pzXc4Ku9ZtGPzD1QB2XNC+Pi7mJU8J4Ii6RgDzFxpieuy/f3OUzGI1kDk6bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580386;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Patchwork-Bot:Content-Transfer-Encoding;
-	bh=1ieyRoI9CGE9090zM5y7VJ1i9OcqCzgsFk/Loc4j7/U=;
-	b=o8RxjoaC2BzTTyeqeYD5MNfUw1T+SUV2FttELazHvCZK7p6/eBhoKaT2Tux/rHvBMt8R
-	 xBWIA17X6mz7WZG3R00gn72af9g+1dqMsX/bM8irtiD4q7hhKvkK4KRCkw7STYEKwxNAf
-	 /fYvC9Ih1AnMVJ9/xhxGormP79Fm985GLdnYRxrVt48lkqk2yW/PO0HUD7V5RRX8/EOb3
-	 jk0r7rlp3n1LiHIavbiqePlHHhahRdItAmMqZjnYAOOHHNCPeObN8N3ixHqELioGSeE32
-	 Qu0V/Yoh9DV4p0xwvzX2kWSZqnJED4wOQJuLRKpHgnO9SJbZsmLdV9w91fOPHOuoA8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580487;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/Gazphe/PImmTNSB1595WAiwpIg6lDNEiXV7/0ZyICg=;
+	b=rKZBt/9g7V/Ktw0dJyBxF2+r3r9oIOAHyAj5CPOffQDXNpYaimSOHIXE40B4IrlOxi3l
+	 //ceRuo8I3lUijnV8gvJBpxloQBBpEtAxEwvmEALd5OI6NXIoMeTD1Ec61ioeKGzcbyQ/
+	 rtldHqD7hsORAZj/njT4OdX2U1IhRzZoZFfHed/FE7kHsuC0thJY9vk40qx3IyCoEggnh
+	 IVC3t7OmismpKGXe883PBFbPHeGPTXeNvgkWCWrPpDhGCOpVDtkBj2cVHplYIvXYWijz8
+	 Veq1/OII1Bpv8qFVm3eD/mtkIFTIyOKWWZ/KYNnIKMXEISVAHeN4Z2Eevu3zANujuPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwPDbSCs;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i;
+	arc=none smtp.remote-ip=91.218.175.37
+Received: from mta0.migadu.com (unknown [91.218.175.37])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298FD606A31F
-	for <dm-devel@lists.linux.dev>; Sun,  6 Dec 2026 18:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 298FD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB01606A322
+	for <dm-devel@lists.linux.dev>; Sun,  6 Dec 2026 18:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB01606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwPDbSCs
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-49083b985d2so241994f8f.2
-        for <dm-devel@lists.linux.dev>; Sun, 06 Dec 2026 10:06:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796580385; x=1797185185; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1ieyRoI9CGE9090zM5y7VJ1i9OcqCzgsFk/Loc4j7/U=;
-        b=xwPDbSCsGKwXcdcUUUXC89RyYUdMlY5c+JtPzhR6eVjsjzbUKUXjfxSScU72+jBhIq
-         srnl3cNE8GCAgMB2Hn1I5l87HIoRnZwT+WTrtjquubQCLP2ps9jn3whJYjk7UJYbUdor
-         sF69QY550ZMjEwpbBXkArVGWSgF131jFDGaxsSDuGXH1bivQHTpmaB+Z+vzsRfYytY9D
-         6sW+L1Hosr91znJKifQrU7Odwd6zMdO+AS5HEoef5Y5BYbpmVq+Q7yjiIzLKn7DcdRDy
-         IOly1DaU1rDRE9Tt8gPEyQJgcLXrJIiHas/2XhlU75aSZVcKKWNXjL1An3P2Zq3DuVDD
-         +jSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796580385; x=1797185185;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1ieyRoI9CGE9090zM5y7VJ1i9OcqCzgsFk/Loc4j7/U=;
-        b=uuUvo+RNPy1tiI1+9LKk5ZfzguUQqYLRfVJbrlP1lfKfqw2rFLlef67JKrclvLUMxu
-         Py35Sfc/hufVDk6dClfiEizI0zICHu9p4GodghtEqTzNzG1l8j+8UqgOXPx2udpGF7aI
-         1DLyJwx67lbetvJcMgn1rCe0LluIEh5HCZmV3noKm31YSlBNf6OJKr+gHWLVSqaoKxzn
-         1orj5cyPRimb+LsT2BiltqjdE5T5/Ekx3aDU3ZjeLUDAmc47hQj0IlmGAHfZ7cy4Pb3+
-         BHO/eqfqR/RWC0RxFQMvfE37bx7abdKGFwPtWku5gJZBzOXP7+Al5XXZBNgkM7JIefdq
-         5rhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHVQhqU8ngqNLqR6yUoujJmWU+5RdfsLmcBdQYp6yhN/yZgpvz/O/5vOPKRzRZy2H6UIuoCS4ZCw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH+U8A16QaGjFQEYSr3BelwTHhPEa8UGzRhRNzHTMo5oY/b34Qb
-	KqTtcVZ1fulLrmXfu18tNbDpPNXIiPQ6V8DOafGFbNIJTnQNz3vHd/8=
-X-Gm-Gg: AZFdTZdO+rKqbitSApj9ZfUjhBjAzhC7FKg8aCU13PL8CgfausfUwLzt1idRGwWI98T
-	9/2/sSl9L7bbw2xpo0OKJMaQDUbXqJEI1IhBak+zKJZblkheTkrvsSDkZD3Iam9og4D33FdIWx5
-	lphPMWXm1KlfJ/smU38w29gLIZNy7FGzpJ5jCo3RWg9nB1vtN2xXN/X4Wtu8NRPvaBBiAeyRRTO
-	vYTprb5LkFBJAwTGgXGGtZTt1PHSIe/qmcRrmlJs56a+pHXHXtDSOr7vtoZxxcTJwoy6IhP8G1l
-	b0jYXqf2474Iefs24v31WfcXfZreGatGuVC9gX/Aj09dzfcB+8f519TDVKRk507O8N/o1M98RoH
-	+XOKb8wBa+IvcqBqeV6itL3cOYSach6kjBqjmmfxVqlZhSAV1b0yIIv7e2wAD+q7oWwMoF/fH98
-	aXt90nMBgWfU64vWc5Y3M5+yBhuE9uRv8tlwEv+N1UVlj4qNGN2hziysaMmxwzEXhjJKcsn9A1L
-	HABnQQdGse7SF7Z+YnYHT3Z7G1bHaGJK0rEd/+lgY1I+Jeyq2D4Z/S3gXCEDqeANbLupMMqF+9K
-	jeQo84fR2yrrPaodJGG/9iapLTAxRX9smaaSh4PjN00+c0ZOlVO/30ZFsZwDSKQWymMd
-X-Received: by 2002:a05:6000:2408:b0:4d1:fd7d:27fb with SMTP id ffacd0b85a97d-4d42e98c994mr11794346f8f.5.1796580384568;
-        Sun, 06 Dec 2026 10:06:24 -0800 (PST)
-Received: from localhost (195.red-80-39-33.staticip.rima-tde.net. [80.39.33.195])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace05sm20191225f8f.12.2026.12.06.10.06.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:06:24 -0800 (PST)
-From: Xose Vazquez Perez <xose.vazquez@gmail.com>
-To: 
-Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
-	Martin Wilck <mwilck@suse.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Christophe Varoqui <christophe.varoqui@opensvc.com>,
-	DM_DEVEL-ML <dm-devel@lists.linux.dev>
-Subject: [PATCH 4/4] multipath-tools: multipath.conf.5: fix path_grouping_policy description
-Date: Sun,  6 Dec 2026 19:06:10 +0100
-Message-ID: <20261206180616.14231-5-xose.vazquez@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206180616.14231-1-xose.vazquez@gmail.com>
-References: <20261206180616.14231-1-xose.vazquez@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i
+X-Envelope-To: dm-devel@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=aDSAy4xl7mHgRZZLEkqTjakL/lIZmmvixL4NE5iFhQI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796580484; v=1; x=1797185284;
+ b=b1SSf++it9K1JDEztMm9MgV8mmJe++rdD3hRYgvgKcLPbVj+LIVilv9UpC6bWctjYbDEQP+h
+ 5Keh7KxicnuxkLlpBHEio/H0sKCBDWgq8juFDQb1wNoTf69lvdkmisZQH+Gfavuynv1pJ4moZCX
+ xXaw7Gt+dT12aGo7K3lSgtuY=
+X-Envelope-To: dm-devel@lists.linux.dev
+Received: by mta11.migadu.com with ESMTPS id f4c488507ad829dd;
+	Sun, 06 Dec 2026 18:08:04 +0000
+X-Mizu-Trace-ID: f4c488507ad829dd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6b30981b-10b4-4614-bccf-ccb0fc79d8ab@linux.dev>
+Date: Sun, 6 Dec 2026 18:08:03 +0000
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -100,62 +58,134 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Patchwork-Bot: notify
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 12/29] scsi-multipath: introduce basic SCSI device
+ support
+To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
+ mkp@kernel.org
+Cc: hare@suse.com, linux-nvme@lists.infradead.org,
+ linux-scsi@vger.kernel.org, snitzer@kernel.org, jmeneghi@redhat.com,
+ bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
+ michael.christie@oracle.com
+References: <20261108204733.557995-1-john.garry@linux.dev>
+ <20261108204733.557995-13-john.garry@linux.dev>
+ <sashiko-outbox-204045@kernel.org>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <sashiko-outbox-204045@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Correct and simplify the text, and add details to make it easier
-to understand.
+On 11/8/26 21:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] scsi: CONFIG_SCSI_MULTIPATH depends on SCSI_MOD instead of SCSI
+> - [Low] scsi: duplicate MODULE_DESCRIPTION and MODULE_LICENSE in
+>    scsi_multipath.c
+> - [Low] scsi-multipath: off-by-one truncation check in
+>    scsi_mpath_unique_lun_id()
+> --
+> 
+> commit 006413118882829d81f9e30417cb6f7346390426
+> Author: John Garry <john.garry@linux.dev>
+> 
+> scsi-multipath: introduce basic SCSI device support
+> 
+> This commit introduces struct scsi_mpath_device, the scsi_mod.multipath
+> module parameter, and per-device multipath allocation and release hooks
+> during SCSI LUN scanning and device teardown.
+> 
+>> diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+>> index 90b65bebec703..2491fdf6f563e 100644
+>> --- a/drivers/scsi/Kconfig
+>> +++ b/drivers/scsi/Kconfig
+>> @@ -76,6 +76,16 @@ config SCSI_LIB_KUNIT_TEST
+>>   
+>>   	  If unsure say N.
+>>   
+>> +config SCSI_MULTIPATH
+>> +	bool "SCSI multipath support (EXPERIMENTAL)"
+>> +	depends on SCSI_MOD
+>> +	select LIBMULTIPATH
+>> +	help
+>> +	  This option enables support for native SCSI multipath support for
+>> +	  SCSI host.
+>> +
+>> +	  If unsure say N.
+>> +
+> 
+> [Severity: Low]
+> Should SCSI_MULTIPATH depend on SCSI instead of SCSI_MOD?
+> 
+> SCSI_MOD defaults to y when SCSI=n and BLOCK=y:
+> 
+> drivers/scsi/Kconfig:
+>      config SCSI_MOD
+>      	tristate
+>      	default y if SCSI=n || SCSI=y
+>      	default m if SCSI=m
+>      	depends on BLOCK
+> 
+> When CONFIG_SCSI=n and CONFIG_BLOCK=y, CONFIG_SCSI_MULTIPATH=y can be
+> enabled, which selects CONFIG_LIBMULTIPATH=y while skipping scsi_mod.o and
+> drivers/scsi/scsi_multipath.o.
 
-Cc: Martin Wilck <mwilck@suse.com>
-Cc: Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
-Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
-Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
----
- multipath/multipath.conf.5.in | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ok, if you think so :)
 
-diff --git a/multipath/multipath.conf.5.in b/multipath/multipath.conf.5.in
-index cbf9a878..892d647b 100644
---- a/multipath/multipath.conf.5.in
-+++ b/multipath/multipath.conf.5.in
-@@ -216,26 +216,26 @@ multipaths. Possible values are:
- .RS
- .TP
- .I failover
--One path per priority group.
-+One priority group per path, without grouping paths that share the same
-+attributes.
- .TP
- .I multibus
--All paths in one priority group.
-+All paths in a single priority group.
- .TP
- .I group_by_serial
--One priority group per serial number.
-+One priority group per serial number, obtained from the SCSI VPD page 0x80.
- .TP
- .I group_by_prio
--One priority group per priority value. Priorities are determined by
--callout programs specified as a global, per-controller or
--per-multipath option in the configuration file.
-+One priority group per path priority value, obtained from the configured
-+prioritizer.
- .TP
- .I group_by_node_name
--One priority group per target node name. Target node names are fetched
--in \fI/sys/class/fc_transport/target*/node_name\fR.
-+One priority group per target node name, obtained from transport target
-+attributes in sysfs.
- .TP
- .I group_by_tpg
--One priority group per ALUA target port group. In order to use this policy,
--all paths in the multipath device must have \fIprio\fR set to \fBalua\fR.
-+One priority group per ALUA target port group. Requires paths to use
-+the \fBalua\fR prioritizer.
- .TP
- The default is: \fBfailover\fR
- .RE
--- 
-2.56.1
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
+>> new file mode 100644
+>> index 0000000000000..97f7513b47122
+>> --- /dev/null
+>> +++ b/drivers/scsi/scsi_multipath.c
+>> @@ -0,0 +1,150 @@
+> 
+> [ ... ]
+> 
+>> +static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
+>> +{
+>> +	struct scsi_mpath_device *scsi_mpath_dev = sdev->scsi_mpath_dev;
+>> +	int ret;
+>> +
+>> +	ret = scsi_vpd_lun_id(sdev, scsi_mpath_dev->device_id_str,
+>> +				SCSI_MPATH_DEVICE_ID_LEN);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +	else if (ret == 0)
+>> +		return -EINVAL;
+>> +	else if (ret > SCSI_MPATH_DEVICE_ID_LEN)
+>> +		return -EINVAL;
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: Low]
+> Should the truncation check test ret >= SCSI_MPATH_DEVICE_ID_LEN instead of
+> ret > SCSI_MPATH_DEVICE_ID_LEN?
+> 
+> In scsi_vpd_lun_id(), a T10 Vendor ID designator with 252 or more bytes is
+> clamped to id_len - 4 (252) and formatted with snprintf(id, id_len,
+> "t10.%*pE", ...), which truncates device_id_str at 255 characters plus the
+> NUL terminator and returns 256 (SCSI_MPATH_DEVICE_ID_LEN). Testing
+> ret > SCSI_MPATH_DEVICE_ID_LEN accepts that truncated identifier.
+> 
+
+ok, I can address
+
+> [ ... ]
+> 
+>> +MODULE_LICENSE("GPL");
+>> +MODULE_DESCRIPTION("scsi_multipath");
+> 
+> [Severity: Low]
+> Does linking scsi_multipath.o into scsi_mod.o emit duplicate MODULE_LICENSE
+> and conflicting MODULE_DESCRIPTION entries in scsi_mod's .modinfo section?
+> drivers/scsi/scsi.c already defines MODULE_DESCRIPTION("SCSI core") and
+> MODULE_LICENSE("GPL") for scsi_mod.
+
+I have never seen an error, but I can check this.
+
+> 
 
