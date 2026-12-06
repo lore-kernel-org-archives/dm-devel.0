@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796580101;
-	b=augBur9RwrSFi83KbZhOEPprD0751c+w0hbfsbWAe3+gXEbEJ0y+8yjK7QyIPE50rWQv
-	 vuvfcJhwFxelx4di0UNlgLMFzKFEgi0bDFXdV4m9mNHqd9ajenFnt4plktxKgGQvjQq0L
-	 dcWl5FSqhjrhEPWxuja3oeqP0EJIFTO8pS6Sd3P4Th98vdE+Y3N8GJzZ8yVzOCcGFVt3z
-	 hkymloMGVifKVehDiBVMQzT17SxpflBskshsqPuOzrVpji99+T+1qklJpi69qrKQNF/g7
-	 vhhM1w2tW/E1OT4be+fq7MWvlAACXrSj4xJH9YbZpeJIUtr+zqeYsqm/IrFOo944+vw==
+	t=1796580380;
+	b=pmBCSuZEYJ8nb7E/dH8itYf3iAsW9W07qbXCwii7ETDnGv/dnND7Wy/Jor+SnnWITPM2
+	 2lP1N7mm4avd9/eeloQFRBLPEnbwQEA/VeOC3HAPybu6qxOhB2b2LjNBT6c6DVsimSdMv
+	 Wdy464twGYIbQm2kJqdhOLFTDVg4ZlnrYX8biPMWaNi3RmMnh/3yOq/3p1MUm4zXxli+h
+	 AFCuEwRl4a71/73W8clMg8RNwo3WI6S2H4ttzX2pdywc2GGxAoGz8gnc6kh8ZHnrcaVmG
+	 vRPO7dH3VMrU76azt1BSJ9etbd1auaAqRToxDe6+dkquT73lAkYfbQKVHlMOkZUphow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580101;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=feo/szvbtNsyouQllFrdWY4PErvIR9xY7LcbofLQPoE=;
-	b=H0XSc9GjOjAfUY1xxthU7mmLqd99b6V5vinc+IQypbXLgXw9N86XMjTcSITNaYuIEkup
-	 uUbB6eRcL8mW/lJBlxnIU0KQ0RSvRYoHseQ+uQG9II5yWakN7QF6gYGJqvFDy5+6wG3BT
-	 TVzbL+kccEYCSnVLSfM8gTXdNuu96Qdo6YqahkjoBfbMu0k3rRoTFdLkf6C7MJuBeMI/0
-	 NMSINkKEDBdu7nkdOtIBLAGuiLIIHHmAEi4I8v9IaZW2sgHzkv0Ap+FWXBcK53kGkUaMf
-	 7/Jrui3Dw8ovQt/VRByC0Gy7Q4AaMxnyel+Q9WYlbjlYile2+TY8WKXo0BwGnQNo/sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Patchwork-Bot:Content-Transfer-Encoding;
+	bh=aCUHh3tpqipciAHk8LFTBxKrJYZ0HJ6UYpeiwCiBAAY=;
+	b=zrVl62yTlb4ZTmXEAdijQOlypfuOWEa61nwCI/AvhMZEUYf0otWOAslx+BUtQxjQyQDp
+	 XcG8CXdlq/wvB++3//A0AIhxhMQgc4y+Z15EIeuNkIbd+iwr7wrVW0K0jmMq104LNIwEE
+	 qJJLEUi/ONet3itS+hZ/zLJlJoyiwrZQGfWYRjjROPP18c6ddoVVrGbqpzMNv4WjzCtm9
+	 GCw3vUbxfCgUb9b34Preu0eQoqjEzLy7e3SWu6Yu1v/MPtVHLSYFE8TuvAAEi8bopoanJ
+	 MC8lJEMO1p6gMXYYFbbAF6Bxu/TpMWGmTQQh9H8Sb5OyHLzNKPN5AI+0PKX1sAslpWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TxeXTrWa;
-	arc=none smtp.remote-ip=91.218.175.1
-Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRZusGBX;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBC7606A321
-	for <dm-devel@lists.linux.dev>; Sun,  6 Dec 2026 18:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBC7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B8A606A31F
+	for <dm-devel@lists.linux.dev>; Sun,  6 Dec 2026 18:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B8A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TxeXTrWa
-X-Envelope-To: dm-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=YpjyXjoX7NdosF8DnAbSeNY3AyHD2Hgcl9H/r1PFZGU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796580098; v=1; x=1797184898;
- b=TxeXTrWa3wSQY87p8Q7Q57omNOo56PtGatiUwwgtE5pPHbS3TfURadyakmerqRqmJh5usnAF
- Dqi4S6ntRarVGEP7Nx5DG++cm1pfR1iDfgOzOiuFPv/XXeSkIguyshM6XhX8FiIddvVt78LBIrQ
- K/ga+QieczGodMJ843yLqmCQ=
-X-Envelope-To: dm-devel@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id f2197fcbb3a6ffc6;
-	Sun, 06 Dec 2026 18:01:38 +0000
-X-Mizu-Trace-ID: f2197fcbb3a6ffc6
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6806ade7-3135-43fa-9958-07406ea39e2b@linux.dev>
-Date: Sun, 6 Dec 2026 18:01:33 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRZusGBX
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a511d8a394so321646f8f.3
+        for <dm-devel@lists.linux.dev>; Sun, 06 Dec 2026 10:06:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796580378; x=1797185178; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aCUHh3tpqipciAHk8LFTBxKrJYZ0HJ6UYpeiwCiBAAY=;
+        b=BRZusGBX+euvcX6hG1HCsae8F2nXt1g3Xx63/nv7O/tJsNe+r+xEUaVcDijIgcGraO
+         eF+VUpzGxz+B/2yqBLN9+f/CjbjOKQ3Mkl+OY0JNcr6kaDERsncEGssMCt89JGXnMJR2
+         6diJPLmB4oeqkOOzcmaGh5p/ZNVxaZg/FJIBBCDPZD7sZqpobFmq/9sG8verL8PYrMMM
+         ieatKlf35ZFQ5MO3m4I/EiTsNFcbzdacgMXEX1cmzbjhaoDE/WSCVvghLmAgWrJuv1QY
+         Ye7YuBOgj4LMHfUvoy1hYy4ow+MoPlxS69CpR80TnX/lCJ/zSMNK5KCEQmg5kDmxqhOv
+         yfOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796580378; x=1797185178;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aCUHh3tpqipciAHk8LFTBxKrJYZ0HJ6UYpeiwCiBAAY=;
+        b=WkNqKHF+y9nqZzYGWtSlB8cL71zo9CCNiEYstYMqudsbDEf/Vz+a+Wdc6iiOBg2UhF
+         T65Wbnu37JbXrFEScL12I7aDm1OOa2BcTUr9QocgZA6MtxjkI1/o/1OD9CRcBRkkP2yu
+         o/afTeMCqdCS+PvOOifhzTfu8gVLQ1JMz7ALbAWiwIkcD2RC7IPrURkeiR0uY7KSQYvu
+         AvNBcex9qCVgzWWKxAG7tI+i4vabBj4xBJzdcF1/lqgGk2NIYzKqIGeNdUMn3yMM9Xew
+         QvOp4gpvWnZ3AwnRY8B5PdPVovq5gUF1BcQ8GMH0fkPdgZ3uh62/rQ1gRVsyoMF/g0sK
+         lqyg==
+X-Forwarded-Encrypted: i=1; AL+hErEaQCCdIP5u75u2wvjvG4rVnaGesK2zRHcfbeTz4qlEcM3Z+170WtA1CZCs5CrklBqRyxjT9zUToA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+F4ITpBtuNXUAimW+xd0Js3XD+U2uWkr8B9c30c3g1Cb+UA6aN
+	ZzCsPEGCJ0qyHFY49wDP5CTCWjbZ3wSDb4lM0vR2Gi5peQINKX+06HE=
+X-Gm-Gg: AZFdTZeltBdM1mBVOl8yvCpyryIqdN7EXFtwv1oinr3eabBu9RzwZ3K+dLgbkExlg53
+	u2k8VL8NfNQkN1V70uNIunk8lReMwCeqqi+cTjb6bEZMOssjkxs/Ytep+T4qMro3ovYhK8xSkuR
+	wxaH24BVTYl5RJZnbxvmZLJTOC16Lt3QvQrkbN+RXYXsWGyJZ6G+2oxQtZo3y5UCdcWk0afGqxz
+	vieRT7BhNeZfGefMpXH7gSuh/p9SZQDKqJ094Bgb9Nh7Q50L0ee9E9E+E9YqwFI0ItkAMDUv9fw
+	WYqhKv53FbDJPIuxb/ZmA+B7kTQA/EUiWXoi+cWlQlvPu1aYPcTp2wIFbarBptOHniP22gOZxwP
+	Ad4scKlaJNp2KpMIScdMqmixZKbFCIuRC9HrEHnnhi9Ntfn+mevc47HdjwbhWAi57IDBBcyMKm/
+	hb+zNT4P1OGRfJEQkWzzNsFPcZQAkMWH5yvtqaLjAw6maHkh7hy5yYLOHPhpFoEZMNVjd+hDoED
+	eRUdFRNSL/FI/GP74tJKT7KB5jWXFRa8H1SgbuRPMg+gL/PUJiAY7In/S5DOQxO8wlneC8zy/+2
+	7j2espIAH3qHbcHsLQoG6gebhU+5Kwv2vIlBTuMIeR83VVBeaXAPVGAo0vGESMVDK8gF
+X-Received: by 2002:a05:600c:502a:b0:4bb:bec2:33ee with SMTP id 5b1f17b1804b1-4bbf109d05amr123831385e9.1.1796580377950;
+        Sun, 06 Dec 2026 10:06:17 -0800 (PST)
+Received: from localhost (195.red-80-39-33.staticip.rima-tde.net. [80.39.33.195])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm306199305e9.1.2026.12.06.10.06.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 10:06:17 -0800 (PST)
+From: Xose Vazquez Perez <xose.vazquez@gmail.com>
+To: 
+Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
+	Martin Wilck <mwilck@suse.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Subject: [PATCH 0/4] multipath-tools: hwtable updates and multipath.conf.5 fix
+Date: Sun,  6 Dec 2026 19:06:06 +0100
+Message-ID: <20261206180616.14231-1-xose.vazquez@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -58,118 +97,24 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 09/29] libmultipath: Add support for block device IOCTL
-To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
- mkp@kernel.org
-Cc: hare@suse.com, linux-nvme@lists.infradead.org,
- linux-scsi@vger.kernel.org, snitzer@kernel.org, jmeneghi@redhat.com,
- bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
- michael.christie@oracle.com
-References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-10-john.garry@linux.dev>
- <sashiko-outbox-204063@kernel.org>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204063@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Patchwork-Bot: notify
+Content-Transfer-Encoding: 8bit
 
-On 11/8/26 21:09, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] libmultipath: deadlock in mpath_bdev_ioctl() holding SRCU lock
->    across ioctl
-> --
-> 
-> commit df75a2df3968a2931d7f98024b2fce55905a7703
-> Author: John Garry <john.garry@linux.dev>
-> 
-> libmultipath: Add support for block device IOCTL
-> 
-> This commit adds mpath_bdev_ioctl() and wires up .ioctl and .compat_ioctl
-> in mpath_ops to forward block device ioctls to an active path's gendisk.
-> 
->> diff --git a/lib/multipath.c b/lib/multipath.c
->> index ae5a73d570b33..d59d7ba81087f 100644
->> --- a/lib/multipath.c
->> +++ b/lib/multipath.c
->> @@ -455,11 +455,53 @@ static void mpath_bdev_release(struct gendisk *disk)
->>   	mpath_put_head(mpath_head);
->>   }
->>   
->> +static int mpath_bdev_ioctl(struct block_device *bdev, blk_mode_t mode,
->> +		    unsigned int cmd, unsigned long arg)
->> +{
->> +	struct gendisk *disk = bdev->bd_disk;
->> +	struct mpath_head *mpath_head = mpath_gendisk_to_head(disk);
->> +	struct mpath_device *mpath_device;
->> +	int srcu_idx, err;
->> +
->> +	/*
->> +	 * This check is duplicated from sd_ioctl() as we don't pass the
->> +	 * partition bdev to fops->ioctl. That is not yet possible as the
->> +	 * per-path disk is hidden and, as such, does not have partitions
->> +	 * scanned.
->> +	 */
->> +	if (bdev_is_partition(bdev) && !capable(CAP_SYS_RAWIO))
->> +		return -ENOIOCTLCMD;
->> +
->> +	srcu_idx = srcu_read_lock(&mpath_head->srcu);
->> +	mpath_device = mpath_find_path(mpath_head);
->> +	if (!mpath_device) {
->> +		err = -EWOULDBLOCK;
->> +		goto out_unlock;
->> +	}
->> +
->> +	if (!mpath_device->disk->fops->ioctl) {
->> +		err = -ENOTTY;
->> +		goto out_unlock;
->> +	}
->> +
->> +	err = mpath_device->disk->fops->ioctl(
->> +			mpath_device->disk->part0, mode, cmd, arg);
->> +out_unlock:
->> +	srcu_read_unlock(&mpath_head->srcu, srcu_idx);
->> +	return err;
->> +}
-> 
-> [Severity: High]
-> Can holding mpath_head->srcu across fops->ioctl() self-deadlock when the
-> underlying ioctl synchronously blocks or removes the path?
-> 
-> For example, when fops->ioctl() dispatches to sd_ioctl() -> scsi_ioctl(), a
-> host reset ioctl (SG_SCSI_RESET) on ib_srp or a host rescan ioctl on
-> pqi/hpsa can synchronously block or remove the SCSI device in the same
-> task:
-> 
-> mpath_bdev_ioctl()
->    srcu_read_lock(&mpath_head->srcu)
->    sd_ioctl()
->      scsi_ioctl()
->        scsi_ioctl_reset()
->          ...
->            srp_reset_host()
->              srp_reconnect_rport()
->                scsi_block_targets()
->                  ...
->                    scsi_device_block()
->                      scsi_mpath_dev_clear_path()
->                        mpath_synchronize()
->                          synchronize_srcu(&mpath_head->srcu)  <-- deadlocks
-> 
-> Waiting for the mpath_head->srcu grace period while the same task holds
-> srcu_read_lock(&mpath_head->srcu) hangs the caller in uninterruptible sleep
-> and blocks subsequent path removals and state transitions on mpath_head.
+Xose Vazquez Perez (4):
+  multipath-tools: hwtable: add IET/TGT Linux SCSI Targets
+  multipath-tools: hwtable: add IBM/DCS9550 and fix comments
+  multipath-tools: hwtable: add and reorganize DDN EF Series (Dot Hill)
+  multipath-tools: multipath.conf.5: fix path_grouping_policy description
 
-So previously I was getting report of a deadlock if a device is removed 
-(in the ioctl context), and this should not happen in the SCSI ioctl. 
-Indeed NVMe does deal with this by dropping the SRCU read lock in 
-certain paths - see nvme_ns_head_ctrl_ioctl().
+ libmultipath/hwtable.c        | 24 ++++++++++++++++--------
+ multipath/multipath.conf.5.in | 20 ++++++++++----------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
 
-I am going to have to check further viability of report above, and maybe 
-we need to handle like NVMe does, but similar handling is pretty messy 
-in libmultipath/SCSI case.
-
-> 
+Cc: Martin Wilck <mwilck@suse.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
+Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
+-- 
+2.56.1
 
