@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607784;
-	b=L5t7P0GkJXGiEB61Ymf11l2p99TG0huwEjO+gGCzBkH4MwOtwj6eU0/sXM+83ivd8o2l
-	 T3SDOLxuV8iXfUdr1FD56gmADhCmcfL46bvB5nHn3zegJM2vHkmq+eHwWyykZYtiLJ9cB
-	 MQqpNhO+6t9+fU1BSq312sdU9Fxbrmo+oHo+SblV5TwonFXN/sn6m/YFlOvpQhkFs0lgP
-	 mODYzvh9dA+oRZP+sJWjFKBNRSPvsGYw2Zmk6Dr1Zx+fzOk3T+fFCWh8S6VCloRX/Afwd
-	 mSILdHEsEhGR1oGimuiZRQxTGUY4GJXRoHG6ZB/hpDavQx9OAhhe2UIFrCorDD2s6rQ==
+	t=1796611325;
+	b=39RaF5glW+/P1KAM+8jlP/bGZXhIB3MgcGLJIoMjeyG2N2t4FnZ//ND05iaqNKc0wDNN
+	 KF8vWGs+MvLJ5Uucg5UHscc3QfhEMX1o/Og592DwoibhD5BAKtnJDHywD9M5seC0PrG4e
+	 v9gHZivXulM5tvEVv9/+mQFRi5cDQpxxiCwmy6u6mKfmMQB9OaJrk3M86YGsIoQRXpUKr
+	 6CV1NeTfYhTc2+XwxGdq3z3ME1B//D15RgMDONKTZCbvo/YU90Yl99K9QTX+YUfxOF/en
+	 18ztapNttXRrn2dJABZPO+Plq9o0Rz3X8e7nZKc8cp0vEn9imLID0AHFCIEBOXjg9Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
-	b=5U793PIA7bai0VEDz2hS/m2gLQ5jymD6qvmu0EvvMMUPWY4C3WhZClfKFuA/3E7YnQtl
-	 6l833DYMtPCelLn40uv64vhhg9cpTCcqW0OFSnE1Je6GTqauorUbRJkT8VGmpnuHctDc/
-	 9cr04zYwZMaSbg6N1Cg+5plWPVWocTrHEhay3GwOjvAI5L+UWP0uC9F0OcK95JYZjjSWI
-	 Oovw4/8ImMe5hz0ASCo2aiIiU8ojeT483CRTHgt8UC5jFxkO030TTHz4JN7eDEKkuNb2h
-	 CZT8c//M8f4d8nzkU0cwZtOZXWZ7bczCxqpvFtDKyVxGuq3XuiE6Ti1c0MnJTWTzOzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611325;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=f4hzNSzeloSnbteVq1Q6MVah9H7yjfuadz/ckZPO+0c=;
+	b=hzS4vtzMTFohIsW6MqUcn69TmZ3ZeUntYx54mHkltB8zPn91X73CPotalIlBSVq1Xap2
+	 X8jNAlo5Zh7kWKnHjWLs+vuVLVftow5OQtVH0rTx6h9k35lVnxLsgqiHA6YVNm3QuEQUM
+	 1J4TvBrJm+3H8XLCHp2vYJ32HE01M2OxQ3L5PUM2QB5Id5r/xZTbfSKTct6uqnXPrt4ws
+	 FoZzBbltmhklnc8Na0KneQ6F5rtMlFozSUk5NqHDMRUAp5nhvo/Asl7XFDR07hcQsAE9D
+	 tLinyZgGakfvyXfGOuLXfX0n//vnzDlTmb3knoTpx9xSLGu8qPMsWCVPJDnnP4IB3Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jakejoyner.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3F1F606A31F;
-	Mon,  7 Dec 2026 01:43:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A93A21F00A07;
-	Mon,  7 Dec 2026 01:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796607784;
-	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D3064MKkgPrEAlaU2So2JiUk69TfMN1bBMHEof6LAqC0TnRV6SRO2NUFkzPHm/6CG
-	 k+0VElheCEIZJXsZXkDOf0t+t5FfXI1QUFevRMOJH/ptr5BxNT15EBBnLkYkMFtOCG
-	 gp8xf5YZeJ+97Dyd8farctGmHZe0uy3InEin3O+BQWTGFPatn8AfEz4UI+XRj/8gqw
-	 zQ+S7KdtBbv3DI7n7/Xx5iLrh88ZAMWw7XGjkmwZn1jsXrSPsq8DW+G/iX02z3oOdg
-	 PuV63RYj4/DFCOURYqZ6JMaci0BXkxLq0G6c1htaq0+FZVPBZ/iAYiENWRq+OXIzQT
-	 hc1/OXOc0+Vlg==
-Date: Mon, 7 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DD4606A31F
+	for <dm-devel@lists.linux.dev>; Mon,  7 Dec 2026 02:42:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5DD4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jakejoyner.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386d822a548so203831eec.0
+        for <dm-devel@lists.linux.dev>; Sun, 06 Dec 2026 18:42:04 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796611324; x=1797216124;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f4hzNSzeloSnbteVq1Q6MVah9H7yjfuadz/ckZPO+0c=;
+        b=0vGUDMhXwS0wXLgvbdxGvnVsP+Dz0RblrAdF4B84qtXWm/gF7tVHhG+0KxJe7e5abJ
+         dKJvxwVEYV6rLE+DofJGpOBsaAKoUCRtn+1xCJPU979iONphJkjvw/2ajZHm2STYD9Bn
+         ithVCoW3jcqdJk24EZzoJnvVee2xSmxxwlBZw/KcN5e6mVwUbJq1eSEJ12ABAJ6qgRfa
+         RpCoKu3sF2oUR7YUes7OLsgq44+gcW7p8DW+7NqF4KZhqmqXLjX0sIe3dqlG8d0PnFRt
+         JoJtjxtMLnGPPM0SYkDLoKo9w7JfwEmbpOoOJursXC6gQg1G1X3xlT3QQz+OdiZfHZw6
+         pVoQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOYQrzMbQVb9q7R7mSNahMc8HgWvVWWRyhL1C1Tm4Jblv25vcqBFOpwH3+QoZwTG9toDmRe686+w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/LMDIeZNSTrRNhjGENVaCawflQGifTYXkPXOuDd+y6XgoeyD9D
+	tQPSsTDRCOj3IH86YBbcrC20nhxU7OAUhICyqvwg10t6a2HWu03tSglC
+X-Gm-Gg: AZFdTZdvGQpxXwhPYgfPb1jF5H8r1fj4XIyOJW4pqX3RACXMRn5D4xKjWVsgFl6+n69
+	NkSPx5D8V/hXya1V1pl/+MXz8iMTpZPimM2OsPejBZftWi2lV+Y/ZnvhWwJ9aSdU4pirwoABtCz
+	Dj5crwxgSpKADhQC1zzcG/cG+PjQ+tNoOzQXOLZSYZGpKmFL2RI5B4+KhNNyu2TfVFngUSsFuJ9
+	zhZ6xy4h9I9cNh+yFFxbYnNVaDNDq1CSaezhCS4QlZhYNNWkpignU1stSjl2avZfwDhj/dbDP5R
+	EyghLh4qM8KPriXcaiw4zMr3qg6nxnaem7gnOACjtQNt3sFTmUaAy8XSrbUYtk3j6ohjVWaRmRi
+	AfmoT/owblu/+kA8c4oaITlilbAXxeU6bc4A4Z75ZaufKHi9FSkcg+NDbCocRBNReUEKN3f0zRv
+	rf/6GjU97bHjxEcqcGaYZKlgyrSb5jGgs734OchwWt/TPF35IiuF4Z6qcZgPHrXJWdtukBoLrZB
+	fBZ5r0Auxf9x31mErxXWBtnC8z3A3aLLYdPw+mI4zPaO6+HzinBXlPR0NNhl4TtYMbstMZ4dU+3
+	clHCpui/i1LPp5qX59jJU54iimBF8P/zlCz4mjL0g/o2Cu8uk/HPW9eklQ==
+X-Received: by 2002:a05:7301:d80f:20b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-3876071a8dbmr10016286eec.2.1796611323943;
+        Sun, 06 Dec 2026 18:42:03 -0800 (PST)
+Received: from localhost ([47.156.153.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm40396369eec.3.2026.12.06.18.42.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:42:03 -0800 (PST)
+From: Jake Joyner <jake@jakejoyner.com>
+To: Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
 	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 10/18] tpm: Export tpm2_create_primary()
-Message-ID: <axYPJFZOm2Rb-LHi@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261128215621.2253928-11-jarkko@kernel.org>
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Jake Joyner <jake@jakejoyner.com>
+Subject: [PATCH] dm-verity: simplify hash level size computation
+Date: Sun,  6 Dec 2026 18:41:57 -0800
+Message-ID: <20261207024157.75198-1-jake@jakejoyner.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -85,28 +84,48 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128215621.2253928-11-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 11:56:12PM +0200, Jarkko Sakkinen wrote:
-> Move tpm2_create_primary() outside CONFIG_TCG_TPM2_HMAC and export it for
-> callers such as trusted keys.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Use verity_position_at_level() to compute the number of hash blocks at
+each level. It shifts in two steps that each stay below 64, so the
+special case for a shift of 64 or more is not needed.
 
-I investigated policy blob loading and PoC'd implementation.
+No functional change.
 
-I used tpm2-policy-language and tpm2-tpmkey Rust crates as my main
-reference while implementing the PoC, and they are my own
-implementations from the past.
+Suggested-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Jake Joyner <jake@jakejoyner.com>
+---
+On top of linux-dm for-next, which has 2ec86312a1c0 ("dm-verity: fix
+shift-out-of-bounds and overflow in hash level sizes"). Tested there in
+QEMU: the syzbot reproducer is clean, tables with 2^64 - 1 and
+2^64 - 616 data blocks are rejected, a small table loads.
 
-As probably obvious, the PoC implementation supports only a proper
-subset from all TPM2 policy commands.
+An AI assistant (Claude) applied Eric's suggested line, tested it and
+drafted this description; I reviewed all of it.
 
-It requires patch 01-10 from this patch set (up to this patch).
+ drivers/md/dm-verity-target.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-They don't carry the weight of existential proof as it is already
-a feature that is half-exposed but not fully finished.
+diff --git a/drivers/md/dm-verity-target.c b/drivers/md/dm-verity-target.c
+index 1906e487b20a..123711c03bb8 100644
+--- a/drivers/md/dm-verity-target.c
++++ b/drivers/md/dm-verity-target.c
+@@ -1588,13 +1588,10 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+ 	hash_position = v->hash_start;
+ 	for (i = v->levels - 1; i >= 0; i--) {
+ 		sector_t s;
+-		unsigned int shift = (i + 1) * v->hash_per_block_bits;
+ 
+ 		v->hash_level_block[i] = hash_position;
+-		if (shift >= 64)
+-			s = 1;
+-		else
+-			s = ((v->data_blocks - 1) >> shift) + 1;
++		s = (verity_position_at_level(v, v->data_blocks - 1, i) >>
++		     v->hash_per_block_bits) + 1;
+ 		if (hash_position + s < hash_position) {
+ 			ti->error = "Hash device offset overflow";
+ 			r = -E2BIG;
+-- 
+2.56.0
 
-Br, Jarkko
