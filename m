@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612221;
-	b=wpjKW7+8iNgr/jZdIDwWLm4d1vIBHlndYQRFK0wjtkCj3tLbbe5EgysxRkQhT8SpbGKr
-	 WBVXEJQbggb3Yl3esUGJyBTXMhKn127PwJ8SuwHiaW4ix9PjzSdltgYBI92kYVB0VHfa5
-	 yT8XgL8wKJ7pqTdDzcGth5QZz7jelX/bDan4RrZYTgQ4OYTGbLtNwPNz0z/3hcdPvCLtV
-	 jzBe1ixoyavz8KWWOQ63f8oDJux3IrVD3x7PRWy2qotYrC5nUKm2RH3tOplU4AMJcFh/+
-	 xh/+kou84AcfH/6xBZ91jyD7bMeMrMC/2ISBOpptJgn7OOg33421tlGyu/K+qe9m74w==
+	t=1796621485;
+	b=0FSskFvwG//gykS0WyXZED/B0GD/wZxcEu4dD826NT/lWi6Mbb5xRVuQiVnBcOOR7YmO
+	 24qKd88myNAyLLgq3N1G2jSFFd1YDTl61KYnVU3aPO3SnY/ishLb5JS9n2Rj1VEYVCWJ5
+	 muErO/DJipqS6jNyNhVBwy3V0VVA0iS6jZrx5jbT4EpKT5sGExX8TDlNie34fHXmJ9bni
+	 5QkXNSZNeEjJYnJXGP2PRy73lzIctmSSaU+aO/RzHL/4Dfv1LgQvjiOwNwSmObp24PpYV
+	 uWeDHe4eI6F7wr67Z3Xgv39bxx9PHzXZq5wH35ey7vkM1Jh8mpK3s3S0B9ZlIsFElOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612221;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=y6xcHP42M/bMgNMNbFCyElYe2vdTTvQOrMK4AFbTc0k=;
-	b=5W+0hETa/uPTYLMx7Z/iG5eJ7xZx9Ajw8MmHZOf8KvOyCEWM17VPbBADRSLoshlHBO7/
-	 d+Qdu6X/0QQp9k9AVlNKZOZDwo4chKPmM88W8mZLPM36FLiOUXPcLc8yc6UR+RXHoPSTA
-	 lya/j0G2QZTFTLJHxY2h5wAPv2qwHG6NYoX5psprsnsjwkzjmwr3sMYdwX4CSBnN3vYuu
-	 rOAePMtLV6U0S4t9doa161C/AQJKWrBpgpVVIC113B7Ddw1nywk8MBTt+GnUEDSbtH9Qa
-	 ClUs2R9U/pz0ymMVK9gnf1DSigKNJ4kRdJQCL9JodlkEiM21skL3hGMR+/499MVBing==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621485;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ak9kVTEi2kyj/V7vc8De1xw4ANd6xv9oQjRsxZNWmPA=;
+	b=cruxKu12uZ6f24FhRk/zA+x9LSRnTQFB9Q7b7hWOy6Z/hrRcUV2gwedHnWL7AWgKI+Um
+	 5mpbpolL9/hn+JyHNKKAteeYI1fr54LXLZK1PgkEqGcLOk3yv4VTdaoZBSiBFUxzGQ6dE
+	 HiuA45DfnzhQaMLUh0kshXp4Rfpiz5LpsRTdMBQB5z5PtMM+eNrKOl9OpbfVT/30/TeUq
+	 WwpqILrEAffQ2Dgt94byKDYF1wT4ezkDwkFWpkQcTYRsGbOhwLC+RBw0huJ2wyGjLhtOv
+	 bmfOwutowqLrUL+Mx/ncdQE9JshCwgO7CgXVb7gG142WWQrvfNSBTzB1JT54b0X+Jtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jakejoyner.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZxqVWWS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3C3606A324
-	for <dm-devel@lists.linux.dev>; Mon,  7 Dec 2026 02:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3C3606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jakejoyner.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3875618ad88so311550eec.3
-        for <dm-devel@lists.linux.dev>; Sun, 06 Dec 2026 18:57:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612220; x=1797217020;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y6xcHP42M/bMgNMNbFCyElYe2vdTTvQOrMK4AFbTc0k=;
-        b=Vtj6cYwjuYAMLR98YzGhsdu/7roHlUZsz4dNf1Jh9UPIHadUtx//I/j8We4yfo3dIM
-         HjhTwn8NUcKoxFjF160FDkDLR7CJd0vwpF8DVPpZNayRtznxJnIBH0qmBeH9fOxwV/xV
-         MOnAa9+L0CeXpC6cXU5lw95pd+XowHh0D+weYjU+TxiOPmj8x4nusnPRuIfXu8gQywWl
-         FdiXGO4HFkM/TNFG99Hyg9ISs9rbVQDQFErG1uJz61gHAlORsoR4Rtxx5gUsInnPFIln
-         peRD+WM3t8/CXGNVsTvVgN9RNJFduhTBpTn7vos7BCsyUIzGBih5k7++U+1nIkJGBOcg
-         iTbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHbKUnAeAUeV8VWrOpdFLElTN2Xx7EQqsPfzbDwKDWqAGZiMVPhq0UGcfM6pgWg0xPHM4igvisxMg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEeM02EOac6LQT2PW36Yd7dXw3X3axQy4AAawhrAB8XWD12/Ech
-	qfDYyTmbMgdnCEVsrOG5eBuTbuJGFkXygaA9pyIDu/xS+/BJiLREgEqQ
-X-Gm-Gg: AZFdTZdnLBef22IjZr+9BMEHDNxeFGp4VaYCiJB/6OvgnAEfJApX8oqa8HJr1Iahx9m
-	BCP0swQcDTSkZuQePfScfLaYA+E9aJKuW0EngCygW+6+EbApcAwHaO+PSLOGVOQQIBSc3/2dR8N
-	UcXku7ZPVqb+D1o7+Y61kN4Zpw8hDUDv1lv7i80KL6e6KoRjIqvYBaRGW3iMuGrqo4Nd3IIwaQk
-	KYEYHvm76qX1NDwaxz0QRMymyUmDJLjdlK2KE0jixJ2t8wy7OoLCYewKY44x85ZVGUaeTvENsC5
-	I3UA5/Ns7+GxhDpKI5Vo0lmxK+Ft5BAQ9f2vGYi8ZQN2MTHZDKNKvitGB1qdRF6s7mnI3O+Oxid
-	C9WLAybDr+Zg5pvHgUJsZYD25cuMRUDTTzUckittpPsiSh+AZTNaNsRrEaJkckVns1ilaYRJioL
-	FkxIBsOgj8zTv8VJrbHSCBpuGNIsKST8FHRMwr6qWBUVOXkwSepc0gDgIEmu74Pb88nA2dMvHpq
-	7Y8T7N/MJYYXO6qtoarOGXtlWAjkNgBSOpOCf/DiHgCxSQuNH/3gxipoZnv39aENuzCrjJQ8m/v
-	K1V9vBC7MhWG3r0bOkiwjmt+jmzjCAf1Y3gjXUBAYB/HyPqubyKa7wIW7A==
-X-Received: by 2002:a05:693c:41c2:10b0:385:1a45:47b3 with SMTP id 5a478bee46e88-387606e248bmr10897988eec.1.1796612220467;
-        Sun, 06 Dec 2026 18:57:00 -0800 (PST)
-Received: from localhost ([47.156.153.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm40544464eec.19.2026.12.06.18.56.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:56:59 -0800 (PST)
-From: Jake Joyner <jake@jakejoyner.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
- Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org,
- syzbot+3f8f5b65af8de862dcec@syzkaller.appspotmail.com,
- stable@vger.kernel.org, Jake Joyner <jake@jakejoyner.com>
-Subject: Re: [PATCH v2] dm-verity: fix shift-out-of-bounds and overflow in
- hash level sizes
-Date: Sun, 06 Dec 2026 18:56:58 -0800
-Message-ID: <20261206185658.83253.reply-1-jake@jakejoyner.com>
-In-Reply-To: <20261129233042.GD2118@sol>
-References: <20261123210544.196717-1-jake@jakejoyner.com>
- <20261129233042.GD2118@sol>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6EF606A322
+	for <dm-devel@lists.linux.dev>; Mon,  7 Dec 2026 05:31:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZxqVWWS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CE21F00936;
+	Mon,  7 Dec 2026 05:31:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796621485;
+	bh=Ak9kVTEi2kyj/V7vc8De1xw4ANd6xv9oQjRsxZNWmPA=;
+	h=From:To:Cc:Subject:Date;
+	b=WZxqVWWSvgo0JRdtBLLkhQe5esnyvyJ1V5KQ1+BrXD+IdOizTWUBG5ujSKseITzNf
+	 rQSzbIw5HQjjprALPLMQVN6uixctNwhsEY23YnQQq7gc4V0pXPJhLVSFcM5SESVd//
+	 9EGu+gbXJzx3RamFRjCF3BKRi2MCTjjv6Dy12iD3nqmIw9Wp1UDT5aIL8RbI+TiKzn
+	 SRRYsacOsSEP1hLEmBba57Ln6b538A+9J8m6ZgVgafxEpzCl9+L9zY6HPjpTeGA+J2
+	 WNDZNO3tPX8fuyW12ObRQzpGYstSpzRqTAfEBHnDExobOxvuJQAja6jNLgbSTpp0Lq
+	 ynJggKPzeC/4A==
+From: Eric Biggers <ebiggers@kernel.org>
+To: dm-devel@lists.linux.dev,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>
+Cc: Sami Tolvanen <samitolvanen@google.com>,
+	LongPing Wei <weilongping@oppo.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] dm-verity: skip prefetch work when hash blocks are already cached
+Date: Sun,  6 Dec 2026 21:25:24 -0800
+Message-ID: <20261207052524.8555-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -88,17 +61,162 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 03:30:42PM -0800, Eric Biggers wrote:
-> The commit message is awfully verbose, but this looks correct.  It would
-> be a bit simpler to write it as the following, though:
->
->     s = (verity_position_at_level(v, v->data_blocks - 1, i) >>
->         v->hash_per_block_bits) + 1;
+On nearly every bio, dm-verity queues prefetch work to verify_wq, where
+it's then processed by a kworker.
 
-Thanks. Mikulas had already applied v2, so I sent this as a follow-up on
-top of for-next:
+When the needed hash blocks are already cached, this wastes a memory
+allocation and a kworker wakeup.  It always tries to prefetch an entire
+cluster too, which can be much larger than what the bio actually needs.
 
-https://lore.kernel.org/r/20261207024157.75198-1-jake@jakejoyner.com
+It's especially wasteful with try_verify_in_tasklet, where the actual
+verification often avoids the kworker.
+
+Therefore, skip the prefetch work when all hash blocks the bio needs are
+cached: specifically, either all needed non-root hash blocks are cached,
+or all needed level-0 hash blocks are both cached and already-verified
+(so higher levels won't be accessed).
+
+Also skip it when there's nothing to prefetch.
+
+As a side effect, the rest of a cluster is now prefetched only when a
+bio needs a hash block in it that isn't cached.  That's fine, since each
+cluster still gets prefetched on the first bio that accesses it.
+
+On a Pixel 9 doing fio 4K direct random reads over UFS with a warm hash
+cache (prefetch_cluster=262144 is the kernel default; 0 is used by
+Android), IOPS, kernel CPU time per I/O, and context switches per I/O
+improved as follows:
+
+  Mode     PClust  Workload       IOPS (before -> after)    KCPU   Ctx
+  -------  ------  -------------  ------------------------  ----  ----
+  tasklet  262144  1 job, QD=1     4.7k ->   7.0k (+50%)    -75%  -27%
+  tasklet  262144  1 job, QD=32   14.6k ->  46.6k (+220%)   -63%   -7%
+  tasklet  262144  4 jobs, QD=16  41.8k -> 105.3k (+152%)   -61%  -61%
+  tasklet  262144  32 sync thr    41.4k -> 107.0k (+158%)   -59%  -45%
+  tasklet       0  1 job, QD=1     6.2k ->   7.0k (+13%)    -43%  -32%
+  tasklet       0  1 job, QD=32   37.4k ->  46.9k (+26%)    -16%  -36%
+  tasklet       0  4 jobs, QD=16  71.7k -> 100.2k (+40%)    -29%  -69%
+  tasklet       0  32 sync thr    92.2k -> 106.8k (+16%)    -14%  -49%
+  default  262144  1 job, QD=32   26.6k ->  45.0k (+69%)    -35%  -30%
+  default  262144  4 jobs, QD=16  64.6k -> 100.4k (+56%)    -38%  -46%
+  default  262144  32 sync thr    65.0k -> 105.6k (+63%)    -37%  -36%
+  default       0  1 job, QD=32   38.2k ->  45.6k (+19%)    -14%  -31%
+  default       0  4 jobs, QD=16  78.6k -> 105.8k (+35%)    -23%  -56%
+  default       0  32 sync thr    90.5k -> 105.8k (+17%)    -16%  -38%
+
+At QD=1 in try_verify_in_tasklet mode, mean latency dropped 33%
+(213 -> 142 us) with prefetch_cluster=262144 and 12% (162 -> 143 us)
+with prefetch_cluster=0.
+
+Notably, skipping cached prefetches eliminates the large warm-cache
+penalty that prefetch_cluster=262144 previously had relative to
+prefetch_cluster=0.
+
+With a cold hash cache, 4K direct QD=1 sequential reads (which mostly
+hit cached hash blocks after the first read per hash block) improved by
++125% (tasklet, 262144), +55% (default, 262144), and +43% (tasklet, 0).
+Default mode with prefetch_cluster=0 saw +2%.  128K sequential reads
+improved by up to +24% with prefetch_cluster=262144, and cold-cache
+random reads saw no measurable change.
+
+On x86_64 (AMD Ryzen 9 9950X) doing the same 4-job 4K direct random
+reads over NVMe with a warm hash cache, kernel CPU time per I/O dropped
+by 13-59%, CPU cycles per I/O dropped by 9-42%, and context switches per
+I/O dropped by 25-30%.  Cold-cache sequential reads with
+prefetch_cluster=262144 also saw a 34% drop in kernel CPU time per I/O
+(and +10% IOPS in try_verify_in_tasklet mode).
+
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ drivers/md/dm-verity-target.c | 57 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+
+diff --git a/drivers/md/dm-verity-target.c b/drivers/md/dm-verity-target.c
+index 1906e487b20a5..2df0cffa8e4d0 100644
+--- a/drivers/md/dm-verity-target.c
++++ b/drivers/md/dm-verity-target.c
+@@ -749,6 +749,50 @@ static void verity_prefetch_io(struct work_struct *work)
+ 	kfree(pw);
+ }
+ 
++/*
++ * Return true if all non-root hash blocks that verity_hash_for_block() will
++ * access for [block, block + n_blocks) are already in the dm-bufio cache.
++ *
++ * In-flight hash block reads are treated as uncached since dm_bufio_get()
++ * returns NULL for them.
++ */
++static bool verity_hash_blocks_cached(struct dm_verity *v, sector_t block,
++				      unsigned int n_blocks)
++{
++	for (int i = 0; i < v->levels - 1; i++) {
++		sector_t hash_block_start, hash_block_end, blk;
++		bool all_verified = true;
++
++		verity_hash_at_level(v, block, i, &hash_block_start, NULL);
++		verity_hash_at_level(v, block + n_blocks - 1, i,
++				     &hash_block_end, NULL);
++
++		for (blk = hash_block_start; blk <= hash_block_end; blk++) {
++			struct dm_buffer *buf;
++
++			if (IS_ERR_OR_NULL(dm_bufio_get(v->bufio, blk, &buf)))
++				return false;
++			if (i == 0 && all_verified) {
++				struct buffer_aux *aux =
++					dm_bufio_get_aux_data(buf);
++
++				if (!aux->hash_verified)
++					all_verified = false;
++			}
++			dm_bufio_release(buf);
++		}
++
++		/*
++		 * If all the level-0 hash blocks are cached and verified, then
++		 * verity_hash_for_block() won't access any higher levels.
++		 */
++		if (i == 0 && all_verified)
++			return true;
++	}
++	/* All the non-root hash blocks are cached. */
++	return true;
++}
++
+ static void verity_submit_prefetch(struct dm_verity *v, struct dm_verity_io *io,
+ 				   unsigned short ioprio)
+ {
+@@ -756,6 +800,10 @@ static void verity_submit_prefetch(struct dm_verity *v, struct dm_verity_io *io,
+ 	unsigned int n_blocks = io->n_blocks;
+ 	struct dm_verity_prefetch_work *pw;
+ 
++	/* If levels <= 1 or n_blocks == 0, there is nothing to prefetch. */
++	if (v->levels <= 1 || n_blocks == 0)
++		return;
++
+ 	if (v->validated_blocks) {
+ 		while (n_blocks && test_bit(block, v->validated_blocks)) {
+ 			block++;
+@@ -768,6 +816,15 @@ static void verity_submit_prefetch(struct dm_verity *v, struct dm_verity_io *io,
+ 			return;
+ 	}
+ 
++	/*
++	 * If all the hash blocks needed for this bio are already in the
++	 * dm-bufio cache, avoid the overhead of queueing prefetch work.  This
++	 * is just a heuristic; the blocks may be evicted before they are used,
++	 * in which case verification just reads them itself.
++	 */
++	if (verity_hash_blocks_cached(v, block, n_blocks))
++		return;
++
+ 	pw = kmalloc_obj(struct dm_verity_prefetch_work,
+ 			 GFP_NOIO | __GFP_NORETRY | __GFP_NOMEMALLOC | __GFP_NOWARN);
+ 
+
+base-commit: 2ee78e96ca1894cbfe00eff1e4ff24a93215337f
+-- 
+2.98.0.rc0.2.g460126620f
+
