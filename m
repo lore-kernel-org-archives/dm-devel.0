@@ -1,103 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654844;
-	b=d+RSuF/Skp4EiJf5J3FLZz9K2zBM+5c1QQ5GO8eO1tPeO9QPmtk8y+NAMoY38n4A9w2G
-	 ncLo3YzsBCZrp+gHYJb6zjqIhJa8ESlxn7WT149rIhgGdXbYBZ/4Au3bYJKVP6hOdMRBo
-	 B6R0I4fZnnhmqHa2vHwGl2755/9S1cvoNSXPRx4AHwGNro4AIM0rfKMLowZdWYThboI1C
-	 Y8URpChdBXRDxQKxLQsQuxeyyzx9Jgzv7RcY4lo0PjAM4z54/3zyqpx3usdsEtcktdfPY
-	 EmdY0Pg20QAbkNyvk95wS1J8N2TAnzngTyAWfbY3qBIm14rRLf4iqmDuw6k43skPmOA==
+	t=1796658338;
+	b=kgfdpQTDK3aQwsbLTI2yvNDfVKqxF8Z5Y8esUwFOK2pDnFp+BiuDr9WoMvPdDxw87vn3
+	 a9Q5z70nmhmkIaGG0aP/I5P4PetU0Bme3URzed3SWpm1EjEeBlhPmnpTntW11Z6zfdh+A
+	 zjLjTNC+bONflh63t48fcO0WRr6F/A4jN7tens6OpvhUPo0xyGEcn4c1s6hIoWYFeMXSX
+	 enWJl64H8lh+alzNU+zidkRl1QyquYPiQOu/q9MdG7HUvJEcI7p0N4BKdxNEqED5Xg090
+	 84bixCvBOGZRliqwsXJ7LYi4nFEfaqk87k/H4Wovi7Ig8yBhLkOyyr6yTMb8KEcdYlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654844;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=VVc41c/2ggsUqHveFpEqzUFHIqIV32M4a+N1ibdGoZA=;
-	b=s8jbpsfQ5T79Wro9y5BQ+YwryNl4FShuHfAoZ71xlwxHltz3GLyc4GM6nHcmYXlHtPOH
-	 Iusxg5npozRYxy+4NeJHO18TRiWQDEupHSYJO13XBHc/bxQ9yENVdCqdomUao9w9oCP6l
-	 INgeIcEDxlGrvgAHDeeqwA/ivbyrOM3k6odjh7tPu3y/QCPjZdJeCFLxwFjyCp969t5iy
-	 Z6qI3yRNK8lFP4lVsuAEQ3F0ulU6HGPL8MJA/B3zOdc5zD3IFtiKZXHjjec5NYpAgJtfI
-	 NlVedS1jeU9UQ60ojugnWbxc0d0mVTC4DQIAVHo1fdWGaN+iChFBWLc1ZifgIMlbItQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658338;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
+	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=KeHaKNnoyVMpee4iHQQRFGdVDQa0e6X/ImCQXVrJZi4=;
+	b=fDwVhuddOF3a04cF/m95C0Y6psS0Hjs1Cz47D5mPM1wGWh1QipMnHahTfdy9Wrq6SgJH
+	 3ptyiemhyMNYlnTddLSliqsWkWKEfzFIK1TIZkWqrqKKqumh+qBJJwihcMk6Vm0cC9woY
+	 9WnGTVRGGokeVs1pB+565nFSFxmlEHZBzPcecJHhOw0DNep0JbyUXtgBmYQW2KS5mkRFx
+	 LAEoIlT800SSA77Xk9DRWWpnM1pwIaRnh3JRvFiokSyCBk/YSz+cPr14ayynZibM2+z96
+	 AFcEuX0R+H1/7xG8IbpYyVJktQgNJKbjBSNQm06jIW8R5vQ38O1lBV/y3feTu6M9flw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pfj2qSIL;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="atGgk9/B";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1CD606A330
-	for <dm-devel@lists.linux.dev>; Mon,  7 Dec 2026 14:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D1CD606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2DE606A333
+	for <dm-devel@lists.linux.dev>; Mon,  7 Dec 2026 15:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2DE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pfj2qSIL
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso29098765e9.1
-        for <dm-devel@lists.linux.dev>; Mon, 07 Dec 2026 06:47:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796654843; x=1797259643; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=VVc41c/2ggsUqHveFpEqzUFHIqIV32M4a+N1ibdGoZA=;
-        b=Pfj2qSILEBY6s1VYdC0nP6jp2Fwz7s4uIhxggCDtXZPabHgSWo1clf+SYF6w7bd5cz
-         BbDBSa8x3RgT109ijEpUy0YGmW3/PCNGGDu15OcmoTWl3OrVnjXlNAnTUA17mhNoycNz
-         co7ip6MHCrWFlHSlzIsZm9KRxpr8gxMl+6VDdOaZDt+1LYiyAFZB7Dx53kPMcsxDb0EP
-         aWuhypxsJNymd3HZDQLf/Jv4+VlXtSljjPPkBbAROS+joWNVR+aTGJ1On+eed9wE06Ho
-         Mb2nNPu2XJzBv1YVESb7MwHus4TaP5kQe9eq5xkTrRsaElv07hhJ3Y39CWh6pBLEneVV
-         TKiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654843; x=1797259643;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VVc41c/2ggsUqHveFpEqzUFHIqIV32M4a+N1ibdGoZA=;
-        b=MxhR6x7lreq65dkVhHQbicI062J85zUoiAq9yms6hFa3ZMQRyIWP4MqQ+m96egUUny
-         KYjbzyEmVMBy/2FfzOKj1tlhXPbHtX6VFahdHUXRnhhWO+VVz/zEqTjLRexjzBQx8A7K
-         DH/qw8zKyfWdiDEt6tCtIV8LsrFCOy7OPEBNdd9Jde8PMYspZgr1Bya+iuGVTZLvN2gz
-         4BVHmYRrxNrM4j5IY0QULlqPJAkOqlUrT+vmzKP5XA8dtBXSCGUKG9nAHZ/7rZXDcMlO
-         bBxq4S2BhFEovvdX5JtNf4h2OVkbUEBZc7aWm3iDeBDCJAMHtB6QttWPOcRafUirikNB
-         mEqg==
-X-Forwarded-Encrypted: i=1; AL+hErG1JuEYRKCt2ymv68H/cKWabc+cs/lETgxGqyBKYPZm5NIgd3FT/oJ9CSy2qNkWNS9PteSF63mrQw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8yKOoVqLKYGpnZeBVBTufSVu3Mga6+vQucjNpjvVAbjcKCBFj8
-	/TsN3eWKozcxHCqA5aQyKfqCREG26REZoxVy+Fi5QIQHNO0n2vll1c/sUE+GpiluNdYRbb9b3cp
-	dFLvYecs=
-X-Gm-Gg: AZFdTZe6t8iyDQoltmvMvVj37/I4K08+rryIi3a7HT5Igh+Xv1+wKEXaUfV4wXxYXuR
-	zDCr1eDyjNLDZZ00tS6Fgn5Im5F83yizrEOPBZmDQfC0k1QY3IHeJf5zwvlEX00ATnrvE5IpCD9
-	KUkc3X70hrjKZ+Lb2JHKKq5lXqu2bele3HWfLMz0U9MSSCmXzeCbAei6DqQphF/jXZN0Y3/bq7U
-	L6w3Gh+6wxrcLvyrOFacl0HSfRxtuwfhfda445LeVpfjls7poW9cmP+FPPUqrr+bqQC0PYi7+xH
-	7cXwHi8grR4ILysaA2M5+0nLbhg2XfNU93LvkKhrUc71NGxqt1rqQ0mbgTI5hADztcrTknXzm2p
-	N8rGeKW8TtaWSroVRPfWGgVaVX7uH3RT2N7B227YpRPQs+v4UL1iUaZU2DEwJDVpGNwYS+yW+9Q
-	PwJYH+Zv7S8dHL4ANxqr14V/Mq7Hg1fr8v2bDziTwla91tV8ZLaxuFs6kqiV+ESWn2tnxZzhIBH
-	iExdCUcJHdqHdYabQlWBG/CE/s6aohnVex5V/OXzFnGw/JTlMYyhy/tl7G6U6y3Cicm1BzYojjm
-	QfSnc7rF8hN7xkMNtGMQLRAtHrMh8tRysQyaVXf/BblhwI9itIdRwbshjRiq0J4o987+hqgOMFt
-	+Mq1k5vojwYkPXapLZ2aTa1Qhig72oUispLXIOvH37AghvnG7B9tObLUFss58SAIQJY6wh0XglT
-	Jk
-X-Received: by 2002:a05:600c:4ec9:b0:4bc:4e6:6a6a with SMTP id 5b1f17b1804b1-4bc04e66f7fmr17635335e9.3.1796654842834;
-        Mon, 07 Dec 2026 06:47:22 -0800 (PST)
-Received: from p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm1198381f8f.37.2026.12.07.06.47.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:47:22 -0800 (PST)
-Message-ID: <3135bfe23134699efe4d0bac6c3519d5ee10f40f.camel@suse.com>
-Subject: Re: [PATCH 2/4] multipathd: add infrastructure for uxlsnr waiting
- on events
-From: Martin Wilck <martin.wilck@suse.com>
-To: Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>, device-mapper
- development <dm-devel@lists.linux.dev>
-Date: Mon, 07 Dec 2026 15:47:22 +0100
-In-Reply-To: <aw9cSjQfwyFJ3tVQ@redhat.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=atGgk9/B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796658336;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KeHaKNnoyVMpee4iHQQRFGdVDQa0e6X/ImCQXVrJZi4=;
+	b=atGgk9/BkssDFsCddpwa0eauVccExZnAWK085U4dlW+Maea1Cj19AbMS7BOWXp0EWdOux5
+	a5a3vleNnPXorV5agXcaC+FB+vPETnQk+KFRFlppHc5nA6erYs+IvLb6UhFHW/gPzdc57f
+	l9LWx3olEjzmuPSmA6ofPSjbltYKMeY=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-672-PdZVfCRfOGSFCGagksrv5A-1; Mon,
+ 7 Dec 2026 15:45:34 +0000
+X-MC-Unique: PdZVfCRfOGSFCGagksrv5A-1
+X-Mimecast-MFC-AGG-ID: PdZVfCRfOGSFCGagksrv5A_1796658333
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 920EA1944AAB;
+	Mon,  7 Dec 2026 15:45:33 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 37E70354;
+	Mon,  7 Dec 2026 15:45:33 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B7FjVGw3600014
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 7 Dec 2026 10:45:32 -0500
+Received: (from bmarzins@localhost)
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B7FjU1H3599999;
+	Mon, 7 Dec 2026 10:45:30 -0500
+Date: Mon, 7 Dec 2026 10:45:30 -0500
+From: Benjamin Marzinski <bmarzins@redhat.com>
+To: Martin Wilck <martin.wilck@suse.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>,
+        device-mapper development <dm-devel@lists.linux.dev>
+Subject: Re: [PATCH 2/4] multipathd: add infrastructure for uxlsnr waiting on
+ events
+Message-ID: <axbUmqsOlu5v_ULi@redhat.com>
 References: <20261126052434.725762-1-bmarzins@redhat.com>
-	 <20261126052434.725762-3-bmarzins@redhat.com>
-	 <179569332052.310906.11503714620320054070.b4-review@b4>
-	 <aw2qaMZPG0gSeI8t@redhat.com> <aw9cSjQfwyFJ3tVQ@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+ <20261126052434.725762-3-bmarzins@redhat.com>
+ <179569332052.310906.11503714620320054070.b4-review@b4>
+ <aw2qaMZPG0gSeI8t@redhat.com>
+ <80de57aadab3355a3003283e50234f8371358e49.camel@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -107,71 +90,89 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <80de57aadab3355a3003283e50234f8371358e49.camel@suse.com>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: K8GfRmeAQ-7XXqJWqcb4X4QyDq2CGMsP7am7QTuSeOA_1796658333
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue, 2026-12-01 at 18:46 -0500, Benjamin Marzinski wrote:
-> On Mon, Nov 30, 2026 at 11:55:04AM -0500, Benjamin Marzinski wrote:
+On Mon, Dec 07, 2026 at 03:40:46PM +0100, Martin Wilck wrote:
+> On Mon, 2026-11-30 at 11:55 -0500, Benjamin Marzinski wrote:
 > > On Thu, Nov 26, 2026 at 12:42:00PM +0100, Martin Wilck wrote:
-> > > > +/* must only be called by uxlsnr_thr */
-> > > > +static void stop_waiting_for_event(struct client *c)
+> > > > There are multiple things that can happen to multipathd and the
+> > > > devices it tracks, that multipathd only finishes handling later.
+> > > > User
+> > > > programs may need to wait for these changes to complete before
+> > > > continuing.
+> > > > 
+> > > > This commit add the architecture for waiting for events to occur.
+> > > > A
+> > > > future patch will add the ability to actually register these wait
+> > > > events. uxlnsr clients waiting for events will put themselves on
+> > > > a wait
+> > > > list with wait_for_event(). If they exit early, they will take
+> > > > themselves off with stop_waiting_for_event(). When the event
+> > > > occurs, the
+> > > > thread processing the event will call wakeup_event_waiter() to
+> > > > remove
+> > > > all clients from that wait list, and send a wakeup to the uslsnr
+> > > > thread.
+> > > > This works via an eventfd, using the same code as idle_fd
+> > > > currently
+> > > > does. Waiting clients check if their event has occured by
+> > > > checking if
+> > > > they are still on a wait list.
+> > > > 
+> > > > Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
+> > > > 
+
+[...]
+
+> > > > diff --git a/multipathd/uxlsnr.c b/multipathd/uxlsnr.c
+> > > > index e92784e..0930691 100644
+> > > > --- a/multipathd/uxlsnr.c
+> > > > +++ b/multipathd/uxlsnr.c
+
+[...]
+
+> > > > +void wakeup_event_waiter(struct list_head *wait_list)
 > > > > +{
-> > > > +=09/*
-> > > > +=09 * As long as clients will only be added to wait lists
-> > > > by uxlsnr_thr
-> > > > +=09 * and only removed with list_del_init(), it is safe
-> > > > to check if
-> > > > +=09 * wait_node is empty without holding
-> > > > client_wait_lock. uxlsnr_thr
-> > > > +=09 * can't miss a client being added to the list, since
-> > > > a process is
-> > > > +=09 * guaranteed to see all memory changes it did. It can
-> > > > miss a client
-> > > > +=09 * being removed from the list or see a torn write
-> > > > from a concurrent
-> > > > +=09 * removal, but this will just cause it to
-> > > > unnecessarily grab the lock
-> > > > +=09 * and redo the removal.
-> > > > +=09 */
-> > > > +=09if (!list_empty(&c->wait_node)) {
-> > >=20
-> > > Tbh, I don't like this super-smart optimization. I would prefer
-> > > just taking
-> > > the lock. If we find this to hurt performance, we could=C2=A0 change
-> > > the
-> > > implementation to RCU.
-> >=20
-> > It just seems wrong to grab the lock every time any client exits.
-> > Would
-> > you be o.k. with having a special return value from the client
-> > handler
-> > functions to signal that the client needs to wait and a flag that
-> > clients can set when they get this return? Clients who haven't set
-> > the
-> > flag can skip the lock, just like with the current list empty code.
-> > Only
-> > the uxlsnr thread would set and check the flag, so there's no
-> > locking
-> > needed.
->=20
-> O.k. so that specific idea won't work. If the uxlsnr thread gets
-> cancelled between when the wait_node got added to the list and when
-> the
-> cli_handler returned, the flag wouldn't be set and thus dead_client()
-> wouldn't remove the client from the wait list. That opens a small
-> window
-> where another thread could be accessing the freed memory while
-> calling
-> wakeup_event_waiter(). Instead, I could just set the flag directly
-> when
-> the client's wait_node is added to the list in wait_for_event(). The
-> rest of the argument is the same.=20
+> > > > +	bool have_waiter = false;
+> > > > +
+> > > > +	pthread_mutex_lock(&client_wait_lock);
+> > > > +	while (list_pop(wait_list))
+> > > > +		have_waiter = true;
+> > > > +	pthread_mutex_unlock(&client_wait_lock);
+> > > > +	if (have_waiter)
+> > > > +		wakeup_listener(wait_fd);
+> > > > +}
+> > > 
+> > > This function "wakes up" all waiters, even though the waiters may
+> > > be waiting
+> > > for different conditions to come true.
+> > 
+> > The way this is supposed to work is that there will be a list per
+> > event
+> > that a client could wait on. For removing paths, for instance, there
+> > will be a new per-path list_head (well, basically. There is extra
+> > issues
+> > I want to deal with in the wait on addition and wait on remove code,
+> > which I'm still working on). Multiple clients could be waiting for a
+> > reconfigure or a device to get removed, and we want all of them
+> > woken.
+> > But there shouldn't be clients on a list who aren't waiting for that
+> > specific event. 
+> 
+> So for every class of event, there will be a separate queue, and also a
+> separate eventfd? I am fine with that.
+> 
 
-Ok. Looking forward to your v2.
+Only one eventfd. There shouldn't be many waiting clients, and the
+client_wait_lock should only be under contention if another thread is
+actively removing a client from its wait_list, so it seems fine to have
+all outstanding waiters check whenever one is woken up.
 
-Martin
+-Ben 
 
---=20
-Dr. Martin Wilck <mwilck@suse.com>
-SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
-Germany
-Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-36809,AG N=C3=BCrnberg)
