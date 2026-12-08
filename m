@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753769;
-	b=0UTxOv4HD0GdHki3A1pO6Tb68tuG9Elkt+Mv9Ob/5p31M+8SgHWMbjRe9Sv5LXjsHV7/
-	 F9jxIv0zwXa4iF0Cg73gC+QE9z7ascNI4AxCtbkPd2KIUFQMRvIQZ10X1wAk6GQ7sgw6n
-	 7mQ2XGQhDQmAHlOuCWmieiN8eFB9xOSuCoyMopc5LXMmIktSIQuTaUf7Z0l0Q4hYgHjJk
-	 g+CFuJ+Fnc0dFDZK2gav+w1K+KeDbs2EM/SrH/FvBHnoXV1ikuab4L21AntADUd+Qck/1
-	 1wXx5EDkhr3cYD1To5fruyr3RBaIjyrH66cwpOJ7MYHUDh8Yz7B4Bnt86EliD5Qn3Vw==
+	t=1796754821;
+	b=kipk1VUdPJ4hIbkWhxWLClG739CSZj0vTVuKW1HJx8p3Wjp1GWHYro/N2nu+02D8lbky
+	 vaqnHLU7ddTc6O4ovJH7yrgkKa0ZZIj1ivtvsctBLiQWcmgBf1XgJxG5L2C/rn/SeGbYw
+	 gggZg0GzgfrxwR4JaA+lrB1eA6loR4JJWZHPoF9c5bf2yCiPFhe7xzbSraSj16V7cy3Vn
+	 75mwa9AnPCXenPDgi5Wh0JSKGE0hzk3xTATRi1Z1g+oEE22R8H0wpoSZ1oXSxsOxGq1mv
+	 tk9yGDSqjvefAPUZwgKESFIPJEeaJGHLEGqJYKtX5Ub7L9Y3Mu6MZizfIpfJXNBx57Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754821;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
 	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=xm0zbjX8LEtn6aDZCxtxuhwiR/2foi6ri7dVSbvzgQk=;
-	b=I8h8Pnj30B0SPZ6EozDSMcRGGY6B3Pu1AkzBNZGZxaUv9PzVu5o99LUg4nciK/D3wLai
-	 6aUc6hjwpCDnVMikpu3OtD4YQl3lyhbbYa/V8FRA5TjDmp9uuYqKNIWtCGOp/W0tug+eS
-	 2sbi5LFj3uW+p0zK+V6mb7tGpHLD7K8C1ZDzgFBzK50d1PTc4GmQqWHgwT6p3wS10f2Vl
-	 h31YxY6EYupOiXCfgxlnPaU36QLcQVExsBZnebxVg1OoguV4/e72Zx0qXj/Nw6FupXPgc
-	 fikkMiSurqD+mfAGmJQlW6l5xIGKPILSZuHT3d97WqbdicBIWvEdzC+jdm2GCAHm6Cw==
+	bh=mQ+KjChBI92ak0BhgLsSt3IEWSk7Hs1HAV8YSfgzoKY=;
+	b=5YEwdw4A7DRSCOv54QJ0ZaEmlNMQ7XWUo7tF/ocJZCl9U16fwPsmE1u3fmKuolx295W5
+	 w5esX0wzgtLFTiH3s6hZqb+naClSwGAgtYp5yTfTQBPb9vvNlD29mNUwE8xBZscKCv348
+	 guwGd9bPLPksBaMduzMyVdt5K0o3Su6KdQkr4MrPObNNNQawI9WpyKawQMXpIY5FmpMbj
+	 8vd2vTmnCKfM/sV3eNeH7zmVttrQZFHfU/UWgzw4J/l6b/zAR3D1tZ1ugZw3Pg2Nuwnoi
+	 DwerKNHg025dnahPxYgvl4l9ukDmRt3HDiJGwitiBgLH7rtAiDY9/WKD9Ap1LBQD6wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IoCdd9EN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="A6x/4SbA";
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D899606A31D
-	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 18:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D899606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E310D606A31D
+	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 18:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E310D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IoCdd9EN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A6x/4SbA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796753768;
+	s=mimecast20190719; t=1796754821;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xm0zbjX8LEtn6aDZCxtxuhwiR/2foi6ri7dVSbvzgQk=;
-	b=IoCdd9ENRkpN7hNZ2j8t5S6/3JEfI9KcYsHLlTIgtr99B7Be96EBiG47po42cU/JDBo8GT
-	gy1dttzPu+6TJc7gndADDK1I7h3mH6DzxMuVeNCJd837ox4y6ODZqgqbUzZW5li2aRxPHh
-	KPuLpfchwAGgA094TwKd+f6T9rPyfWQ=
+	bh=mQ+KjChBI92ak0BhgLsSt3IEWSk7Hs1HAV8YSfgzoKY=;
+	b=A6x/4SbAUHKkkH8LlWqf127pAAAQrzbjD9EGPKSA33mdjrk2+hZc7E/XGuYbmdXfru0+uX
+	lR3Supitce3o8t2u7w1zD4RO4RJBf2aOJ5kOOaPbKnNftA18nESuBrCCpfEbfRA3WG6zrP
+	MLtBlYjFA3YuweAI95QWa3wbnCBfTsc=
 X-MC-Rep: binary re single
 Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-645-ERm4-c1tMCmQS_nwWXBCGw-1; Tue,
- 8 Dec 2026 18:15:25 +0000
-X-MC-Unique: ERm4-c1tMCmQS_nwWXBCGw-1
-X-Mimecast-MFC-AGG-ID: ERm4-c1tMCmQS_nwWXBCGw_1796753711
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-63-OtorNN9cNTiBc1Sevjkctg-1; Tue,
+ 8 Dec 2026 18:33:37 +0000
+X-MC-Unique: OtorNN9cNTiBc1Sevjkctg-1
+X-Mimecast-MFC-AGG-ID: OtorNN9cNTiBc1Sevjkctg_1796754814
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 15CCC195AF5B;
-	Tue,  8 Dec 2026 18:15:10 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8454B1987B34;
+	Tue,  8 Dec 2026 18:33:34 +0000 (UTC)
 Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CD467195608B;
-	Tue,  8 Dec 2026 18:15:09 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 43AC61801419;
+	Tue,  8 Dec 2026 18:33:34 +0000 (UTC)
 Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B8IF8Bn139479
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B8IXXpO148650
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 13:15:08 -0500
+	Tue, 8 Dec 2026 13:33:33 -0500
 Received: (from bmarzins@localhost)
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B8IF8p5139478;
-	Tue, 8 Dec 2026 13:15:08 -0500
-Date: Tue, 8 Dec 2026 13:15:08 -0500
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B8IXXx9148649;
+	Tue, 8 Dec 2026 13:33:33 -0500
+Date: Tue, 8 Dec 2026 13:33:33 -0500
 From: Benjamin Marzinski <bmarzins@redhat.com>
 To: Martin Wilck <mwilck@suse.com>
 Cc: mwilck@suse.de, Christophe Varoqui <christophe.varoqui@opensvc.com>,
         dm-devel@lists.linux.dev
 Subject: Re: [PATCH v2 2/3] libmultipath: unmangle WWIDs if necessary
-Message-ID: <axhJLC9L9iEb87Pc@redhat.com>
+Message-ID: <axhNfWoIReK4n8L2@redhat.com>
 References: <20261006204530.993731-1-mwilck@suse.de>
  <20261006204530.993731-3-mwilck@suse.de>
  <axdY6M7MldfU5qkB@redhat.com>
@@ -93,9 +93,9 @@ List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 In-Reply-To: <dc599d37ee7df55b21ad8c503d2e19485ee58b09.camel@suse.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: OGOs0aBCz_LH9nLv1CyXB-JkvNi2ltNZtJArUQY63V8_1796753711
+X-Mimecast-MFC-PROC-ID: 5dSw9lFCU2oOuwAc7ecqomUdyurv4YSFMNKx_DIhXKg_1796754814
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
@@ -104,46 +104,6 @@ Content-Transfer-Encoding: 8bit
 On Tue, Dec 08, 2026 at 06:33:09PM +0100, Martin Wilck wrote:
 > On Tue, 2026-12-08 at 11:13 -0500, Benjamin Marzinski wrote:
 > > On Tue, Dec 08, 2026 at 03:02:42PM +0100, Martin Wilck wrote:
-> > > On Mon, 2026-12-07 at 20:10 -0500, Benjamin Marzinski wrote:
-> > > > On Tue, Oct 06, 2026 at 10:45:22PM +0200, mwilck@suse.de wrote:
-> > > > > From: Martin Wilck <mwilck@suse.com>
-> > > > > +			c = strtol(hex, NULL, 16);
-> > > > > +			/* Allow non-ascii unicode, but avoid
-> > > > > non-
-> > > > > printable characters */
-> > > > > +			*dst = (c & 0x80) || isprint(c) ? c :
-> > > > > '_';
-> > > > > +		} else {
-> > > > > +			condlog(3, "%s: wwid \"%s\" contains
-> > > > > illegal character '%02x'",
-> > > > > +				__func__, wwid, (unsigned
-> > > > > char)*src);
-> > > > 
-> > > > Red Hat uses scsi_id, which has a small issue here. It has always
-> > > > mangled invalid characters to '_', but it doesn't mangle
-> > > > multibyte
-> > > > utf-8
-> > > > characters. This function works with it, but it will trigger a
-> > > > warning
-> > > > whenever a scsi_id returned wwid has an un-escaped multi-byte
-> > > > utf-8
-> > > > character.
-> > > > 
-> > > > To make it accept wwids from either sg_inq or scsi_id, we could
-> > > > just
-> > > > except (c & 0x80) characters in _is_whitelisted_char(), (trusting
-> > > > scsi_id to validate the utf-8 characters). Alternatively we could
-> > > > still
-> > > > set "invalid = true" here, but only print the illegal character
-> > > > message
-> > > > if !(c & 0x80). But that would produce the odd effect that a
-> > > > scsi_id
-> > > > returned wwid that contains a real \xHH sequence would get it
-> > > > unmangled
-> > > > by multipath if it came before any multi-byte utf-8 characters,
-> > > > but
-> > > > not
-> > > > after.
 > > > 
 > > > To the best of my knowledge, the two cases will both not be
 > > > unmangled.
@@ -170,48 +130,24 @@ On Tue, Dec 08, 2026 at 06:33:09PM +0100, Martin Wilck wrote:
 > | scsi_id | X,Y;    | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
 > | sg_inq  | X→Y;    | X\xe2\x86\x92Y\x3b | X→Y;    | X\xe2\x86\x92Y\x3b | X→Y;     |
 > | scsi_id | X→Y;    | X→Y\x3b            | X→Y\x3b | error              | error    |
+
+To be pendantic, scsi_id unmangles everything that it doesn't accept
+as-is to '_':
+(https://github.com/systemd/systemd/blob/main/src/shared/udev-util.c#L416)
+so this one is actually "X→Y_" in udev and works fine... unless there's
+a device whose WWIDs only differ in some non-whitelisted character. But
+that problem has always existed and extends beyond multipath. If such a
+device actually exists, I kinda feel like it deserves to fail.
+
+The only problem is if there is a real \xHH sequence returned from the
+device, like below.
+
 > | sg_inq  | X,Y\x3b | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
 > | scsi_id | X,Y\x3b | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
 > | sg_inq  | X→Y\x3b | X\xe2\x86\x92Y\x3b | X→Y;    | X\xe2\x86\x92Y\x3b | X→Y;     |
 > | scsi_id | X→Y\x3b | X→Y\x3b            | X→Y\x3b | error              | error    |
-> 
-> The problem is IMO that scsi_id (more precisely, udev) and device-
-> mapper use different logic. device-mapper doesn't accept names that mix
-> unicode (or any disallowed character) with \xHH sequences, at least
-> with the default "--manglename auto" setting.
-> 
-> > # dmsetup rename vg-scratch 'X,Y\x3b'
-> > The new name "X,Y\x3b" contains mixed mangled and unmangled characters or it's already mangled improperly.
-> > Failed to mangle new device name "X,Y\x3b"
-> > Command failed.
-> 
-> The behavior above is not a regression of multipath-tools, because with
-> scsi_id, the error in libdm would have occured before as well.
-> 
-> The only way to make scsi_id work with "mixed" WWID strings like this
-> would be to set DM_DEFAULT_NAME_MANGLING_MODE=none in the environment.
-> Perhaps multipathd should also honour this environment variable and
-> never attempt to unmangle anything if it is set, what do you think?
 
-Doesn't my first suggestion, having _is_whitelisted_char() accept
-characters with (c & 0x80) and trusting udev to only pass us valid utf-8
-characters where that's true, work? We previously just accepted whatever
-udev gave us with no modification. sg_inq will now not pass us a wwid
-with an unmangled character where (c * 0x80) is true, so the sq_inq
-lines from the table above look the same. With those utf-8 characters
-treated as ordinary characters by _is_whitelisted_char(), multipath will
-unmangle the \xHH sequences in wwids that contain both, so the "error"
-scsi_id lines should match the sg_inq lines. Right? 
+This one fails.
 
 -Ben
- 
-> Regards
-> Martin
-> 
-> -- 
-> Dr. Martin Wilck <mwilck@suse.com>
-> SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 Nürnberg,
-> Germany
-> Geschäftsführer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-> 36809,AG Nürnberg)
 
