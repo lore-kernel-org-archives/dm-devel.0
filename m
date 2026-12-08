@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731685;
-	b=26umanpZ43tcLLr7+o8zfbu6flaLDWFQ+ea24QGeow5gOsNn1EtbeWKM9IXykuMWMgZP
-	 u4sFA0Xxr6mS+lT7P6xA3KXfewSeLGJ0JpX3hvfRURMptsml+9paFxSGquAleHe8OXZid
-	 9Z66CHIizDBdA3wNycQyjBiJdVndighabkH3omFX5xwbPtaDGexfR8bSMWl8FkYmNxapo
-	 Ey/MqUgimyoiWZiA8eCC52Be5ySQ5rGoKiiXyasiK31zq+fHg8TGWfklO10/3/AxPj4wF
-	 ds4ofJokBP+KyGtgH/F4vLFenVsOBxTMAFrjbgNX0BYJAT8ZdRWpq6nSnJpDrEcDrFw==
+	t=1796733279;
+	b=E2TtMBV0RWnMm9OxgUfuR9Yd75rY0jg4vQfGGKlM8y1s4U4ZoaLsKOiJWNSD+JZ4jflM
+	 Gh/RMx/HwMEQmz2CFQuBaKhelXfQlmagVe1E/OEn6OuV2be0mFDgNnDTy8LSOFVe46dTI
+	 u9yzYW8r/uFPEYYTq0rkK08wyOTbMCOv17rHoANmrZeAKvYrYuEhBYFcz0GyiY+6VO2P7
+	 bCOWRienDfzCzpvRutpszkxDx7tnAmr7PE13OGm88mKkDTO5drQcKdx6C3kg3OqV2kdNe
+	 blOJhCKb6NqU5LFhgqcfvF6O56eoEbqmpE+jZ8k0qaipw9ljta8YBKZZU9rb65zoIeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731685;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:Subject:Cc:References:Content-Language:
-	 To:From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=R29Hpz794DXEjQNohtxGs6l03MW5gw3ajjhUN2QpTak=;
-	b=mxpJ3HJmuJ6gRX+n1e3ZnEnTcXbRfCAeSc9XX3qR5VRP6MMmO+UpzBfu6kDUqHNl5FxC
-	 oXRjOui/VAv7+crtQabQS2fYMr6DDANZSpG6RezxGWvwZpv3bI34CRSKaKokqQtWjExpE
-	 ibYyCN8HqBwxROwX1TBLIbZtgdj/ViFYps1fPI7oCQIXI9jRQEPshUzD4XDgnZvlINSgg
-	 +4D2NO/+NUV9KFOsYf8Hm9KYWeCUnouN2R9KlFZKAz0uunbtxtjuLhsyYWwqZPKlDL/Wo
-	 MlD2qk6HnuGezpqhPROC/zLShcyFp/qvTVOR2nK0E4UWcRqR1KNrf61cMpBfY7X0VaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733279;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=bW2IL8wf4kOc3xVLKM2wwoa9RM9nilzPhpNZMNYy9SM=;
+	b=htyVzh0wtNCJ1io7pNVZi+5ZuEMcpAoqbf08ExG1dhnuZ4Y/ZTM/Wt3cTys7EcdBNu7S
+	 lxpUURN9fYGk8/klf+Nskr1Dwsnx8jvFPJdZsnH2ZOBrnQJePexBJ+av6U85Tf1BQW6VE
+	 GHOGqeHR3oRvOpqWOiIr1QaOk3LFGv9UP4vp39Oq82wVFj8DA3befA9HXCZj1CglyHQy/
+	 ksFISN0Jk4bKECyqlPdyCCo64SWBwxZn0KtmW/q1G4C0cX7GuJfHoVfvIIN2F7zafNV7g
+	 C7c6NECk3ufWhYHDZobAkIE2ctLwWNQLEIxXCl/HjTDYIyWUOlHtlcQTUXIajNviuVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2KxoKt1;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=bzMVPrUK;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074A2606A31D
-	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 12:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A92606A33C;
+	Tue,  8 Dec 2026 12:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A92606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2KxoKt1
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso665125f8f.3
-        for <dm-devel@lists.linux.dev>; Tue, 08 Dec 2026 04:08:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796731683; x=1797336483; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:to
-         :content-language:references:cc:subject:mime-version:date:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R29Hpz794DXEjQNohtxGs6l03MW5gw3ajjhUN2QpTak=;
-        b=M2KxoKt1L/+CxG9Z4kujYWU0fBeBc6mVx4p/kCMRI5HYQzQYRgt1enGCKcMVV9jUXh
-         6Jcn2eJOL2y+6grvBOCbxvYmr6dhtT+kA3yiNHm/r6cNQ2eJWWazJ5YgRg7jyqOlt24v
-         DwxZaBwSdMSmsj9xZJEAEPISLh/hzbmhdI2t/BSktnCnEkAB68yN6VreSjhgqlRPaL9s
-         wWUFbeI+Qtgy+VLYzibNNkv4ni0Unds46HpXe4dtWWYyDoqCLqH2C6YfiNO2Uz8UL2Uo
-         1UeffxpuEFzgilkjuvhGkU0kwnCOAvB40TOD18NaqH70R0Ps3Ztki5DoSXwqyCRgKnsL
-         Tzrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796731683; x=1797336483;
-        h=content-transfer-encoding:content-type:in-reply-to:from:to
-         :content-language:references:cc:subject:mime-version:date:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=R29Hpz794DXEjQNohtxGs6l03MW5gw3ajjhUN2QpTak=;
-        b=bW2+KQBGSfg7zZArErUOxTAm0AFMfpraa9UG8WwXI171i2jwe+x97rUPmnaYdqql+H
-         8ak5Oc5VGjXwzYnceSzejl5DdX7lSx7xZH79Woro1MhzQqSNuZKqQXvadc30WeOBV5Xf
-         rTRqsWlmrJGN6BYU5UeGXp5CzasJBQfFgRuvHhrbKVQBNxOZMWAfi9nVlifvI7H8MRoZ
-         dNSDDfXclEkvMTsSwmRRx4HqwZYET68FBh1z8XBsUD1gDUPcloEDHD7tyTHf/br7Xg1f
-         NtZ4iHbzySJXgJs256RQI3oLmpVr7Cr8gwd9EJZMcH1HpLGQNXT7SDqfAhm1KjG3T36v
-         mb2w==
-X-Forwarded-Encrypted: i=1; AL+hErHup2pOBIDvgEU3U3qTIs1B4xEcuLX6c51XbciTkjRv91KBnx42J9wTsLdrkNK+cuyI5Q7fvTSOIA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9oqHF2vQ/va/h/Yvnadxv3lAddccaG/eCYLVyyYqqfwinYH7A1
-	C5+9WRbV4yoalysOXseeXu66NWf5k+G3VV+S3Q1pdPtIi4FikH3+Wfg=
-X-Gm-Gg: AZFdTZerzXooba3q94esY7tEEbke6StV4vQawbSKB4SQ0UHJN59sl/vECiE5/DZ4GKs
-	8fWc7SMefO8J1y8kwiLKGCikDcYOGuzHZDacNj9k6McUsi43Qwh4oXSxLlPA4/8qSv20qb9sKik
-	VzShqqvt+MGiFvxs2RJbp7RJZri/y2iiXFP5p7SjXDxuw35bP4Ekk/0Fhncs7PxnY3qoq86pSMm
-	M0xNbEz3oyNB5NRPG2KOd9aU9e3hWG1rArEnNESCtRYbUhX2lcyUVkh8nkK2SR0RP+PlvhvmvIR
-	MqaOmI3NxZnC4njbBtMknWlmWq61KqHL56jCzBRhkvBm9WYDr2zvd/tCd53l9xN664Ehvjd8gnk
-	EKqCydRGszg2d5TF4gkA45Fh4J7l2syMYxal6T34CLNDyFW3kJwqfGSsKKbr0rC/c5tyk1RnHdv
-	YXpJMU9r7rCSUsN3JqkuVV8I9N9uKaFj0e5zMnVRBV5wW7qrPJuBBeTiUS3yRDzNEqcWbZcg6i+
-	1HQaPdu+e9EGtWgjHUebF5Z8ZuC2bhRH9zFYGFWdznFZvGJrX64T5Fh/HEEHl8qakd0vi3TmMwq
-	3/PTmNxTd6LxDMNw7zo3xQEELfwJoSbHjxNkshm7tipmvvr+gJwPkzhs4jkbqcbn3Ls=
-X-Received: by 2002:a05:600c:5707:b0:4bb:b884:7ec6 with SMTP id 5b1f17b1804b1-4bbf101f084mr143868665e9.0.1796731683026;
-        Tue, 08 Dec 2026 04:08:03 -0800 (PST)
-Received: from localhost (195.red-80-39-33.staticip.rima-tde.net. [80.39.33.195])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c55014sm48147365e9.2.2026.12.08.04.08.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 04:08:02 -0800 (PST)
-Message-ID: <d8004481-982a-4af1-afcb-f02b5d5fffbd@gmail.com>
-Date: Tue, 8 Dec 2026 13:08:01 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=bzMVPrUK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
+	:From; bh=bW2IL8wf4kOc3xVLKM2wwoa9RM9nilzPhpNZMNYy9SM=; b=bzMVPrUKiE5mmSEcSpw
+	PyzI7MFgSkLEQRkTM2Mfw3a/m7xbtYXFlil5fsgb9BT7LFFXMxFRU1a8gWaheKGTDaAulyj7AE1nm
+	eEQLaVLV2n3B2ZQnopcVMUPi+jgtVh5LObAA4xeUmcK/PZ918KM+FXw1gIz2EgZLavso3s8Hm3PuL
+	rN1i+Yly7NSS3leHD6sR/KcQJdu+NxPeAQ1sBySiveaeuCMdeX1uqoD4O1PtXjm5dF7nZrJPV6NAa
+	+msHBOr2cIYdrls3V8T6C+mbBwzdOfxwwMn+IKCPvu7gDjbyBxgATYx2FE+dYPzOwvFTDLVPChOzq
+	dNo3Q1LbUfVwd4Q==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=[127.0.1.1])
+	by relay.virtuozzo.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.ivanov@virtuozzo.com>)
+	id 1xauOM-002F85-2x;
+	Tue, 08 Dec 2026 13:34:20 +0100
+From: Alexander Ivanov <alexander.ivanov@virtuozzo.com>
+Date: Tue, 08 Dec 2026 13:34:28 +0100
+Subject: [PATCH] block: fix segment count of a gapped discard on a
+ single-range queue
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -90,53 +60,108 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH 5/7] multipath-tools: multipathc: print version string on
- startup
-Cc: Benjamin Marzinski <bmarzins@redhat.com>,
- Ganesh Andhale <gandhale@redhat.com>,
- Christophe Varoqui <christophe.varoqui@opensvc.com>,
- DM_DEVEL-ML <dm-devel@lists.linux.dev>
-References: <20261125102605.82009-1-xose.vazquez@gmail.com>
- <20261125102605.82009-6-xose.vazquez@gmail.com>
-Content-Language: en-US, en-GB, es-ES
-To: Martin Wilck <mwilck@suse.com>
-From: Xose Vazquez Perez <xose.vazquez@gmail.com>
-In-Reply-To: <20261125102605.82009-6-xose.vazquez@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-discard-gap-segments-v1-1-042ab4a0e874@virtuozzo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDtgYq21VxEX+RnTKRglo1IQ7
+ 95Yl9/ivR2EEpPAq9gh0cbCU8xQtwLc28RAyD4bdKkfSpcNehZnksdgZhQKI8VF8OnvtbKtaex
+ QQU7nRAN//9uuvyyr/ZBbzhccxw9c0ampeAAAAA==
+X-Change-ID: 20261207-discard-gap-segments-8d451b9a7bf3
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Christoph Hellwig <hch@lst.de>, Mike Snitzer <snitzer@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org, 
+ dm-devel@lists.linux.dev, Alexander Ivanov <alexander.ivanov@virtuozzo.com>
+X-Mailer: b4 0.16.0
 
-On 11/25/26 11:26 AM, Xose Vazquez Perez wrote:
+blk_recalc_rq_segments() returns 1 for a discard or secure erase request
+whenever the queue takes a single discard range. That is right for a
+request merged on such a queue: there discard bios merge only when they
+are contiguous.
 
-> Cc: Martin Wilck <mwilck@suse.com>
-> Cc: Benjamin Marzinski <bmarzins@redhat.com>
-> Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
-> Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
-> Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
-> ---
->   multipathd/multipathc.c | 3 +++
->   1 file changed, 3 insertions(+)
-> 
-> diff --git a/multipathd/multipathc.c b/multipathd/multipathc.c
-> index cb3d6f87..bec6468d 100644
-> --- a/multipathd/multipathc.c
-> +++ b/multipathd/multipathc.c
-> @@ -16,6 +16,7 @@
->   #include "util.h"
->   #include "cli.h"
->   #include "debug.h"
-> +#include "version.h"
->   
->   #ifdef USE_LIBEDIT
->   #include <editline/readline.h>
-> @@ -297,6 +298,8 @@ int main (int argc, const char * const argv[])
->   	int tmo = DEFAULT_REPLY_TIMEOUT + 100;
->   	char *ep;
->   
-> +	fprintf(stderr, VERSION_STRING);
-> +
->   	if (argc > 2) {
->   		fprintf(stderr, "Usage: %s [timeout]\n", argv[0]);
->   		return 1;
+A request-based dm device, such as dm-multipath, can move a request to
+a queue with other limits. It inherits max_discard_segments from its
+origin, so on nvme or virtio-blk discard bios with gaps merge into one
+request.
 
-This patch slipped into the tip branch. And as agreed, it was not
-acceptable. Besides, Besides, Red Hat is working on a proper fix.
+A table reload installs new limits without freezing the queue, and the
+request queued while the device was suspended is cloned onto the new
+origin after resume. If that origin takes one range,
+blk_insert_cloned_request() counts one segment and accepts the clone.
+
+The origin then discards [blk_rq_pos(), blk_rq_pos() + blk_rq_sectors()):
+blocks nobody asked to discard are lost, and the requested blocks past
+blk_rq_pos() + blk_rq_sectors() are kept.
+
+Count a new segment for every bio that does not start where the previous
+one ended. A request that is not one contiguous range is then rejected by
+blk_insert_cloned_request() with "over max segments limit" instead of
+hitting the wrong blocks.
+
+The rejection is BLK_STS_IOERR, which dm-multipath takes for a path
+error, as it already does for a clone over max_sectors: it fails the path
+and retries the request on the next one, which rejects it too. With
+queue_if_no_path the request is retried every time the paths are
+reinstated; without it, the discard fails with EIO, along with any other
+I/O issued while no path is valid.
+
+Fixes: 1e739730c5b9 ("block: optionally merge discontiguous discard bios into a single request")
+Signed-off-by: Alexander Ivanov <alexander.ivanov@virtuozzo.com>
+---
+Reproduced on v7.4-rc6 in a VM: dm-multipath over an nvme-loop
+namespace (max_discard_segments 256), mq-deadline on the dm device.
+While the device is suspended, 16 io_uring discards of 64K at a 128K
+stride merge into one request. The table is then reloaded onto a path
+over loop (max_discard_segments 1) and the device is resumed.
+
+Without the patch all 16 discards succeed, and loop discards [0, 1M):
+the data in the gaps is lost, and the extents past 1M are kept. With
+the patch the clone is rejected with "over max segments limit.
+(16 > 1)" and the discards fail with EIO. Adjacent discards in the same
+setup still merge into one request and reach loop.
+
+I can post the reproducer if it helps.
+---
+ block/blk-merge.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index 501ddc01c449..6d21091ee9a7 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -548,15 +548,19 @@ unsigned int blk_recalc_rq_segments(struct request *rq)
+ 
+ 	switch (bio_op(rq->bio)) {
+ 	case REQ_OP_DISCARD:
+-	case REQ_OP_SECURE_ERASE:
+-		if (queue_max_discard_segments(rq->q) > 1) {
+-			struct bio *bio = rq->bio;
+-
+-			for_each_bio(bio)
++	case REQ_OP_SECURE_ERASE: {
++		bool multi = queue_max_discard_segments(rq->q) > 1;
++		struct bio *bio = rq->bio;
++		sector_t end = bio_end_sector(bio);
++
++		nr_phys_segs = 1;
++		for (bio = bio->bi_next; bio; bio = bio->bi_next) {
++			if (multi || bio->bi_iter.bi_sector != end)
+ 				nr_phys_segs++;
+-			return nr_phys_segs;
++			end = bio_end_sector(bio);
+ 		}
+-		return 1;
++		return nr_phys_segs;
++	}
+ 	case REQ_OP_WRITE_ZEROES:
+ 		return 0;
+ 	default:
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-discard-gap-segments-8d451b9a7bf3
+
+Best regards,
+--  
+Alexander Ivanov <alexander.ivanov@virtuozzo.com>
+
