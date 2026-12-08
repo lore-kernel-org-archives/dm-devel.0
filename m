@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738571;
-	b=uwudkzNu18yViMUn0SBCHo2TGYBWVbcQgNc7ATDGD8GILaIvaf2w/lR5VqW6OcbBkVYW
-	 PbDe0Qb2M+5ED6DQw3Tot5ix/hiGBETu3CvnaKyfXHdLcmGa2nxPxgyh+nKUXVQjPDcyp
-	 rJNd1MJddHyPoYUqlst0cWUCMyuTpDYvTskuqa8ox7thRQiJZSugbAs7uFdGUIwD8xOfS
-	 mnVhf6hPFe29BJJLd7z3zB77oU1XITx4DlBbDUoZgCMth8+N2GU0BO9NfIBU7j33TcO/3
-	 XQpBrH2c4WOG5ANRW87eykGJC0+6Gj0pWyy6Z0ZtVCmrygLA3OJmSCrsgr7QtRZmvZQ==
+	t=1796740739;
+	b=308bqPwjLnuk5KB3Izd162RXAf6V5gYnnK4LLi6mJP6Y7Bm3w+sbPuerv5BViEOfKaF9
+	 NiBoeefxFViahdmnMRxCaaAvvGB/UgkqV3yQwURnlXx9r1aspn8TTKJl9KaY5oQ8icwka
+	 Goo/Wonwfw2oF/5jFMVRx3Z3l9a0VGLA+Q+80rohScHb6X0P14JJQnwtzkc4Ii9NGv1Hz
+	 ZdOa8tcOzufpFpiBaWOK+xclRknrZdnSiWu97j66fUQ7legmna5WZlxriAfSThVbLLeVt
+	 YR0QELJliaayQAAPaIN6rWA6SgfejefGi7w7v3gN6IgCiOhOYyWjx8QyrsfgTNLcGQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738571;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=LDdkKLPnsAGxT2hBdRNFEELDlVp9z9YRQ7c95KGh8As=;
-	b=LG5z1VdITHjspRDTlVquUK9cCvBZFZQukjkFGq2w4guj6TVdWVjg6u1Q6asxa0dd4Mr6
-	 5anc88QTrUEYQr90InyK2Hb/oI5AA0lgOKiu0XQVTG17Lhfo396OR0WfQtHh2qoIJFsjt
-	 LXF12AUtA5TfU7AdCkHvMB0Yj53AwrZxTuFTvyvTCWMGVfHLxajF8cGPPPBNyJ15NHnZk
-	 YeMchzTyQKBRhkNGZJ5gUpNzmk/UoJXBlUJqKdwcI7ES3/u8vDNMMxgXbWXAx16eCihum
-	 AMJQlA03RxD3c10My9NItpjvj2zS65SBJ3YbByoCo8Uy4N62FV+5qqZxSUFCoiCK22g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740739;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w5LEDg7f12hl6rGLJGsLuKaf+HbTpkbGVx0Y7+mcHu0=;
+	b=bdaNPS5zzo6qFB+h06SvzC1nU7puOIloiCjqXnWYNVvIB/PmtG0TeBAqx3WZ3SclAXtS
+	 XGRd146YZiuQarv25E6Jt36y3IWWYNvmb9EPCOHb5Jx6TW29Z04WK5WYUd/qWszyU7Iep
+	 9tTnog0yrDaG+eK5dYBoZ/lfCC8tIkM8zDI1iZBVY6L4NNAzejIzqjFSf79UVDO+bMxNB
+	 wPrVFiiQynG0AVW1obXqRZxM3uyCctnbwly0WtRCyEErRj8mxi5N3BsyhecZrPlCCrrmO
+	 EQfEGIK88HL9qmKnTleiqTKDtMKJiC6/LIgzlRzQQZGKTI3p/KRAjbWmv9ULBbKnFtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DNiPc2JW;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA4F606A32D
-	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 14:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA4F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4489B606A33F
+	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 14:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4489B606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 31D4E226D5;
-	Tue,  8 Dec 2026 14:02:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796738563; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LDdkKLPnsAGxT2hBdRNFEELDlVp9z9YRQ7c95KGh8As=;
-	b=g7OVIpxOBa+XfJvUGYiln24I5cRoVkWD20YQ9O+cIDvasZof3Sg291Wn7KCeyyTDwACHDb
-	4n9VZQvCF+qoHMcXn1h8/BMCYON4rsg/GOpmWP5iFvHMHWS5zPd1SZ7B5jv3MGVcRQYPYI
-	I4t3gSvjhvD8SScwB7NePOl4yltLPyA=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796738563; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LDdkKLPnsAGxT2hBdRNFEELDlVp9z9YRQ7c95KGh8As=;
-	b=g7OVIpxOBa+XfJvUGYiln24I5cRoVkWD20YQ9O+cIDvasZof3Sg291Wn7KCeyyTDwACHDb
-	4n9VZQvCF+qoHMcXn1h8/BMCYON4rsg/GOpmWP5iFvHMHWS5zPd1SZ7B5jv3MGVcRQYPYI
-	I4t3gSvjhvD8SScwB7NePOl4yltLPyA=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E5965134C6;
-	Tue,  8 Dec 2026 14:02:42 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id MfWmLgIOGGuiCAAAD6G6ig
-	(envelope-from <mwilck@suse.com>); Tue, 08 Dec 2026 14:02:42 +0000
-Message-ID: <d71b817e74c704ab626c529c25100d901d71d902.camel@suse.com>
-Subject: Re: [PATCH v2 2/3] libmultipath: unmangle WWIDs if necessary
-From: Martin Wilck <mwilck@suse.com>
-To: Benjamin Marzinski <bmarzins@redhat.com>, mwilck@suse.de
-Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>, 
-	dm-devel@lists.linux.dev
-Date: Tue, 08 Dec 2026 15:02:42 +0100
-In-Reply-To: <axdY6M7MldfU5qkB@redhat.com>
-References: <20261006204530.993731-1-mwilck@suse.de>
-	 <20261006204530.993731-3-mwilck@suse.de> <axdY6M7MldfU5qkB@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DNiPc2JW
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so6491665e9.1
+        for <dm-devel@lists.linux.dev>; Tue, 08 Dec 2026 06:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796740738; x=1797345538; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w5LEDg7f12hl6rGLJGsLuKaf+HbTpkbGVx0Y7+mcHu0=;
+        b=DNiPc2JWWaTBNpSeR0XbG52EvMoSFPG3HCYevkI0Cl4hiM/1IVqxjsTzBOG6TQ8Cbk
+         qDP/hONCAfjf5ALASc5Qs8SRjqsKbK3qAoQzHMhyEyBTzGLKJEv+Eq5QuZ66+zlIvzL+
+         UGTiHy4RsnP+bvu9vqOxpCEjrCfRrtmrx3+FIh6+2VjfCWp3HiZnaf2AVYBy89lMOaLB
+         FOy+sJ64QFoX7oZCUuQ2JfCc47sqN3edh+FPfeROG4YyFIudJO41l6wFzfc1Nfv6eYB1
+         G+9AWVdmsq+0c6IOLOdXNF0spDqHyNEbCdR+QZ983wUnVEh5/jkqni8xU4DacvzADJ66
+         +2jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796740738; x=1797345538;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w5LEDg7f12hl6rGLJGsLuKaf+HbTpkbGVx0Y7+mcHu0=;
+        b=AYYwSV78zpvQ/6aQpG2+nDZBRlGL7Z5HdzFGMU0QLJ6DIoFdvDLVaQjoxjU871wezF
+         bwAmZ5uKUAUt25FVM+yzbnYJy38sOEEfhh9LTv9o0MMvoV781JarjuHTjL3vHhK2eEfQ
+         ix83N9RALdVxcH7NwiyYDSp+jhS3DTPyQtxJCHbLrMdp5a/NgMwSU2e9Im+z+FPvUKL0
+         nAfWK3VAuICbjilSW+vPhGZP3aOrJUQkAyd3Q9lvLhF1n1tKi8ygCLF2tXwPID5Iqpji
+         pueWhp7bRyh5rUnO4ondMGBj+2X9d330WHVU1fJy0X4toCIyk7M31bbTKP1j8f7wNeSA
+         8+qQ==
+X-Gm-Message-State: APuU4Z/WEQtvLhw+Xfkn9ZL4TWRElKdSbWF0XdBL+KngXWVyCyG3808H
+	bT2OnbY3DwwwEuBpRharsXASe+EwVy8kl4JjsN1dzbElC3HGx9CiLc+jAXrFE9nbverDdras0jQ
+	b24JkHig=
+X-Gm-Gg: AZFdTZdRHkEX3Q3Bw0f9kTC+AilmaF93kBVKc8qaCRNXlpojq3qRA74Ityg1phasXj0
+	JuHpmcDYi2fEJ4xkq7q8PBixFefSN63w+4j6/PKZgKLwUtVglo7+oaVF0DRWxjNNJ5q0eEbCSP7
+	+vqt6ulo/wKBK+bljlDEEK+d1Vi+rPbrr3DM3W3bKIoBx2lWBOVI4kbTMxWy5OoutyHgFJoDPj5
+	QHwaQdZXd6eTfiFxBlzaiF5hE60SnAOxfsyuHS2lKf8zqbuTUNhBt9nnZR6fRpHqBHo+Y3nNZYe
+	4Itzg9UaDYTQItglc9IGfWnmnJWfCcY4kvqsvXWUqqVjR1YWBPRIFJcxA8Fhst1DJZt5zb0qvSv
+	YO5rmQkLJ7SW+PVvh5N2RRPu+ybeszihBol1Svp9Pfzqaj3tloq5+/NLicd/8nXqEdiT7FMeuXx
+	7JFmDEBTSFOjmHngg4Vn2JpZ9v9fGemvLFPebtatlTgOaEug5ZZI3kE8vfLqgYhbqfTpK41Jwxn
+	SFOzW5BxNRjgkxIaK/zQpEcqXNTOG+8dQltV8dwNbJLm55YgWuoB4LpbhiWeO0ODcWolQXcI1SS
+	pWIXtJ1EcGgYl22QO7RypFLB/2dwk994V3/eheEVpy4FDV4Hlv0M3XyLtEhdQsM+p3icd71FNlj
+	MfN0Y1jjgESgL9jV5NQ==
+X-Received: by 2002:a05:600c:4e02:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bc06ba034cmr63614325e9.2.1796740737567;
+        Tue, 08 Dec 2026 06:38:57 -0800 (PST)
+Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc06c51f77sm134261055e9.12.2026.12.08.06.38.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 06:38:57 -0800 (PST)
+From: Martin Wilck <martin.wilck@suse.com>
+X-Google-Original-From: Martin Wilck <mwilck@suse.com>
+To: Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev,
+	Martin Wilck <mwilck@suse.com>
+Subject: [PATCH v3 0/3] multipath-tools: unmangle WWIDs if necessary
+Date: Tue,  8 Dec 2026 15:13:03 +0100
+Message-ID: <20261208141307.224909-1-mwilck@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -94,137 +97,50 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Spamd-Result: default: False [-13.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
-X-Spam-Score: -13.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-12-07 at 20:10 -0500, Benjamin Marzinski wrote:
-> On Tue, Oct 06, 2026 at 10:45:22PM +0200, mwilck@suse.de=C2=A0wrote:
-> > From: Martin Wilck <mwilck@suse.com>
-> >=20
-> >=20
-> > +=09=09if (*src =3D=3D '\\') {
-> > +=09=09=09char hex[3], c;
-> > +
-> > +=09=09=09/*
-> > +=09=09=09 * udev mangling always outputs 2-digit
-> > hex numbers
-> > +=09=09=09 * 1-digit would be unprintable, anyway
-> > +=09=09=09 */
-> > +=09=09=09if (src + 4 > wwid + len || *(src + 1) !=3D
-> > 'x' ||
-> > +=09=09=09=C2=A0=C2=A0=C2=A0 sscanf(src + 2, "%2[A-Fa-f0-9]", hex)
-> > =3D=3D 0 ||
-> > +=09=09=09=C2=A0=C2=A0=C2=A0 strlen(hex) !=3D 2) {
-> > +=09=09=09=09condlog(3, "%s: wwid \"%s\"
-> > contains invalid mangle sequence \"%s\"",
-> > +=09=09=09=09=09__func__, wwid, src);
-> > +=09=09=09=09invalid =3D true;
-> > +=09=09=09=09break;
-> > +=09=09=09}
-> > +=09=09=09mangled =3D true;
-> > +=09=09=09src +=3D 1 + strlen(hex);
->=20
-> Nitpick: we know setlen(hex) is 2 here, so we can just use "src +=3D 3"
-> with a comment explaining that this makes the next loop check the
-> character after "\xHH"
->=20
+Recent changes in sg3_utils have changed the way certain WWIDs are presented to
+the system. This may lead to maps not being set up or even being destroyed
+or removed. Fix this by "unmangling" the WWIDs similar to libdevmapper.
 
-ok.
+The main part of this series is patch 2/3, it's commit message contains
+detailed information. Patch 3 adds tests for the unmangling functionality.
 
-> > +=09=09=09c =3D strtol(hex, NULL, 16);
-> > +=09=09=09/* Allow non-ascii unicode, but avoid non-
-> > printable characters */
-> > +=09=09=09*dst =3D (c & 0x80) || isprint(c) ? c : '_';
-> > +=09=09} else {
-> > +=09=09=09condlog(3, "%s: wwid \"%s\" contains
-> > illegal character '%02x'",
-> > +=09=09=09=09__func__, wwid, (unsigned
-> > char)*src);
->=20
-> Red Hat uses scsi_id, which has a small issue here. It has always
-> mangled invalid characters to '_', but it doesn't mangle multibyte
-> utf-8
-> characters. This function works with it, but it will trigger a
-> warning
-> whenever a scsi_id returned wwid has an un-escaped multi-byte utf-8
-> character.
->=20
-> To make it accept wwids from either sg_inq or scsi_id, we could just
-> except (c & 0x80) characters in _is_whitelisted_char(), (trusting
-> scsi_id to validate the utf-8 characters). Alternatively we could
-> still
-> set "invalid =3D true" here, but only print the illegal character
-> message
-> if !(c & 0x80). But that would produce the odd effect that a scsi_id
-> returned wwid that contains a real \xHH sequence would get it
-> unmangled
-> by multipath if it came before any multi-byte utf-8 characters, but
-> not
-> after.
+Patch 1 is a small prerequisite.
 
-To the best of my knowledge, the two cases will both not be unmangled.
-I will add a test case in tests/wwid_unmangle.c to demonstrate it.
-And I will change the code not to print a warning at level 3 if a=20
-character with bit 7 set is encountered.
-
-Let me know if I am overlooking something.
-
-> > +=09=09=09invalid =3D true;
-> > +=09=09=09break;
-> > +=09=09}
-> > +=09}
-> > +
-> > +=09/*
-> > +=09 * 1. If we found an invalid character, it can't be
-> > mangled by udev,
-> > +=09 *=C2=A0=C2=A0=C2=A0 use original WWID.
-> > +=09 * 2. If we didn't found a `\xHH`, it isn't mangled, use
-> > original.
-> > +=09 * 3. If the unmangled WWID is known, use it.
-> > +=09 * 4. If the original WWID is known, use it.
-> > +=09 * 5. If in doubt, use the unmangled WWID.
-> > +=09 */
-> > +=09if (invalid || !mangled ||
-> > +=09=C2=A0=C2=A0=C2=A0 (check_wwids_file(buf, 0) && !check_wwids_file(w=
-wid,
-> > 0))) {
-> > +=09=09rc =3D strlcpy(new_wwid, wwid, WWID_SIZE);
-> > +=09=09condlog(4, "%s: kept WWID \"%s\"", __func__,
-> > new_wwid);
-> > +=09} else {
-> > +=09=09*dst =3D '\0';
->=20
-> Don't we need to NULL terminate buf before we pass it to
-> check_wwids_file()?
-
-Right, thanks.
-
+Comments and questions welcome!
 Martin
 
+---
+Changes v2 -> v3:
 
---=20
-Dr. Martin Wilck <mwilck@suse.com>
-SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
-Germany
-Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-36809,AG N=C3=BCrnberg)
+* Patch 02: fix two issues suggested by Ben Marzinski; print warnings
+  about characters with bit 7 set only on verbosity level 4
+* Patch 03: add one more test showing that the unmangling algorithm
+  does not depend on the order of unicode chars and \xHH sequences
+  in the WWID. Kept Ben's Reviewed-by: in this patch.
+
+Changes v1 -> v2:
+
+* Patch 02: several fixes suggested by Ben Marzinski
+* Patch 04: dropped, it would risk being killed by SIGBUS if multipath
+  would truncate the wwids file while multipathd had it mapped.
+
+Martin Wilck (3):
+  libmultipath: constify functions in wwid.c
+  libmultipath: unmangle WWIDs if necessary
+  multipath-tools tests: add test for WWID unmangling
+
+ libmultipath/discovery.c | 105 ++++++++++-
+ libmultipath/discovery.h |   1 +
+ libmultipath/wwids.c     |  19 +-
+ libmultipath/wwids.h     |   6 +-
+ tests/Makefile           |   5 +-
+ tests/cmocka-compat.h    |   1 +
+ tests/wwid-unmangle.c    | 386 +++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 503 insertions(+), 20 deletions(-)
+ create mode 100644 tests/wwid-unmangle.c
+
+-- 
+2.56.1
+
