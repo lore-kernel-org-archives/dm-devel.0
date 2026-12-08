@@ -1,88 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682973;
-	b=2CpnD3kObE63TzRBdPEhyexpiigV3K0ucsZEwSOvJVG44emra6+tmKXXi/vkHjEqEPXQ
-	 hFb1HkqBjn/hAWphz7vFWlTI85cM94FbUw/yEblZ/Bk2sVlTVLc4wYP7QfcrnU7IeG1bb
-	 ha6dlxcH5XSNJUdsj04IP65Ipys06Hpvh1QrDayhSLGAMdcwVovQ9cPWd8Ptei8EeU1cz
-	 dGKMdrptCDXAEeIFWPsi24QPVn9J7rc/Q3KvHtIf/YSPWIlp7Mn27FTvo4IbpG1kQNLoX
-	 yxZVJIj3V1+ntJY50ar6+YjEtPPtdgP54WquAymtHxDsDoRRVp0YCLSPmRnMA3olHqQ==
+	t=1796692212;
+	b=LF+PnG4l7qmC2O1q6Yks55rCS1O/e63eG0TgyngWRIr1xDSvbf6BzGmXJcAfpgWWbped
+	 9ibMwY7N/iTBL8dDnDkOFJbqPS4TrJRWUmiYQK8Ujm4aRYVhqc4L/B9U36uNhmrFLBSQc
+	 9ItMwlj6da6gKPPnnWnaqUAbsq7hFcfiyXDZx8b1qgSzk89jhsJfAeuPD/4EfWfvpEp9Q
+	 K9hqYXmK3i+5Nl6NKC+HFfdNfugGB4fdC047H5iud4H19cCo0YaF51zNYW3Z+DSH+dhV4
+	 HXQB9dwsyrGxQiR8Tw8Rrew8sAana2UbOvo62bkQGeTtygiBf+Bb4Cx+IpMN8Do7VZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:To:Cc:In-Reply-To:References:Date:
-	 Message-Id:X-Mailer;
-	bh=rMBI6DtqxNEczWZIkIi9ph16/lDaibUdwgsML1toJAo=;
-	b=n+bfEkeWesnVemVsAf4FT8f+GMOLsve0ZeW7ZKYsaAKdx3DiZe0lVIKSfTRKnoFZ3rJd
-	 2xwXXi6V369/cjj/DnEhBsy7snUnjodJ/Ig9yr4ZMxz4QFWsu3opHizQRoDORAUqBwYg8
-	 8frMGuNuwkPgg5h76tFMADm2XYlEIkPkTZd04XEmIsTnRNr0u7Bl/3beeK55XbOQto4jZ
-	 IENkZ/Wafu6QJO3Qywysmzh84g2d23HFu6WWe1eDzP3Eu1sakyHzYyjCA+Ktuel7pwgl1
-	 7i1te7+6eqotfQZnDgILp3d4rY6sKwA6mp5Iay+VuVKRAuzuCP6DqCXMCrlsYI9GRMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692212;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
+	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=VBKJr5SzHO5sB4Sc/JefgMb/3E9Y4HqLaVGj4dQ650g=;
+	b=BF5d0q2HhVL9Mgi+yWKQywsZPJrMv6hVozWRLpawM77quaoCyrlKqIff6Yr2+OuLMLzy
+	 BlgUjk6L1SLBiIMOgUn2GuJMqMn+90Ox60SkXop1lo8TPAIneijWoUBhF2+6Otta+A+fS
+	 OWm7tHWbAXj2s44r751PNRQfsqtpntnTD2tavuq7wCxAtEEWqOAABeGQ3puEiSFrqkUSi
+	 8pf8udYENgjRcbHWMEKMr03fAevF3Ds8w+wZaanz+noTnnf9DutDLn6QwE8OzxLZ849Rs
+	 jmMfCyhanQzN8ccdRX1nbv1NKqMQrXrKW0du6EbSNxCGafyTpyTSdSuzZ4j5eKlg8lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=K27R1FH5;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DZnJvJIJ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E4B606A33F
-	for <dm-devel@lists.linux.dev>; Mon,  7 Dec 2026 22:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E4B606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88776606A32D
+	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 01:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88776606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=K27R1FH5
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so124606f8f.2
-        for <dm-devel@lists.linux.dev>; Mon, 07 Dec 2026 14:36:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796682972; x=1797287772; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:cc:to:subject
-         :content-transfer-encoding:content-type:mime-version:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rMBI6DtqxNEczWZIkIi9ph16/lDaibUdwgsML1toJAo=;
-        b=K27R1FH5wqD5bGDaSTdlrFqJh5skUUqRqqKPv3E5av0Z3Ov6S90jGxcSZ6B66639in
-         7BY1koJ5aOz3dbDpoKg7XOZTM/G4kfv5Pyy86MZV0kqWMR76Kt6HpAFMt3pvv8bcPIEj
-         I7RGuJcIjE5RY56FAkPqnnmnCk+06nnxWc9owX94VmSyMaz61b1GNOOfoI5QnW+PqLcE
-         eDgSMbKb0QTmk2dk79xQajhbaHcWwIrb8kw7/CtoCuaR80GzOvREOdnCLb/gdMiujzmx
-         1HiUmkudov1PA+u5hGA4RryAdIj7hDS7UBZ+Us/D//lOgC6pmAb0+v66V9tUQmXcV8R9
-         ARwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682972; x=1797287772;
-        h=message-id:date:references:in-reply-to:cc:to:subject
-         :content-transfer-encoding:content-type:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rMBI6DtqxNEczWZIkIi9ph16/lDaibUdwgsML1toJAo=;
-        b=iYc+o9xeDNVmqSSjd4bQOtc2ikI+ioq92FhmV5PhuYOyee+W1SADU6ytXSCoIaApwB
-         tlV8HFyspzMUWiFtR/mp9TwRXdl0OhGov7SSVrgE8uqoAdUXtmYLl8NQQvHHfbym6p84
-         8NzR5cglk2myHU5mI8meN7Pjzih5WiRZBSQYQFPBN0yKFdVEqMs+/L7QyMcpFRjxYpml
-         rlSFqZKVyscVi/Xu5vRoHduuykiA5mWAXSVsWHGx/vxKesmNUnQreolF+AM14KHqCThg
-         mWJKMx+Mr9Q1qNsBQASV5bcrWn0A2VUPZHysi++AvfK6cfYdYZYMvO1PVhgyoJUf3SB/
-         1qng==
-X-Gm-Message-State: APuU4Z/hEih4R5oBDmbx5TwbaK2SbCB4WR84h3Z7fAXlAAvoLsrn/0CL
-	XnkqJYGwXqBDuwLExFWDU2a1A1LQ1ecsmaraYiwFJoTVq61Bed08Agn4v+iIwSQeJjq2swbNI3g
-	ymjyxJZE=
-X-Gm-Gg: AZFdTZffzy4N8IBESt35fQ3w9RsK/B/hOw1TDWD8Onrdyil9XfbQ4tvPQJ8PP15o2xW
-	l1wgXEcmwyN0odg4S2M+JKQkHGuxLD0sAyuecJRMTqY45/mMWq4L1Etrgd2bNy3Y+QCK2bqzvzS
-	sf722HH1VtOmPa7ZAtwqxxlSR03obJEX5OnoGp/kbpT5zhKLHFefSHCvFUpN8mbqE5aEWPHbaQE
-	/qvS2S2hbO5+adgL1LtBfT75Xk9Tz+0oAJgmupeKWf/UPL0zcHBMp9SiY2x3xNSFBdKCyjVKPct
-	hx2+c4OdW6ZK7wAblgpofQU8xDJZtjLKGh/MgC4KkXL5wOj/nXYZVW/ecowwabSPM1JZUPChblA
-	J3zC/ygb+IuZnW2I2zY1c3sZfwD224sjjw7MVSy+EcrF9JBSeuisf0lAcPk8N6GJjdDGcsCz92k
-	8SSK5grWLTIZirOC78HUYBGAx41vxCWtK1XnCNZ2RjRQ1P7C6qh6pROLYgweH13/DJRt+OiBh2S
-	t6FUyVqhvQH+ypF1cIpP+drC3y1n/vA8etgZkZLAVLf7kzX2em5hE00/jIOt9Azx4waiZwK3hS8
-	SJYfCaZu/oTsE3IsFqGcgYdUR6gsRNQMDLsA5M+o7xIb1ZWawKK9skhIXys0/ZPGJytqA84K4T0
-	Wc85i2j4AlA+RUzByuw==
-X-Received: by 2002:a05:600c:c0ca:b0:4a1:dda8:eb73 with SMTP id 5b1f17b1804b1-4bbeb8d0c7bmr175154515e9.27.1796682971607;
-        Mon, 07 Dec 2026 14:36:11 -0800 (PST)
-Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d16e1a59a3sm27279875f8f.7.2026.12.07.14.36.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 14:36:11 -0800 (PST)
-From: Martin Wilck <martin.wilck@suse.com>
-X-Google-Original-From: Martin Wilck <mwilck@suse.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DZnJvJIJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796692210;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VBKJr5SzHO5sB4Sc/JefgMb/3E9Y4HqLaVGj4dQ650g=;
+	b=DZnJvJIJxO6sTRPC1lY75Mo5/QOC8CF0zrhXdJr5ZcFcOHNnU6zghkCnY0V9COBK5nhNQz
+	5rPtbYtrJUgKw4v3k6Y+KV7tbAecg0ojx4hWgp+HvnJS3q9sC+5hyTGym8ppg4wG6y23if
+	BNnS+XZ+f9lqdqGnSoDVm2h1p8AOixY=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-213-dDXgWxVfOv63Ir7uslMStQ-1; Tue,
+ 8 Dec 2026 01:10:08 +0000
+X-MC-Unique: dDXgWxVfOv63Ir7uslMStQ-1
+X-Mimecast-MFC-AGG-ID: dDXgWxVfOv63Ir7uslMStQ_1796692207
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D1C5B19775FA;
+	Tue,  8 Dec 2026 01:10:06 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6306630003A1;
+	Tue,  8 Dec 2026 01:10:06 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6B81A5p13841626
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 7 Dec 2026 20:10:05 -0500
+Received: (from bmarzins@localhost)
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6B81A0Vq3841590;
+	Mon, 7 Dec 2026 20:10:00 -0500
+Date: Mon, 7 Dec 2026 20:10:00 -0500
+From: Benjamin Marzinski <bmarzins@redhat.com>
+To: mwilck@suse.de
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>,
+        dm-devel@lists.linux.dev, Martin Wilck <mwilck@suse.com>
+Subject: Re: [PATCH v2 2/3] libmultipath: unmangle WWIDs if necessary
+Message-ID: <axdY6M7MldfU5qkB@redhat.com>
+References: <20261006204530.993731-1-mwilck@suse.de>
+ <20261006204530.993731-3-mwilck@suse.de>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -92,159 +86,241 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 1/1] multipathd: recheck WWIDs of re-added paths
- with the device
-To: Brian Bunker <brian@purestorage.com>
-Cc: dm-devel@lists.linux.dev, Benjamin Marzinski <bmarzins@redhat.com>, 
- Martin Wilck <mwilck@suse.com>, 
- Christophe Varoqui <christophe.varoqui@opensvc.com>
-In-Reply-To: <20261130202558.28849-2-brian@purestorage.com>
-References: <20261130202558.28849-1-brian@purestorage.com>
- <20261130202558.28849-2-brian@purestorage.com>
-Date: Mon, 07 Dec 2026 23:36:06 +0100
-Message-Id: <179668296665.299620.13311889336460698341.b4-review@b4>
-X-Mailer: b4 0.16.0
+In-Reply-To: <20261006204530.993731-3-mwilck@suse.de>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: G-0ckEBy8xb5KiBMBeea7to9fU0tT-j3cK6gpX-tQrY_1796692207
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> multipathd takes a path's WWID from udev. When a change uevent reports
-> a different WWID, uev_update_path() removes the path from its map and
-> re-adds it through uev_add_path(), which places it in whatever map owns
-> the new WWID. The removal can block for seconds while the map is
-> suspended, so by the time the path is re-added, the WWID in the uevent
-> may no longer be what the device reports. If it is wrong, the path goes
-> into the map of a different LUN and I/O for one LUN is silently sent to
-> another.
+On Tue, Oct 06, 2026 at 10:45:22PM +0200, mwilck@suse.de wrote:
+> From: Martin Wilck <mwilck@suse.com>
 > 
-> If recheck_wwid is set and the path is up, confirm the WWID with the
-> device over SG_IO before such a re-add puts the path into a map, as
-> recheck_wwid already does when a failed path comes back. If the device
-> doesn't confirm it, or its WWID can't be read, leave the path out of
-> the map: orphan it, clear its WWID and mark it INIT_MISSING_UDEV, so
-> the checker retriggers udev after retrigger_delay and the path is
-> re-added from fresh data. A path that isn't up is checked by
-> recheck_wwid once it comes up.
+> Recent vulnerability reports have modified the output of sg_inq for
+> the the WWID in the udev property ID_SERIAL of certain devices [1], for
+> cases in which the device-provided WWID contains characters that are not
+> allowed in device nodes, such as comma or semicolon.
 > 
-> To tell these re-adds from ordinary adds, turn the need_do_map argument
-> of uev_add_path() and ev_add_path() into enum path_add_mode, with a new
-> PATH_ADD_REINIT value that behaves like PATH_ADD_MAP. It is passed only
-> for the re-add at the end of uev_update_path() after udev reported a
-> changed WWID. The re-add after a udev retrigger, and ordinary adds, are
-> unchanged, so udev data obtained by a retrigger is trusted.
+> This causes 2 problems for multipath-tools:
 > 
-> Split check_path_wwid() out of check_path_wwid_change() so that a
-> failure to read the device's WWID can be told apart from a match.
-> check_path_wwid_change() still returns true only on a mismatch.
+> 1) The WWID is now different than before, and doesn't match existing
+> entries in /etc/multipath/wwids and /etc/multipath/bindings. This can
+> cause multipath maps not to be assembled at all, in particular if
+> "find_multipaths strict" is set multipath.conf, or alias mismatches.
 > 
-> Document the new case under recheck_wwid in multipath.conf(5).
+> 2) In certain situations, multipath or multipathd determine the WWID from
+> the map (DM_UUID) and not from the path. This happens e.g. when an "add"
+> uevent is recevied for a map that has no known paths, or when "multipath
+> -U" is run from udev rules. libdevmapper automatically "mangles" device
+> UUIDs when it creates maps in order to avoid issues with illegal characters
+> in device nodes or udev symlinks. When it reads the WWIDs back, it
+> "unmangles" these strings by default, meaning that a WWID that actually
+> contains a mangled sequence such as `\x2c` will be returned with this
+> sequence replaced by a comma [2]. This can cause mismatches between map and
+> path WWID, with the effect that multipath or multipathd fail and remove the
+> paths from the map. This happens for every path, making the map unusable.
 > 
-> Signed-off-by: Brian Bunker <brian@purestorage.com>
-
-I agree with Ben that this is looking very good now. But I still have
-some comments.
-
-
-
-> [...]
+> Problem 2) could be fixed by explicitly requesting the unmangled
+> device-mapper UUID from device-mapper when gathering information about a
+> map. But this leaves problem 1). Asking libdevmapper not to mangle names
+> during device creation is another possibility, but it causes issues with
+> udev symlink names etc. elsewhere, which we should strictly avoid.
 > 
-> @@ -1297,8 +1312,7 @@ sysfs_get_ro (struct path *pp)
->   * 0: added
->   * 1: error
->   */
-> -int
-> -ev_add_path (struct path * pp, struct vectors * vecs, int need_do_map)
-> +int ev_add_path(struct path *pp, struct vectors *vecs, enum path_add_mode mode)
->  {
->  	struct multipath * mpp;
->  	char *params __attribute__((cleanup(cleanup_charp))) = NULL;
-> @@ -1315,6 +1329,30 @@ ev_add_path (struct path * pp, struct vectors * vecs, int need_do_map)
->  		condlog(0, "%s: failed to get path uid", pp->dev);
->  		goto fail; /* leave path added to pathvec */
->  	}
-> +	/*
-> +	 * This path is being re-added because udev reported a different WWID
-> +	 * than it had before. The uevent may have been queued long before we
-> +	 * got here, and adding a path to the map of a different LUN corrupts
-> +	 * data. If recheck_wwid is set and the path is up, confirm the WWID
-> +	 * with the device first. If the device doesn't confirm it, or can't
-> +	 * be read, leave the path out and let the checker retrigger udev to
-> +	 * get a fresh WWID. A path that isn't up is checked by recheck_wwid
-> +	 * when it comes up.
-> +	 */
-> +	if (mode == PATH_ADD_REINIT && pp->recheck_wwid == RECHECK_WWID_ON &&
-> +	    (pp->state == PATH_UP || pp->state == PATH_GHOST) &&
+> Instead, solve the issue by unmangling WWIDs in libmultipath. This comes
+> with another problem: in libmultipath, we don't know for sure whether or
+> not given WWID had been mangled by by udev or similar tools like scsi_id or
+> sg_inq. We just query the ID_SERIAL udev property, which is set by udev
+> rules from device properties, some of which (like T10 vendor ID and SCSI
+> name string) are mangled by udev, and some not (like NAA designators). Both
+> `uid_attribute` and the udev rules can be customized by users, aggravating
+> the problem. Unmangling a WWID that hadn't been mangled in the first place
+> causes other issues, and while highly unusual, it is not forbidden that
+> e.g. the physical model ID contain `\xHH` character sequences.
+> 
+> This patch therefore adopts a multi-stage approach:
+> 
+> 1. If the WWID contains a forbidden character, it can't be mangled by udev,
+>    use original WWID.
+> 2. If it doesn't contain a `\xHH` sequence, it isn't mangled, use original.
+> 3. If the unmangled WWID is known in the WWIDs file, use it.
+> 4. If the original WWID is known in the WWIDs file, use it.
+> 5. If in doubt, use the unmangled WWID.
+> 
+> IOW, option 5) is applied when a WWID is encountered that contains no
+> forbidden characters and at least one `\xHH` sequence, and which doesn't
+> appear in the WWIDs file in either unmangled or not-unmangled form. This
+> can still be wrong in unusual circumstances, but as the WWID appears
+> to be new, it shouldn't cause disruption as in case 2) above.
+> 
+> The unmangled WWID can contain characters which are not in udev's
+> whitelist. This patch again "mangles" only unprintable characters to `_`,
+> in order to avoid issues with symlink names. Whether or not that's correct
+> is debatable, but as it occurs before map creation, it's unlikely to cause
+> problems. In accordance with systemd code, multi-byte unicode (UTF-8)
+> characters are not mangled.
+> 
+> [1] sg3_utils commit 2fe1452 ("sg_inq: --export output conformance for SCSI
+> name string and ATA fields (github: PR #83); Apply udev-conforming
+> character encoding to VPD 0x83 designator type 8 (SCSI name string) and the
+> T10 vendor ID ATA subfield, matching the encoding already used by
+> designator types 0 and 1 since commit 4d770f1")
+> 
+> [2] See e.g. the documentation for the --manglename option in dmsetup(8).
+> 
+> Signed-off-by: Martin Wilck <mwilck@suse.com>
+> ---
+>  libmultipath/discovery.c | 99 ++++++++++++++++++++++++++++++++++++++--
+>  libmultipath/discovery.h |  1 +
+>  2 files changed, 96 insertions(+), 4 deletions(-)
+> 
+> diff --git a/libmultipath/discovery.c b/libmultipath/discovery.c
+> index 344da19..a52f4c3 100644
+> --- a/libmultipath/discovery.c
+> +++ b/libmultipath/discovery.c
 
-Claude brought up the question what we should ldo here if pp->state is
-PATH_PENDING.  I think it has a point. We come here from via
-uev_add_path()->pathinfo(), which waits only 1 ms for obtaining a new path's
-state. It's quite likely that we'll encounter PATH_PENDING here.
+[...]
 
-One thing we could do is wait a little longer for the checker,
-using the same logic as in get_state(). During a failover, that may still
-not be long enough. What then?
-
-AFAICS, the best option in that case would be not adding it to the map,
-and setting pp->add_when_online, to have ev_add_path() be called again
-by the checker when the path comes up.
-
-
-> +	    check_path_wwid(pp) != WWID_CHECK_MATCH) {
-> +		struct config *conf;
+> +size_t maybe_unmangle_wwid(char new_wwid[WWID_SIZE], const char *wwid)
+> +{
+> +	char buf[WWID_SIZE], *dst;
+> +	const char *src;
+> +	bool mangled = false, invalid = false;
+> +	size_t rc, len;
 > +
-> +		condlog(2, "%s: not adding path, wwid '%s' not confirmed by device",
-> +			pp->dev, pp->wwid);
-> +		memset(pp->wwid, 0, WWID_SIZE);
-> +		pp->initialized = INIT_MISSING_UDEV;
-> +		conf = get_multipath_config();
-> +		pp->tick = conf->retrigger_delay;
-> +		put_multipath_config(conf);
-> +		goto fail;
+> +	if (!wwid) {
+> +		*new_wwid = '\0';
+> +		return 0;
 > +	}
->
-> [...]
-> 
-> diff --git a/multipathd/main.h b/multipathd/main.h
-> index b66208e..e3b4268 100644
-> --- a/multipathd/main.h
-> +++ b/multipathd/main.h
-> @@ -36,7 +36,18 @@ enum daemon_status wait_for_state_change_if(enum daemon_status oldstate,
->  					    unsigned long ms);
->  void schedule_reconfigure(enum force_reload_types requested_type);
->  int need_to_delay_reconfig (struct vectors *);
-> -int ev_add_path (struct path *, struct vectors *, int);
-> +/*
-> + * PATH_ADD_REINIT is PATH_ADD_MAP for a path that is being re-added
-> + * because udev reported a different WWID than it had before. If
-> + * recheck_wwid is set and the path is up, its WWID is confirmed with
-> + * the device before the path is put into a map.
-> + */
-> +enum path_add_mode {
-> +	PATH_ADD_NO_MAP,
-> +	PATH_ADD_MAP,
-> +	PATH_ADD_REINIT,
-> +};
+> +
+> +	/* this might be > WWID_SIZE - 1 */
+> +	len = strlen(wwid);
+> +	/*
+> +	 * A correctly mangled string doesn't contain invalid characters.
+> +	 * In particular, if the original string contained `\xXY`, it will
+> +	 * itself be mangled to '\x5cxXY`.
+> +	 */
+> +	/* clang-format off */
+> +	for (src = wwid, dst = buf;
+> +	     dst - buf < WWID_SIZE - 1 && *src;
+> +	     src++, dst++) {
+> +		/*clang-format on */
+> +		if (_is_whitelisted_char(*src)) {
+> +			*dst = *src;
+> +			continue;
+> +		}
+> +		if (*src == '\\') {
+> +			char hex[3], c;
+> +
+> +			/*
+> +			 * udev mangling always outputs 2-digit hex numbers
+> +			 * 1-digit would be unprintable, anyway
+> +			 */
+> +			if (src + 4 > wwid + len || *(src + 1) != 'x' ||
+> +			    sscanf(src + 2, "%2[A-Fa-f0-9]", hex) == 0 ||
+> +			    strlen(hex) != 2) {
+> +				condlog(3, "%s: wwid \"%s\" contains invalid mangle sequence \"%s\"",
+> +					__func__, wwid, src);
+> +				invalid = true;
+> +				break;
+> +			}
+> +			mangled = true;
+> +			src += 1 + strlen(hex);
 
-While I agree that keeping needs_reinit in ev_add_path()is more obvious,
-I am not so happy with this enum.
+Nitpick: we know setlen(hex) is 2 here, so we can just use "src += 3"
+with a comment explaining that this makes the next loop check the
+character after "\xHH"
 
-First of all, with PATH_ADD_MAP, the map isn't necessarily added
-but more often than not, just reloaded. Moreover, "load the map" and "recheck
-the WWID" are orthogonal concepts. I understand that the way the logic
-currently works, PATH_ADD_REINIT sort of implies PATH_ADD_MAP (in case of a
-match). But still I'd prefer something like this:
+> +			c = strtol(hex, NULL, 16);
+> +			/* Allow non-ascii unicode, but avoid non-printable characters */
+> +			*dst = (c & 0x80) || isprint(c) ? c : '_';
+> +		} else {
+> +			condlog(3, "%s: wwid \"%s\" contains illegal character '%02x'",
+> +				__func__, wwid, (unsigned char)*src);
 
-enum add_path_flags {
-    ADD_PATH_LOAD_MAP   = (1 << 0),
-    ADD_PATH_CHECK_WWID = (1 << 1),
-};
+Red Hat uses scsi_id, which has a small issue here. It has always
+mangled invalid characters to '_', but it doesn't mangle multibyte utf-8
+characters. This function works with it, but it will trigger a warning
+whenever a scsi_id returned wwid has an un-escaped multi-byte utf-8
+character.
 
-then pass it as a flags argument and check (flags & ADD_PATH_LOAD_MAP) or
-(flags & ADD_PATH_CHECK_WWID). I also prefer ADD_PATH_x over PATH_ADD_x,
-because these flags are evaluated by ev_add_path()). But if you have good
-reasons to call it PATH_ADD_x, I'm fine with that, too.
+To make it accept wwids from either sg_inq or scsi_id, we could just
+except (c & 0x80) characters in _is_whitelisted_char(), (trusting
+scsi_id to validate the utf-8 characters). Alternatively we could still
+set "invalid = true" here, but only print the illegal character message
+if !(c & 0x80). But that would produce the odd effect that a scsi_id
+returned wwid that contains a real \xHH sequence would get it unmangled
+by multipath if it came before any multi-byte utf-8 characters, but not
+after.
 
-Regards
-Martin
+> +			invalid = true;
+> +			break;
+> +		}
+> +	}
+> +
+> +	/*
+> +	 * 1. If we found an invalid character, it can't be mangled by udev,
+> +	 *    use original WWID.
+> +	 * 2. If we didn't found a `\xHH`, it isn't mangled, use original.
+> +	 * 3. If the unmangled WWID is known, use it.
+> +	 * 4. If the original WWID is known, use it.
+> +	 * 5. If in doubt, use the unmangled WWID.
+> +	 */
+> +	if (invalid || !mangled ||
+> +	    (check_wwids_file(buf, 0) && !check_wwids_file(wwid, 0))) {
+> +		rc = strlcpy(new_wwid, wwid, WWID_SIZE);
+> +		condlog(4, "%s: kept WWID \"%s\"", __func__, new_wwid);
+> +	} else {
+> +		*dst = '\0';
 
--- 
-Martin Wilck <mwilck@suse.com>
+Don't we need to NULL terminate buf before we pass it to
+check_wwids_file()?
+
+-Ben
+
+> +		rc = strlcpy(new_wwid, buf, WWID_SIZE);
+> +		condlog(3, "%s: unmangled WWID \"%s\" -> \"%s\"", __func__,
+> +			wwid, new_wwid);
+> +	}
+> +	return rc;
+> +}
+> +
+>  int
+>  alloc_path_with_pathinfo (struct config *conf, struct udev_device *udevice,
+>  			  const char *wwid, int flag, struct path **pp_ptr)
+> @@ -65,8 +157,7 @@ alloc_path_with_pathinfo (struct config *conf, struct udev_device *udevice,
+>  	if (!pp)
+>  		return PATHINFO_FAILED;
+>  
+> -	if (wwid)
+> -		strlcpy(pp->wwid, wwid, sizeof(pp->wwid));
+> +	maybe_unmangle_wwid(pp->wwid, wwid);
+>  
+>  	if (safe_sprintf(pp->dev, "%s", devname)) {
+>  		condlog(0, "pp->dev too small");
+> @@ -2163,8 +2254,8 @@ get_udev_uid(struct path * pp, const char *uid_attribute, struct udev_device *ud
+>  	value = udev_device_get_property_value(udev, uid_attribute);
+>  	if ((!value || strlen(value) == 0) && pp->can_use_env_uid)
+>  		value = getenv(uid_attribute);
+> -	if (value && strlen(value)) {
+> -		len = strlcpy(pp->wwid, value, WWID_SIZE);
+> +	if (value && *value) {
+> +		len = maybe_unmangle_wwid(pp->wwid, value);
+>  		if (len >= WWID_SIZE) {
+>  			len = fix_broken_nvme_wwid(pp, value, WWID_SIZE);
+>  			if (len > 0)
+> diff --git a/libmultipath/discovery.h b/libmultipath/discovery.h
+> index 2ef1d94..4e9c5ae 100644
+> --- a/libmultipath/discovery.h
+> +++ b/libmultipath/discovery.h
+> @@ -30,6 +30,7 @@
+>  
+>  struct config;
+>  
+> +size_t maybe_unmangle_wwid(char new_wwid[WWID_SIZE], const char *wwid);
+>  int path_discovery (vector pathvec, int flag);
+>  int path_get_tpgs(struct path *pp); /* This function never returns TPGS_UNDEF */
+>  int do_tur (char *);
+> -- 
+> 2.55.0
+
