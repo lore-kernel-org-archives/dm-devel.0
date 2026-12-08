@@ -1,92 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751192;
-	b=HrVoPg1CO4l24O60A6gTnk2xAuPEtdzbFwBwOwpcOmcG74EZj7kQNSazdab8hldRXuki
-	 TVAchKEuEkAhDHfKJ8Tm64wbYIoyrE6sPg02Zmj0OwGBxzTDSwBdaxkH8FtOuw/9piyoP
-	 O/fG9xmzjy81pIvyoojh53amgkKUxn6Dq5YuNOy6ZwriSxfBWJIcST0tdzD45AnyDBo0E
-	 b6lXUzXhgo6jzEWDc7Kyl2OXxdK5IyUQRtPj4DNdIJrsRwwD3PUoMX6EXgEhu+PhSZoPE
-	 5l6/SCeSUwMEzXiQarM7lCPI3Pfe1H/PotVHUtA0kydVqGzVhNfh96sqwkzsLfjcoHw==
+	t=1796753529;
+	b=nbowVtKzf1EV1T8hrqPUDYxUHdIyrM/ovjrqTvxghijV8qQcfcWWLoxAOfCGvmAPYbaf
+	 bA/UuBGTveSz6fuSedNKlNDHZd1G278VqFFw876zvcBqR+mst7ns5BaaMeg9DHipOdYkT
+	 vo35kS793h8mUG1irwzA1Xh/T0bt6jOycoOmOoIw7yIpjT9nggZvaDD3cxvVDgeoPHXjM
+	 KEBQhA/ULBkGDLRwrEqAoI9eTjgz5EPQTtj3D7dSaegP5BPwUDPqjrW2E0ZrmHbYfyz4S
+	 aA52ZoWgUZrbxMTEfpn53LFcPK3U8/yh2pxYd4N8tGehFMHRA4fro+bqJZn9PiU5KEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751192;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=jDqHqxN9u/4GhZxS4FL8S7BfpGPmsb2mpHoP8OMiCqU=;
-	b=2ouGE2+YYCWShBg9IXKzBBur2CaTRFZbvuhPITRMQ709SPtnF6gVnMiQfe9U+NHqCfpa
-	 SQNWvNcEZQa1xC+1vykudSfTBpcWGu7r8WcEqm8OrdqV9qPGQpvK1ocGDd9KQ84Pu/08C
-	 aSzyknwb1tn/5c3jbcq/5sGcBrwCZxOvhIEm3SxR2My7q3DmO1p7XEiHO3WqumyUcRBcL
-	 Wrqug7FLf6nP7eMCpgFbdXoDMgO5fu8QEBSh81RkMuP7CZ/AC5Io4JGhZI1jWeJFrHgjr
-	 +jBCJJRgORN5NWDEUo6bAt+3JWg1iUJHX++ojdABN3muoO6MnAwT7KubZ1Adk3IyRJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753529;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xrZfRqP9mpinaR3/b8alMNaACo8rgxvQbakhw8iOLk8=;
+	b=0x76ZsnbL3Mq1dSMxTLThN/ASDyMKnxCfMzC4y72V/6bAhMhb9fnt3ij87ZDerpUWoNV
+	 pbGAiGzME6fd7cP2KI37RErkYxp/rdfuuPHKAAIA6b7SIVAtckkHt0Vv0g9wdJ7DOGu4/
+	 OJceRwAzszJhpm2A183OcKM3RZnJxWezB3cP/9v/VN4fp+QQlQY9xUV6cDpYOkn4bcmJd
+	 ND1Hh4UhztrJ9FcswVQdSU2wQ55a9Mo+vuIELFY8vgA4UjAH9QqPUourMTdBnwiScr1LL
+	 te+6CKPg5j9WIbvwtXox9+iXQMGVzEsOELWiUKw9vM/XgltrIVn1EOCnrRYc5T95X2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jBX0CBeQ;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jBX0CBeQ;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=KF+Amf1L;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11558606A31D
-	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 17:33:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11558606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B0C606A31D
+	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 18:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B0C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jBX0CBeQ;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jBX0CBeQ
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2173E33697;
-	Tue,  8 Dec 2026 17:33:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796751190; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jDqHqxN9u/4GhZxS4FL8S7BfpGPmsb2mpHoP8OMiCqU=;
-	b=jBX0CBeQSNMxCkmvr1loMZagAK5lFnJEi9Wec8mP6crK/m4ji+r28lI5zmxyq6+dNhAOXy
-	/yoWz4vLqlojuex91Siqwm3RvElYbrkgkEWXSf7ZDgM9Z8BH8ZCQuu5gHjJS7O0akzNth8
-	Z/RwQf+56tuIIQiLrO0PpMK5JbAtg98=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796751190; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jDqHqxN9u/4GhZxS4FL8S7BfpGPmsb2mpHoP8OMiCqU=;
-	b=jBX0CBeQSNMxCkmvr1loMZagAK5lFnJEi9Wec8mP6crK/m4ji+r28lI5zmxyq6+dNhAOXy
-	/yoWz4vLqlojuex91Siqwm3RvElYbrkgkEWXSf7ZDgM9Z8BH8ZCQuu5gHjJS7O0akzNth8
-	Z/RwQf+56tuIIQiLrO0PpMK5JbAtg98=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D2CA41339F;
-	Tue,  8 Dec 2026 17:33:09 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id T/mBKVU/GGvGZAAAD6G6ig
-	(envelope-from <mwilck@suse.com>); Tue, 08 Dec 2026 17:33:09 +0000
-Message-ID: <dc599d37ee7df55b21ad8c503d2e19485ee58b09.camel@suse.com>
-Subject: Re: [PATCH v2 2/3] libmultipath: unmangle WWIDs if necessary
-From: Martin Wilck <mwilck@suse.com>
-To: Benjamin Marzinski <bmarzins@redhat.com>
-Cc: mwilck@suse.de, Christophe Varoqui <christophe.varoqui@opensvc.com>, 
-	dm-devel@lists.linux.dev
-Date: Tue, 08 Dec 2026 18:33:09 +0100
-In-Reply-To: <axgsk1n2LtJL6GEz@redhat.com>
-References: <20261006204530.993731-1-mwilck@suse.de>
-	 <20261006204530.993731-3-mwilck@suse.de> <axdY6M7MldfU5qkB@redhat.com>
-	 <d71b817e74c704ab626c529c25100d901d71d902.camel@suse.com>
-	 <axgsk1n2LtJL6GEz@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=KF+Amf1L
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso217975e9.0
+        for <dm-devel@lists.linux.dev>; Tue, 08 Dec 2026 10:12:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796753527; x=1797358327; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xrZfRqP9mpinaR3/b8alMNaACo8rgxvQbakhw8iOLk8=;
+        b=KF+Amf1LLYZGb5wb1g/j9irJ/KYc6CgnJhXG/rDe4pbqTxQb5CQN+l7OL0V2fh7kb7
+         Rw5H7SwyJKP7eK9McTBdtHRlBF5gy/cgiOwr9xfospBV5UHfR7YreKziTwLhzOabBVb9
+         3GeV0vBScn4dAS2Z8V42W2EsgfQfb6G/RIx0BcFf2TI7Eq3sDj+8tju27GBK7Flxgtdl
+         5WXVLWADcckhrbrv2ql65yqCLA0QGFci4doAtng7KFd+IKp5jovCGlFcB07QxSEBO85O
+         vpqj5IC98F8KpT7+B9Z43mBWlb7sHpv3kdBGqo33uBgHkcKhhux6sGPQMwIrIiJlfAnm
+         HatA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796753527; x=1797358327;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xrZfRqP9mpinaR3/b8alMNaACo8rgxvQbakhw8iOLk8=;
+        b=T1dErEYCZ3xMUL3PdP+9kma/EhfSD3xpal6oxuIeBRG100hXdP99wL/KS8IVMlFMHN
+         CzFP7Lx6fnqe7yhMMs5e8sAvHgLc053DtIASnaDZAp+OmK7jIL6X37iIhPokwmlvb4xn
+         JQh5ShFi5OOFszXJh4oOxEhoBnHzJYxzG2EOTo+1F2ASMP+C7Zp1J/6k19aSmJQU3AIn
+         QhMkBiAPcDzJosj9yTfDcOUM6FelFf19jjdw+kEZX/nxaQ63b1TQbLn93CUJwWFv/mfn
+         CfeWEjbgEpXnIO17xsPat+1PRYSJrUoyv5sESSlJCkz9JHaNAauAH3DsxQTpurRh0yKL
+         QNLA==
+X-Gm-Message-State: APuU4Z/xBtj9mJvj1H7khpl/rM/gSZRvooCa9IK87VT/No0do2SidHpy
+	I4v0cNPEenT25Zu617yqIgjwSLxdLF94nKr5SqTEH9r1XuPwwhLTczurDnDrHmhZr4l4BFcIv9G
+	IzH6Krko=
+X-Gm-Gg: AZFdTZfr6aT3iSA9OnrekHxUroW+4ifeFaMZkcGu03HfEiywhUz9lB2/66pimutMkjR
+	HCCbaKE+OXP3ZmXouxdEBxd0FrdwCzPznLF5dnK9iJOYFxlRMur804mwIjtgsxkQCgyHPC2AFcd
+	mtNOuzJB3SUIqv189oHQlIZQa94taRtFVHG6ou3UPEQsFYpUcRFJKNjoo+Kb/6tMi7/JGQLSB2d
+	ABscLMwuiLT6ISKTZiEI2/q6JQrg70LKToZ5/H3Qi2/QXDWeB49/6bkMHUqZyjzpv1LZy5J6JPf
+	TAyoDydlwUsp1o3mx8+gJs0RNrX9Jn1G2kIwdqCeSXwfHcsfPd62u2oWtmjfvSEAJGgncfphE1Y
+	QNADWcZGfsHfNmNIB/GXrN5pkGwA3cc21+DPoFYkHB0MkmsJq1x57mGzFQpmVtINZgWWARS7bxq
+	ZecyTgA85Vs1Ox+z9w+Sp+bb3uGkXmyRUwdQIS6YQIhZBUw+VZgiYZt2oHIygwTKwMMy+FK7rpl
+	Lmf40Kr/FtfJVW7Zxa2KXce5e8XcvSr0UBAgf5rLahQPrzn93STcKUOs73nA0A97EW8qepin/8x
+	dNa1gNdg15gptg7sgjerJPrrpymEY3k3zy6PhA7qtuQfGnG+h8nmbmR/eY8QYXkiAfPOZJvVMOd
+	0dZNcxYVaWQeGAnq18IT9th1f4PSxGjKwIkttsw==
+X-Received: by 2002:a05:600d:41c9:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bc0ecc433amr3730715e9.4.1796753526871;
+        Tue, 08 Dec 2026 10:12:06 -0800 (PST)
+Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc06c3adf7sm96975665e9.9.2026.12.08.10.12.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 10:12:06 -0800 (PST)
+From: Martin Wilck <martin.wilck@suse.com>
+X-Google-Original-From: Martin Wilck <mwilck@suse.com>
+To: Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev,
+	Martin Wilck <mwilck@suse.com>
+Subject: [PATCH] libmultipath: honour DM_DEFAULT_NAME_MANGLING_MODE=none
+Date: Tue,  8 Dec 2026 19:11:57 +0100
+Message-ID: <20261208181157.322672-1-mwilck@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -96,137 +98,80 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-13.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -13.30
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 2026-12-08 at 11:13 -0500, Benjamin Marzinski wrote:
-> On Tue, Dec 08, 2026 at 03:02:42PM +0100, Martin Wilck wrote:
-> > On Mon, 2026-12-07 at 20:10 -0500, Benjamin Marzinski wrote:
-> > > On Tue, Oct 06, 2026 at 10:45:22PM +0200, mwilck@suse.de=C2=A0wrote:
-> > > > From: Martin Wilck <mwilck@suse.com>
-> > > > +=09=09=09c =3D strtol(hex, NULL, 16);
-> > > > +=09=09=09/* Allow non-ascii unicode, but avoid
-> > > > non-
-> > > > printable characters */
-> > > > +=09=09=09*dst =3D (c & 0x80) || isprint(c) ? c :
-> > > > '_';
-> > > > +=09=09} else {
-> > > > +=09=09=09condlog(3, "%s: wwid \"%s\" contains
-> > > > illegal character '%02x'",
-> > > > +=09=09=09=09__func__, wwid, (unsigned
-> > > > char)*src);
-> > >=20
-> > > Red Hat uses scsi_id, which has a small issue here. It has always
-> > > mangled invalid characters to '_', but it doesn't mangle
-> > > multibyte
-> > > utf-8
-> > > characters. This function works with it, but it will trigger a
-> > > warning
-> > > whenever a scsi_id returned wwid has an un-escaped multi-byte
-> > > utf-8
-> > > character.
-> > >=20
-> > > To make it accept wwids from either sg_inq or scsi_id, we could
-> > > just
-> > > except (c & 0x80) characters in _is_whitelisted_char(), (trusting
-> > > scsi_id to validate the utf-8 characters). Alternatively we could
-> > > still
-> > > set "invalid =3D true" here, but only print the illegal character
-> > > message
-> > > if !(c & 0x80). But that would produce the odd effect that a
-> > > scsi_id
-> > > returned wwid that contains a real \xHH sequence would get it
-> > > unmangled
-> > > by multipath if it came before any multi-byte utf-8 characters,
-> > > but
-> > > not
-> > > after.
-> >=20
-> > To the best of my knowledge, the two cases will both not be
-> > unmangled.
-> > I will add a test case in tests/wwid_unmangle.c to demonstrate it.
-> > And I will change the code not to print a warning at level 3 if a=20
-> > character with bit 7 set is encountered.
-> >=20
-> > Let me know if I am overlooking something.
->=20
-> Nope. Brain fart. The actual difference would be that a WWID with a
-> \xHH
-> sequence would get unmangled, unless it also included an unmangled
-> multi-byte utf-8 character (possible with scsi_id, but not sg_inq).
-> Right? Or am I still think about this wrong?
+udev's scsi_id tool uses a different method to mangle device names
+than libdm. In particular, non-ASCII UTF-8 characters are passed through
+unchanged, whereas libdm (and sg_inq) would mangle them into \xHH
+character sequences. In the case of possible WWIDs that contain
+either a mix of non-ASCII characters and \xHH sequences, or a mix
+of non-ASCII and ASCII "forbidden" characters, this can lead to
+a failure to set up maps, because libdm rejects mixes of "invalid"
+characters and \xHH sequences:
 
-It's mind-boggling. I hope this table gets it right (orig: original
-string, udev: mangled after udev processing, mpath: unmangled by mpath,
-dm(device): device name mangled by libdm, dm(user): device name
-unmangled by libdm again):
+| tool    | wwid    | udev               | mpath   | dm(device)         | dm(user) |
+|---------+---------+--------------------+---------+--------------------+----------|
+| sg_inq  | X,Y;    | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
+| scsi_id | X,Y;    | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
+| sg_inq  | X→Y;    | X\xe2\x86\x92Y\x3b | X→Y;    | X\xe2\x86\x92Y\x3b | X→Y;     |
+| scsi_id | X→Y;    | X→Y\x3b            | X→Y\x3b | error              | error    |
+| sg_inq  | X,Y\x3b | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
+| scsi_id | X,Y\x3b | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X,Y;     |
+| sg_inq  | X→Y\x3b | X\xe2\x86\x92Y\x3b | X→Y;    | X\xe2\x86\x92Y\x3b | X→Y;     |
+| scsi_id | X→Y\x3b | X→Y\x3b            | X→Y\x3b | error              | error    |
 
-| tool    | orig    | udev              | mpath   | dm(device)        | dm(=
-user) |
-|---------+---------+--------------------+---------+--------------------+--=
---------|
-| sg_inq  | X,Y;    | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X=
-,Y;     |
-| scsi_id | X,Y;    | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X=
-,Y;     |
-| sg_inq  | X=E2=86=92Y;    | X\xe2\x86\x92Y\x3b | X=E2=86=92Y;    | X\xe2\=
-x86\x92Y\x3b | X=E2=86=92Y;     |
-| scsi_id | X=E2=86=92Y;    | X=E2=86=92Y\x3b            | X=E2=86=92Y\x3b =
-| error              | error    |
-| sg_inq  | X,Y\x3b | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X=
-,Y;     |
-| scsi_id | X,Y\x3b | X\x2cY\x3b         | X,Y;    | X\x2cY\x3b         | X=
-,Y;     |
-| sg_inq  | X=E2=86=92Y\x3b | X\xe2\x86\x92Y\x3b | X=E2=86=92Y;    | X\xe2\=
-x86\x92Y\x3b | X=E2=86=92Y;     |
-| scsi_id | X=E2=86=92Y\x3b | X=E2=86=92Y\x3b            | X=E2=86=92Y\x3b =
-| error              | error    |
+There is no perfect way to handle such unusual WWIDs. But if both libdm
+and multipathd pass them through unchanged, the map setup error can be
+avoided.
 
-The problem is IMO that scsi_id (more precisely, udev) and device-
-mapper use different logic. device-mapper doesn't accept names that mix
-unicode (or any disallowed character) with \xHH=C2=A0sequences, at least
-with the default "--manglename auto" setting.
+libdm does't attempt any device name mangling or unmangling if the
+environment variable DM_DEFAULT_NAME_MANGLING_MODE=none is set.  Honour
+this environment variable in libmultipath, too, to avoid the problem
+described above.
 
-> # dmsetup rename vg-scratch 'X,Y\x3b'
-> The new name "X,Y\x3b" contains mixed mangled and unmangled characters or=
- it's already mangled improperly.
-> Failed to mangle new device name "X,Y\x3b"
-> Command failed.
+Note that setting this environment variable may change the names and UUIDs
+of maps under /dev/mapper and /dev/disk/by-id. It should only be used if
+devices with highly unusual WWIDs as shown above are present in the system
+and cause WWID mismatches. It is expected that this will hardly ever occur
+in practice.
 
-The behavior above is not a regression of multipath-tools, because with
-scsi_id, the error in=C2=A0libdm would have occured=C2=A0before as well.
+Signed-off-by: Martin Wilck <mwilck@suse.com>
+---
+ libmultipath/discovery.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-The only way to make scsi_id work with "mixed" WWID strings like this
-would be to set DM_DEFAULT_NAME_MANGLING_MODE=3Dnone in the environment.
-Perhaps multipathd should also honour this environment variable and
-never attempt to unmangle anything if it is set, what do you think?
+diff --git a/libmultipath/discovery.c b/libmultipath/discovery.c
+index a03fc17..ec8d87c 100644
+--- a/libmultipath/discovery.c
++++ b/libmultipath/discovery.c
+@@ -5,6 +5,7 @@
+  */
+ #include <stdio.h>
+ #include <ctype.h>
++#include <stdlib.h>
+ #include <unistd.h>
+ #include <limits.h>
+ #include <fcntl.h>
+@@ -66,12 +67,18 @@ size_t maybe_unmangle_wwid(char new_wwid[WWID_SIZE], const char *wwid)
+ 	const char *src;
+ 	bool mangled = false, invalid = false;
+ 	size_t rc, len;
++	static const char *mangling_mode = (const void *)(-1UL);
+ 
+ 	if (!wwid) {
+ 		*new_wwid = '\0';
+ 		return 0;
+ 	}
+ 
++	if (mangling_mode == (const void *)(-1UL))
++		mangling_mode = getenv("DM_DEFAULT_NAME_MANGLING_MODE");
++	if (mangling_mode && !strcmp(mangling_mode, "none"))
++		return strlcpy(new_wwid, wwid, WWID_SIZE);
++
+ 	/* this might be > WWID_SIZE - 1 */
+ 	len = strlen(wwid);
+ 	/*
+-- 
+2.56.1
 
-Regards
-Martin
-
---=20
-Dr. Martin Wilck <mwilck@suse.com>
-SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
-Germany
-Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-36809,AG N=C3=BCrnberg)
