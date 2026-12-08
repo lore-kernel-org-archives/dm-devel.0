@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733279;
-	b=E2TtMBV0RWnMm9OxgUfuR9Yd75rY0jg4vQfGGKlM8y1s4U4ZoaLsKOiJWNSD+JZ4jflM
-	 Gh/RMx/HwMEQmz2CFQuBaKhelXfQlmagVe1E/OEn6OuV2be0mFDgNnDTy8LSOFVe46dTI
-	 u9yzYW8r/uFPEYYTq0rkK08wyOTbMCOv17rHoANmrZeAKvYrYuEhBYFcz0GyiY+6VO2P7
-	 bCOWRienDfzCzpvRutpszkxDx7tnAmr7PE13OGm88mKkDTO5drQcKdx6C3kg3OqV2kdNe
-	 blOJhCKb6NqU5LFhgqcfvF6O56eoEbqmpE+jZ8k0qaipw9ljta8YBKZZU9rb65zoIeQ==
+	t=1796738571;
+	b=uwudkzNu18yViMUn0SBCHo2TGYBWVbcQgNc7ATDGD8GILaIvaf2w/lR5VqW6OcbBkVYW
+	 PbDe0Qb2M+5ED6DQw3Tot5ix/hiGBETu3CvnaKyfXHdLcmGa2nxPxgyh+nKUXVQjPDcyp
+	 rJNd1MJddHyPoYUqlst0cWUCMyuTpDYvTskuqa8ox7thRQiJZSugbAs7uFdGUIwD8xOfS
+	 mnVhf6hPFe29BJJLd7z3zB77oU1XITx4DlBbDUoZgCMth8+N2GU0BO9NfIBU7j33TcO/3
+	 XQpBrH2c4WOG5ANRW87eykGJC0+6Gj0pWyy6Z0ZtVCmrygLA3OJmSCrsgr7QtRZmvZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733279;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=bW2IL8wf4kOc3xVLKM2wwoa9RM9nilzPhpNZMNYy9SM=;
-	b=htyVzh0wtNCJ1io7pNVZi+5ZuEMcpAoqbf08ExG1dhnuZ4Y/ZTM/Wt3cTys7EcdBNu7S
-	 lxpUURN9fYGk8/klf+Nskr1Dwsnx8jvFPJdZsnH2ZOBrnQJePexBJ+av6U85Tf1BQW6VE
-	 GHOGqeHR3oRvOpqWOiIr1QaOk3LFGv9UP4vp39Oq82wVFj8DA3befA9HXCZj1CglyHQy/
-	 ksFISN0Jk4bKECyqlPdyCCo64SWBwxZn0KtmW/q1G4C0cX7GuJfHoVfvIIN2F7zafNV7g
-	 C7c6NECk3ufWhYHDZobAkIE2ctLwWNQLEIxXCl/HjTDYIyWUOlHtlcQTUXIajNviuVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738571;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=LDdkKLPnsAGxT2hBdRNFEELDlVp9z9YRQ7c95KGh8As=;
+	b=LG5z1VdITHjspRDTlVquUK9cCvBZFZQukjkFGq2w4guj6TVdWVjg6u1Q6asxa0dd4Mr6
+	 5anc88QTrUEYQr90InyK2Hb/oI5AA0lgOKiu0XQVTG17Lhfo396OR0WfQtHh2qoIJFsjt
+	 LXF12AUtA5TfU7AdCkHvMB0Yj53AwrZxTuFTvyvTCWMGVfHLxajF8cGPPPBNyJ15NHnZk
+	 YeMchzTyQKBRhkNGZJ5gUpNzmk/UoJXBlUJqKdwcI7ES3/u8vDNMMxgXbWXAx16eCihum
+	 AMJQlA03RxD3c10My9NItpjvj2zS65SBJ3YbByoCo8Uy4N62FV+5qqZxSUFCoiCK22g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=bzMVPrUK;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A92606A33C;
-	Tue,  8 Dec 2026 12:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A92606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA4F606A32D
+	for <dm-devel@lists.linux.dev>; Tue,  8 Dec 2026 14:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA4F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=bzMVPrUK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
-	:From; bh=bW2IL8wf4kOc3xVLKM2wwoa9RM9nilzPhpNZMNYy9SM=; b=bzMVPrUKiE5mmSEcSpw
-	PyzI7MFgSkLEQRkTM2Mfw3a/m7xbtYXFlil5fsgb9BT7LFFXMxFRU1a8gWaheKGTDaAulyj7AE1nm
-	eEQLaVLV2n3B2ZQnopcVMUPi+jgtVh5LObAA4xeUmcK/PZ918KM+FXw1gIz2EgZLavso3s8Hm3PuL
-	rN1i+Yly7NSS3leHD6sR/KcQJdu+NxPeAQ1sBySiveaeuCMdeX1uqoD4O1PtXjm5dF7nZrJPV6NAa
-	+msHBOr2cIYdrls3V8T6C+mbBwzdOfxwwMn+IKCPvu7gDjbyBxgATYx2FE+dYPzOwvFTDLVPChOzq
-	dNo3Q1LbUfVwd4Q==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=[127.0.1.1])
-	by relay.virtuozzo.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.ivanov@virtuozzo.com>)
-	id 1xauOM-002F85-2x;
-	Tue, 08 Dec 2026 13:34:20 +0100
-From: Alexander Ivanov <alexander.ivanov@virtuozzo.com>
-Date: Tue, 08 Dec 2026 13:34:28 +0100
-Subject: [PATCH] block: fix segment count of a gapped discard on a
- single-range queue
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=g7OVIpxO
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 31D4E226D5;
+	Tue,  8 Dec 2026 14:02:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796738563; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LDdkKLPnsAGxT2hBdRNFEELDlVp9z9YRQ7c95KGh8As=;
+	b=g7OVIpxOBa+XfJvUGYiln24I5cRoVkWD20YQ9O+cIDvasZof3Sg291Wn7KCeyyTDwACHDb
+	4n9VZQvCF+qoHMcXn1h8/BMCYON4rsg/GOpmWP5iFvHMHWS5zPd1SZ7B5jv3MGVcRQYPYI
+	I4t3gSvjhvD8SScwB7NePOl4yltLPyA=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796738563; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LDdkKLPnsAGxT2hBdRNFEELDlVp9z9YRQ7c95KGh8As=;
+	b=g7OVIpxOBa+XfJvUGYiln24I5cRoVkWD20YQ9O+cIDvasZof3Sg291Wn7KCeyyTDwACHDb
+	4n9VZQvCF+qoHMcXn1h8/BMCYON4rsg/GOpmWP5iFvHMHWS5zPd1SZ7B5jv3MGVcRQYPYI
+	I4t3gSvjhvD8SScwB7NePOl4yltLPyA=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E5965134C6;
+	Tue,  8 Dec 2026 14:02:42 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id MfWmLgIOGGuiCAAAD6G6ig
+	(envelope-from <mwilck@suse.com>); Tue, 08 Dec 2026 14:02:42 +0000
+Message-ID: <d71b817e74c704ab626c529c25100d901d71d902.camel@suse.com>
+Subject: Re: [PATCH v2 2/3] libmultipath: unmangle WWIDs if necessary
+From: Martin Wilck <mwilck@suse.com>
+To: Benjamin Marzinski <bmarzins@redhat.com>, mwilck@suse.de
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>, 
+	dm-devel@lists.linux.dev
+Date: Tue, 08 Dec 2026 15:02:42 +0100
+In-Reply-To: <axdY6M7MldfU5qkB@redhat.com>
+References: <20261006204530.993731-1-mwilck@suse.de>
+	 <20261006204530.993731-3-mwilck@suse.de> <axdY6M7MldfU5qkB@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -60,108 +94,137 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-discard-gap-segments-v1-1-042ab4a0e874@virtuozzo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDtgYq21VxEX+RnTKRglo1IQ7
- 95Yl9/ivR2EEpPAq9gh0cbCU8xQtwLc28RAyD4bdKkfSpcNehZnksdgZhQKI8VF8OnvtbKtaex
- QQU7nRAN//9uuvyyr/ZBbzhccxw9c0ampeAAAAA==
-X-Change-ID: 20261207-discard-gap-segments-8d451b9a7bf3
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Christoph Hellwig <hch@lst.de>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org, 
- dm-devel@lists.linux.dev, Alexander Ivanov <alexander.ivanov@virtuozzo.com>
-X-Mailer: b4 0.16.0
+X-Spamd-Result: default: False [-13.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
+X-Spam-Score: -13.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-blk_recalc_rq_segments() returns 1 for a discard or secure erase request
-whenever the queue takes a single discard range. That is right for a
-request merged on such a queue: there discard bios merge only when they
-are contiguous.
+On Mon, 2026-12-07 at 20:10 -0500, Benjamin Marzinski wrote:
+> On Tue, Oct 06, 2026 at 10:45:22PM +0200, mwilck@suse.de=C2=A0wrote:
+> > From: Martin Wilck <mwilck@suse.com>
+> >=20
+> >=20
+> > +=09=09if (*src =3D=3D '\\') {
+> > +=09=09=09char hex[3], c;
+> > +
+> > +=09=09=09/*
+> > +=09=09=09 * udev mangling always outputs 2-digit
+> > hex numbers
+> > +=09=09=09 * 1-digit would be unprintable, anyway
+> > +=09=09=09 */
+> > +=09=09=09if (src + 4 > wwid + len || *(src + 1) !=3D
+> > 'x' ||
+> > +=09=09=09=C2=A0=C2=A0=C2=A0 sscanf(src + 2, "%2[A-Fa-f0-9]", hex)
+> > =3D=3D 0 ||
+> > +=09=09=09=C2=A0=C2=A0=C2=A0 strlen(hex) !=3D 2) {
+> > +=09=09=09=09condlog(3, "%s: wwid \"%s\"
+> > contains invalid mangle sequence \"%s\"",
+> > +=09=09=09=09=09__func__, wwid, src);
+> > +=09=09=09=09invalid =3D true;
+> > +=09=09=09=09break;
+> > +=09=09=09}
+> > +=09=09=09mangled =3D true;
+> > +=09=09=09src +=3D 1 + strlen(hex);
+>=20
+> Nitpick: we know setlen(hex) is 2 here, so we can just use "src +=3D 3"
+> with a comment explaining that this makes the next loop check the
+> character after "\xHH"
+>=20
 
-A request-based dm device, such as dm-multipath, can move a request to
-a queue with other limits. It inherits max_discard_segments from its
-origin, so on nvme or virtio-blk discard bios with gaps merge into one
-request.
+ok.
 
-A table reload installs new limits without freezing the queue, and the
-request queued while the device was suspended is cloned onto the new
-origin after resume. If that origin takes one range,
-blk_insert_cloned_request() counts one segment and accepts the clone.
+> > +=09=09=09c =3D strtol(hex, NULL, 16);
+> > +=09=09=09/* Allow non-ascii unicode, but avoid non-
+> > printable characters */
+> > +=09=09=09*dst =3D (c & 0x80) || isprint(c) ? c : '_';
+> > +=09=09} else {
+> > +=09=09=09condlog(3, "%s: wwid \"%s\" contains
+> > illegal character '%02x'",
+> > +=09=09=09=09__func__, wwid, (unsigned
+> > char)*src);
+>=20
+> Red Hat uses scsi_id, which has a small issue here. It has always
+> mangled invalid characters to '_', but it doesn't mangle multibyte
+> utf-8
+> characters. This function works with it, but it will trigger a
+> warning
+> whenever a scsi_id returned wwid has an un-escaped multi-byte utf-8
+> character.
+>=20
+> To make it accept wwids from either sg_inq or scsi_id, we could just
+> except (c & 0x80) characters in _is_whitelisted_char(), (trusting
+> scsi_id to validate the utf-8 characters). Alternatively we could
+> still
+> set "invalid =3D true" here, but only print the illegal character
+> message
+> if !(c & 0x80). But that would produce the odd effect that a scsi_id
+> returned wwid that contains a real \xHH sequence would get it
+> unmangled
+> by multipath if it came before any multi-byte utf-8 characters, but
+> not
+> after.
 
-The origin then discards [blk_rq_pos(), blk_rq_pos() + blk_rq_sectors()):
-blocks nobody asked to discard are lost, and the requested blocks past
-blk_rq_pos() + blk_rq_sectors() are kept.
+To the best of my knowledge, the two cases will both not be unmangled.
+I will add a test case in tests/wwid_unmangle.c to demonstrate it.
+And I will change the code not to print a warning at level 3 if a=20
+character with bit 7 set is encountered.
 
-Count a new segment for every bio that does not start where the previous
-one ended. A request that is not one contiguous range is then rejected by
-blk_insert_cloned_request() with "over max segments limit" instead of
-hitting the wrong blocks.
+Let me know if I am overlooking something.
 
-The rejection is BLK_STS_IOERR, which dm-multipath takes for a path
-error, as it already does for a clone over max_sectors: it fails the path
-and retries the request on the next one, which rejects it too. With
-queue_if_no_path the request is retried every time the paths are
-reinstated; without it, the discard fails with EIO, along with any other
-I/O issued while no path is valid.
+> > +=09=09=09invalid =3D true;
+> > +=09=09=09break;
+> > +=09=09}
+> > +=09}
+> > +
+> > +=09/*
+> > +=09 * 1. If we found an invalid character, it can't be
+> > mangled by udev,
+> > +=09 *=C2=A0=C2=A0=C2=A0 use original WWID.
+> > +=09 * 2. If we didn't found a `\xHH`, it isn't mangled, use
+> > original.
+> > +=09 * 3. If the unmangled WWID is known, use it.
+> > +=09 * 4. If the original WWID is known, use it.
+> > +=09 * 5. If in doubt, use the unmangled WWID.
+> > +=09 */
+> > +=09if (invalid || !mangled ||
+> > +=09=C2=A0=C2=A0=C2=A0 (check_wwids_file(buf, 0) && !check_wwids_file(w=
+wid,
+> > 0))) {
+> > +=09=09rc =3D strlcpy(new_wwid, wwid, WWID_SIZE);
+> > +=09=09condlog(4, "%s: kept WWID \"%s\"", __func__,
+> > new_wwid);
+> > +=09} else {
+> > +=09=09*dst =3D '\0';
+>=20
+> Don't we need to NULL terminate buf before we pass it to
+> check_wwids_file()?
 
-Fixes: 1e739730c5b9 ("block: optionally merge discontiguous discard bios into a single request")
-Signed-off-by: Alexander Ivanov <alexander.ivanov@virtuozzo.com>
----
-Reproduced on v7.4-rc6 in a VM: dm-multipath over an nvme-loop
-namespace (max_discard_segments 256), mq-deadline on the dm device.
-While the device is suspended, 16 io_uring discards of 64K at a 128K
-stride merge into one request. The table is then reloaded onto a path
-over loop (max_discard_segments 1) and the device is resumed.
+Right, thanks.
 
-Without the patch all 16 discards succeed, and loop discards [0, 1M):
-the data in the gaps is lost, and the extents past 1M are kept. With
-the patch the clone is rejected with "over max segments limit.
-(16 > 1)" and the discards fail with EIO. Adjacent discards in the same
-setup still merge into one request and reach loop.
+Martin
 
-I can post the reproducer if it helps.
----
- block/blk-merge.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/block/blk-merge.c b/block/blk-merge.c
-index 501ddc01c449..6d21091ee9a7 100644
---- a/block/blk-merge.c
-+++ b/block/blk-merge.c
-@@ -548,15 +548,19 @@ unsigned int blk_recalc_rq_segments(struct request *rq)
- 
- 	switch (bio_op(rq->bio)) {
- 	case REQ_OP_DISCARD:
--	case REQ_OP_SECURE_ERASE:
--		if (queue_max_discard_segments(rq->q) > 1) {
--			struct bio *bio = rq->bio;
--
--			for_each_bio(bio)
-+	case REQ_OP_SECURE_ERASE: {
-+		bool multi = queue_max_discard_segments(rq->q) > 1;
-+		struct bio *bio = rq->bio;
-+		sector_t end = bio_end_sector(bio);
-+
-+		nr_phys_segs = 1;
-+		for (bio = bio->bi_next; bio; bio = bio->bi_next) {
-+			if (multi || bio->bi_iter.bi_sector != end)
- 				nr_phys_segs++;
--			return nr_phys_segs;
-+			end = bio_end_sector(bio);
- 		}
--		return 1;
-+		return nr_phys_segs;
-+	}
- 	case REQ_OP_WRITE_ZEROES:
- 		return 0;
- 	default:
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-discard-gap-segments-8d451b9a7bf3
-
-Best regards,
---  
-Alexander Ivanov <alexander.ivanov@virtuozzo.com>
-
+--=20
+Dr. Martin Wilck <mwilck@suse.com>
+SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
+Germany
+Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+36809,AG N=C3=BCrnberg)
