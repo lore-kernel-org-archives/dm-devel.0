@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.23
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762491;
-	b=BhyROqYsvjplWYwdGy+D9ndrTORssf8Hqklm0Iww6qab5TRcwsvtZq924PJ3OdqREyAt
-	 AZNGJQ+wPXT7hZ5usRJawQCnGztFYjS9qBF4hVeq8XjgzdhYPtyMruZyjKDL3zjwrb+ZR
-	 lxwUOtoag7FwRlfPNx2BjrQtpjDcLNuq/sCsucQ3zBQ8YGBXZ0uZx46jg43qv7MA57BPm
-	 Ey4lsNrYzb23JnEX7K0CR+CXcA0Ok44j6WC9ZQJBBBH5wdwlTEFPelnhMDefOUAPy4MNq
-	 /55Qvn6QAPTSiAlsuMKvlBRlPVQ3LIwVsJOz1rEFfYgsEU2zpVuOftg/5Xp9gA2QN7w==
+	t=1796762497;
+	b=R2iOWrfZ7ukcZVoggaHu0138i7Wy7h8mc8xH1ZjiCHWysDUgLGWK2/jgYa6Uke3IgjD2
+	 QTCwwlWHm3t3iC0tk909oW4MgAg/HEhrKneScRFH2uCJjN/Y4rNdKQ1TFb/lb2KnXgi+D
+	 K053f4wS7MAz1j9fYtcqQlkE79ns24GzofF3d9lSRqHZuiogD3ungw0v6UvCkEkntnzTz
+	 yn8A3MN+wV6M7Ygnjp/xfj1ehVQFz/sepexqKE+RTJoKxqiJsP+t7HJMpaRdfOTP98zLD
+	 FPr5Ufy5vV93GZmsbx2YNbEcef/2AyR1IlJ0BDPZVfeRbtgE9kUIoXhwmYUlJPy2OmA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762497;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -25,58 +25,59 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=r9dQ8CzRxKmtaWWDcG/ofc4jDrv+u20vS/sD2ZnzPnM=;
-	b=e/mqtPKDmmSZ5R+XaUFJ2sPIeW3f7RO/DwHAW/TiAo8vjnL3OJHM+69o/BEjgTLtLbOg
-	 59C8mHLK+/B/AwcCdrk5bN946irqLfQpXFpO9RZtLXtfKFfsAwNCrzuv/G0muHD2gaUp5
-	 ZUo7+Mg6WSwSXj1UmnVC84HWcQBcg2v3Ner0e+gZdNGbdm9DAeLz4mPAEBUjbEX3BWVz0
-	 jHP0ETrViSVfi3QHGA86Hv9xQPMu/c9eZnWjseKpmO9OqYZVnmqnGOe/0Z2VHFPLdWP9j
-	 uXm3fniQjZkIMBt6BepKmPKHEjIBREP+mDgvGhf3GVwsrSpsayy4kfkYqXOqPbQ/Ugw==
+	bh=WaBKnWKU0xMcuLZzNqaHrbgGIqy9K709qSBI7/8QpAI=;
+	b=sO/sWBO+DPv1KVNXSzTwHJrYylbdRUztTVq31P7aA5vcvf7DMW2RKM7DS1P987L4MomQ
+	 JDxv9WkIWyY/AoUEbIp3wX+4mqtDmiQOegdOJPRyk++BRYs8bsDfZzcTkuWnqeqN9QBn/
+	 lpmXqQQX/tsiKzb/VAZX2eVQNYiO6FmTeEI68wso965SeKxVDfHVYfOHTpHuv8qPidAqq
+	 LtN0Ip4nlwY2rVlaXEmH2rL316PXZJTs0sA0Z8p6h6JdIEI8pr1+bSurhDBQSkkDh3DJN
+	 udf9nTTqA5p+Jeh1Ysz+5ZTrm9SxTPD5kIs9PB6jnCzrAso9gVujoFitWpoDkdxGZRg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDB+ifTT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.71
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013071.outbound.protection.outlook.com [52.101.83.71])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sDWL7OZL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.23
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013023.outbound.protection.outlook.com [52.101.83.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AD6606A682;
-	Tue,  8 Dec 2026 20:41:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07AD6606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD244606A339;
+	Tue,  8 Dec 2026 20:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD244606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDB+ifTT
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sDWL7OZL
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bAZ8t+SBJbNoM5OVOWiicm3lpL9dkyi0I8jzathV0iyLGI6A2zh/L0Yv9kDviiWTngJySDw8KX3hmHl/btWNHr8djQuv9ZTg8ZAVTwrHxzo2B0+fhiV1AfINQ6hkfQi51pKlxSEAl5hNIJCiwPQp08efBDSILZiwFIr1ysgyzd9SOg4TKkk1T7jIer6UXy7jMr20M78rLXyE3kFxl2rUbhJZynfyXYbbp9c7ooQUzloZfGVdddxez6fkB5nkYqJ4KJQRPZ0RoWYWKOXefmAKlYFxED5Zt5onjM4K3sEfrzkMWgKnMCjozLNrro16RmDw9eNhAVMGtqXSYpp1JeL3Ew==
+ b=cDHTJEjHP9osTC5Idb4JdvQ6mSyNi+QFmGmqpPi4uBD5xDH6ienvKBLLXFJwHcoPlX7jLtPM56Hotk1Sg/C5WS0aURE80g6xdf7yZMppSBNQzLZrkYdXGsJbrEsC7ViV6wapAPxQ5v6uieEOQg3UW+Vdgx7C6rRC5OqGqeOfCHW9/aWI2TOMU58LSXDsEUE81Rwc+Eu5YARF8IAmBnbqkwTk3Q/nf1bhUBfmPgpvPkFOwtQaMYhkERAi+QNUcDTOSLfoFzx1T/FGjLkchdneD2+G9zIh7HXqlMFMPrtO3cdXWzXcB82TWXxg7/Wfv4qXFpJwfhTQM2h3amOF9myyqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r9dQ8CzRxKmtaWWDcG/ofc4jDrv+u20vS/sD2ZnzPnM=;
- b=tyMhihEpxwMgu9Tz/Fgo09EexCsQzsfiWha9PdPRsVCUgvFFKyUas1K0k4i9XNHMmPaS7uLzukOIZlinWuDfDajKsLsVRQJj56Zv3H6hBv/a9D+QsOMRFAv9IvObObzNR3gxp4aYnwXnK+VXNpEJNBu3FXgmMTPF/x6fpwNDgrwilJRKIJFRDDNzmN4ThnQWm2oR8s4dzU8s2h780lfY9dQVz8KPWZLZ7cHfptYRlzQPwiARuUlJ0ziltHLb+Jf33oC8GsTTYMShGWzO70qsS9F+5KKmIcWy+9fl8iuWZjc95U4IaSf+fx6KeqmQuKWEfnKrQsVBl8ldBG9QX+6PpQ==
+ bh=WaBKnWKU0xMcuLZzNqaHrbgGIqy9K709qSBI7/8QpAI=;
+ b=v1Nc0I0IJ8RgW4Jj+cv6oZDE48/NIyOmpua//AmBjaYksohnvvSXxvQ5yajMpEV+JSXsgWnmNx+DUMv3iG02i/davfpGK/GfszTFZnafU5jsD5Ur1pFXp2ZkFcZqC1586mHMCCTNVNbFEzq6FA+1nSZYd08JVkZEfftSxh+dVdJJ8KXSa1TQKq3BvMdiIwt4g2TEyA+Ov6HDYMpyGWBHnMeXxw980xoT3e17kwGNdLPH5D8Y493gXpDwj7DZGyM+BDHVwL6u2eenmbNp07t+tOL8kAcHXs+1sYpjMZLmD5DSlVv1jM3hVFGdelXBKj7j9oJuZAr3NnCdpK2/Ybd8zg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r9dQ8CzRxKmtaWWDcG/ofc4jDrv+u20vS/sD2ZnzPnM=;
- b=rDB+ifTTmoroxkbURCNV77KlCS5xHI2q3pf4weRioVtFYg83SdNgQLdslbAtJfRpLF1sSLrQNN6I+c6WIOw03pM+OIw3/PEulrm0NXDS3sDPQhsGYwZzG29vNXnzIyd9UVgx44DjmwQH9dG69nsjZd8Nuj5ivxuN52oyvkOuZ/xvveHpKpRRAcKHQB//H/1vGFLLfIsrM/3uo8qvMlMO5miCBeBM74NCWjl49HemFFrjY1D8rGAaCfJHtZ178wdoCSGguL1by2QXTh83/UvRZDmnzatZNdSTcPd+a+S8c1qdvp0Bznrqu/Fu9Q9wjXuQb4UmHCx9jKcrTHnoMldJYA==
+ bh=WaBKnWKU0xMcuLZzNqaHrbgGIqy9K709qSBI7/8QpAI=;
+ b=sDWL7OZLrKalkQCQ9B4w5WqGrWqGqWCs0pQ5KxTKwXvln9TcXS5GHag6DXpoEIb9G0PY45QM1Bsr1FJDA4ONtZI6dsZbY0x/pKGaBCnlyWfdB6jfIxbLCIibesYQ9At+h0SCvJ3+K5NDwfXaMmjcBX4Yza+zskSyYWr1tJdizXdcyx6zkwl4MpfyWGKCWGIugTOu9+ZXVveS0rH5Q8jFXWlPgOevRwz4qFmogyhh2s9/KyGlsw+q6BegIAE8r6EYehXJ8yb1YVv31/N0KPrS/zsXQXPSpdXPpgwI2DHBSnHPkK6Hnfy0HbbkmeaRzQbyJ7+5OjK2h3XNsphXwbKv3Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA3PR04MB11203.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 20:41:27 +0000
+ by VI0PR04MB11920.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 20:41:32 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 20:41:27 +0000
+ 20:41:32 +0000
 From: Frank.Li@oss.nxp.com
-Date: Tue, 08 Dec 2026 15:40:51 -0500
-Subject: [PATCH v2 2/4] md/raid5-ppl: replace async_tx with synchronous xor
+Date: Tue, 08 Dec 2026 15:40:52 -0500
+Subject: [PATCH v2 3/4] md/raid5: replace async_tx with synchronous xor/pq
+ operations
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-asycn_tx_remove-v2-2-5378f7c78431@nxp.com>
+Message-Id: <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
 References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
 In-Reply-To: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
 To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
@@ -96,15 +97,15 @@ Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
  Anup Patel <anup.patel@broadcom.com>, imx@lists.linux.dev, 
  Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762471; l=4348;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796762471; l=33682;
  i=Frank.Li@nxp.com; s=20240130; h=from:subject:message-id;
- bh=pUBMyK2lTWeRrgf4VL6jHGXB4usGKP2li6M9vpfJmk0=;
- b=OISKeMYKNUN/0qx6FgBK5emK3ocbvOSmnU5qPlNG8ZSeVyOdQcy941BoUCdZtFsx26ZKM4vj0
- koJCK7F29izCsmzlTjHzTnW+KEfUFuq0QTvjxliMxrKBQMHEznQ1+eZ
+ bh=MvFRPVrkLalggujh4/VdYRZUnxfb05TSOoFUk8C29Jk=;
+ b=3MHsCfVBp/CeYt6ocBZWRz/7kaUX1JGDScTt9ghgxwGKueDfp+qrVXeToZG3okC/1mVmd6tgQ
+ dLKeCWJlx7ZBE25A5Upirazgwktpg0fK4KDYm9teFO4bxhgyGVzd0+G
 X-Developer-Key: i=Frank.Li@nxp.com; a=ed25519;
  pk=I0L1sDUfPxpAkRvPKy7MdauTuSENRq+DnA+G4qcS94Q=
-X-ClientProxiedBy: PH8PR21CA0007.namprd21.prod.outlook.com
- (2603:10b6:510:2ce::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+X-ClientProxiedBy: PH8PR22CA0005.namprd22.prod.outlook.com
+ (2603:10b6:510:2d1::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
@@ -115,199 +116,1041 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA3PR04MB11203:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11920:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: cb089dd1-5a76-41fc-8615-718ef56d3bcd
-request-id: 1af73f5f-2d62-4bef-d278-08df556ba187
-X-MS-Office365-Filtering-Correlation-Id: 1af73f5f-2d62-4bef-d278-08df556ba187
+client-request-id: 7d85ddbf-f973-4efd-8345-0b4dbf5e2c03
+request-id: c70640ee-7161-495e-ad56-08df556ba485
+X-MS-Office365-Filtering-Correlation-Id: c70640ee-7161-495e-ad56-08df556ba485
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|19092799006|23010399003|10067099003|22082099003|18002099003|261009223027099003|261021123027099003|261021121427099003|261021133027099003|261021135927099003|261021130227099003|261022113327099003|261022075727099003|261022105027099003|261022115727099003|921020|261026130827099003|261026140227099003|261026121527099003|261026135527099003|261028144727099003|56012099006|11063799006|261102123227099003|260925022911599003|260925021911599003|260925021311599003;
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|7416014|11063799006|5023799004|261009223027099003|261021121427099003|261022113327099003|261022105027099003|261021135927099003|261021130227099003|261022075727099003|261021133027099003|261021123027099003|6133799003|921020|22082099003|18002099003|56012099006|261026140227099003|261026121527099003|261026130827099003|261102123227099003|261026135527099003|261022115727099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	ivEMKY02rzjWa0z92SutqPckD4aESeIZywzCvr1SGEmc72IGijiHgdB+luNbSguN55raOCLRks2BG2PAoBZqxWNSJzumJIGXOdrlJsSW851Go4FqB/aFV70/L3A0EJ6DFWugaPa8Djyce3Yzwu7RumKgeEitumetw/XVg6Ipw+ZV4eV0SvdeN83EdS1nLCoDogjuv5t6uF45DS8gJFhZGgndwEefU29YyORI3Ree6fNmqQwED1giWmCu0AJFvZKpf+HR0/AaIvvO1IuK/ejw+OSuHn2RriYJ3vAbyzRQeeVojIMX3nxc2mpC11NNY43b11ssiTHoFXdLi+ILAZlr2iAo0kMmVmVqBGRShMktw7MiLfa+pizG047GSpXtjY9RhUfA0QLQ0aeYDgmNVr5tpnN4ktI3/98+b/1Ac5URqNtao5N2AzvXdp0HjFvyU4RvCvwf8F2yPr1XMXg9TBpuFm32m4PsxjWvX836yinBf5/+lOgMj23HuPgNFj3PpCGrrnfh6pQfU1BvbbagxN6RgDWolUa9InthyEEcJn0lHMWIQSb+RI1Jopvngo2pN7KfMaInuHS6E9e2/wkIRfe1GiZq43zitZenLUpBPL74IWt2+CzUzX8Y+/ff1zSFbgtO2kYqC0f1rMptu/I+B+1xwEaofMAYItFbgSxR6ucu7/O9FPktZroNfv9bcIZzx5+z0W5UWdD4uKWSkFIhtsaksg==
+	8caBiimbZG0//rC6aDzKRHlOKxX5G0c4mDVAZ9tHf2h5jMD4nAMOuy2lyjkP0aJgAd99lIv0p5r1FH4x3+8FqRenS9JcpkGjqK99rPzAKASuH2HfxloLT3TtGDCwjWGJ3QJ8Z950+hPevZ6eOs/198MFL241GOkWvJY1GlurxbHz+J30kpfZ3d37kHvilf9PAcJB/o59L6YHMggyhFSIHLjs0GtZ2l/2OT5SBZmtLQfkngiqkR2khP1MOx8a/t7KznrDD9hcQB+CncxdZ5EOHbmKni5u/usBtVS5KqllNjtVqnrw3e3bDQI178YRwj/7QNvdDbZEgOwzJ9AnfoKrHP4JZmb+5gkJBOG4vhc1YgkNLN2B1/zkrmMAhrN40eK6Y9O2mPOvWRnI37O3JGyLNvvxfwx2ShOKaAVggZaHCOeyXl6GsRw429tV9/Vk8LmGYi1XzB3Zby6UImh6ek+/Y+Tx5X3Ix9KKZy1zja3lEHz91PI0izmPLcH9P2mSKnQN8wvkR9WfvcMo0vGZnlygvL361Y+dE8E6sOCgW+sE9EvVU1icUdiPJjGp/An0Z73Y9JbVkqVfYwBNk/mUt1qBItEwTWsfVamrqHtrwFAc92AXI2zkbEeMRmAdHG/QPLq+SxUeL51SrPTah4YwXxOk4dtMm82SyrCo2P3ozFqbyQ3SUADYfJHGdfDjbvk61PzVKGLW+l/6LlYZ779W3ZhnzA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(19092799006)(23010399003)(10067099003)(22082099003)(18002099003)(261009223027099003)(261021123027099003)(261021121427099003)(261021133027099003)(261021135927099003)(261021130227099003)(261022113327099003)(261022075727099003)(261022105027099003)(261022115727099003)(921020)(261026130827099003)(261026140227099003)(261026121527099003)(261026135527099003)(261028144727099003)(56012099006)(11063799006)(261102123227099003)(260925022911599003)(260925021911599003)(260925021311599003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(5023799004)(261009223027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261021135927099003)(261021130227099003)(261022075727099003)(261021133027099003)(261021123027099003)(6133799003)(921020)(22082099003)(18002099003)(56012099006)(261026140227099003)(261026121527099003)(261026130827099003)(261102123227099003)(261026135527099003)(261022115727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?STVLUnMwczdUWTlFVVJoSlR3WGdJWDYvWThTRkt0Rm81SnVWUVdtQUk4cDUx?=
- =?utf-8?B?bDNLTm54NlZXb3R6eHJpYXM2S0FOS2lzM0NLTDlBbVFxNHZkS3NQakFiK0I2?=
- =?utf-8?B?V3JmbmVtN2xmdVpUbFpUSFMva3VWVHI0bUJ4K3hJU08zNU5oVkZWZ0oxdnE1?=
- =?utf-8?B?ZFVTTnFySnd0WnhJK0FOVkdaUWtZODZHRVFUOWxvcHNUV1ZJSS9hNFd2bkMv?=
- =?utf-8?B?MCtsMkF5a2VmNVZQSWxmeHZWL0JxeGdWSGJIaWlWb3d1WEV0SURsWkJXaWZv?=
- =?utf-8?B?MGw3VDBvc05SVklFQTV2ZWREWXRMcWFHZFU1dE9QOE9PdDloeWllR3djU2oy?=
- =?utf-8?B?b2twWVdNN012QlB1MUpjOExUb2wxRTFmRWJvT0RiMDYyeEI1ZXdsZjROK01V?=
- =?utf-8?B?SEhpNVlIVUdEdlVPeEcxcnhWbWs1RGVBWEJNMFd6UmtwT3RUd3U4MnBFRkg2?=
- =?utf-8?B?UzVqVTlmZGFnaEhjYU5tQ01aTkNvNTg0Um1seXRqNUh0c2t1dzFkNWZ2SGF4?=
- =?utf-8?B?LzY3dUtYYzFkTllZVnQ3TzM5S2tOdXl5UlhjbWJFbW9KSTB5OGhsRU5vTUNx?=
- =?utf-8?B?TW5ubnRXTnZrb0V1dVhOZEZjbUFRUlR0T0ZaMzdJbTI5cUFtUmdpL2txVE0z?=
- =?utf-8?B?SVFGVHpaSWRqQkYvbHExK0l3bGtvM3NUNzNJbDRHSWU0ZU1FcmJFMUxmejFI?=
- =?utf-8?B?WDh6VE1Qd2xRMWpvb3FmZlBQTm04V3V5Y2xwWWtEaW9QUkh4MjZLL2wveXBT?=
- =?utf-8?B?ZkEzd2czeEJhbk82SXBOTEFONTV5ZmNKVTdwc2swUnN5ZFBlUmIrbTJZbUJJ?=
- =?utf-8?B?Qmwrd0JaejFJUkFGOXQ2bkpLRkNuMHBiUEozN0ovOU5nRklqM0xveXRoQ2Vj?=
- =?utf-8?B?a1VnK25NNktYTVRFYnZMTUNwQkZISXdVYVVIbXNCSGtnR2lTL0g0dTlxYTkz?=
- =?utf-8?B?SEZYbUVzczJaUE1LL2Q4b3lFUDB3MVU0djlSc1BvQm12MHNpRUcxRnpyV04z?=
- =?utf-8?B?MmFxZXdweS9kN2kxUlVpYlMvbENDb2J3dCtLamZpWUlDR09PZ09xYjJvZE1W?=
- =?utf-8?B?L0QrbEw5ZGxUem9HTkMySzVXYmJ0UU5RdlByUWNQN3VvRWJKY3BhaTFXN2kv?=
- =?utf-8?B?RTNiV05NQ0JpTzcxVnM2TXVXRXV2Z3d2SlRZcm83RGJ6QlluaFhxdTUrWWxq?=
- =?utf-8?B?M3I4bG5uT0MxaE5KYmZBc241NmhNYUpxZXE1ZnhmQW1CMXVPcGJUQjU3K1hK?=
- =?utf-8?B?Q1A2ZC8yMlFOdlpUdmRuWkZBMzJJM29ZOTdHRzdqS0RVVkM0M3dkSHRYZ250?=
- =?utf-8?B?NVJpQmhIWTlKeWowRVdKR0cvbGpvbHpoTUFtQWFEakdkS1hNeGlFVUZocHpt?=
- =?utf-8?B?Z2RJRmdMTklvb3JGUDdteVNxSlVxK3EzQWRMcG9pVUpPM2w2a1JmNWFSMFlJ?=
- =?utf-8?B?eTNqcWdKNlExdzhHUjBYNWZFZnRJSDc5K3M2ZVYrQmdqZlpZajJHUWVJSWdw?=
- =?utf-8?B?Tkw5RVJQS242Ny9NakxkQ3hlNjZlS2g1bXRscVJNUi85SUVqNHJhdGRyNmFM?=
- =?utf-8?B?WFBLbGJod3hiZUxpYUxobHlsb3AxQ2VaK2ZoSmV0M0xWWE5qWVBmSzRLM2gz?=
- =?utf-8?B?VFdFVG9sUGFoM0RQNW5FWGVrUFRqdHlzOU5qcjdKWkVOSmJxaHBkM2d3bDVJ?=
- =?utf-8?B?a0dHdnlQcU1PTm5LNjhHeDBmTkFkWEpDdGkrNDR2QUpwYTNYclM0ajdGSnJi?=
- =?utf-8?B?TkVyam5nUUUwZkFKU3pGakVSZHFBc3JmbHEyd3VlNzVzd1M0djNaVGpiV3ky?=
- =?utf-8?B?QzdqR1QxQllsSXY1QlgxMERMbXQvcU9GcCtISGxZbk9qbk9MRWVNQUk0MjR5?=
- =?utf-8?B?cGtyVkZOcDFIc1p4YjFlcmFncnJyc1RjNWsyb1BEbXc3OFpFNlBaTE1nK0FR?=
- =?utf-8?B?MXEvbVR1T0VYSU9ib25rZTdod2YvQUdtbUhNeEgzb0RIaCthUGRMcmcwRUVl?=
- =?utf-8?B?dXFEclBVYmVOSnBzSy81QVNmYnZZYmppckpRNVJGSmlsdlp1UmN1UWNMMENv?=
- =?utf-8?B?bkRRTDRZWFA4c0NrTUViOU9EM0RDMURDdVFnOUFndm1yaXMwV2hCZHJOWEZQ?=
- =?utf-8?B?aDFiNm0wUWc1dGJ3UkQ0Q2dYdDY5NER1YVhGU0pSV0lDeDhRSWloMGtMTHZa?=
- =?utf-8?B?dTJXUW5sV29iZzR6Vnc3K0k1TGxRVXc3ZW8xRk9zUjJlODBzMkVJRmprdEZ6?=
- =?utf-8?B?Y0RvNmNLZzJkMC9MOG5MQ1V3d2NmR0FDTm0wV3NWSmxlbE5MYjN6NjdhQ012?=
- =?utf-8?B?QVJiZlc5cDZkVGJDK0hqVzlNZ0JHelpmN2JhSEFCcXFTaVRkOExGakRVelRy?=
- =?utf-8?Q?Df3DWrhvcbe3rSXiBDoR2aK7kAULjOmohh9JT?=
+	=?utf-8?B?N0lHNVF0dGsvcEVGZjExZlBqQ1RXSzBUVmtJZXcxNGhtSGJRTVhiZmlaWGVa?=
+ =?utf-8?B?OGsvK1VQUHE5c3I3S0RhbWxLdmdqbXRCdGdhdVNFaEh4UkJWMGFod3l2WXIy?=
+ =?utf-8?B?b2d0Sm9aUGxjdWtSVTVpN0tMdFIvbmdqaVBTTzFLbld1Q1NDZWI3VlRsOWd1?=
+ =?utf-8?B?cFYrblV6NGZJeGg3SUZIUit2NVVUZzN6b0xVQTdRekJTczVQVEN5QUJPQXpu?=
+ =?utf-8?B?OFVzUy9lU3puV3NEak54akZmS3pTUzJYUVhKWGl5WmdXTFVLOTNXaVQySWo2?=
+ =?utf-8?B?blVhc3lFZk9teGgxY1d0eW9rQWVZb2lSWjdZQWhiSEJ3dy8zNk84azJydE5M?=
+ =?utf-8?B?cVg2K0xGNENKSHpIWVEvbVoraURXZzhYZHZWMmNZYjFBUk0xblJHbWthbTdM?=
+ =?utf-8?B?Vi9KSG4yZ3FFQkFOTVJOa2NOdFpPUW5qQThKc2htZDllQldWUkh2RDZCSDcx?=
+ =?utf-8?B?enRzTXRtU2pZbU1hQ1J3YTE1eUFHR1NRSWlZYXpTMWNGbGkxUk5IN2llWng0?=
+ =?utf-8?B?RFVrQkJ1RmJ2bzZndmZmOHU3Z0k5QjI2Q3dVa0h4eHRMVmdLR1d0OFExalEw?=
+ =?utf-8?B?cERhQWN0UDg4YzdZQ1VHMng2UHpKcUZZR21MbFE1VjY5Y1libXB4ZHpiVkdV?=
+ =?utf-8?B?MnNsYlJLZlFpNXorQzFuYXhxcm9mK0FOalZIdWl3SzMzTit2b3h0SzdpN241?=
+ =?utf-8?B?SE53UmZ6M2pRWEtvM3Z4dTluVnF4OFNYQ21UNG5RQjlUdTlraGJ5YndqTnNI?=
+ =?utf-8?B?YmhOZzNyU24vSG15WlNVUVVPcUhqYTU2ZVl0VVROMXhoeTA0aWZNR0wwZ20z?=
+ =?utf-8?B?NUtqZmUyWXdzZWZuM1pUT21CZGE2NUdQZ3E0allxTUtLS1FmTjRZNWUyU00w?=
+ =?utf-8?B?d0NpUzVORzRKZDZaQ3NRVHZCbnJ1NDd0ZWIydElUQWE5VEJ3M2V1ckZyb25S?=
+ =?utf-8?B?UUtQMDRLa3FxclNXQzRMM3BCVTNQMEhaMkR2bmVrdWw5OWg1a0xNODhzZUdE?=
+ =?utf-8?B?bmM0TndtaXpKUGFZeVArSVRkTkpCQUNCZlRRN0RmeXZkZUlpQUpLbEtURlBX?=
+ =?utf-8?B?VUNkVjg2Zk5qbkY1dm56cEN4QndTa0d3VVBPUG9vYVB6QkRvbUhhTkh3cnZQ?=
+ =?utf-8?B?SXRSVE9kdDk5Y1IySDJPZk5GdEFGbzFUQ3VLN0xDU1hJK01FSjl1NjczaVhX?=
+ =?utf-8?B?dzdnZ0tBWnNpUzNmSmNrZ3p1RFJUMmYzQzN2RlRpWWcwSTNNUEZiY2RTaFVH?=
+ =?utf-8?B?WHlqU1hPenFzNHhXQy9zMVdqMk8yVFNVeUVJVXZWMG1qQUJlemxMY3lsUUlq?=
+ =?utf-8?B?VzROSGlhNUxaVi9DYXFXSE9nUU9iVjhGNk1WWG1hTGVmbCt4a210NXZUbkxJ?=
+ =?utf-8?B?QkJNR2RHWUoxNUNWZXNHQTRzNFhvaVNUVHJXUS9aeCtFRU1IQUUxeUhTQWQ1?=
+ =?utf-8?B?bHd5b2JmVnpKdVh3ODZrUlhiUWMyTjZRMjZZR3A0UEt1SnpDQWxJazFLS0RY?=
+ =?utf-8?B?NE1lMkJ2bGNmTlMrd2E4VGt0WUh4WENVbjNNMXNMUW9mWnhCcUIzb3VxdGxq?=
+ =?utf-8?B?cEhyY0kxSGl5V3lqOW05aXA4NXkrcmFrQXZ3SWVLWjZ5MkNmN1hDMU0vMHo5?=
+ =?utf-8?B?UGpVclhHdUVwVnhaSm1XdmRTdTdBcUVHeWNiTXU2VjlVR29jQ0NHWndxeGNQ?=
+ =?utf-8?B?MW9CMGJOTVIvZXl3dGpTYTBHclJ4QXFJVW9RRStwUTloOXJlUDRuUFFRR050?=
+ =?utf-8?B?YWFMTTBmM1JJMVZnOFhYdHF5ZlExTno3TTgwWW1CSWVwcmhNc1FEY0V6NldG?=
+ =?utf-8?B?T2d1YzNkWDFtQktQaTZiWWozMXQ1Y29maHlpcDVHODJzeG11NzlHeG5rbGlI?=
+ =?utf-8?B?Z2dUczBySWpZYUlvMG9YY2pDR0NPRjBsVXkxRkVBWC9XN2l4bng5M0FMOFBp?=
+ =?utf-8?B?bVFYampkZnFqNFBrNXBGQ25oVGhZSkpuTjBSNXY0bFZTeG9hc2VRNGVnd1p4?=
+ =?utf-8?B?azhSZE1SWWtLMUFCd0x5WGFidEVUSjBnbjdaUWxudW5GdGduNmtHWFJrQXR2?=
+ =?utf-8?B?Tng2ZzJaakltY1czTVZNZHpyNU1CaTBCOVVlTmlBKzQ4aUg0bDdYMGYwMmxB?=
+ =?utf-8?B?QWk3WnhMVU1GYlRLaCtmY24vZUNsWEdjMzZHYnZoT2VVcUlrMFdGYTBBdmRG?=
+ =?utf-8?B?ZGNlWmNCakh1Z1lPZCt0YjlNL0Q2bUQvd0w3aEx5UEk1eTVpczZnZ0pLMnBY?=
+ =?utf-8?B?MWtNOTltbEVqNUxyZjQvVEpnUWpuZGVieVhmSEpvT1FjQzB4T2hEU2FsUDF3?=
+ =?utf-8?B?TnVFT0JTaEgxb0E3bDVVSWtZdXdZYlBsSGJuU3lwYmhYQm1LQlZXLzRKa1Uw?=
+ =?utf-8?Q?paZ0+wTRFzvSZh0b5iH51D1QJgE/+O4vj3qXy?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1af73f5f-2d62-4bef-d278-08df556ba187
+X-MS-Exchange-CrossTenant-Network-Message-Id: c70640ee-7161-495e-ad56-08df556ba485
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:41:27.0433
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:41:32.2104
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6qHA3F99AFsBEnr6eeFkVcghhWh7ID6VyfGQHaPkCYAYuEZttFS09f3eW3HwDE2lpOUX8gdCoAZWeqW+xSmK1sW0/qXQRIW7G267AC6VzCCSXVQQE5Jhmtz+JaR1Fb3i
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA3PR04MB11203
+X-MS-Exchange-CrossTenant-UserPrincipalName: V9W4uYC7P0GJd3jN88r9dOk6nKBLh0kf7+7zH0zP10Dd35oJOFkplBO90xKDpyLCAUTEZJhUVprqinc6ICEspF3kby909i8vvN3CVd+zHFqpweWgKjKC0SEPZozRi1PT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11920
 
 From: Frank Li <Frank.Li@nxp.com>
 
-Remove the async_tx dependency from ops_run_partial_parity() and
-ppl_xor().  The function now returns void and operates synchronously:
+Remove all async_tx usage from drivers/md/raid5.c. Replace each
+async operation with its synchronous equivalent:
 
-- count==1: copy_page() replaces async_memcpy
-- count>1:  memcpy + xor_blocks() replaces async_xor
-- ppl_xor(): xor_blocks() replaces async_xor + async_tx_quiesce
+- async_copy_data()     -> sync_copy_data() using kmap_local_page/memcpy
+- async_memcpy()        -> memcpy() directly on page_address()
+- async_xor_offs() ZERO_DST -> memset(dst,0) + xor_gen()
+- async_xor_offs() DROP_DST -> xor_gen() (dest included in src ptrs)
+- async_gen_syndrome()  -> raid6_gen_syndrome()
+- async_gen_syndrome() PQ_XOR_DST -> raid6_xor_syndrome()
+- async_raid6_datap_recov() -> raid6_datap_recov()
+- async_raid6_2data_recov() -> raid6_2data_recov()
+- async_xor_val_offs()  -> xor_gen() + memchr_inv()
+- async_syndrome_val()  -> xor_gen() + raid6_gen_syndrome() + memcmp()
+- async_trigger_callback() -> direct callback invocation
+- async_tx_quiesce()    -> removed (synchronous, no-op needed)
+- async_tx_issue_pending_all() -> removed (no-op)
 
-Drop #include <linux/async_tx.h> and add #include <linux/xor.h>.
+Also remove the addr_conv_t region from the scribble buffer and
+the to_addr_conv() helper since DMA address conversion is no
+longer needed.
+
+async_tx adds significant complexity and maintenance overhead while
+providing little practical benefit on modern systems, where RAID parity
+computation is typically performed more efficiently by CPU-based XOR/PQ
+implementations than by DMA engine offload.
+
+Replace #include <linux/async_tx.h> with #include <linux/raid/xor.h>.
 
 Signed-off-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/md/raid5-log.h |  4 +---
- drivers/md/raid5-ppl.c | 40 ++++++++++++++++------------------------
- drivers/md/raid5.c     |  2 +-
- 3 files changed, 18 insertions(+), 28 deletions(-)
+ drivers/md/Kconfig |   5 +-
+ drivers/md/raid5.c | 503 +++++++++++++++++++++++++++++------------------------
+ 2 files changed, 278 insertions(+), 230 deletions(-)
 
-diff --git a/drivers/md/raid5-log.h b/drivers/md/raid5-log.h
-index c8332502669e5..52408067a40cb 100644
---- a/drivers/md/raid5-log.h
-+++ b/drivers/md/raid5-log.h
-@@ -31,9 +31,7 @@ void r5c_update_on_rdev_error(struct mddev *mddev, struct md_rdev *rdev);
- bool r5c_big_stripe_cached(struct r5conf *conf, sector_t sect);
- int r5l_start(struct r5l_log *log);
- 
--struct dma_async_tx_descriptor *
--ops_run_partial_parity(struct stripe_head *sh, struct raid5_percpu *percpu,
--		       struct dma_async_tx_descriptor *tx);
-+void ops_run_partial_parity(struct stripe_head *sh, struct raid5_percpu *percpu);
- int ppl_init_log(struct r5conf *conf);
- void ppl_exit_log(struct r5conf *conf);
- int ppl_write_stripe(struct r5conf *conf, struct stripe_head *sh);
-diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
-index 0530632f9d2a1..9855a2d6e710e 100644
---- a/drivers/md/raid5-ppl.c
-+++ b/drivers/md/raid5-ppl.c
-@@ -8,7 +8,7 @@
+diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
+index c3387d421159d..d033167c2ae26 100644
+--- a/drivers/md/Kconfig
++++ b/drivers/md/Kconfig
+@@ -166,11 +166,8 @@ config MD_RAID456
+ 	tristate "RAID-4/RAID-5/RAID-6 mode"
+ 	depends on BLK_DEV_MD
+ 	select RAID6_PQ
++	select XOR_BLOCKS
+ 	select CRC32
+-	select ASYNC_MEMCPY
+-	select ASYNC_XOR
+-	select ASYNC_PQ
+-	select ASYNC_RAID6_RECOV
+ 	help
+ 	  A RAID-5 set of N drives with a capacity of C MB per drive provides
+ 	  the capacity of C * (N - 1) MB, and protects against a failure
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 3243f2168aa2f..01511bf935994 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -38,7 +38,7 @@
  #include <linux/blkdev.h>
- #include <linux/slab.h>
- #include <linux/crc32c.h>
+ #include <linux/kthread.h>
+ #include <linux/raid/pq.h>
 -#include <linux/async_tx.h>
 +#include <linux/raid/xor.h>
- #include <linux/raid/md_p.h>
- #include "md.h"
- #include "raid5.h"
-@@ -154,14 +154,11 @@ struct ppl_io_unit {
- 	struct bio_vec biovec[PPL_IO_INLINE_BVECS];
- };
+ #include <linux/module.h>
+ #include <linux/async.h>
+ #include <linux/seq_file.h>
+@@ -1373,17 +1373,14 @@ static void ops_run_io(struct stripe_head *sh, struct stripe_head_state *s)
+ 		defer_issue_bios(conf, head_sh->sector, &pending_bios);
+ }
  
--struct dma_async_tx_descriptor *
--ops_run_partial_parity(struct stripe_head *sh, struct raid5_percpu *percpu,
--		       struct dma_async_tx_descriptor *tx)
-+void ops_run_partial_parity(struct stripe_head *sh, struct raid5_percpu *percpu)
+-static struct dma_async_tx_descriptor *
+-async_copy_data(int frombio, struct bio *bio, struct page **page,
+-	unsigned int poff, sector_t sector, struct dma_async_tx_descriptor *tx,
+-	struct stripe_head *sh, int no_skipcopy)
++static void sync_copy_data(int frombio, struct bio *bio, struct page **page,
++			   unsigned int poff, sector_t sector,
++			   struct stripe_head *sh, int no_skipcopy)
+ {
+ 	struct bio_vec bvl;
+ 	struct bvec_iter iter;
+ 	struct page *bio_page;
+ 	int page_offset;
+-	struct async_submit_ctl submit;
+-	enum async_tx_flags flags = 0;
+ 	struct r5conf *conf = sh->raid_conf;
+ 
+ 	if (bio->bi_iter.bi_sector >= sector)
+@@ -1391,13 +1388,9 @@ async_copy_data(int frombio, struct bio *bio, struct page **page,
+ 	else
+ 		page_offset = (signed)(sector - bio->bi_iter.bi_sector) * -512;
+ 
+-	if (frombio)
+-		flags |= ASYNC_TX_FENCE;
+-	init_async_submit(&submit, flags, tx, NULL, NULL, NULL);
+-
+ 	bio_for_each_segment(bvl, bio, iter) {
+ 		int len = bvl.bv_len;
+-		int clen;
++		int copy_len;
+ 		int b_offset = 0;
+ 
+ 		if (page_offset < 0) {
+@@ -1407,35 +1400,39 @@ async_copy_data(int frombio, struct bio *bio, struct page **page,
+ 		}
+ 
+ 		if (len > 0 && page_offset + len > RAID5_STRIPE_SIZE(conf))
+-			clen = RAID5_STRIPE_SIZE(conf) - page_offset;
++			copy_len = RAID5_STRIPE_SIZE(conf) - page_offset;
+ 		else
+-			clen = len;
++			copy_len = len;
++
++		if (copy_len > 0) {
++			void *dst, *src;
+ 
+-		if (clen > 0) {
+ 			b_offset += bvl.bv_offset;
+ 			bio_page = bvl.bv_page;
+ 			if (frombio) {
+ 				if (conf->skip_copy &&
+ 				    b_offset == 0 && page_offset == 0 &&
+-				    clen == RAID5_STRIPE_SIZE(conf) &&
+-				    !no_skipcopy)
++				    copy_len == RAID5_STRIPE_SIZE(conf) &&
++				    !no_skipcopy) {
+ 					*page = bio_page;
+-				else
+-					tx = async_memcpy(*page, bio_page, page_offset + poff,
+-						  b_offset, clen, &submit);
+-			} else
+-				tx = async_memcpy(bio_page, *page, b_offset,
+-						  page_offset + poff, clen, &submit);
++				} else {
++					src = kmap_local_page(bio_page) + b_offset;
++					dst = page_address(*page) + page_offset + poff;
++					memcpy(dst, src, copy_len);
++					kunmap_local(src);
++				}
++			} else {
++				src = page_address(*page) + page_offset + poff;
++				dst = kmap_local_page(bio_page) + b_offset;
++				memcpy(dst, src, copy_len);
++				kunmap_local(dst);
++			}
+ 		}
+-		/* chain the operations */
+-		submit.depend_tx = tx;
+ 
+-		if (clen < len) /* hit end of page */
++		if (copy_len < len) /* hit end of page */
+ 			break;
+ 		page_offset +=  len;
+ 	}
+-
+-	return tx;
+ }
+ 
+ static void ops_complete_biofill(void *stripe_head_ref)
+@@ -1478,8 +1475,6 @@ static void ops_complete_biofill(void *stripe_head_ref)
+ 
+ static void ops_run_biofill(struct stripe_head *sh)
+ {
+-	struct dma_async_tx_descriptor *tx = NULL;
+-	struct async_submit_ctl submit;
+ 	int i;
+ 	struct r5conf *conf = sh->raid_conf;
+ 
+@@ -1497,17 +1492,15 @@ static void ops_run_biofill(struct stripe_head *sh)
+ 			spin_unlock_irq(&sh->stripe_lock);
+ 			while (rbi && rbi->bi_iter.bi_sector <
+ 				dev->sector + RAID5_STRIPE_SECTORS(conf)) {
+-				tx = async_copy_data(0, rbi, &dev->page,
+-						     dev->offset,
+-						     dev->sector, tx, sh, 0);
++				sync_copy_data(0, rbi, &dev->page,
++					       dev->offset, dev->sector, sh, 0);
+ 				rbi = r5_next_bio(conf, rbi, dev->sector);
+ 			}
+ 		}
+ 	}
+ 
+ 	atomic_inc(&sh->count);
+-	init_async_submit(&submit, ASYNC_TX_ACK, tx, ops_complete_biofill, sh, NULL);
+-	async_trigger_callback(&submit);
++	ops_complete_biofill(sh);
+ }
+ 
+ static void mark_target_uptodate(struct stripe_head *sh, int target)
+@@ -1541,30 +1534,20 @@ static void ops_complete_compute(void *stripe_head_ref)
+ 	raid5_release_stripe(sh);
+ }
+ 
+-/* return a pointer to the address conversion region of the scribble buffer */
++/* return a pointer to the page-pointer region of the scribble buffer */
+ static struct page **to_addr_page(struct raid5_percpu *percpu, int i)
+ {
+ 	return percpu->scribble + i * percpu->scribble_obj_size;
+ }
+ 
+-/* return a pointer to the address conversion region of the scribble buffer */
+-static addr_conv_t *to_addr_conv(struct stripe_head *sh,
+-				 struct raid5_percpu *percpu, int i)
+-{
+-	return (void *) (to_addr_page(percpu, i) + sh->disks + 2);
+-}
+-
+-/*
+- * Return a pointer to record offset address.
+- */
++/* return a pointer to the offset array in the scribble buffer */
+ static unsigned int *
+ to_addr_offs(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+-	return (unsigned int *) (to_addr_conv(sh, percpu, 0) + sh->disks + 2);
++	return (unsigned int *)(to_addr_page(percpu, 0) + sh->disks + 2);
+ }
+ 
+-static struct dma_async_tx_descriptor *
+-ops_run_compute5(struct stripe_head *sh, struct raid5_percpu *percpu)
++static void ops_run_compute5(struct stripe_head *sh, struct raid5_percpu *percpu)
  {
  	int disks = sh->disks;
- 	struct page **srcs = percpu->scribble;
+ 	struct page **xor_srcs = to_addr_page(percpu, 0);
+@@ -1573,9 +1556,10 @@ ops_run_compute5(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 	struct r5dev *tgt = &sh->dev[target];
+ 	struct page *xor_dest = tgt->page;
+ 	unsigned int off_dest = tgt->offset;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
+ 	int count = 0;
+-	struct dma_async_tx_descriptor *tx;
+-	struct async_submit_ctl submit;
++	void **ptrs = (void **)xor_srcs;
++	void *dst;
+ 	int i;
+ 
+ 	BUG_ON(sh->batch_head);
+@@ -1593,16 +1577,17 @@ ops_run_compute5(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 
+ 	atomic_inc(&sh->count);
+ 
+-	init_async_submit(&submit, ASYNC_TX_FENCE|ASYNC_TX_XOR_ZERO_DST, NULL,
+-			  ops_complete_compute, sh, to_addr_conv(sh, percpu, 0));
+-	if (unlikely(count == 1))
+-		tx = async_memcpy(xor_dest, xor_srcs[0], off_dest, off_srcs[0],
+-				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
+-	else
+-		tx = async_xor_offs(xor_dest, off_dest, xor_srcs, off_srcs, count,
+-				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
++	dst = page_address(xor_dest) + off_dest;
++	if (unlikely(count == 1)) {
++		memcpy(dst, page_address(xor_srcs[0]) + off_srcs[0], len);
++	} else {
++		for (i = 0; i < count; i++)
++			ptrs[i] = page_address(xor_srcs[i]) + off_srcs[i];
++		memset(dst, 0, len);
++		xor_gen(dst, ptrs, count, len);
++	}
+ 
+-	return tx;
++	ops_complete_compute(sh);
+ }
+ 
+ /* set_syndrome_sources - populate source buffers for gen_syndrome
+@@ -1613,7 +1598,7 @@ ops_run_compute5(struct stripe_head *sh, struct raid5_percpu *percpu)
+  * Populates srcs in proper layout order for the stripe and returns the
+  * 'count' of sources to be used in a call to async_gen_syndrome.  The P
+  * destination buffer is recorded in srcs[count] and the Q destination
+- * is recorded in srcs[count+1]].
++ * is recorded in srcs[count + 1]].
+  */
+ static int set_syndrome_sources(struct page **srcs,
+ 				unsigned int *offs,
+@@ -1660,19 +1645,18 @@ static int set_syndrome_sources(struct page **srcs,
+ 	return syndrome_disks;
+ }
+ 
+-static struct dma_async_tx_descriptor *
+-ops_run_compute6_1(struct stripe_head *sh, struct raid5_percpu *percpu)
++static void ops_run_compute6_1(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+ 	int disks = sh->disks;
+ 	struct page **blocks = to_addr_page(percpu, 0);
+ 	unsigned int *offs = to_addr_offs(sh, percpu);
+ 	int target;
+ 	int qd_idx = sh->qd_idx;
+-	struct dma_async_tx_descriptor *tx;
+-	struct async_submit_ctl submit;
+ 	struct r5dev *tgt;
+ 	struct page *dest;
+ 	unsigned int dest_off;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
++	void **ptrs = (void **)blocks;
+ 	int i;
+ 	int count;
+ 
+@@ -1698,14 +1682,19 @@ ops_run_compute6_1(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 	if (target == qd_idx) {
+ 		count = set_syndrome_sources(blocks, offs, sh, SYNDROME_SRC_ALL);
+ 		blocks[count] = NULL; /* regenerating p is not necessary */
+-		BUG_ON(blocks[count+1] != dest); /* q should already be set */
+-		init_async_submit(&submit, ASYNC_TX_FENCE, NULL,
+-				  ops_complete_compute, sh,
+-				  to_addr_conv(sh, percpu, 0));
+-		tx = async_gen_syndrome(blocks, offs, count+2,
+-				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
++		/* q should already be set */
++		WARN_ON_ONCE(blocks[count + 1] != dest);
++		for (i = 0; i < count + 2; i++) {
++			if (blocks[i])
++				ptrs[i] = page_address(blocks[i]) + offs[i];
++			else
++				ptrs[i] = NULL;
++		}
++		raid6_gen_syndrome(count + 2, len, ptrs);
+ 	} else {
+ 		/* Compute any data- or p-drive using XOR */
++		void *dst = page_address(dest) + dest_off;
++
+ 		count = 0;
+ 		for (i = disks; i-- ; ) {
+ 			if (i == target || i == qd_idx)
+@@ -1713,19 +1702,16 @@ ops_run_compute6_1(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 			offs[count] = sh->dev[i].offset;
+ 			blocks[count++] = sh->dev[i].page;
+ 		}
+-
+-		init_async_submit(&submit, ASYNC_TX_FENCE|ASYNC_TX_XOR_ZERO_DST,
+-				  NULL, ops_complete_compute, sh,
+-				  to_addr_conv(sh, percpu, 0));
+-		tx = async_xor_offs(dest, dest_off, blocks, offs, count,
+-				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
++		for (i = 0; i < count; i++)
++			ptrs[i] = page_address(blocks[i]) + offs[i];
++		memset(dst, 0, len);
++		xor_gen(dst, ptrs, count, len);
+ 	}
+ 
+-	return tx;
++	ops_complete_compute(sh);
+ }
+ 
+-static struct dma_async_tx_descriptor *
+-ops_run_compute6_2(struct stripe_head *sh, struct raid5_percpu *percpu)
++static void ops_run_compute6_2(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+ 	int i, count, disks = sh->disks;
+ 	int syndrome_disks = sh->ddf_layout ? disks : disks-2;
+@@ -1735,10 +1721,10 @@ ops_run_compute6_2(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 	int target2 = sh->ops.target2;
+ 	struct r5dev *tgt = &sh->dev[target];
+ 	struct r5dev *tgt2 = &sh->dev[target2];
+-	struct dma_async_tx_descriptor *tx;
+ 	struct page **blocks = to_addr_page(percpu, 0);
+ 	unsigned int *offs = to_addr_offs(sh, percpu);
+-	struct async_submit_ctl submit;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
++	void **ptrs = (void **)blocks;
+ 
+ 	BUG_ON(sh->batch_head);
+ 	pr_debug("%s: stripe %llu block1: %d block2: %d\n",
+@@ -1777,21 +1763,23 @@ ops_run_compute6_2(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 
+ 	atomic_inc(&sh->count);
+ 
+-	if (failb == syndrome_disks+1) {
++	if (failb == syndrome_disks + 1) {
+ 		/* Q disk is one of the missing disks */
+ 		if (faila == syndrome_disks) {
+ 			/* Missing P+Q, just recompute */
+-			init_async_submit(&submit, ASYNC_TX_FENCE, NULL,
+-					  ops_complete_compute, sh,
+-					  to_addr_conv(sh, percpu, 0));
+-			return async_gen_syndrome(blocks, offs, syndrome_disks+2,
+-						  RAID5_STRIPE_SIZE(sh->raid_conf),
+-						  &submit);
++			for (i = 0; i < syndrome_disks + 2; i++) {
++				if (blocks[i])
++					ptrs[i] = page_address(blocks[i]) + offs[i];
++				else
++					ptrs[i] = NULL;
++			}
++			raid6_gen_syndrome(syndrome_disks + 2, len, ptrs);
+ 		} else {
+ 			struct page *dest;
+ 			unsigned int dest_off;
+ 			int data_target;
+ 			int qd_idx = sh->qd_idx;
++			void *d;
+ 
+ 			/* Missing D+Q: recompute D from P, then recompute Q */
+ 			if (target == qd_idx)
+@@ -1808,40 +1796,38 @@ ops_run_compute6_2(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 			}
+ 			dest = sh->dev[data_target].page;
+ 			dest_off = sh->dev[data_target].offset;
+-			init_async_submit(&submit,
+-					  ASYNC_TX_FENCE|ASYNC_TX_XOR_ZERO_DST,
+-					  NULL, NULL, NULL,
+-					  to_addr_conv(sh, percpu, 0));
+-			tx = async_xor_offs(dest, dest_off, blocks, offs, count,
+-				       RAID5_STRIPE_SIZE(sh->raid_conf),
+-				       &submit);
++			d = page_address(dest) + dest_off;
++			for (i = 0; i < count; i++)
++				ptrs[i] = page_address(blocks[i]) + offs[i];
++			memset(d, 0, len);
++			xor_gen(d, ptrs, count, len);
+ 
+ 			count = set_syndrome_sources(blocks, offs, sh, SYNDROME_SRC_ALL);
+-			init_async_submit(&submit, ASYNC_TX_FENCE, tx,
+-					  ops_complete_compute, sh,
+-					  to_addr_conv(sh, percpu, 0));
+-			return async_gen_syndrome(blocks, offs, count+2,
+-						  RAID5_STRIPE_SIZE(sh->raid_conf),
+-						  &submit);
++			for (i = 0; i < count + 2; i++) {
++				if (blocks[i])
++					ptrs[i] = page_address(blocks[i]) + offs[i];
++				else
++					ptrs[i] = NULL;
++			}
++			raid6_gen_syndrome(count + 2, len, ptrs);
+ 		}
+ 	} else {
+-		init_async_submit(&submit, ASYNC_TX_FENCE, NULL,
+-				  ops_complete_compute, sh,
+-				  to_addr_conv(sh, percpu, 0));
++		for (i = 0; i < syndrome_disks + 2; i++) {
++			if (blocks[i])
++				ptrs[i] = page_address(blocks[i]) + offs[i];
++			else
++				ptrs[i] = NULL;
++		}
+ 		if (failb == syndrome_disks) {
+ 			/* We're missing D+P. */
+-			return async_raid6_datap_recov(syndrome_disks+2,
+-						RAID5_STRIPE_SIZE(sh->raid_conf),
+-						faila,
+-						blocks, offs, &submit);
++			raid6_recov_datap(syndrome_disks + 2, len, faila, ptrs);
+ 		} else {
+ 			/* We're missing D+D. */
+-			return async_raid6_2data_recov(syndrome_disks+2,
+-						RAID5_STRIPE_SIZE(sh->raid_conf),
+-						faila, failb,
+-						blocks, offs, &submit);
++			raid6_recov_2data(syndrome_disks + 2, len, faila, failb, ptrs);
+ 		}
+ 	}
++
++	ops_complete_compute(sh);
+ }
+ 
+ static void ops_complete_prexor(void *stripe_head_ref)
+@@ -1859,15 +1845,14 @@ static void ops_complete_prexor(void *stripe_head_ref)
+ 		r5c_release_extra_page(sh);
+ }
+ 
+-static struct dma_async_tx_descriptor *
+-ops_run_prexor5(struct stripe_head *sh, struct raid5_percpu *percpu,
+-		struct dma_async_tx_descriptor *tx)
++static void ops_run_prexor5(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+ 	int disks = sh->disks;
+ 	struct page **xor_srcs = to_addr_page(percpu, 0);
+ 	unsigned int *off_srcs = to_addr_offs(sh, percpu);
  	int count = 0, pd_idx = sh->pd_idx, i;
 -	struct async_submit_ctl submit;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
++	void **ptrs = (void **)xor_srcs;
+ 
+ 	/* existing parity data subtracted */
+ 	unsigned int off_dest = off_srcs[count] = sh->dev[pd_idx].offset;
+@@ -1893,38 +1878,60 @@ ops_run_prexor5(struct stripe_head *sh, struct raid5_percpu *percpu,
+ 		}
+ 	}
+ 
+-	init_async_submit(&submit, ASYNC_TX_FENCE|ASYNC_TX_XOR_DROP_DST, tx,
+-			  ops_complete_prexor, sh, to_addr_conv(sh, percpu, 0));
+-	tx = async_xor_offs(xor_dest, off_dest, xor_srcs, off_srcs, count,
+-			RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
++	/*
++	 * xor_gen() computes dst ^= srcs[], so the parity page (entry 0) must
++	 * not be passed as a source, otherwise it would cancel itself.
++	 */
++	if (count > 1) {
++		for (i = 1; i < count; i++)
++			ptrs[i - 1] = page_address(xor_srcs[i]) + off_srcs[i];
++		xor_gen(page_address(xor_dest) + off_dest, ptrs, count - 1,
++			len);
++	}
+ 
+-	return tx;
++	ops_complete_prexor(sh);
+ }
+ 
+-static struct dma_async_tx_descriptor *
+-ops_run_prexor6(struct stripe_head *sh, struct raid5_percpu *percpu,
+-		struct dma_async_tx_descriptor *tx)
++static void ops_run_prexor6(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+ 	struct page **blocks = to_addr_page(percpu, 0);
+ 	unsigned int *offs = to_addr_offs(sh, percpu);
+-	int count;
+-	struct async_submit_ctl submit;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
++	void **ptrs = (void **)blocks;
++	int count, i, start = -1, stop = -1;
+ 
+ 	pr_debug("%s: stripe %llu\n", __func__,
+ 		(unsigned long long)sh->sector);
+ 
+ 	count = set_syndrome_sources(blocks, offs, sh, SYNDROME_SRC_WANT_DRAIN);
+ 
+-	init_async_submit(&submit, ASYNC_TX_FENCE|ASYNC_TX_PQ_XOR_DST, tx,
+-			  ops_complete_prexor, sh, to_addr_conv(sh, percpu, 0));
+-	tx = async_gen_syndrome(blocks, offs, count+2,
+-			RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
++	/* PQ_XOR_DST: use xor_syndrome to fold in only the changed disks */
++	for (i = 0; i < count; i++) {
++		if (blocks[i]) {
++			if (start < 0)
++				start = i;
++			stop = i;
++		}
++		if (blocks[i])
++			ptrs[i] = page_address(blocks[i]) + offs[i];
++		else
++			ptrs[i] = NULL;
++	}
++	/* P slot */
++	ptrs[count] = blocks[count] ? page_address(blocks[count]) + offs[count] : NULL;
++	/* Q slot */
++	ptrs[count + 1] = blocks[count + 1] ?
++			  page_address(blocks[count + 1]) + offs[count + 1] : NULL;
++
++	if (start >= 0 && raid6_can_xor_syndrome())
++		raid6_xor_syndrome(count + 2, start, stop, len, ptrs);
++	else
++		raid6_gen_syndrome(count + 2, len, ptrs);
+ 
+-	return tx;
++	ops_complete_prexor(sh);
+ }
+ 
+-static struct dma_async_tx_descriptor *
+-ops_run_biodrain(struct stripe_head *sh, struct dma_async_tx_descriptor *tx)
++static void ops_run_biodrain(struct stripe_head *sh)
+ {
+ 	struct r5conf *conf = sh->raid_conf;
+ 	int disks = sh->disks;
+@@ -1967,10 +1974,10 @@ ops_run_biodrain(struct stripe_head *sh, struct dma_async_tx_descriptor *tx)
+ 				if (bio_op(wbi) == REQ_OP_DISCARD)
+ 					set_bit(R5_Discard, &dev->flags);
+ 				else {
+-					tx = async_copy_data(1, wbi, &dev->page,
+-							     dev->offset,
+-							     dev->sector, tx, sh,
+-							     r5c_is_writeback(conf->log));
++					sync_copy_data(1, wbi, &dev->page,
++						       dev->offset,
++						       dev->sector, sh,
++						       r5c_is_writeback(conf->log));
+ 					if (dev->page != dev->orig_page &&
+ 					    !r5c_is_writeback(conf->log)) {
+ 						set_bit(R5_SkipCopy, &dev->flags);
+@@ -1991,8 +1998,6 @@ ops_run_biodrain(struct stripe_head *sh, struct dma_async_tx_descriptor *tx)
+ 			}
+ 		}
+ 	}
+-
+-	return tx;
+ }
+ 
+ static void ops_complete_reconstruct(void *stripe_head_ref)
+@@ -2043,18 +2048,16 @@ static void ops_complete_reconstruct(void *stripe_head_ref)
+ }
+ 
+ static void
+-ops_run_reconstruct5(struct stripe_head *sh, struct raid5_percpu *percpu,
+-		     struct dma_async_tx_descriptor *tx)
++ops_run_reconstruct5(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+ 	int disks = sh->disks;
+ 	struct page **xor_srcs;
+ 	unsigned int *off_srcs;
+-	struct async_submit_ctl submit;
+ 	int count, pd_idx = sh->pd_idx, i;
+ 	struct page *xor_dest;
+ 	unsigned int off_dest;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
+ 	int prexor = 0;
+-	unsigned long flags;
+ 	int j = 0;
+ 	struct stripe_head *head_sh = sh;
+ 	int last_stripe;
+@@ -2113,45 +2116,58 @@ ops_run_reconstruct5(struct stripe_head *sh, struct raid5_percpu *percpu,
+ 	last_stripe = !head_sh->batch_head ||
+ 		list_first_entry(&sh->batch_list,
+ 				 struct stripe_head, batch_list) == head_sh;
+-	if (last_stripe) {
+-		flags = ASYNC_TX_ACK |
+-			(prexor ? ASYNC_TX_XOR_DROP_DST : ASYNC_TX_XOR_ZERO_DST);
+ 
+-		atomic_inc(&head_sh->count);
+-		init_async_submit(&submit, flags, tx, ops_complete_reconstruct, head_sh,
+-				  to_addr_conv(sh, percpu, j));
+-	} else {
+-		flags = prexor ? ASYNC_TX_XOR_DROP_DST : ASYNC_TX_XOR_ZERO_DST;
+-		init_async_submit(&submit, flags, tx, NULL, NULL,
+-				  to_addr_conv(sh, percpu, j));
++	{
++		void **ptrs = (void **)xor_srcs;
++		void *dst = page_address(xor_dest) + off_dest;
++
++		if (unlikely(count == 1)) {
++			/*
++			 * With prexor the only source is the destination
++			 * itself, so there is nothing to do.
++			 */
++			if (!prexor)
++				memcpy(dst, page_address(xor_srcs[0]) + off_srcs[0], len);
++		} else {
++			int k;
++
++			if (prexor) {
++				/* entry 0 is the destination, skip it */
++				for (k = 1; k < count; k++)
++					ptrs[k - 1] = page_address(xor_srcs[k]) +
++						      off_srcs[k];
++				xor_gen(dst, ptrs, count - 1, len);
++			} else {
++				for (k = 0; k < count; k++)
++					ptrs[k] = page_address(xor_srcs[k]) +
++						  off_srcs[k];
++				memset(dst, 0, len);
++				xor_gen(dst, ptrs, count, len);
++			}
++		}
+ 	}
+ 
+-	if (unlikely(count == 1))
+-		tx = async_memcpy(xor_dest, xor_srcs[0], off_dest, off_srcs[0],
+-				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
+-	else
+-		tx = async_xor_offs(xor_dest, off_dest, xor_srcs, off_srcs, count,
+-				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
+ 	if (!last_stripe) {
+ 		j++;
+ 		sh = list_first_entry(&sh->batch_list, struct stripe_head,
+ 				      batch_list);
+ 		goto again;
+ 	}
++
++	atomic_inc(&head_sh->count);
++	ops_complete_reconstruct(head_sh);
+ }
+ 
+ static void
+-ops_run_reconstruct6(struct stripe_head *sh, struct raid5_percpu *percpu,
+-		     struct dma_async_tx_descriptor *tx)
++ops_run_reconstruct6(struct stripe_head *sh, struct raid5_percpu *percpu)
+ {
+-	struct async_submit_ctl submit;
+ 	struct page **blocks;
+ 	unsigned int *offs;
+ 	int count, i, j = 0;
+ 	struct stripe_head *head_sh = sh;
+ 	int last_stripe;
+-	int synflags;
+-	unsigned long txflags;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
++	int prexor_mode;
  
  	pr_debug("%s: stripe %llu\n", __func__, (unsigned long long)sh->sector);
  
-@@ -186,20 +183,20 @@ ops_run_partial_parity(struct stripe_head *sh, struct raid5_percpu *percpu,
- 				srcs[count++] = dev->page;
- 		}
- 	} else {
--		return tx;
-+		return;
+@@ -2173,34 +2189,44 @@ ops_run_reconstruct6(struct stripe_head *sh, struct raid5_percpu *percpu,
+ 	blocks = to_addr_page(percpu, j);
+ 	offs = to_addr_offs(sh, percpu);
+ 
+-	if (sh->reconstruct_state == reconstruct_state_prexor_drain_run) {
+-		synflags = SYNDROME_SRC_WRITTEN;
+-		txflags = ASYNC_TX_ACK | ASYNC_TX_PQ_XOR_DST;
+-	} else {
+-		synflags = SYNDROME_SRC_ALL;
+-		txflags = ASYNC_TX_ACK;
+-	}
+-
+-	count = set_syndrome_sources(blocks, offs, sh, synflags);
++	prexor_mode = (sh->reconstruct_state == reconstruct_state_prexor_drain_run);
++	count = set_syndrome_sources(blocks, offs, sh,
++				     prexor_mode ? SYNDROME_SRC_WRITTEN : SYNDROME_SRC_ALL);
+ 	last_stripe = !head_sh->batch_head ||
+ 		list_first_entry(&sh->batch_list,
+ 				 struct stripe_head, batch_list) == head_sh;
+ 
+-	if (last_stripe) {
+-		atomic_inc(&head_sh->count);
+-		init_async_submit(&submit, txflags, tx, ops_complete_reconstruct,
+-				  head_sh, to_addr_conv(sh, percpu, j));
+-	} else
+-		init_async_submit(&submit, 0, tx, NULL, NULL,
+-				  to_addr_conv(sh, percpu, j));
+-	tx = async_gen_syndrome(blocks, offs, count+2,
+-			RAID5_STRIPE_SIZE(sh->raid_conf),  &submit);
++	{
++		void **ptrs = (void **)blocks;
++		int start = -1, stop = -1;
++
++		for (i = 0; i < count; i++) {
++			if (blocks[i]) {
++				if (start < 0)
++					start = i;
++				stop = i;
++			}
++			ptrs[i] = blocks[i] ? page_address(blocks[i]) + offs[i] : NULL;
++		}
++		for (i = count; i < count + 2; i++)
++			ptrs[i] = blocks[i] ?
++				  page_address(blocks[i]) + offs[i] : NULL;
++
++		if (prexor_mode && start >= 0 && raid6_can_xor_syndrome())
++			raid6_xor_syndrome(count + 2, start, stop, len, ptrs);
++		else
++			raid6_gen_syndrome(count + 2, len, ptrs);
++	}
++
+ 	if (!last_stripe) {
+ 		j++;
+ 		sh = list_first_entry(&sh->batch_list, struct stripe_head,
+ 				      batch_list);
+ 		goto again;
+ 	}
++
++	atomic_inc(&head_sh->count);
++	ops_complete_reconstruct(head_sh);
+ }
+ 
+ static void ops_complete_check(void *stripe_head_ref)
+@@ -2224,8 +2250,8 @@ static void ops_run_check_p(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 	unsigned int off_dest;
+ 	struct page **xor_srcs = to_addr_page(percpu, 0);
+ 	unsigned int *off_srcs = to_addr_offs(sh, percpu);
+-	struct dma_async_tx_descriptor *tx;
+-	struct async_submit_ctl submit;
++	void **ptrs = (void **)xor_srcs;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
+ 	int count;
+ 	int i;
+ 
+@@ -2245,23 +2271,29 @@ static void ops_run_check_p(struct stripe_head *sh, struct raid5_percpu *percpu)
+ 		xor_srcs[count++] = sh->dev[i].page;
  	}
  
--	init_async_submit(&submit, ASYNC_TX_FENCE|ASYNC_TX_XOR_ZERO_DST, tx,
--			  NULL, sh, (void *) (srcs + sh->disks + 2));
--
--	if (count == 1)
--		tx = async_memcpy(sh->ppl_page, srcs[0], 0, 0, PAGE_SIZE,
--				  &submit);
--	else
--		tx = async_xor(sh->ppl_page, srcs, 0, count, PAGE_SIZE,
--			       &submit);
-+	if (count == 1) {
-+		copy_page(page_address(sh->ppl_page), page_address(srcs[0]));
-+	} else {
-+		void *dest = page_address(sh->ppl_page);
-+		void **ptrs = (void **)srcs;
-+		int j;
+-	init_async_submit(&submit, 0, NULL, NULL, NULL,
+-			  to_addr_conv(sh, percpu, 0));
+-	tx = async_xor_val_offs(xor_dest, off_dest, xor_srcs, off_srcs, count,
+-			   RAID5_STRIPE_SIZE(sh->raid_conf),
+-			   &sh->ops.zero_sum_result, &submit);
++	/*
++	 * xor_gen() computes dst ^= srcs[]. With dst = P and srcs = data
++	 * blocks (entry 0 is P itself and must be skipped), the result is
++	 * zero iff parity is consistent.
++	 */
++	for (i = 1; i < count; i++)
++		ptrs[i - 1] = page_address(xor_srcs[i]) + off_srcs[i];
++	xor_gen(page_address(xor_dest) + off_dest, ptrs, count - 1, len);
++	sh->ops.zero_sum_result =
++		!!memchr_inv(page_address(xor_dest) + off_dest, 0, len) << SUM_CHECK_P;
  
--	return tx;
-+		for (j = 0; j < count; j++)
-+			ptrs[j] = page_address(srcs[j]);
-+		xor_gen(dest, ptrs, count, PAGE_SIZE);
-+	}
+ 	atomic_inc(&sh->count);
+-	init_async_submit(&submit, ASYNC_TX_ACK, tx, ops_complete_check, sh, NULL);
+-	tx = async_trigger_callback(&submit);
++	ops_complete_check(sh);
  }
  
- static void *ppl_io_pool_alloc(gfp_t gfp_mask, void *pool_data)
-@@ -706,15 +703,10 @@ void ppl_stripe_write_finished(struct stripe_head *sh)
- 
- static void ppl_xor(int size, struct page *page1, struct page *page2)
+ static void ops_run_check_pq(struct stripe_head *sh, struct raid5_percpu *percpu, int checkp)
  {
+ 	struct page **srcs = to_addr_page(percpu, 0);
+ 	unsigned int *offs = to_addr_offs(sh, percpu);
 -	struct async_submit_ctl submit;
--	struct dma_async_tx_descriptor *tx;
--	struct page *xor_srcs[] = { page1, page2 };
--
--	init_async_submit(&submit, ASYNC_TX_ACK|ASYNC_TX_XOR_DROP_DST,
--			  NULL, NULL, NULL, NULL);
--	tx = async_xor(page1, xor_srcs, 0, 2, size, &submit);
-+	void *dest = page_address(page1);
-+	void *ptrs[2] = { dest, page_address(page2) };
+-	int count;
++	size_t len = RAID5_STRIPE_SIZE(sh->raid_conf);
++	struct page *spare = percpu->spare_page;
++	void **ptrs = (void **)srcs;
++	int count, i;
  
--	async_tx_quiesce(&tx);
-+	xor_gen(dest, ptrs, 2, size);
+ 	pr_debug("%s: stripe %llu checkp: %d\n", __func__,
+ 		(unsigned long long)sh->sector, checkp);
+@@ -2271,18 +2303,51 @@ static void ops_run_check_pq(struct stripe_head *sh, struct raid5_percpu *percpu
+ 	if (!checkp)
+ 		srcs[count] = NULL;
+ 
++	sh->ops.zero_sum_result = 0;
+ 	atomic_inc(&sh->count);
+-	init_async_submit(&submit, ASYNC_TX_ACK, NULL, ops_complete_check,
+-			  sh, to_addr_conv(sh, percpu, 0));
+-	async_syndrome_val(srcs, offs, count+2,
+-			   RAID5_STRIPE_SIZE(sh->raid_conf),
+-			   &sh->ops.zero_sum_result, percpu->spare_page, 0, &submit);
++
++	if (srcs[count]) {
++		/* Check P: XOR all data into spare, compare with P. */
++		int xcnt = 0;
++		void *s = page_address(spare);
++		struct page *p_src = srcs[count];
++		unsigned int p_off = offs[count];
++
++		for (i = 0; i < count; i++) {
++			if (srcs[i])
++				ptrs[xcnt++] = page_address(srcs[i]) + offs[i];
++		}
++		memset(s, 0, len);
++		if (xcnt)
++			xor_gen(s, ptrs, xcnt, len);
++		sh->ops.zero_sum_result |=
++			!!memcmp(page_address(p_src) + p_off, s, len) << SUM_CHECK_P;
++	}
++
++	if (srcs[count + 1]) {
++		/* Check Q: recompute syndrome, compare with Q. */
++		struct page *q_src = srcs[count + 1];
++		unsigned int q_off = offs[count + 1];
++		void *s = page_address(spare);
++
++		/* Re-populate srcs for Q-only syndrome computation. */
++		count = set_syndrome_sources(srcs, offs, sh, SYNDROME_SRC_ALL);
++		srcs[count]   = NULL;  /* skip P regen */
++		srcs[count + 1] = spare;
++		offs[count + 1] = 0;
++		for (i = 0; i <= count + 1; i++)
++			ptrs[i] = srcs[i] ? page_address(srcs[i]) + offs[i] : NULL;
++		raid6_gen_syndrome(count + 2, len, ptrs);
++		sh->ops.zero_sum_result |=
++			!!memcmp(page_address(q_src) + q_off, s, len) << SUM_CHECK_Q;
++	}
++
++	ops_complete_check(sh);
  }
  
- /*
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index d52adf81065a7..3243f2168aa2f 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -2316,7 +2316,7 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
+ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
+ {
+ 	int overlap_clear = 0, i, disks = sh->disks;
+-	struct dma_async_tx_descriptor *tx = NULL;
+ 	struct r5conf *conf = sh->raid_conf;
+ 	int level = conf->level;
+ 	struct raid5_percpu *percpu;
+@@ -2296,38 +2361,35 @@ static void raid_run_ops(struct stripe_head *sh, unsigned long ops_request)
+ 
+ 	if (test_bit(STRIPE_OP_COMPUTE_BLK, &ops_request)) {
+ 		if (level < 6)
+-			tx = ops_run_compute5(sh, percpu);
++			ops_run_compute5(sh, percpu);
+ 		else {
+ 			if (sh->ops.target2 < 0 || sh->ops.target < 0)
+-				tx = ops_run_compute6_1(sh, percpu);
++				ops_run_compute6_1(sh, percpu);
+ 			else
+-				tx = ops_run_compute6_2(sh, percpu);
++				ops_run_compute6_2(sh, percpu);
+ 		}
+-		/* terminate the chain if reconstruct is not set to be run */
+-		if (tx && !test_bit(STRIPE_OP_RECONSTRUCT, &ops_request))
+-			async_tx_ack(tx);
+ 	}
+ 
+ 	if (test_bit(STRIPE_OP_PREXOR, &ops_request)) {
+ 		if (level < 6)
+-			tx = ops_run_prexor5(sh, percpu, tx);
++			ops_run_prexor5(sh, percpu);
+ 		else
+-			tx = ops_run_prexor6(sh, percpu, tx);
++			ops_run_prexor6(sh, percpu);
  	}
  
  	if (test_bit(STRIPE_OP_PARTIAL_PARITY, &ops_request))
--		tx = ops_run_partial_parity(sh, percpu, tx);
-+		ops_run_partial_parity(sh, percpu);
+ 		ops_run_partial_parity(sh, percpu);
  
  	if (test_bit(STRIPE_OP_BIODRAIN, &ops_request)) {
- 		tx = ops_run_biodrain(sh, tx);
+-		tx = ops_run_biodrain(sh, tx);
++		ops_run_biodrain(sh);
+ 		overlap_clear++;
+ 	}
+ 
+ 	if (test_bit(STRIPE_OP_RECONSTRUCT, &ops_request)) {
+ 		if (level < 6)
+-			ops_run_reconstruct5(sh, percpu, tx);
++			ops_run_reconstruct5(sh, percpu);
+ 		else
+-			ops_run_reconstruct6(sh, percpu, tx);
++			ops_run_reconstruct6(sh, percpu);
+ 	}
+ 
+ 	if (test_bit(STRIPE_OP_CHECK, &ops_request)) {
+@@ -2455,8 +2517,7 @@ static int grow_stripes(struct r5conf *conf, int num)
+  *
+  * The scribble buffer size must be enough to contain:
+  * 1/ a struct page pointer for each device in the array +2
+- * 2/ room to convert each entry in (1) to its corresponding dma
+- *    (dma_map_page()) or page (page_address()) address.
++ * 2/ an unsigned int offset for each entry in (1)
+  *
+  * Note: the +2 is for the destination buffers of the ddf/raid6 case where we
+  * calculate over all devices (not just the data blocks), using zeros in place
+@@ -2467,7 +2528,6 @@ static int scribble_alloc(struct raid5_percpu *percpu,
+ {
+ 	size_t obj_size =
+ 		sizeof(struct page *) * (num + 2) +
+-		sizeof(addr_conv_t) * (num + 2) +
+ 		sizeof(unsigned int) * (num + 2);
+ 	void *scribble;
+ 
+@@ -4658,14 +4718,12 @@ static void handle_stripe_expansion(struct r5conf *conf, struct stripe_head *sh)
+ 	/* We have read all the blocks in this stripe and now we need to
+ 	 * copy some of them into a target stripe for expand.
+ 	 */
+-	struct dma_async_tx_descriptor *tx = NULL;
+ 	BUG_ON(sh->batch_head);
+ 	clear_bit(STRIPE_EXPAND_SOURCE, &sh->state);
+ 	for (i = 0; i < sh->disks; i++)
+ 		if (i != sh->pd_idx && i != sh->qd_idx) {
+ 			int dd_idx, j;
+ 			struct stripe_head *sh2;
+-			struct async_submit_ctl submit;
+ 
+ 			sector_t bn = raid5_compute_blocknr(sh, i, 1);
+ 			sector_t s = raid5_compute_sector(conf, bn, 0,
+@@ -4685,12 +4743,9 @@ static void handle_stripe_expansion(struct r5conf *conf, struct stripe_head *sh)
+ 				continue;
+ 			}
+ 
+-			/* place all the copies on one channel */
+-			init_async_submit(&submit, 0, tx, NULL, NULL, NULL);
+-			tx = async_memcpy(sh2->dev[dd_idx].page,
+-					  sh->dev[i].page, sh2->dev[dd_idx].offset,
+-					  sh->dev[i].offset, RAID5_STRIPE_SIZE(conf),
+-					  &submit);
++			memcpy(page_address(sh2->dev[dd_idx].page) + sh2->dev[dd_idx].offset,
++			       page_address(sh->dev[i].page) + sh->dev[i].offset,
++			       RAID5_STRIPE_SIZE(conf));
+ 
+ 			set_bit(R5_Expanded, &sh2->dev[dd_idx].flags);
+ 			set_bit(R5_UPTODATE, &sh2->dev[dd_idx].flags);
+@@ -4706,8 +4761,6 @@ static void handle_stripe_expansion(struct r5conf *conf, struct stripe_head *sh)
+ 			raid5_release_stripe(sh2);
+ 
+ 		}
+-	/* done submitting copies, wait for them to complete */
+-	async_tx_quiesce(&tx);
+ }
+ 
+ static void analyse_stripe(struct stripe_head *sh, struct stripe_head_state *s)
+@@ -6944,7 +6997,6 @@ static void raid5_do_work(struct work_struct *work)
+ 
+ 	r5l_flush_stripe_to_raid(conf->log);
+ 
+-	async_tx_issue_pending_all();
+ 	blk_finish_plug(&plug);
+ 
+ 	pr_debug("--- raid5worker inactive\n");
+@@ -7038,7 +7090,6 @@ static void raid5d(struct md_thread *thread)
+ 
+ 	r5l_flush_stripe_to_raid(conf->log);
+ 
+-	async_tx_issue_pending_all();
+ 	blk_finish_plug(&plug);
+ 
+ 	pr_debug("--- raid5d inactive\n");
 
 -- 
 2.43.0
