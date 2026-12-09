@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798218;
-	b=VXcA1Hl2MpSzUduPBJHiSJpYN3uyChZjaMu4gBC2K4iLhUvAf65VxUauhdRTD8yZdqQ9
-	 I0OU4sPHLbW3Io2yyIygRC5oUnEG1VCmNGTJO/xoERiuA6cSG4eOoNCCfuxuebOOxBZJU
-	 wqwsy0Qk1+1glCj9oU7CH8vc5WeUkBQdzb3LFiPSXfRMSIJl2Kcl93s/M8abKIQbz6DHW
-	 Qnho3JfiSnHd/+YXA+KyCeH6T7QftiMloIKpL6NFqjDL0j3pzsaAM57tC2+/cujENaM9x
-	 lDg+LRRxg2EPhtR7ntWyDwWNXF1tNHE+n7oGK9CwIp+xTdBy2k2ll8LJThcHAd4eKCg==
+	t=1796810119;
+	b=TkmSq7GUog6ZhhFdd54r5815KId1slurGp00BL4TEetm31523lG/Zepu271OBAvcu0vK
+	 NXJXELonBczquRnEtjGmCg8honWCTVN1TjqxXJxnBBctIrTZlXHrR3OfNEuBlZ+DcgHC4
+	 HfYDKHdct/9o0oKYKC4H8caNhYEPhBkxZc62nrxI5Ac90zcJiZqo5j0l0PDxLY8nacbMs
+	 GilxffMISSHxjUmYCSZiDNLSOl0aN5JWQok8WyEqwC8TzOMJL0z+s6d90Xx2QDc2q95Zg
+	 KX+6J2L+2p0Egb3iMbj2FIsSGXp8i1PcrMCqfJ/+j41bMmdEoKiid2ytaURwpCan+cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O3gWdMasMjkD1q9wOBBdJsPa/XTKdKDMJO5gvR+6f2k=;
-	b=Mi1XyvOVEZrlgEjQrRWYsPRuCR2jmOZcVQW2cLzv4HTcVBqSIOj8cpPNtgVK1f1/BVy/
-	 A0VaiQognUP6dpg7r4+8Yj6/6GsnZI+fZqglMcg93q/jHOqj1pAueFqoMiLI50M2xqGEf
-	 SM7hMlp4mHjZo2izlJwLtjg+Uu7AmWfF0XM/O+gjyL+G0zyeV0+kzD6dFSv1xeRVjkHZE
-	 Nm/YMi7e340efrF91of9UeBRQTNjjLRwAlSkogJR84V81Is/SUYb3YPVyRzwsmXIImn+x
-	 KagDeugjNXZ9V1eopUZdNKe3EFnO8Qyvh/3gbdSpxCXwAEct1YzXVcU5T/m/z3+IYMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810119;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=rQS+GwmFoae0u/UjLuhlfYcv/cQraswNh0M6epLRQps=;
+	b=lzjQje272Fmzv6w6UgbMHWPFTwZkut8kR2/x+54FcKipIBuXzzEqFFj5hxvGuEX64lPr
+	 rjZOd0+oO+39CeOcijQN0Aown6SsluIPjWfANAMAdY+TVaDFvFskW4Mcl+Sc7ojpuDA9T
+	 cxFC59bItoikXyD20et5VKWUZnlBVwLB74IaCpK/fAHOaxHTNVRbFGNvntIBr4N9RPV2+
+	 Ie0dWQI3DCZ+PqkI57PlWBQnHWVj577++wrKDu6WMl0WmsYnpdYLrSHECdh1bKeRF99uN
+	 SgjRCbkKIYaHUk4zny7Nj9u+J8BtZnQxuXBDj53fLoGSUG2Sm8gj/+pYbhhsw12Yp4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JXkjNC/n";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CbPeDddf;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CbPeDddf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F42606A31D;
-	Wed,  9 Dec 2026 06:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD824606A31D
+	for <dm-devel@lists.linux.dev>; Wed,  9 Dec 2026 09:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD824606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXkjNC/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FB51F0092B;
-	Wed,  9 Dec 2026 06:36:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798218;
-	bh=O3gWdMasMjkD1q9wOBBdJsPa/XTKdKDMJO5gvR+6f2k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JXkjNC/ngyXMhQJQSyAQagA2GnjWOrDChO9PwSg/wpNsHlhlbVsFYFRiw1mx/MPGu
-	 6u0Wjv3v4FJpbkVe48eIYGxDiqS+1hyNZS6iFhCySsln20WRd6jZ2J24nmRoKcySle
-	 o9dfM8QUGhqgE+krIGOlQz/uPTfJ5MJ1KCRsOtieM4foC1wvcsPvPzMDh1vsHjwPDN
-	 nlcpFUm36NFILFaiDhtEQVLSm3rMq19NILy57WcqwxFZL2s0Zo6Kj34Z8DZhCITpFg
-	 tNJeEFyNdx5H1ivF7ZTyghyVnIK4Q1tTyqhlJ0SXg1Zewwj6btwMh2eN2rNgtuhhUu
-	 pgz0b2QRO5/+A==
-Date: Tue, 8 Dec 2026 22:36:55 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Frank.Li@oss.nxp.com
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
-	Dan Williams <djbw@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-raid@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	Anatolij Gustschin <agust@denx.de>,
-	Saeed Bishara <saeed@marvell.com>,
-	Rameshwar Prasad Sahu <rsahu@apm.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Anup Patel <anup.patel@broadcom.com>, imx@lists.linux.dev,
-	Frank Li <Frank.Li@nxp.com>
-Subject: Re: [PATCH v2 0/4] async_tx/md: Remove async_tx framework
-Message-ID: <20261209063655.GH2380@sol>
-References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CbPeDddf;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=CbPeDddf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 026BD1FF1E;
+	Wed,  9 Dec 2026 09:55:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796810117; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rQS+GwmFoae0u/UjLuhlfYcv/cQraswNh0M6epLRQps=;
+	b=CbPeDddfwCb4W+VvRwnf1516a7CyWNLYAHoZ7909B2WbOyJUPvDefg22YryPeHqDkCxtRX
+	avnJ10lkcaQkwiYunvyTC9oZvcu077orcciQLUPGCqSD2RzfQm8x8sQaLrEkBwVv+jsKgl
+	mR4KEhoLUZUJ8yRmxemSRPR1ppqFu80=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796810117; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rQS+GwmFoae0u/UjLuhlfYcv/cQraswNh0M6epLRQps=;
+	b=CbPeDddfwCb4W+VvRwnf1516a7CyWNLYAHoZ7909B2WbOyJUPvDefg22YryPeHqDkCxtRX
+	avnJ10lkcaQkwiYunvyTC9oZvcu077orcciQLUPGCqSD2RzfQm8x8sQaLrEkBwVv+jsKgl
+	mR4KEhoLUZUJ8yRmxemSRPR1ppqFu80=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id ADED0134AB;
+	Wed,  9 Dec 2026 09:55:16 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id mcZ8IIQlGWuEaQAAD6G6ig
+	(envelope-from <mwilck@suse.com>); Wed, 09 Dec 2026 09:55:16 +0000
+Message-ID: <4901ed2cd9b2938ca91c9bd86d0c15f52734389b.camel@suse.com>
+Subject: Re: [PATCH v2 2/3] libmultipath: unmangle WWIDs if necessary
+From: Martin Wilck <mwilck@suse.com>
+To: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: mwilck@suse.de, Christophe Varoqui <christophe.varoqui@opensvc.com>, 
+	dm-devel@lists.linux.dev
+Date: Wed, 09 Dec 2026 10:55:16 +0100
+In-Reply-To: <axhJLC9L9iEb87Pc@redhat.com>
+References: <20261006204530.993731-1-mwilck@suse.de>
+		 <20261006204530.993731-3-mwilck@suse.de> <axdY6M7MldfU5qkB@redhat.com>
+		 <d71b817e74c704ab626c529c25100d901d71d902.camel@suse.com>
+		 <axgsk1n2LtJL6GEz@redhat.com>
+		 <dc599d37ee7df55b21ad8c503d2e19485ee58b09.camel@suse.com>
+		 <axhJLC9L9iEb87Pc@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -73,105 +98,184 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-13.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	RCVD_COUNT_TWO(0.00)[2];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -13.30
 
-Hi Frank,
+On Tue, 2026-12-08 at 13:15 -0500, Benjamin Marzinski wrote:
+> On Tue, Dec 08, 2026 at 06:33:09PM +0100, Martin Wilck wrote:
+> > On Tue, 2026-12-08 at 11:13 -0500, Benjamin Marzinski wrote:
+> > > On Tue, Dec 08, 2026 at 03:02:42PM +0100, Martin Wilck wrote:
+> > > > On Mon, 2026-12-07 at 20:10 -0500, Benjamin Marzinski wrote:
+> > > > > On Tue, Oct 06, 2026 at 10:45:22PM +0200,
+> > > > > mwilck@suse.de=C2=A0wrote:
+> > > > > > From: Martin Wilck <mwilck@suse.com>
+> > > > > > + c =3D strtol(hex, NULL, 16);
+> > > > > > + /* Allow non-ascii unicode, but avoid
+> > > > > > non-
+> > > > > > printable characters */
+> > > > > > + *dst =3D (c & 0x80) || isprint(c) ? c :
+> > > > > > '_';
+> > > > > > + } else {
+> > > > > > + condlog(3, "%s: wwid \"%s\" contains
+> > > > > > illegal character '%02x'",
+> > > > > > + __func__, wwid, (unsigned
+> > > > > > char)*src);
+> > > > >=20
+> > > > > Red Hat uses scsi_id, which has a small issue here. It has
+> > > > > always
+> > > > > mangled invalid characters to '_', but it doesn't mangle
+> > > > > multibyte
+> > > > > utf-8
+> > > > > characters. This function works with it, but it will trigger
+> > > > > a
+> > > > > warning
+> > > > > whenever a scsi_id returned wwid has an un-escaped multi-byte
+> > > > > utf-8
+> > > > > character.
+> > > > >=20
+> > > > > To make it accept wwids from either sg_inq or scsi_id, we
+> > > > > could
+> > > > > just
+> > > > > except (c & 0x80) characters in _is_whitelisted_char(),
+> > > > > (trusting
+> > > > > scsi_id to validate the utf-8 characters). Alternatively we
+> > > > > could
+> > > > > still
+> > > > > set "invalid =3D true" here, but only print the illegal
+> > > > > character
+> > > > > message
+> > > > > if !(c & 0x80). But that would produce the odd effect that a
+> > > > > scsi_id
+> > > > > returned wwid that contains a real \xHH sequence would get it
+> > > > > unmangled
+> > > > > by multipath if it came before any multi-byte utf-8
+> > > > > characters,
+> > > > > but
+> > > > > not
+> > > > > after.
+> > > >=20
+> > > > To the best of my knowledge, the two cases will both not be
+> > > > unmangled.
+> > > > I will add a test case in tests/wwid_unmangle.c to demonstrate
+> > > > it.
+> > > > And I will change the code not to print a warning at level 3 if
+> > > > a=20
+> > > > character with bit 7 set is encountered.
+> > > >=20
+> > > > Let me know if I am overlooking something.
+> > >=20
+> > > Nope. Brain fart. The actual difference would be that a WWID with
+> > > a
+> > > \xHH
+> > > sequence would get unmangled, unless it also included an
+> > > unmangled
+> > > multi-byte utf-8 character (possible with scsi_id, but not
+> > > sg_inq).
+> > > Right? Or am I still think about this wrong?
+> >=20
+> > It's mind-boggling. I hope this table gets it right (orig: original
+> > string, udev: mangled after udev processing, mpath: unmangled by
+> > mpath,
+> > dm(device): device name mangled by libdm, dm(user): device name
+> > unmangled by libdm again):
+> >=20
+> > > tool=C2=A0=C2=A0=C2=A0 | orig=C2=A0=C2=A0=C2=A0 | udev=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | mpath=C2=
+=A0=C2=A0 |
+> > > dm(device)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | dm(user) |
+> > > ---------+---------+--------------------+---------+--------------
+> > > ------+----------|
+> > > sg_inq=C2=A0 | X,Y;=C2=A0=C2=A0=C2=A0 | X\x2cY\x3b=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X,Y;=C2=A0=C2=A0=C2=A0 |
+> > > X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X,Y;=C2=
+=A0=C2=A0=C2=A0=C2=A0 |
+> > > scsi_id | X,Y;=C2=A0=C2=A0=C2=A0 | X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 | X,Y;=C2=A0=C2=A0=C2=A0 |
+> > > X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X,Y;=C2=
+=A0=C2=A0=C2=A0=C2=A0 |
+> > > sg_inq=C2=A0 | X=E2=86=92Y;=C2=A0=C2=A0=C2=A0 | X\xe2\x86\x92Y\x3b | =
+X=E2=86=92Y;=C2=A0=C2=A0=C2=A0 |
+> > > X\xe2\x86\x92Y\x3b | X=E2=86=92Y;=C2=A0=C2=A0=C2=A0=C2=A0 |
+> > > scsi_id | X=E2=86=92Y;=C2=A0=C2=A0=C2=A0 | X=E2=86=92Y\x3b=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X=E2=86=92Y\x3b=
+ |
+> > > error=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 | error=C2=A0=C2=A0=C2=A0 |
+> > > sg_inq=C2=A0 | X,Y\x3b | X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 | X,Y;=C2=A0=C2=A0=C2=A0 |
+> > > X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X,Y;=C2=
+=A0=C2=A0=C2=A0=C2=A0 |
+> > > scsi_id | X,Y\x3b | X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 | X,Y;=C2=A0=C2=A0=C2=A0 |
+> > > X\x2cY\x3b=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X,Y;=C2=
+=A0=C2=A0=C2=A0=C2=A0 |
+> > > sg_inq=C2=A0 | X=E2=86=92Y\x3b | X\xe2\x86\x92Y\x3b | X=E2=86=92Y;=C2=
+=A0=C2=A0=C2=A0 |
+> > > X\xe2\x86\x92Y\x3b | X=E2=86=92Y;=C2=A0=C2=A0=C2=A0=C2=A0 |
+> > > scsi_id | X=E2=86=92Y\x3b | X=E2=86=92Y\x3b=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | X=E2=86=92Y\x3b |
+> > > error=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 | error=C2=A0=C2=A0=C2=A0 |
+> >=20
+> > The problem is IMO that scsi_id (more precisely, udev) and device-
+> > mapper use different logic. device-mapper doesn't accept names that
+> > mix
+> > unicode (or any disallowed character) with \xHH=C2=A0sequences, at leas=
+t
+> > with the default "--manglename auto" setting.
+> >=20
+> > > # dmsetup rename vg-scratch 'X,Y\x3b'
+> > > The new name "X,Y\x3b" contains mixed mangled and unmangled
+> > > characters or it's already mangled improperly.
+> > > Failed to mangle new device name "X,Y\x3b"
+> > > Command failed.
+> >=20
+> > The behavior above is not a regression of multipath-tools, because
+> > with
+> > scsi_id, the error in=C2=A0libdm would have occured=C2=A0before as well=
+.
+> >=20
+> > The only way to make scsi_id work with "mixed" WWID strings like
+> > this
+> > would be to set DM_DEFAULT_NAME_MANGLING_MODE=3Dnone in the
+> > environment.
+> > Perhaps multipathd should also honour this environment variable and
+> > never attempt to unmangle anything if it is set, what do you think?
+>=20
+> Doesn't my first suggestion, having _is_whitelisted_char() accept
+> characters with (c & 0x80) and trusting udev to only pass us valid
+> utf-8
+> characters where that's true, work?
 
-On Tue, Dec 08, 2026 at 03:40:49PM -0500, Frank.Li@oss.nxp.com wrote:
-> This RFC is collecting more feedbacks to device when is good time to remove
-> whole async_tx framework and how to remove it safely. And is overall
-> direction correction.
-> 
-> Little to no real hardware acceleration usage:
->   Most systems run RAID5/6 parity calculations on the CPU using optimized
->   XOR/PQ implementations, while DMAEngine-backed async_tx acceleration is
->   rarely present or exercised.
-> 
-> Added abstraction and maintenance cost:
->   async_tx introduces an extra layer between MD RAID and parity operations,
->   making the code harder to understand, debug, and maintain.
-> 
-> Modern CPUs outperform DMA offload:
->   SIMD implementations (SSE/AVX/NEON and architecture-specific RAID
->   routines) often provide better performance than DMA descriptor setup and
->   completion handling overhead.
-> 
-> Obsolete hardware dependencies:
->   Many async_tx acceleration backends were designed for older DMA/XOR
->   engines that are no longer common in contemporary systems.
-> 
-> Complex asynchronous execution model:
->   Dependency chains, callback handling, and DMA transaction management
->   increase code complexity without corresponding performance benefits on
->   typical deployments.Simplifies RAID code paths: Removing async_tx allows
->   direct use of synchronous XOR/PQ helpers, reducing indirection in raid5.c
->   source code [linux/drivers/md/raid5.c].
-> 
-> Reduces testing burden:
->   Eliminates rarely used code paths that are difficult to validate and more
->   likely to accumulate latent bugs.
-> 
-> Aligns implementation with actual usage:
->   The vast majority of MD RAID deployments already rely on software parity
->   generation rather than DMA offload.
-> 
-> Current dmaengine support xor is
-> 
-> Driver File		Driver Name			First Added Date
-> ==========================================================================
-> mv_xor.c		Marvell XOR Engine (mv_xor)	2008-07-08
-> ppc4xx/adma.c		ppc440spe ADMA (PPC4xx)		2009-12-11
-> fsl_raid.c		Freescale RAID Engine (fsl_re)	2015-03-03
-> xgene-dma.c		APM X-Gene DMA			2015-03-18
-> ioat/init.c		Intel IOAT DMA (ioatdma)	2015-08-11
-> mv_xor_v2.c		Marvell XOR Engine v2		2016-06-16
-> bcm-sba-raid.c		BCM SBA RAID (Broadcom)		2017-05-15
+You're right, this causes less issues.
 
-This looks great from a design / architecture perspective.
+I'll give this another spin, and try to fix more corner cases.=20
 
-The actual patches could use some work, at least to fix the Sashiko
-comments (it found quite a few issues).
-
-There is also debris that should be cleaned up as part of these patches:
-
-- drivers/dma/ppc4xx/adma.c:20: #include <linux/async_tx.h> (build
-  break), plus the now-unused ppc440spe_async_tx_find_best_channel()
-  (drivers/dma/ppc4xx/adma.c:1368-1414).
-
-- arch/powerpc/include/asm/async_tx.h: Entire file (only included by
-  include/linux/async_tx.h).
-
-- lib/Kconfig.debug:2481-2492: config ASYNC_RAID6_TEST (references
-  deleted ASYNC_RAID6_RECOV, ASYNC_MEMCPY, and
-  crypto/async_tx/raid6test.c).
-
-- drivers/dma/Kconfig:145-146: select ASYNC_TX_DISABLE_XOR_VAL_DMA and
-  select ASYNC_TX_DISABLE_PQ_VAL_DMA in BCM_SBA_RAID (both symbols were
-  deleted).
-
-- MAINTAINERS:4296-4302: ASYNCHRONOUS TRANSFERS/TRANSFORMS (IOAT) API
-  entry pointing to the deleted files.
-
-- Documentation/driver-api/dmaengine/client.rst:7-8 and
-  Documentation/driver-api/dmaengine/provider.rst:98: Broken references
-  to deleted Documentation/crypto/async-tx-api.rst.
-
-- arch/m68k/configs/*_defconfig (12 files) and
-  arch/powerpc/configs/ppc64_defconfig: CONFIG_ASYNC_RAID6_TEST=m.
-
-- Stale comments in drivers/md/ referencing async_gen_syndrome,
-  ASYNC_TX_XOR_DROP_DST, ASYNC_TX_XOR_ZERO_DST, async_tx.
-
-Those fall within the scope of these patches, IMO.
-
-Follow-up patches should remove:
-
-- The dead async_tx plumbing in dmaengine
-
-- The leftover async scaffolding in drivers/md/raid5.c
-
-- Likely CONFIG_XGENE_DMA, CONFIG_AMCC_PPC440SPE_ADMA,
-  CONFIG_BCM_SBA_RAID, CONFIG_FSL_RAID, CONFIG_MV_XOR, CONFIG_MV_XOR_V2,
-  as well as parts of CONFIG_INTEL_IOATDMA.
+Martin
+---
+Dr. Martin Wilck <mwilck@suse.com>
+SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
+Germany
+Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+36809,AG N=C3=BCrnberg)
