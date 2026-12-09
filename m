@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850353;
-	b=myseu4nuMLjwDni9+P9EXhhgc65iflBUjQiHgUlGuVVHQY/E7udRsJPPGbUi/qcgPnwQ
-	 8J5C/GCQIAsalv5YjTsGKru7LucuOUApDuYpnGIBrR/azM8jPxI0UxD/aN9aYfVVUigVw
-	 tnnKHLDrHQq9NmIUEeazlMKj27ycr928v8WY0+RG8/XC4ESUDUQr95EaODg3tL26si+hA
-	 osUuqJrRZMclHPcAEBE6JrvtzSBbFIEoY1oW1jYW6j22AvnIGbmmVwqLHHJoa2hqvvC0H
-	 zPDT8+TGXXkKDW6TgirObVRe2TcFsksp0YDnxTyFm7moISSM5bwSo7880gxBe6cM6uw==
+	t=1796855793;
+	b=JlKIO4k5qSVTYHxb5vmbONB6XBIndFEogZdEV63OPIJuC2mJzpDuoY8w1vhWfm702+Na
+	 EoOJWTdxyxDCg4tSJC1OHLp2Efmp0kD7NSYmZ6k8IWcf6x02LxNGB/RcXwUcRp9YPh/Sw
+	 NuwuDWoR3klbq2ykRLvoCiEP7P11TMJUbribqlqsAuW1oCBJiy+Yqd4gLhcM4gIej7XWc
+	 e9NDo8KwUC8az3xhvlu1QHWp5EOs1ff0mQRgtLUk80Lw03pNHPi1pM3lzbUYLDoBFSL0q
+	 rxiSMGE8p9AbSC/S/LJktnGVwMXwI6sopzouHp2f/KHjo0T4BPkNo2vTd+q0en1L8jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:To:Cc:In-Reply-To:References:Date:
-	 Message-Id:X-Mailer;
-	bh=AX/i5ZHRwNl33Sdfmj7KcAD4OZz5F3XHi9D3s9VGFb8=;
-	b=g0tG7CUre6LwNSvjkjIFLGNp98f7f0z9E6M3DPYGMTGvPiMM9PTOTAz2tO6A8i6OvAAG
-	 EebHOrxRLoQBBzulP7hjWYdSyT/j4/CaSpv8GG2oYAviem+qSl+QDai8CYzhSFDmgFSxp
-	 cQgR56QXTnDOKHT0YBC+zP3dNTyFvzaD9fdfpcoqf5DkP3E/WmyJXztEuuGlph8Sno5X3
-	 df3EjsRVXwQoyF1EbpXlecQBjweMNtouijutmg8sFmyfjmSEmsvxMPmta3SXSYIUbwdC3
-	 XT+zrmIgsulqKNpzIOeWG6zdNeJQnbl+WjAzKvg3n5uXwH6PoG2Ueqb5+QmTY60oofQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W25hiY9Af7mI34MBC6KjL22vlb0b0ccHehA6XbaxH0E=;
+	b=zq1sceyuYwGp4Zwute7vlviQy09X+49/V1LveQkjox8wqNrEEgk3L6jslpT5P73s2fNE
+	 tbQgTVAjw52y1LFHGmX2eHAYR+CIQg0v/GUBKGmYZLFTPMx5szhe539eyVA0C7rKv78JY
+	 N8sP+OiGVN8tKGPbh89r4z4xMNj9q8CQNmKmm1Qpcijfd5CdfRMa0L33ud9eq1To4L6xE
+	 xC9bvZTyFXBuif1oV91Swgiq8UkaBTXsbC9bQaIfejxuxa+yE0oBbBtBsacSj0dts7bFI
+	 SQnJ23g1deTn5Tz/WkvZFPVCXoPtxCPu39aszYKLQ+f+QDxM1KrL+6HpJAEv/ISnCAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="VOnhi/2p";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IfkvmEyu;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C40A606A323
-	for <dm-devel@lists.linux.dev>; Wed,  9 Dec 2026 21:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C40A606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADED606A31A
+	for <dm-devel@lists.linux.dev>; Wed,  9 Dec 2026 22:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CADED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VOnhi/2p
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso856014f8f.1
-        for <dm-devel@lists.linux.dev>; Wed, 09 Dec 2026 13:05:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IfkvmEyu
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38747f42472so2341241eec.0
+        for <dm-devel@lists.linux.dev>; Wed, 09 Dec 2026 14:36:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796850351; x=1797455151; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:cc:to:subject
-         :content-transfer-encoding:content-type:mime-version:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AX/i5ZHRwNl33Sdfmj7KcAD4OZz5F3XHi9D3s9VGFb8=;
-        b=VOnhi/2p73AuY+fTW/LpIz4JQCmwz+fAVE1E7miWV4rOWvLWtPYsOJzppVCwNj6+7b
-         KYwFHkRV6vfaodKqNFGlYMZjbenj3nlkmCnFp0weGcYTt+1rMZ3RhPNPPTeksg9nczNr
-         DiCJZhfaGZBCk2lrghq2+te9aJnLMIe7YkX0bOdQe47a6IuGpD0YuL0aUd1HepEpuH8E
-         u5BR75qrlJC2sfSgvvTCVlGUzDI9x3ZGMAr92E9LmUvZhepf2sOVP28Cpl+0OcJSq03f
-         DMMtELGIYsbe+dVNYpf3ZgRW1wlwCHyZ1jB+8lBCt37/W0o0I+QPLqfaU+zBQQHxh34P
-         rhiA==
+        d=purestorage.com; s=google2022; t=1796855792; x=1797460592; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W25hiY9Af7mI34MBC6KjL22vlb0b0ccHehA6XbaxH0E=;
+        b=IfkvmEyuYbh4X9QF4lzuZfOTYi8EzTVXDmjKPbY/NshKZfRkdG/cPc/RmhX1k1m8KS
+         3WRw7AiY8ONRysaWACr38VfnW8Z8EIgo2Zv1OuF/mhW2Pek6a9eAW0g2m+kWI2ZpLroe
+         /+vur6LVzlRvReMTTstvUYSWo6maiJ5SaF3weSqsJXpA6+VrKiPu8VHWhnvnIs4KecRS
+         UGHRXb4k7xnJwY7SI5czd5niDHm8mNNpWTDaHoW6Lkwwc9EPHWMeP+4+ipwP2AFZ0ksn
+         n46Ok6jcXPXW3+V0nXc+gHp/K4GbQWYhj9EEQkd6xOYhHhbDOU9Vlr1qQl8RFHKhJBiV
+         +TqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796850351; x=1797455151;
-        h=message-id:date:references:in-reply-to:cc:to:subject
-         :content-transfer-encoding:content-type:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AX/i5ZHRwNl33Sdfmj7KcAD4OZz5F3XHi9D3s9VGFb8=;
-        b=poK5IBI/+BcHZ2Kr3vEmM5XJ9bMVH48Fc28RQpMBT/2hLyhgLik2TE9UbWTm5bCWj2
-         euxQMFliUHA1WN/IxXU4UH1zxnafHRQ86syGGsrWOKA/OPmc45Y0jNTTHUDB/1KM7sGQ
-         zt0h6eWVeyB981KGKgko+xpJw7l0qDxK7Z2vZGtaEtW/paC3rbwAcI9iyuPPrFcV9k6E
-         efait2RDe/PcEfmFv+iNXPsOj8Lf7hPWJyubMjoGXO592kPHChe56RYRz0x8p0+Duv0L
-         TXcnuRTG7niQhUYhp/QCXRwnFDG8c/hd58HYvdEArXK2NtotEin5lH+h4TqjPp/gpugX
-         4Esg==
-X-Forwarded-Encrypted: i=1; AL+hErHYrPghFVzl4dypS37bbiNSmB94Rap2vdTUg593p8yKrnHmKUS70hrjRzfq7kgQPGQKDX3rFwjogg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGRY1D74Cppr5HbkTMOrGZWLMuUhUzp+0jmOS6doIeWC5lJ+bva
-	DGLsaF6+uqKbleD74c4oOlPv/k4y0yNY4QAxCjn/mEWb1TVvTXww7oVjn/nQ6uEyCwc=
-X-Gm-Gg: AZFdTZdw+V2VaEOd+y4M9WLs1+CtekC+XH9sRwiHYsu22ataPBOGphxqBqKnALbSukP
-	uQa3rUrKQ2FiwnGu3ju7RKKtr2svwRsjoFCEyycZOcKna9AWXeDx6jNyQruJ1G3sOADOAW2HA+x
-	vaVD7/pdKg4XKuJClsW0nMKcLqXOIQIBqesBDU9EnN3uStdITxJkDjPwNd2N/8sxLAenR+p96h8
-	kX2cawqx9/bqfnYDRztAx1tZoGL9XldIgXmhIaj8KZMnOyb1MSKIOvgH09TM06aHFfTelO5vlsW
-	AsdOwXC44PvF2EcFd2+0i59J2MyFrSYffLDnTQaVY9ZxOFlgsChHJyDPZ58EndWBBTdNO7ukctO
-	tyatwuuCyBn6wC4/nqLM43llhHQe1VoxskuH6k5aY94pJeQJU47KpHd+LfU7Qye4tJ4mVoNNnJU
-	ap1D4ZmiJlW/EL1gKJ2iYKblWQ/5HRtJrAPOI/2hFwucDSUwcxCGR5TfaU4oA9VSRyM81C7YmXn
-	2FluUrx+a/7cuWxGHJeCSd8rHRx8pbGZ1+inu6LzQAYAlK/c9cduUpGuPaH3VEWwuOh+7osm9K8
-	qfbyrQUjb/y/q2Y1fWQIHHfu2X+p5KTvJvKvYxVZwA0D4LDb/8fSpaa5BKy8P5CFcQadXQKOTmE
-	1TeK0urxjqbnyYXrY
-X-Received: by 2002:a05:6000:2992:20b0:4d4:1345:611c with SMTP id ffacd0b85a97d-4e040259d7amr5380696f8f.2.1796850350723;
-        Wed, 09 Dec 2026 13:05:50 -0800 (PST)
-Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e027be57c3sm7916882f8f.20.2026.12.09.13.05.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 13:05:50 -0800 (PST)
-From: Martin Wilck <martin.wilck@suse.com>
-X-Google-Original-From: Martin Wilck <mwilck@suse.com>
+        d=1e100.net; s=20260707; t=1796855792; x=1797460592;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W25hiY9Af7mI34MBC6KjL22vlb0b0ccHehA6XbaxH0E=;
+        b=KcpdZsPY1GPspYokXB0Nlhz4kG8utGMQAIVZmy0fSwhykuYKsa8DnYXFhrIAr3tLbX
+         BHLyANYjt95Ixhc2G7c/3LauGGcnbtCcbyeSPwafk4Wk2jMERcSw/AKfEq8kbDbmuZVa
+         TDYMNpvv0y/1ZLvjzfWQALafPtCmQl0ZNoghwGL+ks+5zspJPZw/QDIrsz9RkhGE34w3
+         tqpJkUCyEFGDDjlfjiEjbx09Bl/YIKiH+aA7C8O9GdKcDI3z4r5a//OJGzkYQqbvRIlk
+         dwWgFitic9wX0SYYuC+6bLzeOnXTSrFsw9zRPdn1YF9raA+RlKotXrPH8M9J171v4eCk
+         4GlQ==
+X-Gm-Message-State: AB4q+uH6vk1HvE7JvGLBPcuoQGDcd957h3s0ri8tI1hL59fTdnZF6NT7
+	OcS1buTJbXobVpAz4BW5WnFfl45lDPJD47wT0tXbnIBYUjBWOEVmPX5Hv3GKBJk6F9ij0itoHqZ
+	lpLA3jvbp+/fmEC0gWUedYrfU2TydhTMBb2uF9LG5xXJ2tVdMHjg65qA6+2zFUYYN1VPjBIm5ST
+	A0J62Fc7Z1pYaJAOVWfjBHUr5KBySAz6uEuXkJLz0ZQJOq7gY=
+X-Gm-Gg: AZFdTZehIkyo9owIByLgc94gqd05OGJB5WVve3deu/9n+WPe2nzfsu/m3lok6pf7XeH
+	1nSZYy6D1mTALHYXQClVnsytPfGjSeEGTBg4Ss5hFtFrnWHLHu003Y6iZCq+gW00WPwBkOSTz1c
+	+8my+9NcbF7TQ9eBTcz4TzZiT8lgovh6zpbnt7oUuGG2k+tjx16Ycr582eetMLpgj5EDy4kS7Xq
+	RrZcO6170nTvzjeBUcGRmWOTDH45kRvtqqGo7d4k4QVBcoVuWck1HHAI9K0JnJ18vwGiBgYon2o
+	7in2az2umRZC5YXf+IlKzBcRrkMDzdBPFke/ozbgTlMXxsxcbHnxjm1O/ZnUDudWB3vNRZzNLdm
+	G84h2ExC8AB5AfNc3fwmHNwhP/FWjQhT+mHyyT6lwYXpUPXGz92AS6CccdRx0wHr78VfqB1aLdz
+	2Gz4dKAsedFmCfH/0dN+rt7khbkNt+VAkceqteYJmsMKNhgOw1qhm9tSFE6oFCu0ChCTPpok4qm
+	6M1IPQ5x6xze52ayofs7ZlGpwxtA7qHqk1L9WyzPReSrk6Bl6sfe/k7eLJRPqbqTBql7ImBUyFb
+	cAdN4gWdj0OlgPXlJvBvmrNreJbArZZCzs+/vxDyTv0uyqwsR4e992ca+d/ytEe2BxjmxpYYv0c
+	2jIZrbIT2cui/Uhll4EYv6quzYtiyzCj2yNyAoZ7Ky/wjOTLrn7zFYEJLNBfWxrJB1P3ld9s2nM
+	+UYgY1vj5IqAynYHo8VRDQ4lHQSw==
+X-Received: by 2002:a05:7300:a145:b0:373:5561:8d06 with SMTP id 5a478bee46e88-389bc3bd6a8mr5036665eec.37.1796855791480;
+        Wed, 09 Dec 2026 14:36:31 -0800 (PST)
+Received: from brian--MacBookPro18.purestorage.com ([170.85.204.103])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm12308158eec.11.2026.12.09.14.36.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 14:36:30 -0800 (PST)
+From: Brian Bunker <brian@purestorage.com>
+To: dm-devel@lists.linux.dev
+Cc: Benjamin Marzinski <bmarzins@redhat.com>,
+	Martin Wilck <mwilck@suse.com>,
+	Christophe Varoqui <christophe.varoqui@opensvc.com>
+Subject: [PATCH v6 0/1] multipathd: recheck WWIDs of re-added paths with the device
+Date: Wed,  9 Dec 2026 14:36:20 -0800
+Message-ID: <20261209223621.78026-1-brian@purestorage.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -92,262 +97,54 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 4/4] multipathd: add commands to wait for
- reconfigures to complete
-To: Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>, 
- device-mapper development <dm-devel@lists.linux.dev>, 
- Martin Wilck <Martin.Wilck@suse.com>
-In-Reply-To: <20261202045918.224384-5-bmarzins@redhat.com>
-References: <20261202045918.224384-1-bmarzins@redhat.com>
- <20261202045918.224384-5-bmarzins@redhat.com>
-Date: Wed, 09 Dec 2026 22:05:39 +0100
-Message-Id: <179685033926.875024.4370095061565814601.b4-review@b4>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-> Add the "reconfigure wait" and "reconfigure all wait" multipathd
-> commands. These work just like the non-wait options, but they do not
-> return until after the next reconfigure completes. Also add a way to
-> splice wait lists, so that multipathd can keep track of which waiters
-> scheduled a reconfigure before the current reconfigure runs, to deal
-> with the possiblity of overlapping reconfigures.
-> 
-> Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
->
-> diff --git a/multipathd/callbacks.c b/multipathd/callbacks.c
-> index 2027c3a..6064751 100644
-> --- a/multipathd/callbacks.c
-> +++ b/multipathd/callbacks.c
-> @@ -44,6 +44,9 @@ void init_handler_callbacks(void)
->  	set_unlocked_handler_callback(VRB_RECONFIGURE, HANDLER(cli_reconfigure));
->  	set_unlocked_handler_callback(VRB_RECONFIGURE | Q1_ALL,
->  				      HANDLER(cli_reconfigure_all));
-> +	set_unlocked_handler_callback(VRB_RECONFIGURE | Q1_WAIT, HANDLER(cli_reconfigure_wait));
+During an array controller failover on an iSCSI host, multipathd
+briefly put a path to one LUN into the map of another LUN, and I/O
+meant for the first LUN landed on the second. See the v1 cover letter
+for the full sequence.
 
+In short: a change uevent reported the wrong WWID for one path. The
+removal of the path from its map then blocked for 4.4 seconds while
+the map was suspended, and the re-add used that same, by then 4.4
+second old, uevent to put the path into the wrong map. The next
+INQUIRY on the path, 140 ms after the re-add, returned the correct
+WWID.
 
-> +	set_unlocked_handler_callback(VRB_RECONFIGURE | Q1_ALL | Q2_WAIT,
-> +				      HANDLER(cli_reconfigure_all_wait));
->  	set_handler_callback(VRB_SUSPEND | Q1_MAP, HANDLER(cli_suspend));
->  	set_handler_callback(VRB_RESUME | Q1_MAP, HANDLER(cli_resume));
->  	set_handler_callback(VRB_RESIZE | Q1_MAP, HANDLER(cli_resize));
-> diff --git a/multipathd/cli.c b/multipathd/cli.c
-> index 0d679c8..25dce4e 100644
-> --- a/multipathd/cli.c
-> +++ b/multipathd/cli.c
-> @@ -228,6 +228,7 @@ load_keys (void)
->  	r += add_key(keys, "setprhold", VRB_SETPRHOLD, 0);
->  	r += add_key(keys, "unsetprhold", VRB_UNSETPRHOLD, 0);
->  	r += add_key(keys, "pathlist", KEY_PATHLIST, 1);
-> +	r += add_key(keys, "wait", KEY_WAIT, 0);
->  
->  	if (r) {
->  		free_keys(keys);
-> diff --git a/multipathd/cli.h b/multipathd/cli.h
-> index 6d599ca..1c6c42e 100644
-> --- a/multipathd/cli.h
-> +++ b/multipathd/cli.h
-> @@ -64,6 +64,7 @@ enum {
->  	KEY_GROUP		= 82,
->  	KEY_KEY			= 83,
->  	KEY_PATHLIST		= 84,
-> +	KEY_WAIT		= 85,
->  };
->  
->  /*
-> @@ -85,6 +86,7 @@ enum {
->  	Q1_ALL			= KEY_ALL << 8,
->  	Q1_DAEMON		= KEY_DAEMON << 8,
->  	Q1_STATUS		= KEY_STATUS << 8,
-> +	Q1_WAIT			= KEY_WAIT << 8,
->  
->  	/* byte 2: qualifier 2 */
->  	Q2_FMT			= KEY_FMT << 16,
-> @@ -97,6 +99,7 @@ enum {
->  	Q2_GROUP		= KEY_GROUP << 16,
->  	Q2_KEY			= KEY_KEY << 16,
->  	Q2_PATHLIST		= KEY_PATHLIST << 16,
-> +	Q2_WAIT			= KEY_WAIT << 16,
->  
->  	/* byte 3: qualifier 3 */
->  	Q3_FMT			= KEY_FMT << 24,
-> diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-> index e5c43bd..86f050a 100644
-> --- a/multipathd/cli_handlers.c
-> +++ b/multipathd/cli_handlers.c
-> @@ -1021,7 +1021,7 @@ static int cli_reconfigure(void *v, struct strbuf *reply,
->  {
->  	condlog(2, "reconfigure (operator)");
->  
-> -	schedule_reconfigure(FORCE_RELOAD_WEAK);
-> +	schedule_reconfigure(FORCE_RELOAD_WEAK, NULL);
->  	return 0;
->  }
->  
-> @@ -1030,7 +1030,25 @@ int cli_reconfigure_all(void *v, struct strbuf *reply,
->  {
->  	condlog(2, "reconfigure all (operator)");
->  
-> -	schedule_reconfigure(FORCE_RELOAD_YES);
-> +	schedule_reconfigure(FORCE_RELOAD_YES, NULL);
-> +	return 0;
-> +}
-> +
-> +static int cli_reconfigure_wait(void *v, struct strbuf *reply,
-> +				struct list_head *wait_node, void *data)
-> +{
-> +	condlog(2, "reconfigure wait (operator)");
-> +
-> +	schedule_reconfigure(FORCE_RELOAD_WEAK, wait_node);
-> +	return 0;
-> +}
-> +
-> +static int cli_reconfigure_all_wait(void *v, struct strbuf *reply,
-> +			            struct list_head *wait_node, void *data)
+Changes in v6, after Martin's review of v5:
 
+- A path whose state is still PATH_PENDING when it is re-added was
+  added to the map without the WWID check, because only up paths were
+  checked. Waiting for the state would stall the uevent handler, so
+  the path is now left out and pp->add_when_online is set. The checker
+  then checks the WWID and adds the path once it is up. Paths that are
+  down are unchanged.
 
-> +{
-> +	condlog(2, "reconfigure all wait (operator)");
-> +
-> +	schedule_reconfigure(FORCE_RELOAD_YES, wait_node);
->  	return 0;
->  }
->  
-> diff --git a/multipathd/main.c b/multipathd/main.c
-> index 1bb8eac..7f96204 100644
-> --- a/multipathd/main.c
-> +++ b/multipathd/main.c
-> @@ -135,6 +135,8 @@ static enum daemon_status running_state = DAEMON_INIT;
->  static bool delayed_reconfig;
->  /* Don't access this variable without holding config_lock */
->  static enum force_reload_types reconfigure_pending = FORCE_RELOAD_NONE;
-> +/* Don't access this variable without holding config_lock */
-> +LIST_HEAD(config_wait_list);
+- The add mode enum is replaced by flags, as Martin suggested:
+  ADD_PATH_LOAD_MAP and ADD_PATH_CHECK_WWID. needs_reinit stays in
+  uev_update_path().
 
-Should this variable be static?
+- multipath.conf(5) says that a path that isn't up yet is added once
+  it comes up.
 
+Left for follow-ups, as discussed in the v4 thread: resetting
+pp->retriggers once a path has a confirmed WWID, rescanning the path
+(possibly asynchronously) when its WWID changed, and a mode in which
+multipathd never trusts udev for the WWID.
 
->  pid_t daemon_pid;
->  static pthread_mutex_t config_lock = PTHREAD_MUTEX_INITIALIZER;
->  static pthread_cond_t config_cond;
-> @@ -336,7 +338,8 @@ void remove_map_callback(struct multipath *mpp)
->  		unblock_reconfigure();
->  }
->  
-> -void schedule_reconfigure(enum force_reload_types requested_type)
-> +void schedule_reconfigure(enum force_reload_types requested_type,
-> +			  struct list_head *wait_node)
->  {
->  	pthread_mutex_lock(&config_lock);
->  	pthread_cleanup_push(config_cleanup, NULL);
-> @@ -360,6 +363,9 @@ void schedule_reconfigure(enum force_reload_types requested_type)
->  	default:
->  		break;
->  	}
-> +	if (wait_node && running_state != DAEMON_SHUTDOWN &&
-> +	    reconfigure_pending == type)
+We've seen the problem once and haven't reproduced it. We have been
+running a v1-style patch on our test initiators since then without a
+recurrence, which at this rate doesn't prove much either way.
 
-I don't quite understand "reconfigure_pending == type". AFAICS, this condition is
-true if reconfigure_pending was already FORCE_RELOAD_YES when the function was called,
-even if the current daemon state is not IDLE, CONFIGURE, or RUNNING. SHUTDOWN
-is explicitly excluded, soe START and INIT remain. I guess this is
-not wrong because these states don't matter for reconfigure, but it is at
-least confusing. Setting a boolean in the switch and using it in the condition
-above would improve readability.
+Brian Bunker (1):
+  multipathd: recheck WWIDs of re-added paths with the device
 
-
-> +		wait_for_event(wait_node, &config_wait_list);
->  	pthread_cleanup_pop(1);
->  }
->  
-> @@ -3657,7 +3663,7 @@ handle_signals(bool nonfatal)
->  		return;
->  	if (reconfig_sig) {
->  		condlog(3, "reconfigure (signal)");
-> -		schedule_reconfigure(FORCE_RELOAD_WEAK);
-> +		schedule_reconfigure(FORCE_RELOAD_WEAK, NULL);
->  	}
->  	if (log_reset_sig) {
->  		condlog(3, "reset log (signal)");
-> @@ -4160,15 +4166,19 @@ child (__attribute__((unused)) void *param)
->  		pthread_testcancel();
->  		if (!need_to_delay_reconfig(vecs)) {
->  			enum force_reload_types reload_type;
-> +			LIST_HEAD(tmp_wait_list);
->  
->  			pthread_mutex_lock(&config_lock);
->  			reload_type = reconfigure_pending == FORCE_RELOAD_YES ?
->  				FORCE_RELOAD_YES : FORCE_RELOAD_WEAK;
->  			reconfigure_pending = FORCE_RELOAD_NONE;
->  			delayed_reconfig = false;
-> +			splice_wait_list(&config_wait_list, &tmp_wait_list);
->  			pthread_mutex_unlock(&config_lock);
->  
->  			rc = reconfigure(vecs, reload_type);
-> +
-> +			wakeup_event_waiter(&tmp_wait_list);
-
-Should we also wake up waiters when reconfigure() has failed?
-
-
->  		} else {
->  			pthread_mutex_lock(&config_lock);
->  			delayed_reconfig = true;
-> diff --git a/multipathd/main.h b/multipathd/main.h
-> index b66208e..76d0919 100644
-> --- a/multipathd/main.h
-> +++ b/multipathd/main.h
-> @@ -34,7 +34,8 @@ void exit_daemon(void);
->  const char *daemon_status(bool *pending_reconfig);
->  enum daemon_status wait_for_state_change_if(enum daemon_status oldstate,
->  					    unsigned long ms);
-> -void schedule_reconfigure(enum force_reload_types requested_type);
-> +void schedule_reconfigure(enum force_reload_types requested_type,
-> +			  struct list_head *wait_node);
->  int need_to_delay_reconfig (struct vectors *);
->  int ev_add_path (struct path *, struct vectors *, int);
->  int ev_remove_path (struct path *, struct vectors *, int);
-> diff --git a/multipathd/multipathd.8.in b/multipathd/multipathd.8.in
-> index 632cbe4..88440c7 100644
-> --- a/multipathd/multipathd.8.in
-> +++ b/multipathd/multipathd.8.in
-> @@ -274,13 +274,27 @@ group index, starting with 1.
->  .B reconfigure
->  Rereads the configuration, and reloads all changed multipath devices. This
->  also happens at startup, when the service is reload, or when a SIGHUP is
-> -received.
-> +received. This command schedules the reconfiguration and returns immediately.
-> +.
-> +.TP
-> +.B reconfigure wait
-> +Rereads the configuration, and reloads all changed multipath devices. This
-> +also happens at startup, when the service is reload, or when a SIGHUP is
-> +received. This command waits for the reconfiguration to complete before
-> +returning.
-
-We should add that a client timeout may occur before this command completes.
-While this holds generally and not just for this command, it's more likely
-to occur for this command than for others.
-
->  .
->  .TP
->  .B reconfigure all
->  Rereads the configuration, and reloads all multipath devices regardless of
->  whether or not they have changed. This also happens when \fImultipath -r\fR is
-> -run.
-> +run. This command schedules the reconfiguration and returns immediately.
-> +.
-> +.TP
-> +.B reconfigure all wait
-> +Rereads the configuration, and reloads all multipath devices regardless of
-> +whether or not they have changed. This also happens when \fImultipath -r\fR is
-> +run. This command waits for the reconfiguration to complete before returning.
-
-Same remark as above.
-
-Regards
-Martin
+ multipath/multipath.conf.5.in |  8 ++--
+ multipathd/cli_handlers.c     |  2 +-
+ multipathd/main.c             | 82 +++++++++++++++++++++++++++--------
+ multipathd/main.h             | 13 +++++-
+ 4 files changed, 83 insertions(+), 22 deletions(-)
 
 -- 
-Martin Wilck <mwilck@suse.com>
+2.56.0
+
