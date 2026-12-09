@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850349;
-	b=vd2Jp9LOP6totc1cMesKeiUl1dudw8ljiRApIRLfi00dJHiXlrAS+vBoIrZ0rFtjakRx
-	 dV4wv8lh/17CtMADvKcrtyPnfSR6sbX+m076ulMuzVr7flahQ2rz4q9m0VK6yi1I/6ESS
-	 9G+QpcTqxuYE0Kzs634yI6aVibwsriXQjIngiI3NcxVIJJG+c08f2FaagiAhqNLJIuNC7
-	 xmqUaPDkTTrlPk3ezc+sL3Zxa9cPv9T9oL8rmdrpc4AJgNrvH7+MeOQPU60AXTd1T896z
-	 Db/y6SlaVebMVwyVUauOGPice8kzo+2jhB7K6Va5iyh0J72h2xFRNNlhevfAq1mn++Q==
+	t=1796850350;
+	b=CDpuLikGYH8QJGfodv21mkzlMe698RynBOyV5STgEqvnpLxhbddhvSjuIHx/NbD3UKow
+	 zTXGiYxLedKcb7DRB7yrQ9KaAsOYtBSBWBnexff863zQ23+29S6lo9hOshqsEOoUx+ccc
+	 ZJQQtj5Px1tduSvSBJW9lwjCE9ce8qRQ3HBS2CEuFmrv/GbkHgZjTfm4ilHnb+yiUMNmJ
+	 uEeG+KibNCqlH7CE6E6SQQT5fzjF2pjulsrVD9XX/8+CqURJBVV2tCyhXhUGtv+tGXuoh
+	 1lIAYzDOQspFx84GegFJUphyzK2Em9VDtZZgnF7UUSEyx4Z+c+OijQFU2HNjbQiLS/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:To:Cc:In-Reply-To:References:Date:
 	 Message-Id:X-Mailer;
-	bh=r22GRBj50jSZQmP1f3MmXGqUu2OGR7dTgHx3Pcgvf5A=;
-	b=krE+WXfKj3HWqdiizckLggFrEwzqVUNojmdluTEHiMZTeoBBvLRIZcp3kK2WVBZBM8GL
-	 77i+rzBHuifIX7BXzSkOD7qloPkJb3WifpnC+Cgr7Fqo2XDP/jiz5806uR1D3OySTjJag
-	 yJwxAjW/Y+NsQgVMdS50ttxixUwlNpg+IsFx9LZs+rIgGizjzmN0feNiwKqM2JrJEwj1B
-	 ylnhJjuQb2ORdW1QGi+EkUAS3ygh35nbW0j1iHTqIn2U9UCnH3CDImtgMLi0PBE/HQuMh
-	 U8OEUERvOTCmeTNZTAuyWbTp0RCtAE+07C55UkOG62Jj07mhN1gu3Yd7x67fSIQEiaA==
+	bh=K9ABe8i3xNNsWtqR6qdEl4DN9adTkxMHU932mODXYvA=;
+	b=tI++uVKZFKho4twhBWqcUo6PU9HuYciryJgn967aFv9mZM3tirXuQdX0dvdYKtStdP9B
+	 rpXR1BHFznW91tinJYI0yAWU/wTNp0qeg9TaLPUKlJdLMaXVv9tTKmvLSLLcBEjT2FiOg
+	 BMoJtnpk+ZMa7B1hSOcp1+y82M8+KqPATI70Qk4P7YNLeO10GdK1VZ6QJJ5DQR55u/VpJ
+	 M1qdRHX2imovxrC5kTt2b5J+ZOQfNYFiPkZQA4K0v/sRHXJcYdPYecw00728xacpN1Oiq
+	 fprCsODASk/Pyn36E/vG7hTXV9Jc1IqmnhNxGW5tFViKJJNWO7+HPJilPInlIL93ygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gev8A+nj;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Yu+zGiWW;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080E7606A31A
-	for <dm-devel@lists.linux.dev>; Wed,  9 Dec 2026 21:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080E7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1788A606A329
+	for <dm-devel@lists.linux.dev>; Wed,  9 Dec 2026 21:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1788A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gev8A+nj
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso13926645e9.0
-        for <dm-devel@lists.linux.dev>; Wed, 09 Dec 2026 13:05:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Yu+zGiWW
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1162037f8f.3
+        for <dm-devel@lists.linux.dev>; Wed, 09 Dec 2026 13:05:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796850347; x=1797455147; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1796850348; x=1797455148; darn=lists.linux.dev;
         h=message-id:date:references:in-reply-to:cc:to:subject
          :content-transfer-encoding:content-type:mime-version:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=r22GRBj50jSZQmP1f3MmXGqUu2OGR7dTgHx3Pcgvf5A=;
-        b=gev8A+njhSviineWdhYjJAtNPXta0oB/ZqzOKPFNWpwZvPmaZ/Na/djN0fgBnjaoeu
-         uHK3fUKtj04gFy7YF3ROctTvry4/qiBguy/BZuvNLDec1qQtWtAgC3SWzGkuPWK3yKRr
-         lYOIv41txRDrp2HNak4mFFZzlAQfbGtFz7zd8QYFycLOZJGCtO3nwoFPOp5C7dSLHbmo
-         NgeIcVFum+MO/9Nj4wtAyGLThXjDHLf3/Ty1aLgfYaLyWhxRZAxWZRhHfZVm3t2UCQaP
-         iip+5c9jaxrENLkBK3FAue3lyyVo9BGJN4tsYmpyaY5Gu05L3TQzCM0X+MV2U+ovQ+tA
-         kXFg==
+        bh=K9ABe8i3xNNsWtqR6qdEl4DN9adTkxMHU932mODXYvA=;
+        b=Yu+zGiWWGgCpWUnjRQytijtV+/H1Mlz8s0KmMwnLIr12+rk6Oy9YW6AdyQtRa/Bwps
+         WwSavCShwLAF8vgXA8VuZ4rSZFLdt+crQoaP3B8Sr5DpKo9VNxj95mO3b5fTeca+HYp5
+         TQoLiSdRUG1qvPD8UxnpC7nD8llToiWmqxjx1lEgGgvI65idk1RPA5i/P4phKT7mTo1i
+         yu59baGTUIgmY10kMAKt14ivLHLZ/n+Dh9876EE2HASs2Nvnwe8jmD62og3jw3IMvdRT
+         f48Ft54Yj4c1CKPonVHVLLbXmQjVxx/W8K5khMC74L5xy+XoBT9xCu4aGmlsmqlDkiG1
+         a0uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796850347; x=1797455147;
+        d=1e100.net; s=20260707; t=1796850348; x=1797455148;
         h=message-id:date:references:in-reply-to:cc:to:subject
          :content-transfer-encoding:content-type:mime-version:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r22GRBj50jSZQmP1f3MmXGqUu2OGR7dTgHx3Pcgvf5A=;
-        b=WvqqVXQu+C6Dv9mHtiO+LXdROXZUG2QKz0ZKdtFP1+RFB/aKBG7G9ul6OHjaF5/Wy+
-         6FTp6VTZ0NgTrjwb/T8KwIZ+GAmgQ7WscRj0S3TFyXbyQGlnRdrFJV43kKh+X+ExsFpV
-         j+Q6u5v8H4jsMtkN26CxPgjPWo4zZ8XYfWqyPgBI94tdp/fEoIZlkHTxv4ij4ge6fi9c
-         U+7Tz0wrfkEnxCk5n9hI5F8w5zNVbun74796tMw4zF80uQ9Gw/TWBj3xojKn37JI7ALg
-         LugbGL0/rDOCKPPYAOKAq9qp6J1AUQU1eCy5z6At3orhcH/OVyl62i97OpGtUmYiylDx
-         soiA==
-X-Forwarded-Encrypted: i=1; AL+hErH8snADBZbXt8/rrRIMLLVY+xcKPs5rfJ9b7AtYCk3/YlR89DcqU0D8VG4EdlacJe9kZKdd2w59xA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+aJUzdCnFJVXtkUSnUHWu3GsRcW53X8IMEOU7ps/dUaHiOQYlm
-	1tWljwsDN8JINEOo1IBD7G5hrt+V0SqmsnC6rhjkXAzaDt9tcz5YmiEx16ZKmUBl6cc=
-X-Gm-Gg: AZFdTZfU0K+b20DIacWexABRZCxCzS2F2vBGff2r/cj2jCWWdMPNWTcPXEVngj9/kM7
-	RmCff0tuQB71xkdYLOR+f5YhtvsB+78bU4EVnN5OOw/IP7LJQuGD0/bolxk1U5uptvdPIhw7KGk
-	9VN+gFN6Q3D1KwhrMzye4Cs5j7cOPNzI4P358Fh29RCyRrBgER3i1tLPV78FuZomtgdencfgISr
-	gKdzGxnulRs5wPnMx7nGO5FV7ZMxqjyX4eEHhN00F39sGsIK99c82w+emv7vvHbsJMfVbMVngHn
-	zdNSJuICogx7qGhCzXLICQ4ypr0bjNPKFW+jCG7sH5tDZreeuRutS35SlrY2U0mDXq5aABs1cdn
-	Sv46+F8H50keL4Wj/wn73xwuGuVTtpqRL6By/9FqdBMqfu/gv88dKbqwnuH8SgdSG43jI6qa6/v
-	1RsBKy/yEtaRfBPtb7j5Cwu4ylkpLOi68OAOt8pRX1ur+80cyijAwGw5rcne6BYjnyZpDykiMQt
-	ZIxAgaB573QafyY8WandSSmuT5LcRF3HYsDgEnc6LG/Nq5sN+em3UjAyLq3YjA2AccunAACp53s
-	GKD/ZznQIMA35y+Kg5ddPtfjuKcE9s7pRe7gbb8GS+sUujChpEkvaWmAIcpc13va3VGFCkxQKW8
-	eD1AuF018fOqn/ZS5XpM6mNgwv0r94gnNpq3nXuY=
-X-Received: by 2002:a05:600c:a46:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bc0ed3d1e2mr74482685e9.23.1796850347270;
-        Wed, 09 Dec 2026 13:05:47 -0800 (PST)
+        bh=K9ABe8i3xNNsWtqR6qdEl4DN9adTkxMHU932mODXYvA=;
+        b=DyC8Jfzd4T9YQPvN5PRUDIDauEllQrQKO8FG6ENsEggCt6KR86DsCs5AeCh92DrFdJ
+         crA6jtLFMtLEmXQDIMBfuBVx/Kfuw4uyGpGA8ai/wbQiA+jNb8viHx8m9j8GV3/QaDdT
+         7pjQyBDIgfA1mL5xkyMLvNi9vV6Om2/hVpdxCSxkiQIzmseS+4kdmYmcQZZyVlK4Pc+r
+         7Wl19lEUQTbKjHULrc6CwktC3CmbSNtxhCHgVX5L0b/+75J8+LM2ph65wkntGRIfhqhl
+         kmibMgEsdlaMkISCn01EJ3Nfr3YMn7kW+p+YLM5l4R1T/FFX8xHH4Kip+DVDrUYwttir
+         UdkA==
+X-Forwarded-Encrypted: i=1; AL+hErHUu7HIzLyyOZYqaopgDS2OoLmNy0JPT5aWZF26nue5A66NcXabVbFxEwDDchEQ9VzBvXwJJtASBg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHC+CVxb0pFhSLhvpOWe40swwA6TPUc2MhT+6vZoiw2K/F5b7SZ
+	QWAh8DA6RVANd6rnSYXiKScKsgRQG95yOOo3PtppkbXNvomiLstLua8wcrgJueVDRQo=
+X-Gm-Gg: AZFdTZfACemEZ7BaK6wgwkm7DNpf8Ja6V9KCfUZ0DUgFwCGfVm6nb4PW0npdeUls8HM
+	+i+4b9/JndONgQeWfGYUXlmzla7THCz7WOcuordcmtUEi/8ff9xFMn7D8A9jtqZAjDrDPboq1jf
+	PE9UB4zX8DZSGBl9LqTeFJ5KIC98P4UBFk1fpjE+AxYhfHQcHexnFt/GcExZSUBNhl7aQXp3tdr
+	NWaPRn+erR72/FenPyfJaew6oxnMV4a+uqGq5D2cwVf9cSog9C5F0R8ouWphzQNXowgtpnwqHzQ
+	GDz4G+xr9Hk3VsyYsmLow8r/kijnK+4QfUrW88J80YC0SLPUfmsXMht+JkKxC0yeL515Z+1QDkx
+	EBEXiWODgSmg3Sb2W73etkBjqF+IYaTkDPs8MZvY0Lcwe7QRSiaUFVIeS9jbiwYpFUGfJFBdPxn
+	3XTc2XerAkoqfL3cCb0DgzIwmU6mdKItkNIJkfpPlK8mejEW8okSgV7RbGJhyvbQUJLTi9mJK3E
+	iXQtKADDgucVY8hySj4LHW/+1deeD/CkaUUADFOqP6fuekVqv3NvE6vam+T5mKUkXbjD98ax8IR
+	72eeVbeuHl/+Y/g5ya0QWaQ97eLPb/+5PijaVmEODDprJMv1Q6ZdwD0oP0cy38+KVRKrWwKb836
+	9NPNj9cNN2XPvr56I
+X-Received: by 2002:a05:6000:258a:b0:4a4:7328:21f1 with SMTP id ffacd0b85a97d-4e047fedd30mr6871007f8f.24.1796850348322;
+        Wed, 09 Dec 2026 13:05:48 -0800 (PST)
 Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc1a04102dsm11171735e9.7.2026.12.09.13.05.46
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e027be5d60sm9164513f8f.16.2026.12.09.13.05.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 13:05:46 -0800 (PST)
+        Wed, 09 Dec 2026 13:05:48 -0800 (PST)
 From: Martin Wilck <martin.wilck@suse.com>
 X-Google-Original-From: Martin Wilck <mwilck@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -94,24 +94,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/4] multipathd: make the wakeup and drain idle_fd
- code generic
+Subject: Re: [PATCH v2 2/4] multipathd: add infrastructure for uxlsnr
+ waiting on events
 To: Benjamin Marzinski <bmarzins@redhat.com>
 Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>, 
  device-mapper development <dm-devel@lists.linux.dev>, 
  Martin Wilck <Martin.Wilck@suse.com>
-In-Reply-To: <20261202045918.224384-2-bmarzins@redhat.com>
+In-Reply-To: <20261202045918.224384-3-bmarzins@redhat.com>
 References: <20261202045918.224384-1-bmarzins@redhat.com>
- <20261202045918.224384-2-bmarzins@redhat.com>
+ <20261202045918.224384-3-bmarzins@redhat.com>
 Date: Wed, 09 Dec 2026 22:05:39 +0100
-Message-Id: <179685033924.875024.11747413106329113168.b4-review@b4>
+Message-Id: <179685033925.875024.14247704219031117364.b4-review@b4>
 X-Mailer: b4 0.16.0
 
-On Tue, 01 Dec 2026 23:59:15 -0500, Benjamin Marzinski <bmarzins@redhat.com> wrote:
-> A future patch will add a new eventfd. Make the code to wake up
-> and drain an eventfd generic, so it can be reused.
+> There are multiple things that can happen to multipathd and the
+> devices it tracks, that multipathd only finishes handling later. User
+> programs may need to wait for these changes to complete before
+> continuing.
+> 
+> This commit add the architecture for waiting for events to occur. A
+> future patch will add the ability to actually register these wait
+> events. uxlnsr clients waiting for events will put themselves on the
+> wait list for the specific event they are waiting for with
+> wait_for_event(). If they exit early, they will take themselves off
+> with stop_waiting_for_event(). When the event occurs, the thread
+> processing the event will call wakeup_event_waiter() to remove all
+> clients from that wait list, and send a wakeup to the uslsnr thread
+> telling it to check the event waiters. This works via an eventfd, using
+> the same code as idle_fd currently does. Waiting clients check if their
+> event has occured by checking if they are still on a wait list, via
+> finished_waiting().
+> 
+> Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
+>
+> [...]
+> 
+> @@ -397,6 +427,54 @@ static void wakeup_idle_listener(void)
+>  	wakeup_listener(idle_fd);
+>  }
+>  
+> +/*
+> + * This function must only be called by the uxlsnr thread (usually by a
+> + * cli_hander) since c->is_waiting can only be accessed by the uxlsnr thread
 
-Reviewed-by: Martin Wilck <mwilck@suse.com>
+Typo: "cli_hander".
+
+
+> [...]
+> 
+> @@ -549,8 +626,11 @@ static int client_state_machine(struct client *c, struct vectors *vecs,
+>  			check_for_locked_work(c);
+>  			pthread_cleanup_pop(1);
+>  			condlog(4, "%s: cli[%d] grabbed lock", __func__, c->fd);
+> -			set_client_state(c, CLT_SEND);
+> -			/* Wait for POLLOUT */
+> +			if (!c->error && c->is_waiting)
+
+Do we need to call stop_waiting_for_event() if c->is_waiting and c->error?
+
+Regards,
+Martin
 
 -- 
 Martin Wilck <mwilck@suse.com>
