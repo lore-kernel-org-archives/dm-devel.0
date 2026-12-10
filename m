@@ -1,95 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943305;
-	b=S2I9RyUowCO9Ht5j1mHW4Ir1GrF5K4U5l8G54kfBCTRvM2/f847ow3Wn4ds9JX831+p/
-	 F74ckpaihQmapvoJ7pbiPbTwD48FCbZag4ub9XBhVHt8Hhn2Ig+FxkuW50ZmhREMb3CTy
-	 r67vo84eJMce/sHENF7DqkNA+cikLRHjZugra78c2EQaUBuB/UpzOR86ZF3vG6OmybCL1
-	 Kmg+/3HvMxurHaK304tOiTfk7UEwkW3+tScxF2Axa4MyTjjHsL5RBJwl155rApPnR4gx1
-	 ZRkqw6zEmXHQ8p4hJTfGjrX74wNjf6XcHJLWg163qfI8LjFawk64DLkech+M1pZmz/Q==
+	t=1796943306;
+	b=y78A9LdgV3GOL1iTdtLe+Vt5ONRiOE5dw4DlMvgMMTEdouGoEpHlX31imRNktimWBjet
+	 cNwJ5tkFROHBJCW4aFRYdDFqhw8AqgD9A8bGpmWLPG88G+sPCwDlJ0NcpNEQifNF+BU0I
+	 LhJOComolHluWF6/2VQXlR1WXlrjRn0rKI7YwWLi7fWN1DO422dae+ZFdJfVYGNL+tCgS
+	 pI/FnBWIZTuiU4cObtxPww8j7rTjlD/4A7yN9TeCkEMgaZFwSvAgt1MN8I3A9VneM4hmG
+	 xJQ5rV706YpTtaxtqx4zaEvm1WPcB2BFNP4PXlbDofCyc4NZrM8oSJ3sEpiG8MZJ4KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cWj9VuscKpuWJ1TtZ0dENkg27Qsm2XNmJItF17oTOy0=;
-	b=mUTIK77oxZ4Ok6DdI4HkLGyWk6ZOuWmxqaRh0TAfUeqSsWfuzT+NwPHIHjkE0Nlyw18Z
-	 KF9eiQON2gPPYujkBpQSLyKWQjDFca+3dRXOKspEYEDeXq+wWK0arnYFp0nU207I8SEWy
-	 NJ8JQSdPwhffyuuBMse+SZKw+uVuUcmBuR3lU/tMROe41RFAt8mMHSeYgLth8XhkUWjcQ
-	 lBeR5sL0fmIGuzRyHfQzVwbaDA6cvG0UvOLE2cEdA3VveqkhLkfSq6+Ql6sRK5U7j5iHZ
-	 URy2BwA3ecFD7vLWM8500AT5Jk0j1iJpP0ToMkhri+huQGEOzjcO8BuUqSg7hSnaQWQ==
+	bh=bndMdLkyZ9xdUJE9+OT7/MDKKr3MFkT7ClrTB2gLhF4=;
+	b=4Vl0IprMHemt2keeGgSKYQi4PDJVZtjcqiTAi15GhZbEuRQP5ubYruYv4umy5alK+skO
+	 ussxgmT2LAg5JhsiADITYRZ6JZKsX7BPy+F9SHQSFVFYKsPOh0+DwgnvZNVkFPBEUqyT1
+	 7VsDl6WGkA9e8Lxj1YVWrvMy7KRoFxy/ZDMHai6vvJ9nsxPsXBN0PLoIGG9YVNEMdncZ5
+	 kOa1/o2oZUg6zLBCmMI1YMGsHs9edQE3aEsRWOlON6UxX4SblXsKvlnWbOX8TST3G7SAV
+	 Pjzn3LqJSKzK2cggTSATcOzLjrVwXE1I3qzikSBgfk6m+HIytq1I1L6/A9EW77/G6Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=U20hRLfR;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QJ88s2kF;
 	arc=none smtp.remote-ip=209.85.128.41
 Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E4E606A329
-	for <dm-devel@lists.linux.dev>; Thu, 10 Dec 2026 22:55:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E4E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DD7606A334
+	for <dm-devel@lists.linux.dev>; Thu, 10 Dec 2026 22:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DD7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=U20hRLfR
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so2760635e9.0
-        for <dm-devel@lists.linux.dev>; Thu, 10 Dec 2026 14:55:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QJ88s2kF
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so702615e9.1
+        for <dm-devel@lists.linux.dev>; Thu, 10 Dec 2026 14:55:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796943303; x=1797548103; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1796943305; x=1797548105; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cWj9VuscKpuWJ1TtZ0dENkg27Qsm2XNmJItF17oTOy0=;
-        b=U20hRLfR+EedcpMVSeFn2mwNm4EE1bUtxkmlou8aDx75Kg8ZhI42rvI3MrZI6tdBqF
-         fGW50kmYahbps9FjWxOsyGs0OOixEQCXIcedWch2vvpcParNLOoEC+s9k8NNCV0ZVgEy
-         HyZTT9d/Th79zIBSWlYITPqzFlyj6skIX57Jfwfucy7oqccXXnsNNWRNdnPtUP7m26HG
-         VU51AijZskG4MjQX+U2+aXnIf06c4I+uSYGRVQnV1x3YLXdqL1D5bz2qHL/aE5uVzsEz
-         L9XPcBJ0yKWMd7CbAPKGo1EdaGffKLpy3+fBElGv/phtLcO0FmH8UPceooOEY5AzoiFK
-         2YuA==
+        bh=bndMdLkyZ9xdUJE9+OT7/MDKKr3MFkT7ClrTB2gLhF4=;
+        b=QJ88s2kFtdrZ9DNNnP2C7w0mm89mOHBBIuKs3vRDXpwjxEdxuNM0mBiNbIgCJCYcjk
+         odkpUmjiV0C8Ce69G8Ed4ll0RIq0Sq822qmCSdBEEuIcisTOY+Dh4gXF8Aqz9BTwnzcX
+         HurZCQ/6f3od/nJN5PTaqR8OJQM7Ghnzky7kRfJ1zVPVvEkAyQixKPpoJZ+jTPvwY50K
+         fM6G8z9/b/5lLNDYwEycw1M73zfdE2K2wRLbHz+rU2nzmZHHFLsrNxKe2aVy2jjJ8zPS
+         SUvDwGstM/DUaOJewLsQy2/GpN/bU6GhpGUfM327I2GKd1Ec5vWrfocvQnsaBgeNKLeb
+         d+Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796943303; x=1797548103;
+        d=1e100.net; s=20260707; t=1796943305; x=1797548105;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cWj9VuscKpuWJ1TtZ0dENkg27Qsm2XNmJItF17oTOy0=;
-        b=FAyg7bmu7T8f0sYXUAq56Vo+S0U9WnrceMERCUxikR5bJUIYuWYwA6DllKhevZsXno
-         uakiFDjBp4O6CCu1K3IkP2fVKpHXEuzEBu+kCDcmioUBLvqKBHYhrE7t47nAntOlSKzV
-         XzgxnRdEuKt3KAVGKH6RNwm6ftaZXQTfr/1BtWpA4n7W1Qts4AaCdo71KlxaM9jt45Vu
-         EQ4Cj9YTbjqTMbhMjkYoeKrOoNkR/GWoETl+M+MoXuhF32jcxzKas2kdVsjqcWgKLR0B
-         du9K+TniDbKr0M8kE4rIPjfeeUSrWcM3L82Jzlmx1wdYvQgUbmuoQ8sPFgdJ9Tfn/ANY
-         N/3Q==
-X-Gm-Message-State: APuU4Z/Qu3uc/7BPnhgkIuKoRrgdyoxK5RI4bDTlebtuP8MP4jh2wie8
-	LUrXKDLUhk8LZZkr5iS2SNobNKm42UR9Nap/m9aH6jcdt0Em7qMi2RrEjhV4J7Bwky2xGbV+rG6
-	P6iyLU9Q=
-X-Gm-Gg: AZFdTZcauqkD7gNDj+jD4F5pm3I94JtvmBomC9WHEdynDGnppK86EzLQEdIQ5PruCF+
-	2I5EVYWY3Fa1svaYKLQL4sMSKaRXsDB1i7Djb2RB1k8v8bbjInmEDZlTiN72ChZ0gMGul0lnsKV
-	+5wgEjzRXItgnpG/E5RSheborVvVzJcP1Kt4tele47EG7/IE8xeOI8LSi+qwtWBgCtm3GhHlcBx
-	X0VxFTmVGM33xQaH7T5uIL9QJ+QZvvOdclIQTXfb91AsCznIz7TzTptg0hZsC29q3Gk+mPHn+6f
-	UtC70LKhpnjv1IF0uLft+lQHrhKDJqYm4nCXVKwqXcXjiy/hzK4n1e5qSKYNa2Rl2oxMA7la8/U
-	aedb5+wmJXS58f3M+RS1Wdz5KAOi8ixuwXbz93swlQeFiHQlRZC5tJOny0aslMHAt905XOEBw+Z
-	FaN7jxeOjq2IwIVbpwubi3G4lpWMHBapOZsqf2hK2tPlVBNxPn8ZpExb334NNs0nh7itCJp+BxC
-	qlweWZK4bKg9DVMM/ZN/JIxLpeTtCkHO9Y+MTQzpMQk7hiqZqaUZcD7Jw8O34Msz4AjCJ8+S2QS
-	6UQUbGLSLfhLpNLiUpwVWFu0RIVM40CUOLz0OVAY2kPYGv1Kw77gBQk4CGLGBkfbkaMi5DnXExP
-	2HRUltpD9Vt8U0Tlu
-X-Received: by 2002:a05:600c:6995:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bc27a543e6mr13414275e9.33.1796943303343;
-        Thu, 10 Dec 2026 14:55:03 -0800 (PST)
+        bh=bndMdLkyZ9xdUJE9+OT7/MDKKr3MFkT7ClrTB2gLhF4=;
+        b=yq/sTs67a67JwIMRfY4x6mdZSGJC5ScKyWxF9tcgB7HQbhwEQYwTdhJf2oKcaV2Wkv
+         7tjsRbKmketro+GuAqKavssGok1lhqqQK9oUL9R5HGvF9y+Eqe/FmvZwdpLIIvjPg/JS
+         uFnsZ+2NFky3M2lxHA8HdgjEF/634ZnyvIJVa1PjA2O8hqodXPBkZ5vYOvSPKbIN9R/L
+         hwgzFk3KQUBNs+hLJB3kehuAFgX5YBV+oad1W0bD/L65ecRoY17EGF8kelN7hVcJmy9x
+         ML6a1qBfI8I2Q/pImRwRpV7uwyp/OSlWAUI0a4jVumJhhqKI2IAlFSQ2KhvGPRLp9mV0
+         LcLw==
+X-Gm-Message-State: APuU4Z9xw2n5K9TLF11FeiYiUHD5FdF8TJA2E13yyasEsY3COYhVC9PM
+	mI7w4eXbUBGFyJ1LQnaP9KcNeymEGY89OZWUFhmu2zzG/DqN+abGNsUZxUqsL8t/VoQ=
+X-Gm-Gg: AZFdTZcVEHXifoeMjIzwdYAM+du/qmwd7skGnSNGqsGx+0bUsH+L9BlmKAltQguqTDC
+	AyBNC7tsi+sHZS5S0bEkCJYIoDCnziT5nHdO41x85OkxLOsV0yCLjRZ/6VBiih9uWDD+3colSvn
+	5ixwaElMcOeTXC3lXe4BkP2lbYiJoTmagElPiZQ1g1B+wYcolMOuKAdB3aBBWkNXyYkoYx0WV6a
+	55LbxXW7wA12ZO5Py8KXn/uwk36OCIX+SwT5QyS4FdatyUh6zkTQs3r498StHeEbHHcVWuGJ7oY
+	psMWpsr9HPsK1YBvCu7YCCDkULoOJjqJSzx6HlfJz6wkilx1x8flHT9c2L971JA+K12I52cdI/Z
+	CjDqlHktfp5ZMUiK72QsjcSmh7vKkb7qIunzfTbcofQGkJxeBZxQZiNwQFBhW93S3wCknJvgOJA
+	izvxnOwLFNnh5VYtQNOOWkjx9zsx9Ow6L8rTV3g7VkrWIUAEYu7rP5yk2/R8eJOeEK2reJDqk8b
+	x5lhaxm4bibgjxvl5nv9JUUdjol48slqLyXUdcaepCReErEP/PDq1YgVB2zNT+BiVMcamKYkC/6
+	MZVXEQbXtQNsaREehVD6pepHLrBAxG/6x4peaCFuXW3pMTZ9Y0AxY+WnZGz27bp4KzRXRB4Y5CZ
+	eti4wkUyTIpvg4q9Xw7YikQbbAv8wTjNfsFvl0w==
+X-Received: by 2002:a05:600c:1e22:b0:4a1:f377:5c6c with SMTP id 5b1f17b1804b1-4bc279fdd2bmr13514775e9.10.1796943304560;
+        Thu, 10 Dec 2026 14:55:04 -0800 (PST)
 Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc2a7836f4sm2079635e9.8.2026.12.10.14.55.02
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc2a3f92aasm3741565e9.2.2026.12.10.14.55.03
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:55:03 -0800 (PST)
+        Thu, 10 Dec 2026 14:55:04 -0800 (PST)
 From: Martin Wilck <martin.wilck@suse.com>
 X-Google-Original-From: Martin Wilck <mwilck@suse.com>
 To: Christophe Varoqui <christophe.varoqui@opensvc.com>,
 	Benjamin Marzinski <bmarzins@redhat.com>
 Cc: dm-devel@lists.linux.dev,
 	Martin Wilck <mwilck@suse.com>
-Subject: [PATCH v4 3/5] multipath-tools tests: add test for WWID unmangling
-Date: Thu, 10 Dec 2026 23:54:53 +0100
-Message-ID: <20261210225456.142668-4-mwilck@suse.com>
+Subject: [PATCH v4 4/5] tests/wwid-unmangle: add mangle/unmangle round trip tests
+Date: Thu, 10 Dec 2026 23:54:54 +0100
+Message-ID: <20261210225456.142668-5-mwilck@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210225456.142668-1-mwilck@suse.com>
 References: <20261210225456.142668-1-mwilck@suse.com>
@@ -105,493 +104,597 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add tests for the logic of the code added in the previous commit.
-Tests that fail with the current code are skipped.
+The test cases added in the previous commit started from a WWID as obtained
+from udev by multipathd. While that's instructive, it doesn't provide
+insight how actual device WWIDs would be transformed by the external tool
+(sg_inq or scsi_id) mangling the device WWID, and multipathd later
+unmangling it. It is important to verify that multipathd's unmangling
+algorithm handles the mangled (or not mangled) input from different
+external tools as well as possible. As noted in the previous commit
+description, multipathd must avoid using WWIDs with '\xHH' character
+sequences internally, because they would be modified in a libdevmapper
+mangling/unmangling "round-trip".
 
+Add another set of tests to fill this gap, focusing on possible
+"pathological" WWIDs, some of which wouldn't have been handled gracefully
+before the addition of the unmangling code. Most of these "pathological"
+WWIDs contain '\xHH' character sequences. This condition is unlikely to
+occur in practice, but multipathd should handle it correctly nonetheless.
+
+Start from a device WWID, mangle it like sg_inq (for SCSI name strings
+before and after sg3_utils commit 2fe1452, and for T10 vendor IDs) and
+scsi_id do, and verify the result of maybe_unmangle_wwid(). Check that
+libdm accepts the result and doesn't change it.
+
+Some of these tests would fail with the current code. These tests are
+skipped for those external tools for which they fail.
+
+Note: These tests can also be read as an illustration what happens to
+certain kinds of strings in the mangling/unmangling procedure.
+(struct mangle_test)->orig is the device WWID. It is also the WWID that
+would be obtained by multipathd 0.15.1 and earlier with sg_inq before
+commit 2fe1452. The struct mangle_result array shows the result of the
+external mangling and the subsequent unmangling for the different external
+tools. If the 2nd element for NO_MANGLE differs from "orig", the obtained
+WWID will change when multipathd is updated with the "old" sg_inq. If the
+2nd element for SG_INQ_MANGLE differs, the WWID changes when updating both
+sg_inq and multipathd. For scsi_id, the WWID obtained by multipathd 0.15.1
+and earlier is the 1st array element, and the WWID obtained with the
+current code is the 2nd element.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Martin Wilck <mwilck@suse.com>
 ---
- libmultipath/discovery.c |   2 +-
- tests/Makefile           |   5 +-
- tests/cmocka-compat.h    |   1 +
- tests/wwid-unmangle.c    | 423 +++++++++++++++++++++++++++++++++++++++
- 4 files changed, 428 insertions(+), 3 deletions(-)
- create mode 100644 tests/wwid-unmangle.c
+ tests/wwid-unmangle.c | 524 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 524 insertions(+)
 
-diff --git a/libmultipath/discovery.c b/libmultipath/discovery.c
-index d09db25..2d6e6c5 100644
---- a/libmultipath/discovery.c
-+++ b/libmultipath/discovery.c
-@@ -156,7 +156,7 @@ repeat:
- 	/*
- 	 * 1. If we found an invalid character, it can't be mangled by udev,
- 	 *    use original WWID.
--	 * 2. If we didn't found a `\xHH`, it isn't mangled, use original.
-+	 * 2. If we didn't find a `\xHH`, it isn't mangled, use original.
- 	 * 3. If the unmangled WWID is known, use it.
- 	 * 4. If the original WWID is known, use it.
- 	 * 5. If in doubt, use the unmangled WWID.
-diff --git a/tests/Makefile b/tests/Makefile
-index cb9768c..327a349 100644
---- a/tests/Makefile
-+++ b/tests/Makefile
-@@ -10,7 +10,7 @@ LIBDEPS += -L. -L $(mpathutildir) -L$(mpathcmddir) -lmultipath -lmpathutil -lmpa
- 
- TESTS := uevent parser util dmevents hwtable blacklist unaligned vpd pgpolicy \
- 	 alias directio valid devt mpathvalid strbuf sysfs features cli mapinfo runner \
--	 shared_ptr $(if $(MEMFD_SUPPORT),gpt) devmapper
-+	 shared_ptr $(if $(MEMFD_SUPPORT),gpt) devmapper wwid-unmangle
- HELPERS := test-lib.o test-log.o
- 
- .PRECIOUS: $(TESTS:%=%-test)
-@@ -72,7 +72,8 @@ mapinfo-test_LIBDEPS = -lpthread -ldevmapper
- runner-test_LIBDEPS = -lpthread
- shared_ptr-test_LIBDEPS = -lpthread
- gpt-test_OBJDEPS := $(kpartxdir)/gpt.o $(kpartxdir)/crc32.o
--
-+wwid-unmangle-test_OBJDEPS := $(multipathdir)/discovery.o
-+wwid-unmangle-test_LIBDEPS := -lpthread
- 
- %.o: %.c
- 	@echo building $@ because of $?
-diff --git a/tests/cmocka-compat.h b/tests/cmocka-compat.h
-index 8ec6ed2..58d73ce 100644
---- a/tests/cmocka-compat.h
-+++ b/tests/cmocka-compat.h
-@@ -13,4 +13,5 @@
- #define expect_int_value(f, x, y) expect_value(f, x, y)
- #define expect_uint_value(f, x, y) expect_value(f, x, y)
- #define assert_int_in_set(x, vals, count) assert_in_set(x, vals, count)
-+#define will_return_int(f, x) will_return(f, x)
- #endif
 diff --git a/tests/wwid-unmangle.c b/tests/wwid-unmangle.c
-new file mode 100644
-index 0000000..79e8216
---- /dev/null
+index 79e8216..da4b4c9 100644
+--- a/tests/wwid-unmangle.c
 +++ b/tests/wwid-unmangle.c
-@@ -0,0 +1,423 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
+@@ -8,6 +8,9 @@
+ #include <stddef.h>
+ #include <setjmp.h>
+ #include <stdlib.h>
++#include <stdio.h>
++#include <string.h>
++#include <ctype.h>
+ #include "cmocka-compat.h"
+ #include "structs.h"
+ #include "discovery.h"
+@@ -413,11 +416,532 @@ static int test_uevent_wwid_mangle(void)
+ 	return cmocka_run_group_tests(tests, NULL, NULL);
+ }
+ 
 +/*
-+ * Copyright (c) 2018 SUSE Linux GmbH
++ * Mangle/unmangle round trip tests.
++ *
++ * Start from the "real" WWID of a device, mangle it like an external tool
++ * would, and feed the result to maybe_unmangle_wwid().
 + */
++enum mangler {
++	NO_MANGLE,	/* sg_inq before 2fe1452, SCSI name string */
++	SG_INQ_MANGLE,	/* sg_inq after 2fe1452, SCSI name string */
++	SCSI_ID_MANGLE, /* systemd's scsi_id */
++	N_MANGLERS,
++};
 +
-+#include <stdbool.h>
-+#include <stdarg.h>
-+#include <stddef.h>
-+#include <setjmp.h>
-+#include <stdlib.h>
-+#include "cmocka-compat.h"
-+#include "structs.h"
-+#include "discovery.h"
-+#include "util.h"
++static const char *const mangler_name[N_MANGLERS] = {
++	[NO_MANGLE] = "none",
++	[SG_INQ_MANGLE] = "sg_inq",
++	[SCSI_ID_MANGLE] = "scsi_id",
++};
 +
-+#include "globals.c"
++struct mangle_result {
++	const char *mangled; /* output of the external tool */
++	const char *result;  /* output of maybe_unmangle_wwid() */
++};
 +
-+// #include "globals.c"
-+static char wwid_buf[WWID_SIZE];
++struct mangle_test {
++	const char *orig;
++	struct mangle_result r[N_MANGLERS];
++};
 +
-+int __wrap_check_wwids_file(const char *wwid, int write)
++/* Characters allowed by sg_inq, libdm, and udev (without UTF-8) */
++static bool is_safe_char(char c)
 +{
-+	return mock_type(int);
-+}
-+
-+static void test_wwid_null(void **state)
-+{
-+	size_t res = maybe_unmangle_wwid(wwid_buf, NULL);
-+
-+	assert_int_equal(res, 0);
-+	assert_string_equal(wwid_buf, "");
-+}
-+
-+static void test_wwid_zero(void **state)
-+{
-+	size_t res = maybe_unmangle_wwid(wwid_buf, "");
-+
-+	assert_int_equal(res, 0);
-+	assert_string_equal(wwid_buf, "");
-+}
-+
-+/* contains no mangled chars */
-+static void test_wwid_no_unmangle_01(void **state)
-+{
-+	const char *const wwid = "simple";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains invalid character, not unmangled */
-+static void test_wwid_no_unmangle_02(void **state)
-+{
-+	const char *const wwid = "simple wwid";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains unicode character, not unmangled */
-+static void test_wwid_no_unmangle_03(void **state)
-+{
-+	const char *const wwid = "utf8→wwid";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains invalid character, not unmangled */
-+static void test_wwid_no_unmangle_04(void **state)
-+{
-+	const char *const wwid = "simple;wwid";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains invalid character, not unmangled */
-+static void test_wwid_no_unmangle_05(void **state)
-+{
-+	const char *const wwid = "simple\\wwid";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains unicode character, not unmangled */
-+static void test_wwid_no_unmangle_06(void **state)
-+{
-+	const char *const wwid = "utf8→wwid\x20space";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains invalid character, not unmangled */
-+static void test_wwid_no_unmangle_07(void **state)
-+{
-+	const char *const wwid = "invalid,wwid\x20space";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* contains invalid mangled char */
-+static void test_wwid_no_unmangle_08(void **state)
-+{
-+	const char *const wwid = "invalid\\x1wwid";
-+	size_t res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* test that WWID_SIZE doesn't overflow */
-+static void test_wwid_overlong_01(void **state)
-+{
-+	char wwid[WWID_SIZE + 2];
-+	size_t res;
-+	memset(wwid, 'A', sizeof(wwid) - 1);
-+
-+	wwid[sizeof(wwid) - 1] = '\0';
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+	assert_int_equal(res, strlen(wwid));
-+	wwid[WWID_SIZE - 1] = '\0';
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* mangle sequence at the end, fits after mangling */
-+static void test_wwid_overlong_02(void **state)
-+{
-+	char wwid[WWID_SIZE];
-+	size_t res;
-+	memset(wwid, 'A', sizeof(wwid) - 1);
-+
-+	wwid[sizeof(wwid) - 1] = '\0';
-+	strlcpy(wwid + sizeof(wwid) - 5, "\\x20", 5);
-+	memcpy(wwid, "\\x20", 4);
-+
-+	will_return_int(__wrap_check_wwids_file, 0);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	wwid[3] = ' ';
-+	strlcpy(wwid + sizeof(wwid) - 5, " ", 5);
-+	assert_int_equal(res, strlen(wwid + 3));
-+	assert_string_equal(wwid_buf, wwid + 3);
-+}
-+
-+/* truncated mangle sequence at the end, will not be unmangled */
-+static void test_wwid_overlong_03(void **state)
-+{
-+	char wwid[WWID_SIZE + 5];
-+	size_t res;
-+	memset(wwid, 'A', sizeof(wwid) - 1);
-+
-+	wwid[sizeof(wwid) - 1] = '\0';
-+	strlcpy(wwid + sizeof(wwid) - 4, "\\x20", 4);
-+	memcpy(wwid, "\\x20", 4);
-+
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+	assert_int_equal(res, strlen(wwid));
-+	wwid[WWID_SIZE - 1] = '\0';
-+	assert_string_equal(wwid_buf, wwid);
-+}
-+
-+/* overlong string fits after unmangling */
-+static void test_wwid_overlong_04(void **state)
-+{
-+	char wwid[WWID_SIZE + 3];
-+	size_t res;
-+	memset(wwid, 'A', sizeof(wwid) - 1);
-+
-+	wwid[sizeof(wwid) - 1] = '\0';
-+	strlcpy(wwid, "\\x20", sizeof(wwid));
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	wwid[3] = ' ';
-+	assert_int_equal(res, strlen(wwid + 3));
-+	assert_string_equal(wwid_buf, wwid + 3);
-+}
-+
-+static void test_wwid_unmangle_01(void **state)
-+{
-+	const char *const wwid = "wwid\\x20with\\x20spaces";
-+	const char *const expected = "wwid with spaces";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+static void test_wwid_unmangle_02(void **state)
-+{
-+	const char *const wwid = "wwid\\x2cwith\\x2ccommas";
-+	const char *const expected = "wwid,with,commas";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+static void test_wwid_unmangle_03(void **state)
-+{
-+	const char *const wwid = "\\x20\\x20wwid\\x20\\x20\\x20with\\x20spaces\\x20";
-+	const char *const expected = "  wwid   with spaces ";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+static void test_wwid_unmangle_04(void **state)
-+{
-+	const char *const wwid = "wwid\\x20with\\x5cbackslash";
-+	const char *const expected = "wwid with\\backslash";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+/* mangled space, unmangled twice */
-+static void test_wwid_unmangle_05(void **state)
-+{
-+	const char *const wwid = "wwid\\x20with\\x5cx20mangled\\x20space";
-+	const char *const expected = "wwid with mangled space";
-+	size_t res;
-+
-+	skip();
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+/* mangled backslash, unmangled twice */
-+static void test_wwid_unmangle_06(void **state)
-+{
-+	const char *const wwid = "wwid\\x20with\\x5cx5cmangled\\x20backslash";
-+	const char *const expected = "wwid with\\mangled backslash";
-+	size_t res;
-+
-+	skip();
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+static void test_wwid_unmangle_07(void **state)
-+{
-+	const char *const wwid = "wwid\\x20with\\x09unprintable";
-+	const char *const expected = "wwid with_unprintable";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
-+}
-+
-+/* contains hex sequence before unicode character, not unmangled */
-+static void test_wwid_unmangle_08(void **state)
-+{
-+	const char *const wwid = "utf8\\x20→wwid";
-+	const char *const unmangled = "utf8 →wwid";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+	assert_int_equal(res, strlen(unmangled));
-+	assert_string_equal(wwid_buf, unmangled);
-+}
-+
-+/* contains unicode character before hex sequence, not unmangled */
-+static void test_wwid_unmangle_09(void **state)
-+{
-+	const char *const wwid = "utf8→\\x20wwid";
-+	const char *const unmangled = "utf8→ wwid";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+	assert_int_equal(res, strlen(unmangled));
-+	assert_string_equal(wwid_buf, unmangled);
++	return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') ||
++	       (c >= 'a' && c <= 'z') || (c && strchr("#+-.:=@_", c));
 +}
 +
 +/*
-+ * contains both invalid character and hex sequence
-+ * will be unmangled, replacing the illegal character
-+ * with '_'.
++ * Length of the UTF-8 multibyte character at s, 0 if there's none.
++ * Simplified version of systemd's utf8_encoded_valid_unichar(),
++ * it doesn't check for overlong encodings and surrogates.
 + */
-+static void test_wwid_unmangle_10(void **state)
++static int utf8_len(const char *s)
 +{
-+	const char *const wwid = "invalid\\x20;wwid";
-+	const char *const unmangled = "invalid _wwid";
-+	size_t res;
++	unsigned char c = *s;
++	int i, len;
 +
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+	assert_int_equal(res, strlen(unmangled));
-+	assert_string_equal(wwid_buf, unmangled);
++	if (c >= 0xc2 && c <= 0xdf)
++		len = 2;
++	else if (c >= 0xe0 && c <= 0xef)
++		len = 3;
++	else if (c >= 0xf0 && c <= 0xf4)
++		len = 4;
++	else
++		return 0;
++	for (i = 1; i < len; i++)
++		if (((unsigned char)s[i] & 0xc0) != 0x80)
++			return 0;
++	return len;
 +}
 +
-+/* like test_wwid_unmangle_10, invalid character before hex sequence */
-+static void test_wwid_unmangle_11(void **state)
++/* like sg_inq after 2fe1452 */
++static void sg_inq_mangle(const char *src, char *dst, size_t size)
 +{
-+	const char *const wwid = "invalid;wwid\\x20";
-+	const char *const unmangled = "invalid_wwid ";
-+	size_t res;
++	char *end = dst + size;
 +
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+	assert_int_equal(res, strlen(unmangled));
-+	assert_string_equal(wwid_buf, unmangled);
++	for (; *src; src++) {
++		if (is_safe_char(*src))
++			*dst++ = *src;
++		else
++			dst += snprintf(dst, end - dst, "\\x%02x",
++					(unsigned char)*src);
++		assert_true(dst < end);
++	}
++	*dst = '\0';
 +}
 +
-+static void test_wwid_unmangled_exists(void **state)
++/*
++ * like scsi_id for ID_SERIAL: udev_replace_whitespace() followed by
++ * udev_replace_chars(). '\x' and valid UTF-8 are passed through.
++ */
++static void scsi_id_mangle(const char *src, char *dst, size_t size)
 +{
-+	const char *const wwid = "wwid\\x20with\\x20spaces";
-+	const char *const expected = "wwid with spaces";
-+	size_t res;
++	char *end = dst + size;
++	bool space = false;
++	int len;
 +
-+	will_return_int(__wrap_check_wwids_file, 0);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(expected));
-+	assert_string_equal(wwid_buf, expected);
++	while (*src && strchr(" \t\n\r", *src))
++		src++;
++	for (; *src; src++) {
++		if (isspace(*src)) {
++			space = true;
++			continue;
++		}
++		if (space) {
++			*dst++ = '_';
++			space = false;
++		}
++		if (is_safe_char(*src))
++			*dst++ = *src;
++		else if (src[0] == '\\' && src[1] == 'x') {
++			*dst++ = *src++;
++			*dst++ = *src;
++		} else if ((len = utf8_len(src)) > 0) {
++			memcpy(dst, src, len);
++			dst += len;
++			src += len - 1;
++		} else
++			*dst++ = '_';
++		assert_true(dst < end);
++	}
++	*dst = '\0';
 +}
 +
-+static void test_wwid_orig_exists(void **state)
++static void mangle(enum mangler m, const char *src, char *dst, size_t size)
 +{
-+	const char *const wwid = "wwid\\x20with\\x20spaces";
-+	size_t res;
-+
-+	will_return_int(__wrap_check_wwids_file, 1);
-+	will_return_int(__wrap_check_wwids_file, 0);
-+	res = maybe_unmangle_wwid(wwid_buf, wwid);
-+
-+	assert_int_equal(res, strlen(wwid));
-+	assert_string_equal(wwid_buf, wwid);
++	switch (m) {
++	case SG_INQ_MANGLE:
++		sg_inq_mangle(src, dst, size);
++		break;
++	case SCSI_ID_MANGLE:
++		scsi_id_mangle(src, dst, size);
++		break;
++	default:
++		assert_true(strlcpy(dst, src, size) < size);
++		break;
++	}
 +}
 +
-+static int test_uevent_wwid_mangle(void)
++static bool has_hex_seq(const char *s)
++{
++	for (; *s; s++)
++		if (s[0] == '\\' && s[1] == 'x' && isxdigit(s[2]) &&
++		    isxdigit(s[3]))
++			return true;
++	return false;
++}
++
++/*
++ * libdm (with the default mangling mode "auto") rejects names that look
++ * mangled more than once, or contain both '\x' sequences and characters
++ * that it would mangle. Non-ASCII characters count as the latter.
++ */
++static bool libdm_rejects(const char *s)
++{
++	bool mangled = false, invalid = false;
++
++	if (strstr(s, "\\x5cx"))
++		return true;
++	for (; *s; s++) {
++		if (s[0] == '\\' && s[1] == 'x') {
++			if (strnlen(s, 4) < 4)
++				return true;
++			mangled = true;
++			s += 3;
++		} else if (!is_safe_char(*s))
++			invalid = true;
++	}
++	return mangled && invalid;
++}
++
++/*
++ * The name that libdm reports for a map created with the given name.
++ * Unless the name contains '\x', libdm mangles it on map creation and
++ * unmangles it on readout, which is a no-op. Otherwise, the name is
++ * considered mangled already, and only unmangled on readout.
++ * Like unmangle_string(), accept 1-digit hex numbers, and stop at errors.
++ */
++static void libdm_roundtrip(const char *src, char *dst)
++{
++	const char *s, *end = src + strlen(src);
++	char *d = dst;
++	unsigned int code;
++	bool unmangled = false;
++
++	for (s = src; *s; s++, d++) {
++		if (s[0] == '\\' && s[1] == 'x') {
++			if (end - s < 4 || sscanf(s + 2, "%2x", &code) != 1)
++				break;
++			*d = code;
++			s += 3;
++			unmangled = true;
++		} else
++			*d = *s;
++	}
++	*d = '\0';
++	if (!unmangled)
++		strcpy(dst, src);
++}
++
++/* For the skip argument of run_mangle_test() */
++#define SKIP(m) (1U << (m))
++
++/* skip: bitmask of tools for which the test is known to fail */
++static void run_mangle_test(const struct mangle_test *t, unsigned int skip)
++{
++	char mangled[4 * WWID_SIZE], dm[WWID_SIZE];
++	enum mangler m;
++	size_t res;
++	bool skipped = false;
++
++	for (m = 0; m < N_MANGLERS; m++) {
++		const struct mangle_result *r = &t->r[m];
++
++		if (skip & SKIP(m)) {
++			condlog(3, "%-8s \"%s\" skipped", mangler_name[m], t->orig);
++			skipped = true;
++			continue;
++		}
++		mangle(m, t->orig, mangled, sizeof(mangled));
++		/*
++		 * check_wwids_file() is only called if mangle sequences
++		 * were found and unmangling would change the WWID.
++		 * Return 1 from both calls to check_wwids_file(): Pretend
++		 * that neither the unmangled nor the original WWID is known.
++		 */
++		if (strcmp(r->result, mangled)) {
++			will_return_int(__wrap_check_wwids_file, 1);
++			will_return_int(__wrap_check_wwids_file, 1);
++		}
++		res = maybe_unmangle_wwid(wwid_buf, mangled);
++		libdm_roundtrip(wwid_buf, dm);
++		condlog(3, "%-8s \"%s\" -> \"%s\" -> \"%s\"", mangler_name[m],
++			t->orig, mangled, wwid_buf);
++
++		assert_string_equal(mangled, r->mangled);
++		if (libdm_rejects(wwid_buf))
++			condlog(2, "%s: libdm would reject \"%s\"",
++				mangler_name[m], wwid_buf);
++		assert_false(libdm_rejects(wwid_buf));
++		/* libdm must not change the WWID */
++		if (strcmp(dm, wwid_buf))
++			condlog(2, "%s: libdm would change \"%s\" to \"%s\"",
++				mangler_name[m], wwid_buf, dm);
++		assert_false(has_hex_seq(wwid_buf));
++		assert_string_equal(dm, wwid_buf);
++		assert_int_equal(res, strlen(r->result));
++		assert_string_equal(wwid_buf, r->result);
++	}
++	if (skipped)
++		skip();
++}
++
++/* illegal ASCII characters */
++static void test_mangle_illegal_01(void **state)
++{
++	static const struct mangle_test t = {
++		"X,Y;Z",
++		{
++			[NO_MANGLE] = { "X,Y;Z", "X,Y;Z" },
++			[SG_INQ_MANGLE] = { "X\\x2cY\\x3bZ", "X,Y;Z" },
++			[SCSI_ID_MANGLE] = { "X_Y_Z", "X_Y_Z" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* space and backslash */
++static void test_mangle_illegal_02(void **state)
++{
++	static const struct mangle_test t = {
++		"X Y\\Z",
++		{
++			[NO_MANGLE] = { "X Y\\Z", "X Y\\Z" },
++			[SG_INQ_MANGLE] = { "X\\x20Y\\x5cZ", "X Y\\Z" },
++			[SCSI_ID_MANGLE] = { "X_Y_Z", "X_Y_Z" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* backslash at the beginning */
++static void test_mangle_illegal_03(void **state)
++{
++	static const struct mangle_test t = {
++		"\\X,Y",
++		{
++			[NO_MANGLE] = { "\\X,Y", "\\X,Y" },
++			[SG_INQ_MANGLE] = { "\\x5cX\\x2cY", "\\X,Y" },
++			[SCSI_ID_MANGLE] = { "_X_Y", "_X_Y" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* '\x' followed by non-hex characters */
++static void test_mangle_illegal_04(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\xZZY",
++		{
++			[NO_MANGLE] = { "X\\xZZY", "X\\xZZY" },
++			[SG_INQ_MANGLE] = { "X\\x5cxZZY", "X\\xZZY" },
++			[SCSI_ID_MANGLE] = { "X\\xZZY", "X\\xZZY" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* leading, trailing, and repeated whitespace */
++static void test_mangle_illegal_05(void **state)
++{
++	static const struct mangle_test t = {
++		" X  Y\tZ ",
++		{
++			[NO_MANGLE] = { " X  Y\tZ ", " X  Y\tZ " },
++			[SG_INQ_MANGLE] = { "\\x20X\\x20\\x20Y\\x09Z\\x20", " X  Y_Z " },
++			[SCSI_ID_MANGLE] = { "X_Y_Z", "X_Y_Z" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* non-ASCII UTF-8 characters */
++static void test_mangle_utf8_01(void **state)
++{
++	static const struct mangle_test t = {
++		"XÄY→Z",
++		{
++			[NO_MANGLE] = { "XÄY→Z", "XÄY→Z" },
++			[SG_INQ_MANGLE] = { "X\\xc3\\x84Y\\xe2\\x86\\x92Z", "XÄY→Z" },
++			[SCSI_ID_MANGLE] = { "XÄY→Z", "XÄY→Z" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* invalid UTF-8 (truncated sequence) */
++static void test_mangle_utf8_02(void **state)
++{
++	static const struct mangle_test t = {
++		"X\xe2\x86Y",
++		{
++			[NO_MANGLE] = { "X\xe2\x86Y", "X\xe2\x86Y" },
++			[SG_INQ_MANGLE] = { "X\\xe2\\x86Y", "X\xe2\x86Y" },
++			[SCSI_ID_MANGLE] = { "X__Y", "X__Y" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* \xHH sequence */
++static void test_mangle_hex_01(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\x3bY",
++		{
++			[NO_MANGLE] = { "X\\x3bY", "X;Y" },
++			[SG_INQ_MANGLE] = { "X\\x5cx3bY", "X;Y" },
++			[SCSI_ID_MANGLE] = { "X\\x3bY", "X;Y" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* \xHH sequences encoding a UTF-8 character */
++static void test_mangle_hex_02(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\xe2\\x86\\x92Y",
++		{
++			[NO_MANGLE] = { "X\\xe2\\x86\\x92Y", "X→Y" },
++			[SG_INQ_MANGLE] = { "X\\x5cxe2\\x5cx86\\x5cx92Y", "X→Y" },
++			[SCSI_ID_MANGLE] = { "X\\xe2\\x86\\x92Y", "X→Y" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* \xHH sequence encoding an unprintable character */
++static void test_mangle_hex_03(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\x09Y",
++		{
++			[NO_MANGLE] = { "X\\x09Y", "X_Y" },
++			[SG_INQ_MANGLE] = { "X\\x5cx09Y", "X_Y" },
++			[SCSI_ID_MANGLE] = { "X\\x09Y", "X_Y" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* \xHH sequence that has been mangled several times */
++static void test_mangle_hex_04(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\x5cx5cx3bY",
++		{
++			[NO_MANGLE] = { "X\\x5cx5cx3bY", "X;Y" },
++			[SG_INQ_MANGLE] = { "X\\x5cx5cx5cx3bY", "X;Y" },
++			[SCSI_ID_MANGLE] = { "X\\x5cx5cx3bY", "X;Y" },
++		}
++	};
++	run_mangle_test(&t, SKIP(NO_MANGLE) | SKIP(SG_INQ_MANGLE) |
++				    SKIP(SCSI_ID_MANGLE));
++}
++
++/* illegal ASCII and UTF-8 characters */
++static void test_mangle_combo_01(void **state)
++{
++	static const struct mangle_test t = {
++		"X→Y;Z",
++		{
++			[NO_MANGLE] = { "X→Y;Z", "X→Y;Z" },
++			[SG_INQ_MANGLE] = { "X\\xe2\\x86\\x92Y\\x3bZ", "X→Y;Z" },
++			[SCSI_ID_MANGLE] = { "X→Y_Z", "X→Y_Z" },
++		}
++	};
++	run_mangle_test(&t, 0);
++}
++
++/* illegal ASCII character before \xHH sequence */
++static void test_mangle_combo_02(void **state)
++{
++	static const struct mangle_test t = {
++		"X,Y\\x3bZ",
++		{
++			[NO_MANGLE] = { "X,Y\\x3bZ", "X_Y;Z" },
++			[SG_INQ_MANGLE] = { "X\\x2cY\\x5cx3bZ", "X,Y;Z" },
++			[SCSI_ID_MANGLE] = { "X_Y\\x3bZ", "X_Y;Z" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* illegal ASCII character after \xHH sequence */
++static void test_mangle_combo_03(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\x3bY,Z",
++		{
++			[NO_MANGLE] = { "X\\x3bY,Z", "X;Y_Z" },
++			[SG_INQ_MANGLE] = { "X\\x5cx3bY\\x2cZ", "X;Y,Z" },
++			[SCSI_ID_MANGLE] = { "X\\x3bY_Z", "X;Y_Z" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* UTF-8 character before \xHH sequence */
++static void test_mangle_combo_04(void **state)
++{
++	static const struct mangle_test t = {
++		"X→Y\\x3bZ",
++		{
++			[NO_MANGLE] = { "X→Y\\x3bZ", "X→Y;Z" },
++			[SG_INQ_MANGLE] = { "X\\xe2\\x86\\x92Y\\x5cx3bZ", "X→Y;Z" },
++			[SCSI_ID_MANGLE] = { "X→Y\\x3bZ", "X→Y;Z" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* UTF-8 character after \xHH sequence */
++static void test_mangle_combo_05(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\x3bY→Z",
++		{
++			[NO_MANGLE] = { "X\\x3bY→Z", "X;Y→Z" },
++			[SG_INQ_MANGLE] = { "X\\x5cx3bY\\xe2\\x86\\x92Z", "X;Y→Z" },
++			[SCSI_ID_MANGLE] = { "X\\x3bY→Z", "X;Y→Z" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* illegal ASCII, UTF-8 character, and \xHH sequence */
++static void test_mangle_combo_06(void **state)
++{
++	static const struct mangle_test t = {
++		"X→Y,Z\\x3b",
++		{
++			[NO_MANGLE] = { "X→Y,Z\\x3b", "X→Y_Z;" },
++			[SG_INQ_MANGLE] = { "X\\xe2\\x86\\x92Y\\x2cZ\\x5cx3b", "X→Y,Z;" },
++			[SCSI_ID_MANGLE] = { "X→Y_Z\\x3b", "X→Y_Z;" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++/* \xHH sequence, UTF-8 character, and illegal ASCII */
++static void test_mangle_combo_07(void **state)
++{
++	static const struct mangle_test t = {
++		"X\\x3bY→Z,",
++		{
++			[NO_MANGLE] = { "X\\x3bY→Z,", "X;Y→Z_" },
++			[SG_INQ_MANGLE] = { "X\\x5cx3bY\\xe2\\x86\\x92Z\\x2c", "X;Y→Z," },
++			[SCSI_ID_MANGLE] = { "X\\x3bY→Z_", "X;Y→Z_" },
++		}
++	};
++	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
++}
++
++static int test_wwid_mangle_unmangle(void)
 +{
 +	const struct CMUnitTest tests[] = {
-+		cmocka_unit_test(test_wwid_null),
-+		cmocka_unit_test(test_wwid_zero),
-+		cmocka_unit_test(test_wwid_no_unmangle_01),
-+		cmocka_unit_test(test_wwid_no_unmangle_02),
-+		cmocka_unit_test(test_wwid_no_unmangle_03),
-+		cmocka_unit_test(test_wwid_no_unmangle_04),
-+		cmocka_unit_test(test_wwid_no_unmangle_05),
-+		cmocka_unit_test(test_wwid_no_unmangle_06),
-+		cmocka_unit_test(test_wwid_no_unmangle_07),
-+		cmocka_unit_test(test_wwid_no_unmangle_08),
-+		cmocka_unit_test(test_wwid_overlong_01),
-+		cmocka_unit_test(test_wwid_overlong_02),
-+		cmocka_unit_test(test_wwid_overlong_03),
-+		cmocka_unit_test(test_wwid_overlong_04),
-+		cmocka_unit_test(test_wwid_unmangle_01),
-+		cmocka_unit_test(test_wwid_unmangle_02),
-+		cmocka_unit_test(test_wwid_unmangle_03),
-+		cmocka_unit_test(test_wwid_unmangle_04),
-+		cmocka_unit_test(test_wwid_unmangle_05),
-+		cmocka_unit_test(test_wwid_unmangle_06),
-+		cmocka_unit_test(test_wwid_unmangle_07),
-+		cmocka_unit_test(test_wwid_unmangle_08),
-+		cmocka_unit_test(test_wwid_unmangle_09),
-+		cmocka_unit_test(test_wwid_unmangle_10),
-+		cmocka_unit_test(test_wwid_unmangle_11),
-+		cmocka_unit_test(test_wwid_unmangled_exists),
-+		cmocka_unit_test(test_wwid_orig_exists),
++		cmocka_unit_test(test_mangle_illegal_01),
++		cmocka_unit_test(test_mangle_illegal_02),
++		cmocka_unit_test(test_mangle_illegal_03),
++		cmocka_unit_test(test_mangle_illegal_04),
++		cmocka_unit_test(test_mangle_illegal_05),
++		cmocka_unit_test(test_mangle_utf8_01),
++		cmocka_unit_test(test_mangle_utf8_02),
++		cmocka_unit_test(test_mangle_hex_01),
++		cmocka_unit_test(test_mangle_hex_02),
++		cmocka_unit_test(test_mangle_hex_03),
++		cmocka_unit_test(test_mangle_hex_04),
++		cmocka_unit_test(test_mangle_combo_01),
++		cmocka_unit_test(test_mangle_combo_02),
++		cmocka_unit_test(test_mangle_combo_03),
++		cmocka_unit_test(test_mangle_combo_04),
++		cmocka_unit_test(test_mangle_combo_05),
++		cmocka_unit_test(test_mangle_combo_06),
++		cmocka_unit_test(test_mangle_combo_07),
 +	};
 +	return cmocka_run_group_tests(tests, NULL, NULL);
 +}
 +
-+int main(void)
-+{
-+	int ret = 0;
-+
-+	init_test_verbosity(-1);
-+	ret += test_uevent_wwid_mangle();
-+	return ret;
-+}
+ int main(void)
+ {
+ 	int ret = 0;
+ 
+ 	init_test_verbosity(-1);
+ 	ret += test_uevent_wwid_mangle();
++	ret += test_wwid_mangle_unmangle();
+ 	return ret;
+ }
 -- 
 2.56.1
 
