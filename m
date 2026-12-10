@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915851;
-	b=yruf1aXq0B2ovL92krXK/IYn2KlzocUcWAXk8qZ9AipCGWNwODBtktyJ1UWa2RZ+Ehld
-	 UeEr6JImYEjDhPqvRpL+TiTR2NXqo4YEl/HMg9GllwaSfpyvLx9K1DP7Fsj6nLepxShMj
-	 h67kOQGQIr6f3SlSFQCEMQSENX1C4HuiqsnDUY0cHTWXnXU8WaIINVOeCmLUbCUGiORkq
-	 SInoGMT0wJ2Mw1B22anNHfhI7UbtCTwF1XLVf1WKXxYqgKyETwjSUC70wSbVZs9vkrW2L
-	 Uiykkyuu25tAc+d4muTXFWf3CtBiJ9koGK+V12FdQGKD94nq1wnENHxHse2hnjIBUqg==
+	t=1796916617;
+	b=e1bkdgw3cOv009/xOyFdSD8NrznS/Xp0caCD14Hqpm3crHf14R9T414cNpS5c3GXXpEu
+	 yYyXG4Y6tXfZybETQz3dhvZJmVzrRvpNTl3yyL3IPa0YMrT+jds20dMPx9WfbvVXJPQsd
+	 czQvi1fF5wOKIC2F6RkgxPFupqUvRsfHAsWqRbI8trVJ7q8Gd3DYRBcLSfOu395MKG9CH
+	 FNMJVfu9UDa2auoP1HCsCNJ3N29P68KuwfOFEbC73ogrwM7/Wv9uqNJsdMRdTE03pe+NW
+	 T4vfPgMDrhDEXSykrgB8SRMahDUM7b6/my0kPxSlkxR2BpVkjW1Cc9OxsC8nDebR53Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915851;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Rm+SSaRH+dMI8/C0lZ/K4lrXbWV4keTt9FZEaOZjMhw=;
-	b=pixrwebbx9tblrk8C8yEJu44o/bYy0Or8+3YJZDMAErn9Aycylf1u9jP+PVegtruQWqE
-	 dmIVgAjR+5Kbptkb6LXkpHyXZLDbXCSgYEZX7BTFBaTwsYvHueeqErEspCtIu1iVhvl1y
-	 u7qW4z+yP4gbCydtN448FIDtyr+Y4hhBhw8ACxtLXb3oCRKl5xsLUsAc1U5kXprl3Fg6A
-	 w+tWgxdZtRVLjDPTgVq4yBDn3hzoSJy7lolXS/74HwJNcMJjGQvkVCtnaCTBn+/XeEBRz
-	 9UpJC32VfPut70BFPM3ciVpKaaeAYAwJNe9YVpglyufFA45Gufe5oj8Wd3iZZ+HeI0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916617;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wtwea7ph9Gt4cMjEAmsVWKHHJWEsrIOWSiF2hCwRIsE=;
+	b=4oWqiuvfqnnN7f1M/oPAZRoIWXLKAEqR9nebfQgLhe7M32iQLgIuf1IDBk2M9sDUEAEK
+	 ajiBZLkuqtSXDKxwnIOcMX80a+xbH0pTcNvftd/xQ3oFPyK8jGvvcaFZ5KYhufIQErdHn
+	 OIpJq8R7WTziHL8oSdWp3ShOX/rUtz3egKu0/4RpTZdUyeH5DMEwHegyjyUkvRPegISdV
+	 jkGJxHHHXUj2g/HRPmsr37NO/a+1nsAj15CFz3BAaRR2SD5JHxJNpZABEzeUwLl1aSOFG
+	 C4VvPVvX3BUt5afZTWJ9pGNA2RM7LfLi4Rj/yIjYczM9uJ+/2CuBya/RBiyB+KrhUzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RWtJKCds;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ge7LqB6P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F8C606A6A5
-	for <dm-devel@lists.linux.dev>; Thu, 10 Dec 2026 15:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F8C606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BEF3606A329
+	for <dm-devel@lists.linux.dev>; Thu, 10 Dec 2026 15:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RWtJKCds
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7079adb38;
-	Thu, 10 Dec 2026 23:17:26 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: agk@redhat.com
-Cc: snitzer@kernel.org,
-	mpatocka@redhat.com,
-	bmarzins@redhat.com,
-	damien.lemoal@wdc.com,
-	hare@suse.de,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	bob.liu@oracle.com
-Subject: [PATCH] dm zoned: Fix potential NULL dereference in superblock error logging
-Date: Thu, 10 Dec 2026 23:17:25 +0800
-Message-ID: <20261210151725.429166-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ge7LqB6P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5ADD1F00936;
+	Thu, 10 Dec 2026 15:30:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916617;
+	bh=wtwea7ph9Gt4cMjEAmsVWKHHJWEsrIOWSiF2hCwRIsE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ge7LqB6Ph3+UccfWf1N4ksVovc39v431UMJ06dELNtveQHqYUkquPqX4bPA/7FVdx
+	 Tf/EwLGZO6NoSOtWzcJZ4tXAYdakSF6qlABxpIxUWoERG1VZP76QwZyJx2aaz4/aYa
+	 Umyn25yEgDOexV8qAIx9x8pnUwe7pByuoZ29/TRsU32cYIOcBevXJYLEoJbSkdBwJE
+	 TEiMXWQpZvl/vcwnBEtEObB7xMJeT/Wc/EK0aAjACj7V3MHFJ72An8UMueQdCkBFIh
+	 vR4qjUI6iq8eJNTVUUOlN0DB8hRfizSPlt5fi6Ga8pIvw2bwwr4zkciU1GsSt8gYgJ
+	 vm2ahqwO+TXrw==
+Message-ID: <sashiko-outbox-261447@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dm zoned: Fix potential NULL dereference in superblock
+ error logging
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>, agk@redhat.com
+Cc: snitzer@kernel.org, mpatocka@redhat.com, bmarzins@redhat.com, damien.lemoal@wdc.com, hare@suse.de, dm-devel@lists.linux.dev, bob.liu@oracle.com
+In-Reply-To: <20261210151725.429166-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210151725.429166-1-liguangshuo@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -59,41 +60,50 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26087dd5903a1kunmf1f9b2609a578
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGR8dVk4fT0lITxpITE5DTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RWtJKCdsY15tS+cg55DYKrC0iJtUemQ6XBT6ZFhk9LQlg/9Gk/FhEJFDE01vKhvFy4YMzb9sbQqOIdf0Pemce7w2Z40CjnCVp/LLxg7AdEOcPTOekzJLyZgSXMRq8xG8V6nJSxH8Ijmr+2tmoVlq0cNn/EKs41CEProlPHbCTX8=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=Rm+SSaRH+dMI8/C0lZ/K4lrXbWV4keTt9FZEaOZjMhw=;
-	h=date:mime-version:subject:message-id:from;
+Date: Thu, 10 Dec 2026 15:30:16 +0000
 
-A failed secondary superblock lookup clears sb[1].dev. Reporting the
-failure through dmz_dev_err() then dereferences the cleared pointer.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dm zoned: dmz_zmd_err() logs empty prefix on secondary
+  superblock failure
+--
 
-Use the metadata context to report the lookup failure.
+commit efb4b7a76dc5d1b05d82bbc8376ce38252c1b8c8
+Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-This issue was found by our static analysis tool under development.
+dm zoned: Fix potential NULL dereference in superblock error logging
 
-Fixes: bf28a3ba0986 ("dm zoned: store device in struct dmz_sb")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/md/dm-zoned-metadata.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit replaces dmz_dev_err() with dmz_zmd_err() when logging a
+secondary superblock read failure in dmz_load_sb(), avoiding a NULL
+pointer dereference after dmz_lookup_secondary_sb() clears zmd->sb[1].dev.
 
-diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
-index b676c9338d79..0d717ad36724 100644
---- a/drivers/md/dm-zoned-metadata.c
-+++ b/drivers/md/dm-zoned-metadata.c
-@@ -1256,7 +1256,7 @@ static int dmz_load_sb(struct dmz_metadata *zmd)
- 		ret = dmz_lookup_secondary_sb(zmd);
- 
- 	if (ret) {
--		dmz_dev_err(zmd->sb[1].dev, "Read secondary super block failed");
-+		dmz_zmd_err(zmd, "Read secondary super block failed");
- 		return ret;
- 	}
- 
+> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadat=
+a.c
+> index 094b632158825..0b29acad2020a 100644
+> --- a/drivers/md/dm-zoned-metadata.c
+> +++ b/drivers/md/dm-zoned-metadata.c
+> @@ -1256,7 +1256,7 @@ static int dmz_load_sb(struct dmz_metadata *zmd)
+>  		ret =3D dmz_lookup_secondary_sb(zmd);
+> =20
+>  	if (ret) {
+> -		dmz_dev_err(zmd->sb[1].dev, "Read secondary super block failed");
+> +		dmz_zmd_err(zmd, "Read secondary super block failed");
+>  		return ret;
+>  	}
+
+[Severity: Low]
+Does dmz_zmd_err() log an empty "()" prefix here?
+
+dmz_zmd_err() formats the prefix from zmd->label, which is only set in
+dmz_check_sb() for metadata v2 after primary superblock checks pass.  On
+metadata v1, zmd->label stays empty, so a secondary superblock read
+failure regresses from logging the device name to printing "()".
+
+Since the secondary superblock always resides on zmd->sb[0].dev and that
+pointer is already set earlier in dmz_load_sb(), using
+dmz_dev_err(zmd->sb[0].dev, ...) avoids the NULL pointer dereference while
+still identifying the device.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210151725.4291=
+66-1-liguangshuo@mail.sdu.edu.cn?part=3D1
