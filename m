@@ -1,83 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992759;
-	b=HlCBSy0/k+5MtVrge0y0x17HbUQO9JhVsGE3MQms5pHidGqUOA93evuFN/POlATKdfcj
-	 vQAcuYpP996+ncIBdOkttLZuw0FBzBzOp0Lu+qr6RHDVbs1cgo4iXi7vvS+DPlX8l1i4d
-	 tcH0L4rtehIGA5YOOx0Lc9gdaWw0g+W5zf/N6zqo7LM0h0Mq6CQR5Z3iiRDRp181v5eM9
-	 E3AeoiKfeW82Fqm6/JWfXR3iV6Tckp08q+stIMuuLi/BZKxsYAn2BGxR6xORp9xirKEI5
-	 vnAYd6pVMpYnlDovtClurq1ZW08gEyVkiFbgsLwlSNyUT9VWYoMghO4DIUakgzND0HA==
+	t=1797000537;
+	b=NBaFvuV8/JW7714Ka5v7O8uGvI8wesdHgq7HWjNWwb5h94s8e+IrT0Ryq6NOiCMKGzTF
+	 Nrj1xUH/6tN+EFCqnemTAke8hctrD9xUACuKFfP2LiHn36EvArB+95gw7UHRjL428LoKN
+	 F6cZiSGeLxnefvmPoAwhqtRBmJ5V0J1JJ/VShAm5ioatR6mooCOB2RbYE/bxQbxCXYRMv
+	 CteL14Mh2wltZaCmwZCI7r8xeHD+4YyuS3+l57gIffZ29LzH8YYv9PIF6Zku898i6wRbr
+	 6HVzF9vmPz71Hd8/pnugCc5CpSDd+CNPGQIeXDC13On2ACx/JH3VwXjo44EOdoOp+ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992759;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rlvZRR1/m6xb0wk+QaQsAwONeDZ2VngVNN71dvokTM0=;
-	b=BHloQerpNWVS6wjuleHDybA9GmoMx0op5oXD5TeI8VzINnDSpZ/93TEi7ggnvmOQ0kCm
-	 KXyJslLNhp+lwo2flFQp8ifZ9KatLTpNI4J4BMpQWbDOC1ZVUr9lqoy+mkjtZ90MBR6x5
-	 ckiFV+V3o4bulQ5DDuNdsYrNvFvyHrIKTf6PT8VEBzRWVGdSYkrpCKySdGpK9gj8nizO0
-	 nxnaDtv6B0Stois79lahtcf2cWhdONmHc4jEFjaLj2r1S58oonVQQ+QnGscFCvVz9F976
-	 3hFCFzEgGrWbxJpi5MT9zxb0OUET5MEQ2wZJUKHZbSwOapKOU+EIdMrBZOJcrzWKkOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000537;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=1qM+goUNx3X8Ozn0uEBOyBAo+IUrrLkxuJQORv4EJEY=;
+	b=d09s8UJAUqha4oMZswgvJZRnwBhV52JNHtiACQ80LVCpPQpFbvqcAA4twFXXVhSVG2jI
+	 cg/zsenboFmoyF4qXEvSAm2l2S/t+vX7zQ0qqidGn6OVb25dK8PHDj8DK203sbH0v+bLB
+	 jHe53QvdsMSPQN3S4yDcTn1glJ8GD+A7spn5XHxt8bwuJRGHGoxKY7TCpCgFVaQv4wMXF
+	 rNMdWhpuDYIskKpA3ahzLhdlckExVn63PYJbocRHM7sftAwgeflu3e4Rat4+t6Wj2u1Qk
+	 +yNjvza0VM5LNKiy9XHOrpvlUqdoYyZzkZZTmPizkr/pNvGps7iLcsKUc1ln6hB/v6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ensz8cpV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=k5POCPbN;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=k2mpq2vT;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B5CA6606A68F;
-	Fri, 11 Dec 2026 12:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E842606A31A
+	for <dm-devel@lists.linux.dev>; Fri, 11 Dec 2026 14:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E842606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ensz8cpV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A5C951F0092B;
-	Fri, 11 Dec 2026 12:39:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992759;
-	bh=rlvZRR1/m6xb0wk+QaQsAwONeDZ2VngVNN71dvokTM0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ensz8cpVgwPtMKYQPkFm+CVFPPWNdUUN7izuSqK9EqdiGLihi4d6mXgn/5awmObtc
-	 ouaWTipIUqbDpcGYyaeuLRM1gLp7weamE7RztzSS7H3tMPGTxBFjJSKpLzp6WbTxKu
-	 j1jCsDel6UgIe9TIWLpai8b6EGklk2QXBlroHMn1L7eJ4BmreZRZWSVn16+0H6qisx
-	 hI+NzZtiXbB9mhtFapmL4cdDBg3tjW5ZnB6F1QCp1/Wl1ardDlk9V21XOSIMgZkXi/
-	 mINpeLUrbwzf+lQv/GuHaXsvRD3ek0cuRo2KSfz/uV6zVKKPGNMM+ZiRl448oGN0oZ
-	 72b78SjGah+4g==
-Date: Fri, 11 Dec 2026 14:39:15 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
-Message-ID: <axvu89b5rm1XtxWv@kernel.org>
-References: <20261127055602.2357884-1-jarkko@kernel.org>
- <axs6QXVIPI0ufxoC@kernel.org>
- <20261211023912.GB2514083@google.com>
- <axvgg1S6iTzrrlCZ@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=k5POCPbN;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=k2mpq2vT
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 700D121C42;
+	Fri, 11 Dec 2026 14:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797000534; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1qM+goUNx3X8Ozn0uEBOyBAo+IUrrLkxuJQORv4EJEY=;
+	b=k5POCPbNqq/b7WJ6i+rDL3Neefeu7nbPkFBLSVoG5Qdvxn4yhND+AvkbSZPcaNvQAi3K+4
+	19ozWtdlMv7tGyIZ0s5hMXutZivh/mXy67OcIJwowvPEPUvTTQE2bxfwe+P3H8PwdHmWfl
+	RYXUL+BhaCRE0CSB5JSdzNCmlSJbLcE=
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=k2mpq2vT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797000533; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1qM+goUNx3X8Ozn0uEBOyBAo+IUrrLkxuJQORv4EJEY=;
+	b=k2mpq2vTok31MWppSWMfq3pqj1ZB1TPMbQSPH/RsCYi7K9K3UqPk/b2SVRFzcs2vsfI7OK
+	2FsWSmbpgnsutF/3l9VLNDbHppCxcvAeqVo/Au8Sy8l/5oBXAxnOlCyuOjPcyYOyX8skEi
+	u+Cih64zJyl0QuNN92uKafdiD03IMP0=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2747D134B2;
+	Fri, 11 Dec 2026 14:48:53 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id N7sVAFUNHGvyHgAAD6G6ig
+	(envelope-from <mwilck@suse.com>); Fri, 11 Dec 2026 14:48:53 +0000
+Message-ID: <7a1df3954b47a626442d1d6a6ae174acb8807537.camel@suse.com>
+Subject: Re: [PATCH v4 0/5] multipath-tools: unmangle WWIDs if necessary
+From: Martin Wilck <mwilck@suse.com>
+To: Christophe Varoqui <christophe.varoqui@opensvc.com>, Benjamin Marzinski
+	 <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev
+Date: Fri, 11 Dec 2026 15:48:52 +0100
+In-Reply-To: <20261210225212.142006-1-mwilck@suse.com>
+References: <20261210225212.142006-1-mwilck@suse.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -87,24 +94,53 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axvgg1S6iTzrrlCZ@kernel.org>
+X-Spamd-Result: default: False [-13.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_TRACE(0.00)[suse.com:+];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DWL_DNSWL_BLOCKED(0.00)[suse.com:dkim];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[anthropic.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:dkim,suse.com:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 700D121C42
+X-Spam-Flag: NO
 
-On Fri, Dec 11, 2026 at 01:37:43PM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 11, 2026 at 02:39:12AM +0000, Eric Biggers wrote:
-> > On Fri, Dec 11, 2026 at 01:48:17AM +0200, Jarkko Sakkinen wrote:
-> > > Eric, I can send the PKEY patch separately, if you want.
-> > 
-> > Yes, please do.  Enabling features like kernel module signing should not
-> > bring in the unrelated KEYCTL_PKEY* UAPIs by default.
-> 
-> Ok, thanks, will do (eventually).
+On Thu, 2026-12-10 at 23:52 +0100, Martin Wilck wrote:
+>=20
+> Comments and questions welcome!
+> Martin
 
-I'll add also a note of subsystem interleave.
+Please ignore this series. Git send-email added noreply@anthropic.com
+to the Cc list, and I realized too late. Fixed in the re-post. I
+apologize.
 
-I mean it's weird that router (own one myself of that brand, great
-stuff) patches go through Herbert in the first place. Probably both
-subsystems are happier without having this tie.
+Martin
 
-Br, Jarkko
+--=20
+Dr. Martin Wilck <mwilck@suse.com>
+SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
+Germany
+Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+36809,AG N=C3=BCrnberg)
