@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797069480;
-	b=1f98WiBIqxuI5CHsqFS/BvckNf2UF+ZcoLJsrxluSzf2fIB072CvqZKOpsZ5IrrHyo/l
-	 CdRS/9W8fYbARaIuEx6fwANAmbS9XpsnCLjUtRzA5VSyqg9WJkXIo6r+s7A8iw6vLtq1n
-	 JsY3NpKgIC/aje4De+HBHmMQI7peGk15/F8NCYvyN0VYx5FYTzh658SFV0fknWicq25A2
-	 66r1oNf1YEZl2zVGLlNXJGbg5Yet92ab6RL6t/DaP3hvg7DVyvgKJhmFh9TkvnHNc77FL
-	 ZqUiNtjgcF8Ng3yM21DIFmcLIg5M3uZKTEc4B/cHkx0GaAOmPzsMFw72OHNQcCIOmxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2yxOw2ytrwGOOpLQ8lFvN7lILj0/Vaki0s0HDw5kHTo=;
-	b=TDEotvFjbUbvfaftk30u/8SG5FKXvS0PYzNEMBfZvco70nUdmbFu/c4SlWN7QZXia5tu
-	 qkZUO5SgtMkomjjz46CDrzaS8ucTjG/WGrPB6PiiayUNOhfdRzzmhhFd8zmypr1Gmyq32
-	 /x3Ol+AIisaigmrRp/X4hfhz86a7D1B3h7kLp0UUB0DrjykASLy5C7GfvwCFS2b+ejGNA
-	 DH6NQkfM4bJyI2WSQjSjBBiUn7mizT4IIjH885Bm5fzgRcs5velZa6kJUAlr7haIfnvIX
-	 OORYya4IkZCFomSgWMCydPzb7d+wSpbfML5vcDrUnKPQQbXCRnfB6yUCcY5R8NyDY1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7yD1L03;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797070416;
+	b=lFUHq+ivS90Z9XqXCU9UKsoTAjIK8te/nj0dC1XyyYKt+Ide1w4EYLBH+5tzYSuX9Omc
+	 Ab458IfxYgYZCFPG/q4xDB+ZUPuAgc1yeb6o62JsoT9nGQZX72zyNH48HlfxKITGpfYbj
+	 Zm3T3cR4SzZQyQ39rPYMtVgQcGdCPuD9EY7LolNpbBbD1uLzwPoSo2HzUkvxMN1y9jyW9
+	 iCaNU+9bwSzxRzcycLvy0DP0/0qHlNdS3lcp3lMu2BQNV4jgteWeHkX2rTGuowqDkh25l
+	 21R2Pc4AR5vNuMbdciNaSq9zFin8k/5Sje1cNM5SNITXp70DGLl7/7rwIgwbbYcoxhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070416;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IhuyjPFCbuvq/xtmTBjAynej387lU4bzRDb4UIrvMGE=;
+	b=KZyzFDe8NsdhfHSj0VeeOy7Okg+DrT8W6WjajU1dJJ0f26e+1MTYF3yMgXtSNb4xr6+4
+	 OK693hEo0ryFCL+TKBa42vNrCu1TV9TRVqhQAi7U6k5BMRLCrXNF+1B7XE0ENlv2/Afm4
+	 WDZujW/6ICQCwzhrYe7uPstenz83Pzfs2GT6Ge05KOJ9owi81mDhsjMXxxMFL7IY9R+An
+	 9JwF9Xuwy0fxMcO/ZbYvtFjftjSb8HVBiROth5qJaBpsSgczaTgzVyTpG3pDtxYzkeKuA
+	 ppvTcT1Tu1/jNotVPqvBHa/qUcuI7a1JPfsSRttr/scOt/tIaWCXtUd+9KzaxtLa79Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Czudlwgs;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AF5606A31A;
-	Sat, 12 Dec 2026 09:58:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A686606A31A
+	for <dm-devel@lists.linux.dev>; Sat, 12 Dec 2026 10:13:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7yD1L03
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797069480;
-	b=iOKSHzxSwLv8HVAbVDSmeaWw3sX0EErdkp1HsGVJ1SkuZUgBoWFiUd4uDdLLt1rCXppl
-	 pWtPxHP9D84cvs091SVcts5gv5BCb0mDFKOrV8kj79EEAMZeR1lsDOFRnraOLKNtjdfxk
-	 I846thwhRzMdAno5a20WufzeJQ0q1ehBNfXFH50XF6x2SLqjiLJYN3TVkMMeCMKhuFPsz
-	 Cv1+12NWhNA4+erYH/8dr7rtDzYCazF2KCb5j9l1gfh//iSlxx3L7IiRy4M2Eo8r2J150
-	 37AjoLPq1qFHy62tN4dLEnT4hVbXnHkEj55u1XmV1GmtpKg1xDnvF/tcRV3DN6tmJ9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797069480;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2yxOw2ytrwGOOpLQ8lFvN7lILj0/Vaki0s0HDw5kHTo=;
-	b=DlW1Oytr+pcUumHTTZV9IwhlraM9cSS84ymvaso80LpKdbft6Z7Fseza992H4qaUKeDN
-	 KQ+AYt4C9vbdliGOnFxVLPXWcmyFyAgIBFnePLhG4Vj4kEetsI9ng9y26PNudkiWYDb77
-	 9MSjlPZsOeF7JO7ZojhlSFPWYO3DozbZIq/8hk74RN5PInk7W0MDUcp9GcKr33mSrFU1a
-	 4Wj5cXlQ7ErA2HHx154oXfPxDSCYuPG9/1NpolHWHRVw0dIIpfOi6rz2uGwhr3XMRmk56
-	 Q8TgMlerszGxYMfVVIgnYYo9uM8jchYamMJfOEu88gWVZzU60RGoLkozeIB1LMGG56Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6C69D1F00936;
-	Sat, 12 Dec 2026 09:57:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Czudlwgs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593861F00936;
+	Sat, 12 Dec 2026 10:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069480;
-	bh=2yxOw2ytrwGOOpLQ8lFvN7lILj0/Vaki0s0HDw5kHTo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B7yD1L0303TMtEOHzKGzh7zACCw09ihPzitiyxnPNAiD2H3687e879KsrWYYK4dRX
-	 29+gyGZvMuN9Q3y6P2g/BmGfycgGZOVNuyIhop5EHFRj00KVXRsIu+2PCioPOfoRdw
-	 cZsvkEJMHvz8JIR0qLFsWilO7gCU1qihvj5LCiaxH9g6bxufCAGufFUOCMvNUExas7
-	 xeADhUn9mjKAJPG8y4URPC3P8Pbo96GNohYx1ywQ6ctlabVMnIfA4bSlD0YEMlB9Rc
-	 qextqofem3Yg/FWpwLQRIHfeOsBpCfhtiTTq229qfono/peGnej6A3N4VhEzqrnTaj
-	 /NW+96uhJ2Obw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4C5052DCA;
-	Sat, 12 Dec 2026 09:57:58 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 16:57:58 +0700
-Subject: [PATCH] dm cache: fix discard limits on large origins
+	s=k20260515; t=1797070415;
+	bh=IhuyjPFCbuvq/xtmTBjAynej387lU4bzRDb4UIrvMGE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CzudlwgsiOx5dXsDNLR9RPPg26k/M4s3F20aKcCjck489aQA8uRXoc/Czg/eDeUxo
+	 2IqXLVnENYuHXWqM3LDo5wrtVHE+fqBdkMVsroEf2AwgjHZgnIFkURp5TBDqqyWoYE
+	 R0m3XjGGMN4RAeIB+ftjHXRl9RfSXGU6/cZN5Geb4dZ42GkkWYn5BQ2Cr8JkHhoPbB
+	 dxVKtTVw+B4AqZLYlu2abX1xGTIqGoS+79zKZwXQYz3q0n2fgzBVEYpo57cDXMc09z
+	 Y4cewCZouBgLDkcusDB5z9Du5kKPKoh2sBoG3rEltWbfSKNt9DevDi1WYw84wC0g6x
+	 V8WcVNNCYIo3w==
+Message-ID: <sashiko-outbox-265370@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dm cache: fix discard limits on large origins
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anh Nguyen Hoang" <anhnh.4work@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Mike
+ Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
+ Marzinski" <bmarzins@redhat.com>
+Cc: "Joe Thornber" <ejt@redhat.com>, dm-devel@lists.linux.dev
+In-Reply-To: <20261212-kbug-l2324-v1-1-1ee8f0815474@gmail.com>
+References: <20261212-kbug-l2324-v1-1-1ee8f0815474@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -82,119 +61,102 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-kbug-l2324-v1-1-1ee8f0815474@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKUaHWsC/yXMQQ5AMBBA0avIrDVpR9PgKmKhDAZBWkQi7q5Yv
- sX/F3hyTB7y6AJHB3te5gAVR1D31dyR4CYYUKJRqFCMdu/EhAlqYTBrMqlTMlpCCFZHLZ/frCh
- /+90OVG/vAe77AQGa5cVuAAAA
-X-Change-ID: 20261212-kbug-l2324-629d9048e640
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Joe Thornber <ejt@redhat.com>, dm-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797069478; l=3806;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=qTYzE5PtiPJhSIA+juGYv1b9wUZg4i/WKi6d4WPYfXA=;
- b=x9XU4HQvE0SAYIPBkiBNGp/yHdEDtxumbhuvqWZSKfMCiXZOwiG0keHQqLaLAn9xbXLl2Hcdl
- ISA/Rtv2IkjBA1167WVICxJQleF49nbKRGzliTe30l+I+X7EZmoVMQB
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 10:13:34 +0000
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dm cache: INT_MAX discard blocks cause O(N) suspend stalls
+  and metadata ENOSPC
+- [Medium] dm cache: missing cond_resched() in discard bitset loops
+  risks soft lockup
+--
 
-When discards are not passed down, set_discard_limits() multiplies the
-32-bit discard_block_size by 1024 before widening it, which overflows
-on large origins. With 256KiB cache blocks and a 32TiB origin
-max_hw_discard_sectors becomes 0 and blkdiscard fails with EOPNOTSUPP.
-On bigger origins the discard block reaches 4GiB, which fits neither
-discard_granularity nor a bio, so discard cannot work there.
+commit e7389d1397889f03febd18a3ab8314f6aae81dd0
+Author: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Multiply in 64 bits and cap the result at UINT_MAX. Keep the discard
-block below 4GiB. Large origins then have more than 2^14 discard blocks.
-Refuse a table that needs more than INT_MAX of them, in place of the
-discard block size check that can no longer trigger.
+dm cache: fix discard limits on large origins
 
-Tested in a KVM guest with no_discard_passdown, 256KiB cache blocks and
-dm-zero origins from 1TiB to 16PiB. Above 16TiB discard_max_bytes was 0
-and is now 2199023255040, and a whole-device blkdiscard marks every
-discard block. A discard bitset saved with the old block size loads
-correctly.
+This commit widens the discard_block_size * 1024 calculation in
+set_discard_limits() to avoid 32-bit overflow and caps discard_block_size
+below 4 GiB in calculate_discard_block_size().  In cache_create(), it
+replaces the 32-bit discard block size check with an INT_MAX limit on the
+number of discard blocks.
 
-Found by a static analysis tool.
+> diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
+> index 969d60cf653eb..0cd572ae4ddc9 100644
+> --- a/drivers/md/dm-cache-target.c
+> +++ b/drivers/md/dm-cache-target.c
 
-Fixes: 08b184514f65 ("dm cache: revert "prevent corruption caused by discard_block_size > cache_block_size"")
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+[ ... ]
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/md/dm-cache-target.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/md/dm-cache-target.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> @@ -2393,7 +2394,8 @@ static sector_t calculate_discard_block_size(sector=
+_t cache_block_size,
+>  	sector_t discard_block_size =3D cache_block_size;
+> =20
+>  	if (origin_size)
+> -		while (too_many_discard_blocks(discard_block_size, origin_size))
+> +		while (too_many_discard_blocks(discard_block_size, origin_size) &&
+> +		       discard_block_size * 2 <=3D UINT_MAX >> SECTOR_SHIFT)
+>  			discard_block_size *=3D 2;
+> =20
+>  	return discard_block_size;
 
-diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
-index 969d60cf653e..0cd572ae4ddc 100644
---- a/drivers/md/dm-cache-target.c
-+++ b/drivers/md/dm-cache-target.c
-@@ -2377,7 +2377,8 @@ static int create_cache_policy(struct cache *cache, struct cache_args *ca,
- 
- /*
-  * We want the discard block size to be at least the size of the cache
-- * block size and have no more than 2^14 discard blocks across the origin.
-+ * block size and have no more than 2^14 discard blocks across the origin,
-+ * unless that needs a discard block too big for the discard granularity.
-  */
- #define MAX_DISCARD_BLOCKS (1 << 14)
- 
-@@ -2393,7 +2394,8 @@ static sector_t calculate_discard_block_size(sector_t cache_block_size,
- 	sector_t discard_block_size = cache_block_size;
- 
- 	if (origin_size)
--		while (too_many_discard_blocks(discard_block_size, origin_size))
-+		while (too_many_discard_blocks(discard_block_size, origin_size) &&
-+		       discard_block_size * 2 <= UINT_MAX >> SECTOR_SHIFT)
- 			discard_block_size *= 2;
- 
- 	return discard_block_size;
-@@ -2524,8 +2526,8 @@ static int cache_create(struct cache_args *ca, struct cache **result)
- 	discard_block_size =
- 		calculate_discard_block_size(cache->sectors_per_block,
- 					     cache->origin_sectors);
--	if (discard_block_size > U32_MAX) {
--		*error = "Discard block size exceeds 32 bits";
-+	if (dm_sector_div_up(cache->origin_sectors, discard_block_size) > INT_MAX) {
-+		*error = "Too many discard blocks";
- 		r = -EOVERFLOW;
- 		goto bad;
- 	}
-@@ -3524,8 +3526,8 @@ static void set_discard_limits(struct cache *cache, struct queue_limits *limits)
- 
- 	if (!cache->features.discard_passdown) {
- 		/* No passdown is done so setting own virtual limits */
--		limits->max_hw_discard_sectors = min_t(sector_t, cache->discard_block_size * 1024,
--						       cache->origin_sectors);
-+		limits->max_hw_discard_sectors = min3((sector_t)cache->discard_block_size * 1024,
-+						      cache->origin_sectors, UINT_MAX);
- 		limits->discard_granularity = cache->discard_block_size << SECTOR_SHIFT;
- 		return;
- 	}
+[ ... ]
 
----
-base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
-change-id: 20261212-kbug-l2324-629d9048e640
+> @@ -2524,8 +2526,8 @@ static int cache_create(struct cache_args *ca, stru=
+ct cache **result)
+>  	discard_block_size =3D
+>  		calculate_discard_block_size(cache->sectors_per_block,
+>  					     cache->origin_sectors);
+> -	if (discard_block_size > U32_MAX) {
+> -		*error =3D "Discard block size exceeds 32 bits";
+> +	if (dm_sector_div_up(cache->origin_sectors, discard_block_size) > INT_M=
+AX) {
+> +		*error =3D "Too many discard blocks";
+>  		r =3D -EOVERFLOW;
+>  		goto bad;
+>  	}
 
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+[Severity: Medium]
+Can allowing up to INT_MAX discard blocks exhaust metadata space on
+suspend and stall cache_postsuspend()?
 
+Previously, discard_nr_blocks was bounded to at most 16,385 (~2 KiB in
+memory and one 4 KiB metadata block on disk).  With discard_block_size
+capped below 4 GiB, origins above 32 TiB can grow the discard bitset up
+to ~257.5 MiB on disk even when discard passdown is enabled.
 
+Neither cache_create() nor cache_preresume() checks metadata capacity
+for the bitset.  Instead, cache_postsuspend() -> sync_metadata() ->
+write_discard_bitset() calls dm_cache_discard_bitset_resize(), where
+-ENOSPC triggers metadata_operation_failed() and aborts the transaction.
+
+Even with enough metadata space, write_discard_bitset() persists each
+bit with per-bit spin_lock_irq() and down_write() cycles plus B-tree
+updates every 64 bits, stalling suspend while I/O is frozen.
+cache_create() can also vzalloc() up to 256 MiB for discard_bitset.
+
+[Severity: Medium]
+Does raising discard_nr_blocks to INT_MAX expose soft lockups in the
+discard bitset loops on CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY
+kernels?
+
+Several existing loops iterate up to discard_nr_blocks times without
+calling cond_resched():
+
+- cache_preresume() -> dm_cache_load_discards() -> __load_discards()
+  holds READ_LOCK(cmd) across the full loop, and on unclean metadata
+  open runs a pure CPU loop with no I/O or sleeping calls.
+- set_discard_range(), also called from cache_preresume(), runs a tight
+  loop of set_discard() calls over the expanded discard range.
+- write_discard_bitset() loops up to discard_nr_blocks times during
+  cache_postsuspend() with no cond_resched().
+
+On very large origins this can trigger CPU soft lockup watchdogs and RCU
+stalls while holding dm suspend locks or metadata rwsems.  Adding
+cond_resched() (or keeping discard_nr_blocks tightly bounded) would
+avoid the lockups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-kbug-l2324=
+-v1-1-1ee8f0815474@gmail.com?part=3D1
