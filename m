@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797129482;
-	b=V1NA5lR+n1OMzRxXxOQ+2JewnNFI+gVFPcvsDobTL29AywlxksbRd8TzURGL2gtzBxw6
-	 Q1YeTGEDCJyMEwuP4ZyH7wpIeUXhH83ai6J6OrdCoWdOvdLxJbR5ckTWzYVKIz112mmbF
-	 00fDzons4WcSkGFqMa1EpFo3uK2+DwYssk3ijBLvCx5C341mhPUhKDdvXPVKvMgN33Z26
-	 MOIRPDkr1Fk8kfASjIDTDUDNHI+Akw9Kv6jVjVqT9lcmGPJ/8Z3t5hFVbrMWOHaeM0T1A
-	 cqXzpTWo9CptD+/uokswj4S5hxudaWU3fhycXaP19BwSPjEdabPjbOFjsGiM1uHK9Rw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=fpZ8PRH4ZxkZpgR3H3k1bki4dy4AV8pvDzm1JLvM63w=;
-	b=oYaqYk/AsguGGxk507C9SOvC29Wy8T8e2R3MGC1JkqfVz0J+3Xc9qx/Mv1vjrzd8AvPe
-	 3rjQw96DWtNzLdEp5FYJS5qCQgSCRWHiu6q03JEKi+XHaqkGc90yu1Ojf8iqE3MARFAqx
-	 hMdubfPRFoqGJ1zHcyxb7fX+v0WB2elVPdJAvZTeulj/NuAZNCBGHYTl1bSrO9VlNH0hu
-	 vEVw7cgsyDITVdsxMcULOIP3qePXsdUcHKOkKUn2/+I1CyQOQyEeG+bBWkeoxzCGyMe0R
-	 RNkNxDm0K92ctmuNxHw0h5sGLtv+dSpph3HCt6Bux7lRtIw63aieUNc/6cS5go8GGkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJvEfhnT;
-	arc=fail smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797129910;
+	b=bqgBgI0jDOWA9FQ1+d9Olr7XEPf7uqlyIIkrjKT0nhMWr6jDe6q2AcSo2N0hg05FkMQW
+	 UuOFK3FkgHGaVRujPq58OGVxGudCbjKu12jgWiTVXOSVQSTgavfdES+HwmDAp2IW3IXA4
+	 LfsYc8p8UTo3Fiq8YMk2JAwijEdUvtbvJG9Ds59tw4aZZ8YjqfRqQwc/qOAF8uLjDByzZ
+	 ZKHwXMnaSz3qSSE70ErfST4TQio9QQi0Tnr0dD2/cvYPa3KBvkwcH9MGE4JHHDj7+TGxE
+	 24MIUgkO9rFCOgEGKIXD2GyiufQOmOd47GjeQpGclj+Fnxuu/r9I8eMugeJSeDfQyzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129910;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CJouWGdLWa8FJ5HJF+NLlK6Kmsw1v+plMtPQKbKumlU=;
+	b=T6h8g9wH2OHMCWCyrsMbKa2x+tzpoGFXV+Ab5Ary0eepEEq3ILha3Lkxfes00by/hNcQ
+	 CRkuc4DUvvROIsAtoirRyYFC3uhcKEjyRb9egC5PKNDmjgw2ub7zq0zvzmy4UouNJn8qY
+	 ZGWYTWP7bUmf1JwgYfKpDUnCaIa9oD8Zg1beTC7gSbmYHJpD8/fRW2M6w/0avkdYFFM2r
+	 qxQOFA69a+rfSm9WrB6CD/fqfMysxPsZTK+RhN5cCnjN/6x1oHRk9bOU/qvMWDVw35eg7
+	 B+cfwS6wWE8ohw3GMF7U6vxePVE5b8zPaeFt9Ge47zOni9zSwNryTcKgY6+Wp8Yhm6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKbFowzo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95360606A327
-	for <dm-devel@lists.linux.dev>; Sun, 13 Dec 2026 02:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95360606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD54606A327
+	for <dm-devel@lists.linux.dev>; Sun, 13 Dec 2026 02:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJvEfhnT
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c413d329e7so566246a12.2
-        for <dm-devel@lists.linux.dev>; Sat, 12 Dec 2026 18:38:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797129480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pX/6Q8elgYeoHk9sEBaWOEWysi9enmq1SH7Q2EirtCWWq6yuxfeoPONGcH4Ks1wk93
-         sNUB6GNnVK519q8N7G9xPY2R8IwNqevnlgSwKiqx+MS152reeFviVGDkguZEnbM8bATr
-         Od90G5WOwobri0Xz4CJJX0Iq7I+JV2CK4JwBTHb+/mHDKrOaNvxB5/c0mgkgSLu5kKhz
-         /oMYoq/sg24r3CAqL8TGQhaTHUuzjLW8DHFMOjM4t06eNrj25AiQeHmRlj3JZay3AOtl
-         kLEqx6P5lcmMVUdxGYThHRfaUmwDBtWICvap9hsQTPQAtA32ewBilOWxd7XROaUSv2El
-         5j/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=fpZ8PRH4ZxkZpgR3H3k1bki4dy4AV8pvDzm1JLvM63w=;
-        fh=8dUfkNDMrT/B9qBp15xZjEa4WGY3To+QP0JJZXEuRB0=;
-        b=YHGfeS14Utx5bR/KTnQF4plEg+kgUvcgCH+9FIIpCb1xwS+gQVCebu8H7ZLuaRms1O
-         f9Z83BjASp2DrsBmXyPBBhABomyxsNFYrBzemH3KFkUi2j3fR5O8l5mM+f0uf3108Byz
-         bvgdP+rNdvjQMD9CZIqe2zqjckNmu1GqqnUEtd1xEk8ie9CnPxZdYH1cmr4Z7nmBnGxy
-         oEUW1F92H3FOTAKWGFnKxZSkD4Yb9Pn2HaaYJGMbURymnpWpnayUNXtto+0uYUNmoliZ
-         zxSabrq0WxQeUogGF8x+HnNarXJAO9f1rr/Sw1vwGGqnBco3qn/IReeheuOLbyBQQW6s
-         DJ1g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797129480; x=1797734280; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fpZ8PRH4ZxkZpgR3H3k1bki4dy4AV8pvDzm1JLvM63w=;
-        b=dJvEfhnTY4O06yKZsfSbGzP9ia5t2vta9jFzdqU75rEq2FEArGXXnT13VHXk2eb1PJ
-         sl5MyB4d1+LrXmd+63ryJwgPluW9taBkINY1myJtw8QZIXzePMkTBQMwlgrW8+FNuY1J
-         D9mFGy3bp2teYeBj4bjyofXqvGiS0tBwLeZR5s93axCfZRu3rM6BcYIab+FqkH9cpGlu
-         lyYfTrnVrYqF4CuQzNL3WfAlEw5GQK2GiZtP3h0mpil25o3o6F9EkPW4DnSK6Ych5IIw
-         0EtScXFe9ykdD6qTs2mFA28P4VmH6AxxhxPrOJVMenMEevB9FaM82E+Onbic7c8hF6NY
-         J3NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797129480; x=1797734280;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fpZ8PRH4ZxkZpgR3H3k1bki4dy4AV8pvDzm1JLvM63w=;
-        b=rtLJNyqmT+o77Xs0l+KYQaViqS1lsGbK5QyfbRhTuHVyqvkV5jcI6edoYZuJeNl3zS
-         8eZL4Um6HxWgfFlW13fj1IJ5tMyVt9o39Zv1u39VMZQCmYpwpVIqmXQUewGBov7Jm8ug
-         gR9Vmfo+xUJI4X/Px4sl2JBgQDQnnZE71xfLonZs2weEM+GkDl2BHLS3T+fgy9Fqar6F
-         Dl52FumtJkYrHLuLZszWryaz18b7NQ5dmotxiIn5p9PVp3lok+2hNu9MMUG101VqWD1E
-         U0t+vPNPkkHJV3LgMpbeyatb+8P45mIyZ7vfSHKXCOYrecPFzw9QcRXrRI63PGQ9wmc9
-         Is0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEZBKVOUj904NLN6OOO/Ymvc2ef1f7yh9UJskr3GT7HGjBGyz0iSD4egAVUKUVo8QGVb0FrGeJGwQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFeSFpD7y+QBVPsWhOq8EoaJVrRJaA+obiDPyKOpujx/RZC+TAV
-	6um7Yp+UisZjXXpJB6h+TTUEkJ51tqFCsMNijL0qe3r7Ls2uIboNmumVO86Nn5r0kEkLk8qlQW3
-	254suHKCyyTf516ep3SzWedb8eHnVcrA=
-X-Gm-Gg: AZFdTZessWZXB3lXPdAcJBxWnS0PS1SSoDXih0QVDq/grtt6qbHTyb0fsPWZ8NSoO3Q
-	oYr980bRX+vvQL5ROpUijCNsFtOhS9k+yHiOZRJtYFLuRfKkh1vykjWiU3Dq+QzCVtcXxmZAq1U
-	e9hWNgeKzN6OrKtyK3k6q2ynUiQ8ur0w52Omm/bRScu0AGncE9MncGdc3SDOqh13keg0D3gz02K
-	kV33pCnRcD6n9M0u1Id+svvVKeP3BH+Xm8yMAiwa27VlQaPAvzbib5pfNRoi1uKxrhWNlOG7N0B
-	NAgFPK8uHQm9W8OwtOvaMsuYVEPkpTorJ9PA8DVIfUBA6Ak/qR7kRknUKh1FWMHTKyuxcpsZQ+G
-	aA7Y9667u9xkorfK0xyVtEbLmWnlDqPWMHiwos24=
-X-Received: by 2002:a05:6402:13cb:b0:6c5:fa3:fa39 with SMTP id
- 4fb4d7f45d1cf-6c50fa479ddmr43779a12.35.1797129479613; Sat, 12 Dec 2026
- 18:37:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKbFowzo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9C141F00936;
+	Sun, 13 Dec 2026 02:45:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797129910;
+	bh=CJouWGdLWa8FJ5HJF+NLlK6Kmsw1v+plMtPQKbKumlU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gKbFowzoWBnx33Oo6Qg8grS+WKh81vGd5tfGvcHrvQHqqEjWrTSJj9kMknrsps18Q
+	 xaI27+Tu+arkNhOReoSn9qjWPIx/Ixz3KVo9/bL1WmdBypuQTt+YXKeLtnyeGXwSsw
+	 wcvc3BJqxIv27DwDdQOzMyV8r39AUgsmzhhsRq7QDN7jH6bNXTcy0bpbVIpfnzlccl
+	 mdZk+8OqaeR5tE8AC3Gt+iQvjpf5ua/Z6eA/jeKEgW97ytoqQe3dHuAwQleBdFbobr
+	 3smC/N/ZN+0otvvaLBT+Oo7W4Ra9iDOvE583RJBENGiDw1rK2HlflegEUbDnqPE9KP
+	 CokTbhBzoO6fg==
+Message-ID: <sashiko-outbox-266237@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] dm cache: fix discard limits on large origins
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anh Nguyen Hoang" <anhnh.4work@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Mike
+ Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
+ Marzinski" <bmarzins@redhat.com>
+Cc: "Joe Thornber" <ejt@redhat.com>, dm-devel@lists.linux.dev
+In-Reply-To: <20261213-kbug-l2324-v2-1-242c2468865b@gmail.com>
+References: <20261213-kbug-l2324-v2-1-242c2468865b@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -103,52 +61,124 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-kbug-l2324-v1-1-1ee8f0815474@gmail.com> <sashiko-outbox-265370@kernel.org>
-In-Reply-To: <sashiko-outbox-265370@kernel.org>
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Date: Sun, 13 Dec 2026 09:37:47 +0700
-X-Gm-Features: Aa3M54otYmj8Q7urJ0TaADu_Fv-Yv4YMdTGOk8LdWXPIcs6ftPwH_cosDKQsVI0
-Message-ID: <CABjBT5X-53R+E-Ceao_xAX+mhiiMy+UCdSqiGnruPv57jd3U-g@mail.gmail.com>
-Subject: Re: [PATCH] dm cache: fix discard limits on large origins
-To: sashiko-reviews@lists.linux.dev
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
-	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, Joe Thornber <ejt@redhat.com>, 
-	dm-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 13 Dec 2026 02:45:09 +0000
 
-On Sat, 12 Dec 2026 10:13:34 +0000, sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dm cache: calculate_discard_block_size() > 2 GiB breaks
+  non-pow2 discards
+- [Medium] dm cache: 2^24 discard blocks stall suspend/resume loops and
+  grow metadata
+--
 
-> Can allowing up to INT_MAX discard blocks exhaust metadata space on
-> suspend and stall cache_postsuspend()?
+commit 0b8c2e3ad406b9a1b8906f9f3daf9ad5db43245d
+Author: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Right, INT_MAX was far too high. v2 refuses a table that needs more
-than 2^24 discard blocks. With that limit the discard bitset is at most
-2 MiB in memory and about the same on disk. Every table accepted before
-the patch needs at most 2^23 + 512 discard blocks, so none of them is
-refused.
+dm cache: fix discard limits on large origins
 
-Suspend still writes the bitset bit by bit. Measured in a KVM guest, it
-takes about 0.75s per suspend at the limit (a 32PiB origin) and 0.04s
-with a 1PiB origin. The v2 commit message states this cost.
+This commit caps discard_block_size below 4 GiB, replaces the 32-bit
+discard_block_size check with a 2^24 discard block count limit, and
+widens the max_hw_discard_sectors calculation in set_discard_limits() to
+avoid 32-bit overflow.
 
-v2 still does not check at table load that the metadata device has room
-for the bitset (about 2 MiB at most with this limit). In my tests, the
-largest table accepted before the patch now needs a 4MiB metadata
-device where it needed 2MiB before.
+> diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
+> index 969d60cf653eb..fedcb9344c91c 100644
+> --- a/drivers/md/dm-cache-target.c
+> +++ b/drivers/md/dm-cache-target.c
+> @@ -2377,9 +2377,12 @@ static int create_cache_policy(struct cache *cache=
+, struct cache_args *ca,
+> =20
+>  /*
+>   * We want the discard block size to be at least the size of the cache
+> - * block size and have no more than 2^14 discard blocks across the origi=
+n.
+> + * block size and have no more than 2^14 discard blocks across the origi=
+n,
+> + * unless that needs a discard block too big for the discard granularity.
+> + * Then there are more, but never more than 2^24.
+>   */
+>  #define MAX_DISCARD_BLOCKS (1 << 14)
+> +#define DISCARD_BLOCKS_LIMIT (1 << 24)
+> =20
+>  static bool too_many_discard_blocks(sector_t discard_block_size,
+>  				    sector_t origin_size)
+> @@ -2393,7 +2396,8 @@ static sector_t calculate_discard_block_size(sector=
+_t cache_block_size,
+>  	sector_t discard_block_size =3D cache_block_size;
+> =20
+>  	if (origin_size)
+> -		while (too_many_discard_blocks(discard_block_size, origin_size))
+> +		while (too_many_discard_blocks(discard_block_size, origin_size) &&
+> +		       discard_block_size * 2 <=3D UINT_MAX >> SECTOR_SHIFT)
+>  			discard_block_size *=3D 2;
+> =20
+>  	return discard_block_size;
 
-> Does raising discard_nr_blocks to INT_MAX expose soft lockups in the
-> discard bitset loops on CONFIG_PREEMPT_NONE and
-> CONFIG_PREEMPT_VOLUNTARY kernels?
+[Severity: Medium]
+Can this cap break discards for non-power-of-two cache block sizes when
+no_discard_passdown is set?
 
-Yes, for v1. I reproduced it with 2^28 discard blocks on v6.18 built
-with PREEMPT_NONE, which gave soft lockup and RCU stall reports and
-suspends of 12s to 27s.
+parse_block_size() allows any multiple of 32 KiB, so repeated doubling
+for a 96 KiB cache block on an origin over 24 TiB stops at 3 GiB.
+set_discard_limits() exposes that value as limits->discard_granularity,
+and bio_discard_limit() uses power-of-two bitmasks:
 
-v2 keeps the count bounded at 2^24 and adds no cond_resched(). On the
-same kernel with watchdog_thresh=1, a table at the limit suspends in
-about 1.3s with no soft lockup or RCU stall report.
+block/blk-lib.c:bio_discard_limit() {
+	...
+	return round_down(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT;
+}
 
-v2 is here:
-https://lore.kernel.org/all/20261213-kbug-l2324-v2-1-242c2468865b@gmail.com/
+For any discard_granularity in (2 GiB, 4 GiB), round_down() clears bit
+31 and returns a bio smaller than discard_block_size (1 GiB for 3 GiB),
+and the alignment branch is also smaller.  calc_discard_block_range()
+then drops every bio, so blkdiscard succeeds without marking any blocks.
 
-Anh
+Capping discard_block_size at SZ_2G >> SECTOR_SHIFT avoids this range.
+
+[ ... ]
+
+> @@ -2524,14 +2529,14 @@ static int cache_create(struct cache_args *ca, st=
+ruct cache **result)
+>  	discard_block_size =3D
+>  		calculate_discard_block_size(cache->sectors_per_block,
+>  					     cache->origin_sectors);
+> -	if (discard_block_size > U32_MAX) {
+> -		*error =3D "Discard block size exceeds 32 bits";
+> +	discard_nr_blocks =3D dm_sector_div_up(cache->origin_sectors, discard_b=
+lock_size);
+> +	if (discard_nr_blocks > DISCARD_BLOCKS_LIMIT) {
+> +		*error =3D "Too many discard blocks";
+>  		r =3D -EOVERFLOW;
+>  		goto bad;
+>  	}
+>  	cache->discard_block_size =3D discard_block_size;
+> -	cache->discard_nr_blocks =3D to_dblock(dm_sector_div_up(cache->origin_s=
+ectors,
+> -							      cache->discard_block_size));
+> +	cache->discard_nr_blocks =3D to_dblock(discard_nr_blocks);
+>  	cache->discard_bitset =3D alloc_bitset(from_dblock(cache->discard_nr_bl=
+ocks));
+>  	if (!cache->discard_bitset) {
+>  		*error =3D "could not allocate discard bitset";
+
+[Severity: Medium]
+Can allowing up to 2^24 discard blocks stall suspend and resume or
+exhaust metadata space on origins over 32 TiB?
+
+write_discard_bitset() during cache_postsuspend(), and
+set_discard_range() and __load_discards() during cache_preresume(), now
+loop up to 2^24 times without cond_resched().  This can trigger soft
+lockups and RCU stalls on non-preemptible or voluntary-preempt kernels.
+
+write_discard_bitset() also locks cache->lock and cmd->root_lock per bit
+instead of rewriting the bitset in bulk with dm_bitset_new() like
+__set_dirty_bits_v2().
+
+Finally, the on-disk bitset grows from 1 to up to 516 4 KiB blocks
+(about 4 MiB during CoW resize), so upgrading a large table with a
+tightly sized metadata device can fail dm_cache_discard_bitset_resize()
+with -ENOSPC on suspend and force the cache read-only or into fail mode.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-kbug-l2324=
+-v2-1-242c2468865b@gmail.com?part=3D1
