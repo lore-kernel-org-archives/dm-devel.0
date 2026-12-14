@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255198;
-	b=LK4m3QXuFgRpB6HbqF2Sonm8xPiVp1lQu9DPsWCVldkTS8IYrhVnWoBKuPBXdjMH3sux
-	 m2pCP0/Mm+AI0WsyPwFcSor0nAUgQL9c+oYHrof3R/WCfx2+Ei8RW9aIytyms/nd3GaLg
-	 BQPLr1iPCxlRKvmKjqRrNW8LKDvZPbsAR0SXtvw7Kquz2u72o4gG/jdx6rDKJIQ/6kvnw
-	 jahUWCop3DR9WYA+w4OJmHgtyc2IciVEZ+7+BZPLDThh4/ajIARndQFOzzNpgf+CroZfi
-	 U/htRuCSkQeHaG04UOiyQX1FgBdjYz8PtPGSdkJ6ChHutYWbwEvjIWhlG5uyT5gjOng==
+	t=1797265400;
+	b=qmFcBDsezOlmBeh6IYd5ZygcGqUuur0yi2LFJiRGTwk6gFfl2DwkaN/6y9Q/ghmOrSqS
+	 vwlK36BkhRL7qy2Uwn6ZcPQzvQW1fVyNP07BVtGQKGApbvGg4+opBqm/ILi4TFpNQh6rn
+	 77cQkYi3+P0UHcDaHq07wUdv4zdRlJBvFhZanxvC9f+49qgvV2vJbpm7X9SCmMe3t60BA
+	 ry1H9/3w6KxJpDMjoNrEweT6RnaeAlHJMwzdeq5+u/utrZV0GWT4RXwhkUXW/JqEMLukE
+	 vl/7f1WFBDbNOZTbx3HMDfchb/cnIThBFYH8u4rBPGX4PnbXQW9HKYMt60SgJnA7ekg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255198;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pwKvOS+aHmcBqHRoKnkPP3WQHv+1Y11dwPomH6ugV7o=;
-	b=XXgCR9J1QP9tQeh1O/pQ4SESGxh4e7OjL1NacphSJSXohAOLtLS2foca6LAspf3BvcuD
-	 myzGRW8q75W6TM/vUTTSrgl1GCTd/8u/eu5UJf4vBCKX/OTfIYQMsgFVmJR+oLGAJSizW
-	 0XQJgnM1yOQU7pkxIiZdWyMDmg3lXqDCY50ohBF0Lgc6lDzicRTUYDNMvMDeqpfAOUIfu
-	 28yFn6BSEAYU+i0SF+xFH4wfpFiQGwh/6hGrlQvfmB3XIrr7hiLbF7VIROtCnro1pXdG4
-	 MHIpcQUhKkzrZKl7yz++VA90nBqDaD0uwFcMxUFga3ju+8K3NfRwphhDgirh+zy4bsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265400;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
+	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=nv94Sv+TuolX2eLxUQ3A+wHzOJrcGQMfDUuv+a4oruk=;
+	b=qW/naKOAmZY1B8Fqu0ibemU8CCBqGk96xetKCUxgypkbkRccIBQ7WAXalx2gvCrtMyG8
+	 QVeQJV+nXYluf4n+VrU6pVFVDYeZ/R/Qzd6Kgdt8+q6Cn4w6HBV5Xth8Wmbvvmew0SFi5
+	 rRzz66Z+42XRPa+0QNQjbR0OkMvA2KcdKQMyk/DY/E2rArHbcACBJVtFg1iilQut3d59w
+	 aXeqvgqjlcuRstHSOpMv3+gjBqICf5KqdPZUVhCd1KoMbsrdaqLA9oYz89KtBSaA2thVG
+	 bmcGyXHcjMC1ZHBrixxUzlxp6OOeYV97lm65ccx7xcymZxiEPjH6YEhOlIMeTF5pvfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwd9ySG2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dKi20A7c;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02591606A31D
-	for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 13:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9DE606A329
+	for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 16:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9DE606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwd9ySG2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569561F01563;
-	Mon, 14 Dec 2026 13:33:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255197;
-	bh=pwKvOS+aHmcBqHRoKnkPP3WQHv+1Y11dwPomH6ugV7o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nwd9ySG2Oy93T4zvsQkEA1c+OKBPC2yrXW57W7yUALDzwXaoXXHHkug+IgSXLgdBA
-	 wPhZDeVnukQinDrrp/po3KGPwNlepyAIYmtpkTxKN2APsB5TwxM4hrNjGjpHAmwtip
-	 O3xte2Nyh8X2OJsZN9BaIsDEw3QiF7ss3vIS7mXIDaG/VcgQw8/dE5IaQtJyL4wuRh
-	 01dYfDqN4B9VgyFxIQcpBhLDGSQ6O4naZzLF+n8dEH1Q6RRjdn3QkjhoXWbV4O4gqZ
-	 vKnjT0jwMl8qwZFD1KuzN+czhKfSTc2qEtctXmaUycZlddetjMGAtnemHaHz2IduuL
-	 CcQS5QTl58VmA==
-Message-ID: <sashiko-outbox-268605@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dm-bufio: share the buffer slab caches between clients
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>, "Alasdair Kergon" <agk@redhat.com>, "Mike
- Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
- Marzinski" <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev
-In-Reply-To: <20261214-feat-dm-bufio-slab-v1-1-2db259dd5789@linux.dev>
-References: <20261214-feat-dm-bufio-slab-v1-1-2db259dd5789@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dKi20A7c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797265398;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nv94Sv+TuolX2eLxUQ3A+wHzOJrcGQMfDUuv+a4oruk=;
+	b=dKi20A7c2NMoNq47RNf+ZltsAR8WzHS27NVZQ/X5pX2Bb9P2V6QCG86tS71xLukbXmkcEL
+	hd2Jv7TGtcZ7OGvf5Zm1ha/flx3bbF0WfF6L5CMduG1jkvhUKbOouROOW/yHMJOVwzoYho
+	NDAZTECrN95aqNFLqTIjtshna1djZz8=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-56-5QnEYRL5PiagRZiXaXtH-Q-1; Mon,
+ 14 Dec 2026 16:23:16 +0000
+X-MC-Unique: 5QnEYRL5PiagRZiXaXtH-Q-1
+X-Mimecast-MFC-AGG-ID: 5QnEYRL5PiagRZiXaXtH-Q_1797265395
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 92D4B19560B6;
+	Mon, 14 Dec 2026 16:23:15 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E1E0420;
+	Mon, 14 Dec 2026 16:23:15 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6BEGNEEH2288620
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 11:23:14 -0500
+Received: (from bmarzins@localhost)
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6BEGNDqV2288605;
+	Mon, 14 Dec 2026 11:23:13 -0500
+Date: Mon, 14 Dec 2026 11:23:13 -0500
+From: Benjamin Marzinski <bmarzins@redhat.com>
+To: Martin Wilck <mwilck@suse.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>,
+        dm-devel@lists.linux.dev
+Subject: Re: [PATCH v4 2/5] libmultipath: unmangle WWIDs if necessary
+Message-ID: <ayAX8RLQTq80xysX@redhat.com>
+References: <20261210225456.142668-1-mwilck@suse.com>
+ <20261210225456.142668-3-mwilck@suse.com>
+ <axyV8L5B16hypPFP@redhat.com>
+ <00979c7838ee899325fa676dbda188958aebcc33.camel@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -61,88 +89,104 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:33:16 +0000
+In-Reply-To: <00979c7838ee899325fa676dbda188958aebcc33.camel@suse.com>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: cKW_D2QQWpsmocZb_I-tZAbBTCG3hQu5VqxbPY4HHrk_1797265395
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dm-bufio: reclaim lock inversion in
-  dm_bufio_get_buffer_slab()
---
+On Mon, Dec 14, 2026 at 09:33:12AM +0100, Martin Wilck wrote:
+> On Fri, 2026-12-11 at 19:31 -0500, Benjamin Marzinski wrote:
+> > On Thu, Dec 10, 2026 at 11:54:52PM +0100, Martin Wilck wrote:
 
-commit ff9701706341cbf0ada32f99f79c39673b554fcc
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+[...]
 
-dm-bufio: share the buffer slab caches between clients
+> > > +repeat:
+> > > +	for (src = wwid, dst = buf;
+> > > +	     dst - buf < WWID_SIZE - 1 && *src;
+> > > +	     src++, dst++) {
+> > > +		/*clang-format on */
+> > > +		int c;
+> > > +
+> > > +		if (_is_whitelisted_char(*src)) {
+> > > +			*dst = *src;
+> > > +			continue;
+> > > +		}
+> > > +		if (*src == '\\') {
+> > > +			c = parse_mangle_seq(src, end);
+> > > +			if (c == -1) {
+> > > +				condlog(3, "%s: wwid \"%s\"
+> > > contains invalid mangle sequence \"%s\"",
+> > > +					__func__, wwid, src);
+> > > +				bad = true;
+> > > +				break;
+> > > +			}
+> > > +			mangled = true;
+> > > +			/*
+> > > +			 * Set src to the last character of
+> > > '\xHH'. The src++
+> > > +			 * in the loop above will move to the char
+> > > after it.
+> > > +			 */
+> > > +			src += 3;
+> > > +			*dst = unmangled_char(c);
+> > > +		} else {
+> > > +			if (keep_invalid) {
+> > > +				if (!invalid)
+> > > +					condlog(3, "%s: wwid
+> > > \"%s\" contains illegal character '%02x'",
+> > > +						__func__, wwid,
+> > > (unsigned char)*src);
+> > > +				invalid = true;
+> > > +			}
+> > > +			*dst = '_';
+> > 
+> > If keep_invalid is set, we shouldn't set *dst to '_', we should set
+> > it
+> > to *src, right?
+> 
+> It doesn't matter, because if invalid is true, we won't use the content
+> of "buf". v3 and earlier had a `break` here. In v4 we keep running
+> through the loop in order to see if there is also a '\xHH' sequence in
+> the string. It's arguably confusing with a boolean called
+> "keep_invalid". If you can think of a better name, let me know. My
+> first attempt used the name "underscore" (with inverted meaning), but I
+> didn't find that satisfactory, either.
 
-This commit shares per-aux_size struct dm_buffer slab caches across all
-dm-bufio clients instead of creating and destroying a cache per client,
-freeing the shared caches on module unload.
+O.k. Maybe I'm just being really slow here. But I'm actually not sure
+why we need keep_invalid at all.
 
-> diff --git a/drivers/md/dm-bufio.c b/drivers/md/dm-bufio.c
-> index 3b66cf1cb9319..64e811244cddb 100644
-> --- a/drivers/md/dm-bufio.c
-> +++ b/drivers/md/dm-bufio.c
+At the end of this loop, buf will be the same regardless of whether or
+not keep_invalid is true. All non-whitelist, non-mangled characters will
+be replaced with '_'. The only difference is that, if keep_invalid is
+true and you encountered an invalid character, you will set invalid to
+true.
 
-[ ... ]
+If you also encountered a mangled sequence, you will have (invalid &&
+mangled). In this case you will repeat the loop with keep_invalid set to
+false. After the repeat, the contents of buf will remain the same, but
+invalid will be false. Instead of looping, you could just set invalid to
+false if mangled is true.
 
-> @@ -2476,6 +2490,39 @@ static unsigned long dm_bufio_shrink_count(struct =
-shrinker *shrink, struct shrin
->  	return count;
->  }
-> =20
-> +static struct kmem_cache *dm_bufio_get_buffer_slab(unsigned int aux_size)
-> +{
-> +	struct kmem_cache *cache =3D NULL;
-> +	struct dm_bufio_slab *slab;
-> +	char slab_name[32];
-> +
-> +	mutex_lock(&dm_bufio_clients_lock);
-> +	list_for_each_entry(slab, &dm_bufio_slabs, list) {
-> +		if (slab->aux_size =3D=3D aux_size) {
-> +			cache =3D slab->cache;
-> +			goto out;
-> +		}
-> +	}
-> +
-> +	slab =3D kmalloc_obj(*slab);
-> +	if (!slab)
-> +		goto out;
-> +	snprintf(slab_name, sizeof(slab_name), "dm_bufio_buffer-%u", aux_size);
-> +	slab->cache =3D kmem_cache_create(slab_name,
-> +					sizeof(struct dm_buffer) + aux_size,
-> +					0, SLAB_RECLAIM_ACCOUNT, NULL);
+If I understand correctly, you do this because dm can't accept both an
+invalid character and a mangled character, so even though your Rule 1
+says to use the original WWID when you find an invalid character, you
+can't if there's also a mangled character (unless the original WWID is
+in the wwids file, which means that dm did accept it after-all).
 
-[Severity: Medium]
-Can holding dm_bufio_clients_lock across GFP_KERNEL allocations here cause
-a memory-reclaim lock inversion?
+Do I have this right? 
 
-kmalloc_obj() and kmem_cache_create() both perform GFP_KERNEL allocations
-that can enter direct reclaim.  Meanwhile, dm_bufio_wq is created with
-WQ_MEM_RECLAIM and runs do_global_cleanup(), which takes
-dm_bufio_clients_lock in check_watermarks() and evict_old().
+-Ben
 
-CPU0                                dm_bufio_wq rescuer
-dm_bufio_get_buffer_slab()
-  mutex_lock(&dm_bufio_clients_lock)
-  kmem_cache_create() (GFP_KERNEL)
-    direct reclaim
-      dm_bufio_shrink_scan()
-        queue_work(dm_bufio_wq,
-                   &c->shrink_work)
-                                    do_global_cleanup()
-                                      evict_old()
-                                        mutex_lock(&dm_bufio_clients_lock)
-                                          <-- stalls rescuer
+> Regards
+> Martin
+> 
+> ---
+> SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 Nürnberg,
+> Germany
+> Geschäftsführer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+> 36809,AG Nürnberg)
 
-Under severe memory pressure, if worker creation stalls and the single
-dm_bufio_wq rescuer runs do_global_cleanup(), it blocks on
-dm_bufio_clients_lock, stalling both buffer eviction and any
-c->shrink_work items queued behind it while the lock holder reclaims.
-
-Since dm_bufio_slabs is independent of dm_bufio_all_clients and
-dm_bufio_client_count, protecting it with its own mutex would avoid the
-reclaim dependency.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-feat-dm-bu=
-fio-slab-v1-1-2db259dd5789@linux.dev?part=3D1
