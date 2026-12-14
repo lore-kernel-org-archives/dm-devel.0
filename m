@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265400;
-	b=qmFcBDsezOlmBeh6IYd5ZygcGqUuur0yi2LFJiRGTwk6gFfl2DwkaN/6y9Q/ghmOrSqS
-	 vwlK36BkhRL7qy2Uwn6ZcPQzvQW1fVyNP07BVtGQKGApbvGg4+opBqm/ILi4TFpNQh6rn
-	 77cQkYi3+P0UHcDaHq07wUdv4zdRlJBvFhZanxvC9f+49qgvV2vJbpm7X9SCmMe3t60BA
-	 ry1H9/3w6KxJpDMjoNrEweT6RnaeAlHJMwzdeq5+u/utrZV0GWT4RXwhkUXW/JqEMLukE
-	 vl/7f1WFBDbNOZTbx3HMDfchb/cnIThBFYH8u4rBPGX4PnbXQW9HKYMt60SgJnA7ekg==
+	t=1797267992;
+	b=v9p5PJYPeiLOGGWtFkokweRyVqby996RdVfP50QZxWLw6Whi3zVqiRxjieirwRWGRmH0
+	 ydMlydMoz0A8pNN5QFd+5p462Z+kwJHHpCr1F9X50l0k8YYkXrn94Xq+8/eawUfHf8Soj
+	 7VvisyT53ZbDvRxjpqTyu0MpSv/nrizMhkGBFkKl4hRc0A5HiAPAIbR89dGgsPhTvcCrY
+	 JAz25bSy+fbifTGpQVFFIS+PWPVfyuHLCBJbC3qCKLXREb0vlYrDS8+QgXT86BI617yWx
+	 k+vlHpLPHmAmABzucyhwSEgI299Tf5dd4z8HhvVYtIKho3xWyTaGTw4CylqlChApVZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267992;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
 	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=nv94Sv+TuolX2eLxUQ3A+wHzOJrcGQMfDUuv+a4oruk=;
-	b=qW/naKOAmZY1B8Fqu0ibemU8CCBqGk96xetKCUxgypkbkRccIBQ7WAXalx2gvCrtMyG8
-	 QVeQJV+nXYluf4n+VrU6pVFVDYeZ/R/Qzd6Kgdt8+q6Cn4w6HBV5Xth8Wmbvvmew0SFi5
-	 rRzz66Z+42XRPa+0QNQjbR0OkMvA2KcdKQMyk/DY/E2rArHbcACBJVtFg1iilQut3d59w
-	 aXeqvgqjlcuRstHSOpMv3+gjBqICf5KqdPZUVhCd1KoMbsrdaqLA9oYz89KtBSaA2thVG
-	 bmcGyXHcjMC1ZHBrixxUzlxp6OOeYV97lm65ccx7xcymZxiEPjH6YEhOlIMeTF5pvfw==
+	bh=eKIgGCWdbqAyFCXBrsvc+WdDLEh2ovIZoNtP9Zd2IMA=;
+	b=VDuN3iESo+WdgErLugLi6gEGV5rTWO7YHliRMkJcL4Rjao/xKeUdFnsXHICgHF+wXo8X
+	 66Onc5GBFOw9GbXPsTaMcABFx8nFhtfnYeSDtsLEhPh79gjQ0PTwFtkuVD9Tu7losNeI8
+	 7I5zMb0WW6jng1AfCpfh1Vr+xfILpfVFqmZxOkM+u+5avchflPUnm7DKlgt3Uv0vk/h50
+	 hub7S91zmahQDCi1y/i8ukx3xxJ8MSKMPGA9/IsRnLVIlIWoseIjEQHni7XPA1CRJbgDK
+	 M2A8cGHg450LXy7/WPeuLD4wwa8xhYiIt+UTAYn6JN7BHscRj/rjftSoC1OXczerA8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dKi20A7c;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LUaB7aqb;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9DE606A329
-	for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 16:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9DE606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3520C606A33A
+	for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 17:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3520C606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dKi20A7c
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LUaB7aqb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797265398;
+	s=mimecast20190719; t=1797267991;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=nv94Sv+TuolX2eLxUQ3A+wHzOJrcGQMfDUuv+a4oruk=;
-	b=dKi20A7c2NMoNq47RNf+ZltsAR8WzHS27NVZQ/X5pX2Bb9P2V6QCG86tS71xLukbXmkcEL
-	hd2Jv7TGtcZ7OGvf5Zm1ha/flx3bbF0WfF6L5CMduG1jkvhUKbOouROOW/yHMJOVwzoYho
-	NDAZTECrN95aqNFLqTIjtshna1djZz8=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	bh=eKIgGCWdbqAyFCXBrsvc+WdDLEh2ovIZoNtP9Zd2IMA=;
+	b=LUaB7aqb67WgPxBeIrGiHw2khUYtyM0tSgdYyz9rdB0azCLkttTx0JLvFX2Rj56KITXoS0
+	Fi5ialmGdQHgUjQXt4oVo8qM9psl7B2sL5JvTotrKkoT9AJy6LbwOqQFSVLRj12T14vmm7
+	HuOkadGZv4BD31nm1+SCTFbB9XzsEZ0=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-56-5QnEYRL5PiagRZiXaXtH-Q-1; Mon,
- 14 Dec 2026 16:23:16 +0000
-X-MC-Unique: 5QnEYRL5PiagRZiXaXtH-Q-1
-X-Mimecast-MFC-AGG-ID: 5QnEYRL5PiagRZiXaXtH-Q_1797265395
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-517-AY4SMD6oOgam7VF_D3cKMw-1; Mon,
+ 14 Dec 2026 17:06:24 +0000
+X-MC-Unique: AY4SMD6oOgam7VF_D3cKMw-1
+X-Mimecast-MFC-AGG-ID: AY4SMD6oOgam7VF_D3cKMw_1797267983
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 92D4B19560B6;
-	Mon, 14 Dec 2026 16:23:15 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2580119560AA;
+	Mon, 14 Dec 2026 17:06:23 +0000 (UTC)
 Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E1E0420;
-	Mon, 14 Dec 2026 16:23:15 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C2D5C30002E2;
+	Mon, 14 Dec 2026 17:06:22 +0000 (UTC)
 Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6BEGNEEH2288620
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6BEH6Lgc2324414
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 11:23:14 -0500
+	Mon, 14 Dec 2026 12:06:21 -0500
 Received: (from bmarzins@localhost)
-	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6BEGNDqV2288605;
-	Mon, 14 Dec 2026 11:23:13 -0500
-Date: Mon, 14 Dec 2026 11:23:13 -0500
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6BEH6Loo2324413;
+	Mon, 14 Dec 2026 12:06:21 -0500
+Date: Mon, 14 Dec 2026 12:06:21 -0500
 From: Benjamin Marzinski <bmarzins@redhat.com>
 To: Martin Wilck <mwilck@suse.com>
 Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>,
         dm-devel@lists.linux.dev
-Subject: Re: [PATCH v4 2/5] libmultipath: unmangle WWIDs if necessary
-Message-ID: <ayAX8RLQTq80xysX@redhat.com>
+Subject: Re: [PATCH v4 5/5] libmultipath: maybe_unmangle_wwid(): unmangle
+ repeatedly
+Message-ID: <ayAiDQT4LT-vn2KM@redhat.com>
 References: <20261210225456.142668-1-mwilck@suse.com>
- <20261210225456.142668-3-mwilck@suse.com>
- <axyV8L5B16hypPFP@redhat.com>
- <00979c7838ee899325fa676dbda188958aebcc33.camel@suse.com>
+ <20261210225456.142668-6-mwilck@suse.com>
+ <axzT4way8-o3h9Dz@redhat.com>
+ <936e688a8608b25af159771617382855629c9748.camel@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -89,104 +90,223 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <00979c7838ee899325fa676dbda188958aebcc33.camel@suse.com>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+In-Reply-To: <936e688a8608b25af159771617382855629c9748.camel@suse.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: cKW_D2QQWpsmocZb_I-tZAbBTCG3hQu5VqxbPY4HHrk_1797265395
+X-Mimecast-MFC-PROC-ID: OkJxVElDnqkHZtgQ7x90XsZ6QZj3A6-GW3p6Em2zY3M_1797267983
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 09:33:12AM +0100, Martin Wilck wrote:
-> On Fri, 2026-12-11 at 19:31 -0500, Benjamin Marzinski wrote:
-> > On Thu, Dec 10, 2026 at 11:54:52PM +0100, Martin Wilck wrote:
+On Mon, Dec 14, 2026 at 09:43:47AM +0100, Martin Wilck wrote:
+> On Fri, 2026-12-11 at 23:56 -0500, Benjamin Marzinski wrote:
+> > On Thu, Dec 10, 2026 at 11:54:55PM +0100, Martin Wilck wrote:
 
 [...]
 
-> > > +repeat:
-> > > +	for (src = wwid, dst = buf;
-> > > +	���� dst - buf < WWID_SIZE - 1 && *src;
-> > > +	���� src++, dst++) {
-> > > +		/*clang-format on */
-> > > +		int c;
+> > >  size_t maybe_unmangle_wwid(char new_wwid[WWID_SIZE], const char
+> > > *wwid)
+> > >  {
+> > >  	char buf[WWID_SIZE], *dst;
+> > > @@ -153,6 +177,20 @@ repeat:
+> > >  	}
+> > >  
+> > >  	*dst = '\0';
 > > > +
-> > > +		if (_is_whitelisted_char(*src)) {
-> > > +			*dst = *src;
-> > > +			continue;
-> > > +		}
-> > > +		if (*src == '\\') {
-> > > +			c = parse_mangle_seq(src, end);
-> > > +			if (c == -1) {
-> > > +				condlog(3, "%s: wwid \"%s\"
-> > > contains invalid mangle sequence \"%s\"",
-> > > +					__func__, wwid, src);
-> > > +				bad = true;
-> > > +				break;
-> > > +			}
-> > > +			mangled = true;
-> > > +			/*
-> > > +			 * Set src to the last character of
-> > > '\xHH'. The src++
-> > > +			 * in the loop above will move to the char
-> > > after it.
-> > > +			 */
-> > > +			src += 3;
-> > > +			*dst = unmangled_char(c);
-> > > +		} else {
-> > > +			if (keep_invalid) {
-> > > +				if (!invalid)
-> > > +					condlog(3, "%s: wwid
-> > > \"%s\" contains illegal character '%02x'",
-> > > +						__func__, wwid,
-> > > (unsigned char)*src);
-> > > +				invalid = true;
-> > > +			}
-> > > +			*dst = '_';
+> > > +	/*
+> > > +	 * The WWID may have been mangled more than once, e.g. if
+> > > the device's
+> > > +	 * WWID contained a \xHH sequence, which sg_inq mangles to
+> > > \x5cxHH.
+> > > +	 * Such sequences must be strictly avoided in WWIDs used
+> > > by multipathd,
+> > > +	 * because libdm mangling/unmangling will modify them, and
+> > > because
+> > > +	 * libdm rejects "\x5cx" right away. Therefore unmangle
+> > > until no \xHH
+> > > +	 * sequences are left. This terminates, because every pass
+> > > shortens
+> > > +	 * the string by at least 3 characters.
+> > > +	 */
+> > > +	if (!bad && !invalid && mangled)
+> > > +		while (unmangle_in_place(buf) > 0)
+> > > +			;
+> > > +
 > > 
-> > If keep_invalid is set, we shouldn't set *dst to '_', we should set
-> > it
-> > to *src, right?
+> > If we do this, do we need to worry about this check above this, where
+> > we
+> > retry to deal with a wwid with invalid and mangled characters? Won't
+> > all the
+> > mangled characters be taken care of?
 > 
-> It doesn't matter, because if invalid is true, we won't use the content
-> of "buf". v3 and earlier had a `break` here. In v4 we keep running
-> through the loop in order to see if there is also a '\xHH' sequence in
-> the string. It's arguably confusing with a boolean called
-> "keep_invalid". If you can think of a better name, let me know. My
-> first attempt used the name "underscore" (with inverted meaning), but I
-> didn't find that satisfactory, either.
+> After running through the first loop with !keep_invalid, there should
+> be no invalid characters left in the WWID string itself. But they can
+> be "recreated" from '\xHH' sequences by the libdm "round-trip" when we
+> create maps.
+> 
+> The unmangle_in_place loop is for the case where we still have '\xHH'
+> sequences in the string. It can happen if the '\' itself was mangled.
+> The test cases in wwid-mangle.c that are fixed by patch 5/5 are
+> examples of such arguably weird "WWIDs".
 
-O.k. Maybe I'm just being really slow here. But I'm actually not sure
-why we need keep_invalid at all.
+My oversight was that if we don't set invalid to false when mangled is
+true, we always pick the unmodified wwid, which then would have both
+invalid and mangled characters. 
 
-At the end of this loop, buf will be the same regardless of whether or
-not keep_invalid is true. All non-whitelist, non-mangled characters will
-be replaced with '_'. The only difference is that, if keep_invalid is
-true and you encountered an invalid character, you will set invalid to
-true.
+Also should the unmangling code (both in mangle_in_place() and in
+maybe_unmangle_wwid() itself) check _is_whitelisted_char() and set the
+character to '_' if it's not whitelisted, instead of just checking that
+it's printable with unmangled_char().
 
-If you also encountered a mangled sequence, you will have (invalid &&
-mangled). In this case you will repeat the loop with keep_invalid set to
-false. After the repeat, the contents of buf will remain the same, but
-invalid will be false. Instead of looping, you could just set invalid to
-false if mangled is true.
-
-If I understand correctly, you do this because dm can't accept both an
-invalid character and a mangled character, so even though your Rule 1
-says to use the original WWID when you find an invalid character, you
-can't if there's also a mangled character (unless the original WWID is
-in the wwids file, which means that dm did accept it after-all).
-
-Do I have this right? 
+We could be really pendantic and handle non-printing multi-byte utf-8
+characters also, but I'm not sure that's necessary. If we did that, it
+would probably be easier to do the recursive unmangling first, and then
+do a second pass were we checked for whitelisted characters, excluding
+non-printing multi-btye characters.
 
 -Ben
 
-> Regards
 > Martin
 > 
-> ---
-> SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N�rnberg,
+> > 
+> > -Ben
+> > 
+> > >  	/*
+> > >  	 * 1. If we found an invalid character, it can't be
+> > > mangled by udev,
+> > >  	 *    use original WWID.
+> > > diff --git a/tests/wwid-unmangle.c b/tests/wwid-unmangle.c
+> > > index da4b4c9..1ba3fd5 100644
+> > > --- a/tests/wwid-unmangle.c
+> > > +++ b/tests/wwid-unmangle.c
+> > > @@ -255,8 +255,6 @@ static void test_wwid_unmangle_05(void **state)
+> > >  	const char *const expected = "wwid with mangled space";
+> > >  	size_t res;
+> > >  
+> > > -	skip();
+> > > -
+> > >  	will_return_int(__wrap_check_wwids_file, 1);
+> > >  	will_return_int(__wrap_check_wwids_file, 1);
+> > >  	res = maybe_unmangle_wwid(wwid_buf, wwid);
+> > > @@ -272,8 +270,6 @@ static void test_wwid_unmangle_06(void **state)
+> > >  	const char *const expected = "wwid with\\mangled
+> > > backslash";
+> > >  	size_t res;
+> > >  
+> > > -	skip();
+> > > -
+> > >  	will_return_int(__wrap_check_wwids_file, 1);
+> > >  	will_return_int(__wrap_check_wwids_file, 1);
+> > >  	res = maybe_unmangle_wwid(wwid_buf, wwid);
+> > > @@ -767,7 +763,7 @@ static void test_mangle_hex_01(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\x3bY", "X;Y" },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* \xHH sequences encoding a UTF-8 character */
+> > > @@ -781,7 +777,7 @@ static void test_mangle_hex_02(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\xe2\\x86\\x92Y",
+> > > "X→Y" },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* \xHH sequence encoding an unprintable character */
+> > > @@ -795,7 +791,7 @@ static void test_mangle_hex_03(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\x09Y", "X_Y" },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* \xHH sequence that has been mangled several times */
+> > > @@ -809,8 +805,7 @@ static void test_mangle_hex_04(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\x5cx5cx3bY",
+> > > "X;Y" },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(NO_MANGLE) | SKIP(SG_INQ_MANGLE)
+> > > |
+> > > -				    SKIP(SCSI_ID_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* illegal ASCII and UTF-8 characters */
+> > > @@ -838,7 +833,7 @@ static void test_mangle_combo_02(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X_Y\\x3bZ", "X_Y;Z"
+> > > },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* illegal ASCII character after \xHH sequence */
+> > > @@ -852,7 +847,7 @@ static void test_mangle_combo_03(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\x3bY_Z", "X;Y_Z"
+> > > },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* UTF-8 character before \xHH sequence */
+> > > @@ -866,7 +861,7 @@ static void test_mangle_combo_04(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X→Y\\x3bZ", "X→Y;Z"
+> > > },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* UTF-8 character after \xHH sequence */
+> > > @@ -880,7 +875,7 @@ static void test_mangle_combo_05(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\x3bY→Z", "X;Y→Z"
+> > > },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* illegal ASCII, UTF-8 character, and \xHH sequence */
+> > > @@ -894,7 +889,7 @@ static void test_mangle_combo_06(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X→Y_Z\\x3b",
+> > > "X→Y_Z;" },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  /* \xHH sequence, UTF-8 character, and illegal ASCII */
+> > > @@ -908,7 +903,7 @@ static void test_mangle_combo_07(void **state)
+> > >  			[SCSI_ID_MANGLE] = { "X\\x3bY→Z_",
+> > > "X;Y→Z_" },
+> > >  		}
+> > >  	};
+> > > -	run_mangle_test(&t, SKIP(SG_INQ_MANGLE));
+> > > +	run_mangle_test(&t, 0);
+> > >  }
+> > >  
+> > >  static int test_wwid_mangle_unmangle(void)
+> > > -- 
+> > > 2.56.1
+> > > 
+> 
+> -- 
+> Dr. Martin Wilck <mwilck@suse.com>
+> SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 Nürnberg,
 > Germany
-> Gesch�ftsf�hrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-> 36809,AG N�rnberg)
+> Geschäftsführer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+> 36809,AG Nürnberg)
 
