@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347266;
-	b=Woc9fA+yvOSlERdYKeaGu6Tklz3aM2GsguyAIU3/VAROBLna9AFZatuijm0ZPy7HQuKX
-	 CdHw7YziJjqKTmROFCUl+uXv9rIf5guHfGGQNjf3QOmbltkqsbctUFOCx8zER7f+zmvBE
-	 ESIXyGiWSr6B9vPH0aXs5V3pE2C/EetVYGzshQ0ZcmYiJ+AXCHKFfMIMvd1FggZrfgZ8c
-	 HiHtXF+x50+Ehgb0XVPPk6GFmv/v+VgwW8vK4BqPyCplr15RDWXwUtq1SeOkbXUkih3FK
-	 i21jK5pbLNCsy0sWhv1yXyehppOYv9SWtSLwP/0K9A6hKtnzz6twDzfKA7mf5WdOfkA==
+	t=1797349148;
+	b=kLzVy2pCTXuV4TdbHNcB3gqq93m0TcRAZod1RPmRoDwbXoJjmkolcPsmmWDWF6fRbk26
+	 mLt2d/qQJeTSjV4Xq+TC5RvxLCyNOyGGHoTXavIi2VK5SQr6SJ0ZQdxbVl4fKIjbFtREN
+	 ng8qLdtBiWWXFo07euWJ+KCHAZqgRUxYuYXU+3aYooBLJUC1NotPHC9seaJXhi9fl50JI
+	 RwScwqpvr+j3wStd7+U5ZO8lG25z2N4iUIvMxjX9eV8PPRAWgPYrm2chrWBzj9GuI1ekr
+	 GmAYyhBuETObL3O8Yte6ruf8nP+/4hHyBaAUxDaTSEJg9ZLwA6AuuvKucCb404GKAkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349148;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:MIME-Version:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:To:Cc:In-Reply-To:References:Date:
 	 Message-Id:X-Mailer;
-	bh=FAJ2/mY3nTQzfcnKYYMu3OlHZvlWpoVZsaM7ppC+/cE=;
-	b=Yd2sKnoN8BdOuFEY1OmktL/lwgSOTnkjXi+9KIGx23jKo7fTAn7eRL/O88jH/C8PZqYc
-	 hzRvN1Je2ufoXrbYL87fbrcxxGaQoZBQGKTYcdBd8TtqHwuXVkfSQzVIazQx/ugjRiRIG
-	 bF8bFTPqu+j87N4PJOpNGcHBYEz6Cg+h5LrkgZXjXgjIWqm8c5v9f6zOJkrnOVsQ/ef0m
-	 P6kzW47H4HVrw0pu8JzqQlNRII2auOMkXzsxCFODJ00U25KrUPqtlapZVRWhgFh3SeZ+8
-	 Pd7+Z1kUMg1i9V7FIutx6VnGpZT9xstzkHmEnRmrLJ+nqLMPm7Lao5ZUSEL4mnIbHtw==
+	bh=H67KaR4pufdWNLVSxAiftmZiqX37VCYUDUg7axUuVfw=;
+	b=kGeJ7qmshi6WdK7gpyqFU/9gm5MGlUR7v3SkKxLwgu26LIZBrq9Gb1MLwLXAMlPualUs
+	 eyV6OktJ45C3iRgw6Lu92pQY4osdky24zlL2KXAggEN41U5MRl7IBIGxh9sT1rdmXqv7q
+	 OARB+NtfwOV6FL4Wy+Uu28xIHFvmZhcGCVNELia6kfjIfmVnizrhkultOHxm54VmDbdgz
+	 IUTR85DAJ2UykrFhQHOKi36kqL8s/jJpvTFnLTGobcXrb9Sb5ZqfxX/w1Zc2jTqnPuojc
+	 OyYzpmWD7oyKl8nazdNDSnebIUaIC3IOuAdBbsyRgVrRZG128hYt+SOqcSA8fZqV65Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EzmVUxsC;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EouOWohU;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC26F606A33B
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 15:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC26F606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6415606A33D
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 15:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6415606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EzmVUxsC
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so9226205e9.1
-        for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 07:07:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EouOWohU
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so7999655e9.1
+        for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 07:39:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797347262; x=1797952062; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1797349146; x=1797953946; darn=lists.linux.dev;
         h=message-id:date:references:in-reply-to:cc:to:subject
          :content-transfer-encoding:content-type:mime-version:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=FAJ2/mY3nTQzfcnKYYMu3OlHZvlWpoVZsaM7ppC+/cE=;
-        b=EzmVUxsCuZHUMyjuc25mLYbDdoIZumek9brEiHy1/I7WSaXDERAZhGeZqCb/7KPyMV
-         9KXQmIMjSxEn772UYzkc72SCyDHwKDAGPBXBOObJD62erFFs/IgsOS+Ac9Qul2sk2f00
-         VlZ6H805Jq6mqRIJWgIkgKLbAgt3ISbLh2xcIJBQX7yLVpLzu8tmQ3ZtCcUl3o5nl/ak
-         hGu2s9NoOp4hrxE3VWU3uY/ocp4Zl1oDg4tYG/vhjROl8X0HUb508G0z/houqTxq4UY8
-         XIVGkC6sVWoIgxwoRo/qWxiBnhOTJ2yuJfLNr4t0FJ4cXyFFhgGDwxPX3IszdQFOMM7b
-         6hPQ==
+        bh=H67KaR4pufdWNLVSxAiftmZiqX37VCYUDUg7axUuVfw=;
+        b=EouOWohUw0X4PAah+afwlZmPwd2IvLT+PTM6xGUbN2jae082CBrEe7hzHujTmTdb82
+         2KA8y6m4TMSjjgUmxTBvphe9/1hsuTflYEinY41ggXGNOEjwAWj6I+frGfN8awyB8D2v
+         3w9b+sItQlVd0TVJkFaO/WAGtkaQDdKWdseUXCmd0wu6MMYwMcfK+iAIWu/ruO5Cma8o
+         FPAHK5t6V6j2Q89l5SI9tv3CodfIGFtqOnu7MV/QJQzMfLoxyz9Rzkh4H9clk8+8F5LK
+         UlDGiexGEFcdmMgMArnCbla+pE9wgQUZFNyZ2Zo0bza7kSyD8C+hVpCKF69IRs0NwQIR
+         rwug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347262; x=1797952062;
+        d=1e100.net; s=20260707; t=1797349146; x=1797953946;
         h=message-id:date:references:in-reply-to:cc:to:subject
          :content-transfer-encoding:content-type:mime-version:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FAJ2/mY3nTQzfcnKYYMu3OlHZvlWpoVZsaM7ppC+/cE=;
-        b=SIYOil7Z9SEtwdU1yMtLPW05FsdLuAcKrmQOTV/IIKhujaWee7g+NHhUJXRdGFKIvB
-         usMQEB4bbbBp27e2c6DJurHKJ6gg+lt2Q/Uy9bEP99MMN4tkXh2In0y/F+eC3PcQobSJ
-         r3VNEVlkaGyhXrf3OqDgeCIZS4FNEdr7eN/dAj4LCuBkFSy3eIgD8Z7pZuSEsZVaXC2v
-         OxQDI1T2YHNBIZZUmWgEzlPJH1lVJVhWCDR9KkaVpV52MKToiOjQ9YsKclZCUH4CmjS2
-         7zd3hvT9BLKKU/VQs2nm0mUy5auAXzsfUatrHG25kCzf6AmaL0m6uVNx5YhwFTA18KY1
-         26kQ==
-X-Gm-Message-State: AB4q+uEfvxnv/hZ/I1pTmlM6TRVZnI2rcwPpONDIhiY4PAdEs7xKETYR
-	cHD3810dlZVjJ+pmM5wgYcmIIO64irdlhNH5VXYe0y1SU1HJXN2TzObvKEvn6D8k6x8=
-X-Gm-Gg: AZFdTZfIHTZ+sEhapLdHv0hrrunslbsgjgg/e+RcbdZmmcwd1XZjTMQPZw673/w+JPK
-	FPiey2WWooxieyWcvfKbnQRMhefKzWKfR8iHfV3Owe7YcNRzMez8iC0rzujCGvmY+BPyTMdgLPq
-	MRghtUAfaeO48MOWRJmJWokITfhg2VLly+odaui8W4y4XaHofPAYoq0/JPIROg2O/Nw/GAMjf8+
-	wZdw8rtidmkD6VJFxQGVbQ9i3E1sXdBMAihulXiCSRwcxMnk46njB4keQ6QvqJeUVqaOXS0cvty
-	PCjCF/VpLNrZwxFfaQbOfDvus/+/l0XGiMguBQfBlYtrdmWROmGpzR5zeqVuxj+smG+DQPM1Nnu
-	4ulkFW5CbT+xZKrWa+bxEeqPWOSutRsiV7elcDyVbPfrV3NptDkbfRi/x0GjiSu3MrVAWBkbbW+
-	8/9biv/WqNiplTkBxh4Ixgj7s2LlNKBHc0y6cdy3IYWfOMHUCarEG5fCE8gL1vyPT+J2QcixUzA
-	fh03m76Wo5wpUYCZLW4YlKAXX5JJXyBxPyKX3kV3Lqd4qjePbGARXd8thb5P31pW69Er3x38NIG
-	dsNW4DIgSYEygiJ31r4NUBZ+uWYm+bVK7bPdbSa/Ox0YNphtl1CT1ZO+8lofOJpL7iSi9aPi/9+
-	eSbnpaanwnjNBenR7H9dy3u6m3nEI900R+ZUwuZ0=
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr168596105e9.20.1797347261931;
-        Tue, 15 Dec 2026 07:07:41 -0800 (PST)
+        bh=H67KaR4pufdWNLVSxAiftmZiqX37VCYUDUg7axUuVfw=;
+        b=eJxamiqhxAaiH3tjM1VpDR3JOmgGksRpDPWINiL12xJixPpGu5Im9XDObgNinLSGrm
+         Pm08UFHDTtbHfZ9DZYbeloebMEfLHgwCOkHk0cuI9BeQLPsdlIb2pumgRsjoKpMXT1NC
+         YVeRYNx2GsH0b2B8m9PyAdsLlF3Ez7Y3Y2YQen+UBtA/gvEqtCiG8yQl1KnCLGQQzIm6
+         YUs2y3RDMXkr4japCSkZyarKbNCTEzyi6tczvGXtM1y6tfshbM3kkxUcGtUmm833bZu+
+         3NCxnuIikM/Ix2mRDSaUkHZhoyzNdVvT3oBHbVJXcVOSu5OIVSCCLIOE/7emPFjl9vwe
+         /QIA==
+X-Forwarded-Encrypted: i=1; AL+hErHY9SwEoT2tQoBiy2MJpNWDt1eJ/N3sLjOO0jdG280/o1aG3EBUbVAmXmgkHng4yu2J9B9G+gs15A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGquVAX8gfZ9YxO6hYmsub+W4qLYuYKpvoIkNtkTd5y5Np583mw
+	K0l8WTPbqFRhdniFrAxlWpBDVuW6sC3lvSodc/18IQu5M3yzN2G8BKdY2pCtjZoVtAPARsV7Rx1
+	6Om/m/G0=
+X-Gm-Gg: AZFdTZdjJJBrltGV6BP2mBHUfoky4vh1Nvdbh6YLNI7rDPBTBj2t60a2VjFyUtgsaLp
+	AXndEqnMoGEU72GnN/KFGHm3+Xk+ZoyxOnJrnkh8jh6tPQ2onR75CkzZk/2DgBLxCTPaBareaZc
+	QYA6iEhc7iK38unnEDbOWJLe6mtTdAg8ljVZJVWKTnjL4U5x0OdJY2M9ighxVX13Dlm/itykCvk
+	tjv1OdNKQgvw1UYDoCed+r5/ZP0jFGU7m4GKRA1k/FOonZ8hhNlIWACSsCaXFTrHobdTMGAKw4E
+	4yKUnWC4f4BX8UQMDqIM26TEyC/2Z4LG2dLi+/Vzb6JBZ8zdD4SwnedV4FOOOa29AvGnrP/JJUX
+	IWPeR8Xoy90/ggqOVXlQBfVjlPUVxmh/8wcQ39UNzAbb6fyHdBhHBv12FVDQffvrysbJTBKDo32
+	XtRx3q7wdm2C5RfHefAbc1tb2a/Pcx8/PuqZd/sfKRkB6QGLfXlXyV1Wi3at+k8WbtYgisH4eFf
+	9nUiN+8CQIuViJWWAgJS0EZxL9LFd7FbTpg8OIhqJrmUrgi9cQUQqGc/9z38rFByE0O6QSioCTT
+	cgDd2FQRqrOEASMtko/AIvZTx4p11MQryoEhot6l4Ufk6GvDctR1LQG668P/aYziJNCDgFW2l4n
+	4CkUW04FzWkQOntx8eI7t3sx0SQ54BWazsppiig==
+X-Received: by 2002:a05:600d:6504:20b0:4bd:88c7:f604 with SMTP id 5b1f17b1804b1-4bd88c7fb09mr63802215e9.24.1797349145908;
+        Tue, 15 Dec 2026 07:39:05 -0800 (PST)
 Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e9f0d90fe0sm1366573f8f.26.2026.12.15.07.07.41
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e967168002sm3963505f8f.14.2026.12.15.07.39.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:07:41 -0800 (PST)
+        Tue, 15 Dec 2026 07:39:05 -0800 (PST)
 From: Martin Wilck <martin.wilck@suse.com>
 X-Google-Original-From: Martin Wilck <mwilck@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -93,235 +95,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v7 1/1] multipathd: recheck WWIDs of re-added paths
- with the device
-To: Brian Bunker <brian@purestorage.com>
-Cc: dm-devel@lists.linux.dev, Benjamin Marzinski <bmarzins@redhat.com>, 
- Martin Wilck <mwilck@suse.com>, 
- Christophe Varoqui <christophe.varoqui@opensvc.com>
-In-Reply-To: <20261214234506.72037-2-brian@purestorage.com>
-References: <20261214234506.72037-2-brian@purestorage.com>
-Date: Tue, 15 Dec 2026 16:07:38 +0100
-Message-Id: <179734725899.76906.1952238680020425308.b4-review@b4>
+Subject: Re: [PATCH v2 1/2] multipathd: add an interactive help command
+To: Ganesh Andhale <gandhale@redhat.com>
+Cc: christophe.varoqui@opensvc.com, dm-devel@lists.linux.dev, 
+ bmarzins@redhat.com, mwilck@suse.com
+In-Reply-To: <20261214171340.75333-1-gandhale@redhat.com>
+References: <20261214171340.75333-1-gandhale@redhat.com>
+Date: Tue, 15 Dec 2026 16:38:59 +0100
+Message-Id: <179734913972.76906.890226212735406366.b4-review@b4>
 X-Mailer: b4 0.17-dev
 
-> multipathd takes a path's WWID from udev. When a change uevent reports
-> a different WWID, uev_update_path() removes the path from its map and
-> re-adds it through uev_add_path(), which places it in whatever map owns
-> the new WWID. The removal can block for seconds while the map is
-> suspended, so by the time the path is re-added, the WWID in the uevent
-> may no longer be what the device reports. If it is wrong, the path goes
-> into the map of a different LUN and I/O for one LUN is silently sent to
-> another.
+> Add help and its ? alias so users can list supported commands directly.
+> Reuse the generated command reference to keep the output in sync with the
+> registered commands. Allow non-root users to run help without taking the
+> map state lock.
 > 
-> If recheck_wwid is set, confirm the WWID with the device over SG_IO
-> before such a re-add puts the path into a map, as recheck_wwid already
-> does when a failed path comes back. If the device doesn't confirm it,
-> or its WWID can't be read, leave the path out of the map: orphan it,
-> clear its WWID and mark it INIT_MISSING_UDEV, so the checker retriggers
-> udev after retrigger_delay and the path is re-added from fresh data.
-> Do the same if the path state is still pending: the kernel treats a
-> new path as usable, and waiting for the state or for SG_IO would stall
-> the uevent handler. A path that is down is checked by recheck_wwid once
-> it comes up.
+> Document the command and cover both spellings in the parser tests.
 > 
-> To tell these re-adds from ordinary adds, turn the need_do_map argument
-> of uev_add_path() and ev_add_path() into a set of enum add_path_flags:
-> ADD_PATH_LOAD_MAP, as before, and the new ADD_PATH_CHECK_WWID. The
-> latter is passed only for the re-add at the end of uev_update_path()
-> after udev reported a changed WWID. The re-add after a udev retrigger,
-> and ordinary adds, are unchanged, so udev data obtained by a retrigger
-> is trusted.
-> 
-> Split check_path_wwid() out of check_path_wwid_change() so that a
-> failure to read the device's WWID can be told apart from a match.
-> check_path_wwid_change() still returns true only on a mismatch.
-> 
-> Document the new case under recheck_wwid in multipath.conf(5).
-> 
-> Signed-off-by: Brian Bunker <brian@purestorage.com>
+> Suggested-by: Martin Wilck <mwilck@suse.com>
+> Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
+> Reviewed-by: Benjamin Marzinski <bmarzins@redhat.com>
 
-Email threading doesn't work correctly for your patch series.
-This confuses b4. The same has happened on your v6 series already.
-v1, ..., v5 were ok.
+
+This patch doesn't apply cleanly either, apparently because you based
+it on your "reload flush" set. You can do this if the previous series
+is reviewed and applied, but not otherwise. You'd at least need to
+tell us how to apply the patch.
+
+In general, you could have sent both the "reload flush" set and this
+one in a single "misc enhancements" series. Since there are open review
+comments on both series, you could actually join them into a single v3
+series.
+
 
 > ---
->  multipath/multipath.conf.5.in |  9 +++--
->  multipathd/cli_handlers.c     |  2 +-
->  multipathd/main.c             | 70 ++++++++++++++++++++++++++---------
->  multipathd/main.h             | 13 ++++++-
->  4 files changed, 72 insertions(+), 22 deletions(-)
+>  multipathd/callbacks.c     |  1 +
+>  multipathd/cli.c           | 10 +++++++---
+>  multipathd/cli.h           |  3 ++-
+>  multipathd/cli_handlers.c  |  9 +++++++++
+>  multipathd/multipathd.8.in |  5 +++++
+>  multipathd/uxlsnr.c        |  3 ++-
+>  tests/cli.c                |  4 ++++
+>  7 files changed, 30 insertions(+), 5 deletions(-)
 >
-> diff --git a/multipath/multipath.conf.5.in b/multipath/multipath.conf.5.in
-> index a577dfc..c3568e7 100644
-> --- a/multipath/multipath.conf.5.in
-> +++ b/multipath/multipath.conf.5.in
-> @@ -1382,9 +1382,12 @@ The default is: \fB\(dqNONE\(dq\fR
->  If set to \fIyes\fR, when a failed path is restored, its wwid is rechecked. If
->  the wwid has changed, the path is removed from the current multipath device,
->  and re-added as a new path. Multipathd will also recheck a path's wwid if it is
-> -manually re-added. This option only works for SCSI devices that are configured
-> -to use the default uid_attribute, \fIID_SERIAL\fR, or sysfs for getting their
-> -wwid.
-> +manually re-added, and before re-adding a path whose wwid udev reported as
-> +changed. If the device doesn't confirm the new wwid, its wwid can't be read, or
-> +the path's state isn't known yet, the path is left out of the multipath device
-> +and udev is asked to report its wwid again. This option only works for SCSI
-> +devices that are configured to use the default uid_attribute, \fIID_SERIAL\fR,
-> +or sysfs for getting their wwid.
->  .RS
->  .TP
->  The default is: \fBno\fR
+> diff --git a/multipathd/callbacks.c b/multipathd/callbacks.c
+> index 8637506..6ff1b76 100644
+> --- a/multipathd/callbacks.c
+> +++ b/multipathd/callbacks.c
+> @@ -1,5 +1,6 @@
+>  void init_handler_callbacks(void)
+>  {
+> +	set_unlocked_handler_callback(VRB_HELP, HANDLER(cli_help));
+>  	set_handler_callback(VRB_LIST | Q1_PATHS, HANDLER(cli_list_paths));
+>  	set_handler_callback(VRB_LIST | Q1_PATHS | Q2_FMT, HANDLER(cli_list_paths_fmt));
+>  	set_handler_callback(VRB_LIST | Q1_PATHS | Q2_RAW | Q3_FMT,
+> diff --git a/multipathd/cli.c b/multipathd/cli.c
+> index 6e8a3b6..445231a 100644
+> --- a/multipathd/cli.c
+> +++ b/multipathd/cli.c
+> @@ -176,6 +176,8 @@ load_keys (void)
+>  
+>  	r += add_key(keys, "list", VRB_LIST, 0);
+>  	r += add_key(keys, "show", VRB_LIST, 0);
+> +	r += add_key(keys, "help", VRB_HELP, 0);
+> +	r += add_key(keys, "?", VRB_HELP, 0);
+
+"help" is ok, but I'd rather not have "?" here. The effect for the user
+is almost the same anyway.
+
+>  	r += add_key(keys, "add", VRB_ADD, 0);
+>  	r += add_key(keys, "remove", VRB_DEL, 0);
+>  	r += add_key(keys, "del", VRB_DEL, 0);
+> @@ -445,11 +447,13 @@ do_genhelp(struct strbuf *reply, const char *cmd, int error) {
+>  	return get_strbuf_len(reply) - initial_len;
+>  }
+>  
+> -
+> -void genhelp_handler(const char *cmd, int error, struct strbuf *reply)
+> +int genhelp_handler(const char *cmd, int error, struct strbuf *reply)
+>  {
+> -	if (do_genhelp(reply, cmd, error) == -1)
+> +	if (do_genhelp(reply, cmd, error) == -1) {
+>  		condlog(0, "genhelp_handler: out of memory");
+> +		return 1;
+> +	}
+> +	return 0;
+>  }
+>  
+>  char *
+> diff --git a/multipathd/cli.h b/multipathd/cli.h
+> index 8de7d5b..e903d63 100644
+> --- a/multipathd/cli.h
+> +++ b/multipathd/cli.h
+> @@ -41,6 +41,7 @@ enum {
+>  	VRB_GETPRHOLD		= 26,
+>  	VRB_SETPRHOLD		= 27,
+>  	VRB_UNSETPRHOLD		= 28,
+> +	VRB_HELP		= 29,
+>  
+>  	/* Qualifiers, values must be different from verbs */
+>  	KEY_PATH		= 65,
+> @@ -150,7 +151,7 @@ int set_handler_callback__ (uint32_t fp, cli_handler *fn, bool locked);
+>  
+>  int get_cmdvec (char *cmd, vector *v, bool allow_incomplete);
+>  struct handler *find_handler_for_cmdvec(const struct vector_s *v);
+> -void genhelp_handler (const char *cmd, int error, struct strbuf *reply);
+> +int genhelp_handler (const char *cmd, int error, struct strbuf *reply);
+>  
+>  int load_keys (void);
+>  char * get_keyparam (vector v, uint8_t code);
 > diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-> index f5a13c4..4b28917 100644
+> index fc62396..fa08332 100644
 > --- a/multipathd/cli_handlers.c
 > +++ b/multipathd/cli_handlers.c
-> @@ -673,7 +673,7 @@ cli_add_path (void *v, struct strbuf *reply, void *data)
->  			return 1;
->  		}
->  	}
-> -	return ev_add_path(pp, vecs, 1);
-> +	return ev_add_path(pp, vecs, ADD_PATH_LOAD_MAP);
->  blacklisted:
->  	append_strbuf_str(reply, "blacklisted\n");
->  	condlog(2, "%s: path blacklisted", param);
-> diff --git a/multipathd/main.c b/multipathd/main.c
-> index 9bce4d6..29203b1 100644
-> --- a/multipathd/main.c
-> +++ b/multipathd/main.c
-> @@ -1086,15 +1086,25 @@ handle_path_wwid_change(struct path *pp, struct vectors *vecs)
->  	return removed;
->  }
+> @@ -33,6 +33,15 @@
+>  #include "cli_handlers.h"
+>  #include <ctype.h>
 >  
-> -bool
-> -check_path_wwid_change(struct path *pp)
-> +enum wwid_check_result {
-> +	WWID_CHECK_MATCH,
-> +	WWID_CHECK_MISMATCH,
-> +	WWID_CHECK_FAILED,
-> +};
-> +
-> +/*
-> + * Compare pp->wwid with the WWID that the device reports over SG_IO.
-> + * WWID_CHECK_FAILED means that the device's WWID couldn't be read, so
-> + * nothing is known about whether it matches.
-> + */
-> +static enum wwid_check_result check_path_wwid(struct path *pp)
->  {
->  	char wwid[WWID_SIZE];
->  	int len = 0;
->  	size_t i;
->  
->  	if (!strlen(pp->wwid))
-> -		return false;
-> +		return WWID_CHECK_MATCH;
->  
->  	/* Get the real fresh device wwid by sgio. sysfs still has old
->  	 * data, so only get_vpd_sgio will work to get the new wwid */
-> @@ -1103,7 +1113,7 @@ check_path_wwid_change(struct path *pp)
->  	if (len <= 0) {
->  		condlog(2, "%s: failed to check wwid by sgio: len = %d",
->  			pp->dev, len);
-> -		return false;
-> +		return WWID_CHECK_FAILED;
->  	}
->  
->  	/*Strip any trailing blanks */
-> @@ -1115,10 +1125,15 @@ check_path_wwid_change(struct path *pp)
->  	if (strncmp(wwid, pp->wwid, WWID_SIZE)) {
->  		condlog(0, "%s: wwid '%s' doesn't match wwid '%s' from device",
->  			pp->dev, pp->wwid, wwid);
-> -		return true;
-> +		return WWID_CHECK_MISMATCH;
->  	}
->  
-> -	return false;
-> +	return WWID_CHECK_MATCH;
-> +}
-> +
-> +bool check_path_wwid_change(struct path *pp)
+> +static int cli_help(void *v, struct strbuf *reply, void *data)
 > +{
-> +	return check_path_wwid(pp) == WWID_CHECK_MISMATCH;
->  }
->  
->  /*
-> @@ -1127,8 +1142,7 @@ check_path_wwid_change(struct path *pp)
->   */
->  static int uev_update_path (struct uevent *uev, struct vectors * vecs);
->  
-> -static int
-> -uev_add_path (struct uevent *uev, struct vectors * vecs, int need_do_map)
-> +static int uev_add_path(struct uevent *uev, struct vectors *vecs, unsigned int flags)
->  {
->  	struct path *pp;
->  	int ret = 0, i;
-> @@ -1180,7 +1194,7 @@ uev_add_path (struct uevent *uev, struct vectors * vecs, int need_do_map)
->  				     DI_ALL | DI_BLACKLIST);
->  			pthread_cleanup_pop(1);
->  			if (r == PATHINFO_OK && !prev_mpp)
-> -				ret = ev_add_path(pp, vecs, need_do_map);
-> +				ret = ev_add_path(pp, vecs, flags);
->  			else if (r == PATHINFO_OK &&
->  				 !strncmp(pp->wwid, prev_mpp->wwid, WWID_SIZE)) {
->  				/*
-> @@ -1255,7 +1269,7 @@ uev_add_path (struct uevent *uev, struct vectors * vecs, int need_do_map)
->  		conf = get_multipath_config();
->  		pp->checkint = conf->checkint;
->  		put_multipath_config(conf);
-> -		ret = ev_add_path(pp, vecs, need_do_map);
-> +		ret = ev_add_path(pp, vecs, flags);
->  	} else {
->  		condlog(0, "%s: failed to store path info, "
->  			"dropping event",
-> @@ -1297,8 +1311,7 @@ sysfs_get_ro (struct path *pp)
->   * 0: added
->   * 1: error
->   */
-> -int
-> -ev_add_path (struct path * pp, struct vectors * vecs, int need_do_map)
-> +int ev_add_path(struct path *pp, struct vectors *vecs, unsigned int flags)
->  {
->  	struct multipath * mpp;
->  	char *params __attribute__((cleanup(cleanup_charp))) = NULL;
-> @@ -1315,6 +1328,27 @@ ev_add_path (struct path * pp, struct vectors * vecs, int need_do_map)
->  		condlog(0, "%s: failed to get path uid", pp->dev);
->  		goto fail; /* leave path added to pathvec */
->  	}
-> +	/*
-> +	 * The path is re-added because udev reported a new WWID, possibly in
-> +	 * an old uevent. Confirm it with the device before the path can end up
-> +	 * in the map of another LUN. If that fails, or the path state isn't
-> +	 * known yet, leave the path out and retrigger udev.
-> +	 */
-> +	if ((flags & ADD_PATH_CHECK_WWID) && pp->recheck_wwid == RECHECK_WWID_ON &&
-> +	    (pp->state == PATH_PENDING ||
-> +	     ((pp->state == PATH_UP || pp->state == PATH_GHOST) &&
-> +	      check_path_wwid(pp) != WWID_CHECK_MATCH))) {
-> +		struct config *conf;
-> +
-> +		condlog(2, "%s: not adding path, wwid '%s' not confirmed by device",
-> +			pp->dev, pp->wwid);
-
-In the PATH_PENDING case, this message is misleading.
-
-> +		memset(pp->wwid, 0, WWID_SIZE);
-> +		pp->initialized = INIT_MISSING_UDEV;
-> +		conf = get_multipath_config();
-> +		pp->tick = conf->retrigger_delay;
-> +		put_multipath_config(conf);
-> +		goto fail;
+> +	if (genhelp_handler("help", 0, reply)) {
+> +		truncate_strbuf(reply, 0);
+> +		return 1;
 > +	}
+> +	return 0;
+> +}
 
-So you decided not to extend the wait time for the PATH_PENDING case. I suppose this
-means that more often than not we will hit exactly this case. The uev_update_path()
-will detect a wwid mismatch, we the checker won't be finished when we reach this code,
-and we will treat the path as a new one. Later the checker will retrigger an uevent.
-When that uevent arrives, we will have forgotten the old WWID, and trust the new one
-that udev reports, whether or not it's the same as before.
+Nit: please add a condlog(3) message here, like for the other list/show commands.
 
-I guess this is fine for now, but please print a different message in the PATH_PENDING
-case so that if we hit this situation and fail, we will able to diagnose it. With that,
-I'll ack the patch.
+> +
+>  static struct path *
+>  find_path_by_str(const struct vector_s *pathvec, const char *str,
+>  		  const char *action_str)
+> diff --git a/multipathd/multipathd.8.in b/multipathd/multipathd.8.in
+> index 7034646..26fcebd 100644
+> --- a/multipathd/multipathd.8.in
+> +++ b/multipathd/multipathd.8.in
+> @@ -137,6 +137,11 @@ was set for the daemon using \fImultipathd.socket\fR or the
+>  The following commands can be used in interactive mode:
+>  .
+>  .TP
+> +.B help|?
+> +Show the list of supported interactive commands. This command is available to
+> +non-root users.
+
+Remove the '?'.
+
+Further down, the man page still states "multipathd will accept \fBlist|show\fR
+commands from any user". Please fix that, too.
 
 Regards
 Martin
