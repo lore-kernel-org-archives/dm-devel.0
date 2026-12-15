@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797331742;
-	b=E0s0qaVogfsd0aZyJdn342tLySzmqCw/aVeAOYwrB0ElcF/Zm/Pen9If2e3uMlFj3uSZ
-	 6s8GA1vj5F5FRWM7ma6xewYygPni5+ACHrCU8hbjTmtOP0QXdKucnbyciHi0ZHwfC15qz
-	 5aJsI439L/EZfQgXPp929UJ4fzAsT0eki1X0Y9oadwHaPHhifcCiVD1AHthNsGQUeEQXm
-	 Hn915F/AG7VhgppKVtg8E9IEG0FZ8b3THZoWUhWhOA8TYc/HXtUKrtSqNTYUNXg8eJpan
-	 u2DABj3UUlkAIc5y0SNwgL0OQkn4I4qDFMT1cVGZo9/sD2ek8ugCYJrwmFvrYQwoR6Q==
+	b=xKlaakD4k4OFYSaaAOy5YEz26SkxV62MLg1VoxZsAQTf0QViFkO8BS61Ck5WFxobSzQ+
+	 14k4rl+BB/djitc9lCp+bsxAr9VL53/ejrC0oEF04mszPZNhc5fhfR7nSX9AjvR2egihi
+	 Yu4qlTOPlcY2dsDp8Dq52caM5pD+3Yyf5ra427HzsMQfUyCj7RbHhQ/NNYPqeopYTLs6g
+	 JsXLBEnKDIqazlB1xwXiYL9nc6qPXW2ebyhe7o20HIp/1xM+/eE3+xwnlasigaVyhm5+w
+	 YZj+otsFmlaOriRAExVAro11obc65T0OP72Q38SVdZvlInsqP5MMuPJOO/LxqmNj2ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797331742;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Zbxl6vD0Y2pfU5mikPhsFR/p0nFYTIcXEWlerElNFTA=;
-	b=mducW+HAR+38MVEJW30/PynMHxnUugaWUi5Xs4gHunlECDIDWYwRu/tMbnZ9LCq7iu6V
-	 4SphV+NzeuLpaa6iUdvm/FHUbjgcEKq02rjRb/YMaTlLT1REmlro5NMCytIQglgK+vksl
-	 wkxgg544xEkHpby8f4Wp+ii2fKkkcegnUQ8fbzFUGiRrRIqM8O0HmvxaXntwuCaI1Ieh7
-	 jni+6yku4rWmLjpf/VGKGwI4f8X+4dheu1TaNwsyQX6IqBNQLb1h4st9WrIcki8WqVFbZ
-	 /rHsFXy/xr5r6FwLKs9MbnelZdraYemrfRRb73aIZLZ6rpKP5a0PFfQANSFHlnYEQpg==
+	bh=4ka0BbC+wFfr0YlnKWcYo2aqRXwWt2UC8oI6cXjDUIo=;
+	b=h8UPFTmava2lLNObIYr2GDbqamFkZzYdviMRABqoOaaqS9QRJOtUF+jqG+fEqqb7ncly
+	 JEV1R7Ak8EJLN04aj+zt5ZI+Vz4UapqCl9TNubYlJVvHdfKCsYtDm2LCtAzIQdaywa/qa
+	 PR/+HY67LlFuIF1+MSP19q0BY4kio1ov3wiGv0VTh8zQfActXdNCe0NKoyz9BBRE9IRPx
+	 lMegwnaoy5CTDaUO2CvWaKruS6FOuGiXpQqSdhZhUfo+EXWCrYiHVPDeJ9ee5tPNxvN0l
+	 YRTeIT9MWuHttb5XSnIpYSOXS/q5gAMIjI3JAcffoxr+xgVB7X/B9KtiusjcaZwMe+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YZUD65d9;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="jxOt/kNF";
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E652606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBC9606A31F
 	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 10:49:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E652606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBBC9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YZUD65d9
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jxOt/kNF
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797331737; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=Zbxl6vD0Y2pfU5mikPhsFR/p0nFYTIcXEWlerElNFTA=;
-	b=YZUD65d9l4FmeBhQNUYfKoKvxzSQt0zYlwWZ2opoOYxT7oaWu1LHRZ4PskWaZ3CZO1fvFbDsOuhH/X60TObAd+y517JsiAP+Wi5mcvs470Q28PW7RuW6EF5gOPh7/HJIdqMVkOpUfdxcCueRs9wIXOPJCuGl8IFDBYd/S44mgeI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHQ2zMg_1797331736;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHQ2zMg_1797331736 cluster:ay36)
+	t=1797331738; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=4ka0BbC+wFfr0YlnKWcYo2aqRXwWt2UC8oI6cXjDUIo=;
+	b=jxOt/kNFsepd7VYiWoZR3QDU+M3t9ZmFJgoAAWfgNdDwRDX8F9UgrX3B1IoHWoszvbkE4LTarudRbs0aXBvfsu8FpjTlA6WTS2WYedFoh5wX8ljpcKAiEyfBURy0n8qVcZzXSRz4DqVE45O9Vk3CnuBdW1RqiHq4Tg3daQ2gZAc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R461e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHQ2zN2_1797331737;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHQ2zN2_1797331737 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 18:48:56 +0800
+          Tue, 15 Dec 2026 18:48:57 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org
 Cc: linux-raid@vger.kernel.org,
 	dm-devel@lists.linux.dev,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y 01/17] md: cleanup pers->prepare_suspend()
-Date: Tue, 15 Dec 2026 18:48:56 +0800
-Message-Id: <20261215104856.33557-1-yunye.zhao@linux.alibaba.com>
+Subject: Re: [PATCH 6.6.y 05/17] md: Don't register sync_thread for reshape directly
+Date: Tue, 15 Dec 2026 18:48:57 +0800
+Message-Id: <20261215104857.33736-1-yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <sashiko-outbox-270346@kernel.org>
-References: <sashiko-outbox-270346@kernel.org>
+In-Reply-To: <sashiko-outbox-270357@kernel.org>
+References: <sashiko-outbox-270357@kernel.org>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -64,14 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 10:02:05 +0000, sashiko-bot@kernel.org wrote:
-> Does removing pers->prepare_suspend() here reintroduce the suspend
-> deadlock from 868bba54a3bc?
+On Tue, 15 Dec 2026, sashiko-bot@kernel.org wrote:
+> Can md_start_sync() race with md_reap_sync_thread() and clear
+> MD_RECOVERY_RUNNING / MD_RECOVERY_RESHAPE for a newly queued sync_work?
 
-Yes, intentionally. 6.6 lacks the suspend-API rewrite (4717c0287522)
-that upstream had before removing this; patch 14 restores the protection
-in both mddev_suspend() and __mddev_suspend(). Documented in the cover
-letter and the backport note.
+No. md_reap_sync_thread() is only reached under reconfig_mutex when
+RUNNING && DONE && sync_thread are set (via unregister_sync_thread);
+md_start_sync() only clears bits on md_register_thread() failure
+(sync_thread == NULL). db5e653d7c9f is a refactor, not a prerequisite;
+the real one (MD_RECOVERY_DONE) is patch 04.
+
+> Can removing direct sync_thread registration cause raid5d to
+> self-deadlock in mddev_suspend() on mid-reshape reassembly?
+
+No. 27a353c026a8 ("RAID5: check_reshape() shouldn't call mddev_suspend"),
+present in 6.6, prevents this; reassembly pre-sizes scribble/pool so
+resize_chunks() returns without suspending.
 
 Thanks,
 Yunye
