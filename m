@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328065;
-	b=QYSChw3oAeWrhMKoXWLoSPi+L6bRsqAqeGGyFmL943EEoc8CnM/XZgp//dTXC2kH+UWZ
-	 oMtksHq+ZV7IR07dvRPlflPK2XIZkkpYV5KP3MrudziwXUJqSmSIxVM+LqurBCqciXlWS
-	 0wOso7W75rbpDAWqV6INt5rtepL7JM2mMG6+Y8eCOp9tsjrQz8MvFcB193pRo2tmKT+hC
-	 18Ddol02vKKbuWHRtxgr7LhoQojdXdobE8n0VwQifBn40twNDX+FWJ3/LSEVmML7GkC8k
-	 x7Ym2AD/gLyCZoKXrkbeD+0XAM5C/yOy4L/qzKkwXYc9wRySrMqs7VeHEDEhRvkVR5g==
+	t=1797328067;
+	b=tu/YCKtS00nUjhJNd/qXDjKD5rvRRKk3LAkTx5newBuLU0A1bhV7UCcZbIkrbMQvSp5+
+	 ncPtAp+jA3nqX8gmIGNNdUO/z7Szq/WrY++S1cEEduyVZ0gf2UWeqm0hsY8Demzsh8Qse
+	 k0AuKR2TcMEcrfitPscsEjIWpuOt82viuNRji2dWCwaC+ne59j3dmaJEuXrjZZASNswed
+	 f/f0AcOewWmx7hIUGLuUSzA/AbzsUDX4ZmkoUVuaXf8tsaY83G112nbc1loSrTvhbDiPH
+	 TPEQ+dBbZoydfqTvO8sENxcDWd48y/mu1CHxnoF3y/uSrxVfqhHP6uHbh68kchQrktA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328067;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6K8IsjW0xzRe4CqWYJssZ1xj6JH4lM9JIPbcPCNWjsg=;
-	b=eY5/iz7poPImy0sEvl96IUIMyFKy7PfuOUZfKFpbvHRNyr+cuqRWhcQUQi+QHKr3Ji17
-	 tI8dZypP9d1WktfHyQbL85aHVRKDpURdmSoSBpQV0muiKE3RXxcdhBCEt2UWDseLUohVk
-	 +5lpuHKYKgsZGne2TxjMEPHkPyzF+J9IRFme9aiQXw9jCuPknloD442n7tjgA9L1wxaYz
-	 WHQJcf918PvCWPw1Kv1jcp0Lg05o2hWfTU8vI+iyLdQ4H7uN+x5DkDM4PtrgV7hXcDLle
-	 13dxbeLW1lTBfulJw/r+6PuF4PJk/N2IyeI5S+xT4KVOJgy5+i9xoU42UZyrZNhX60g==
+	bh=2juiCvGyPk2CzV3EQ0zIl42AueeldyseNgy1Xlrhi6s=;
+	b=nMLmGxoEe8XZEPb8Rta+x+YFDBjafeEi6W5i/KKY7m2ACFPT8hUVNN7eHAfejB2nNnR7
+	 2J7lAGBCVy8oIIEQj+Fbtn2lEs9ekNplIZ7KdItF5uPIxm+Iph2XYqwqHy74HGutXIw6j
+	 G0N+Dx68APisd5biUtCQud7Z+b62+TrAb0QEU4OqSuCXK6vJaylsWsehyGAd+kHYPzBCv
+	 viGpTwzFsZsiXkf3eVtWQjcAmuvuQfwXLKE0X3hnyLzpqwgvNj8eQoOhFeiYHInHO0Zpd
+	 BQ6BnTi3W6lCtRBmEFZA1X6L4rguhoJGmw1+83ZLQDZtCjcNRUgQmvQDbQzQtozDwug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Y83Gz5Qf;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VBvnulQJ;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647C2606A31F
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 09:47:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647C2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B7A606A339
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 09:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B7A606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Y83Gz5Qf
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VBvnulQJ
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797328060; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=6K8IsjW0xzRe4CqWYJssZ1xj6JH4lM9JIPbcPCNWjsg=;
-	b=Y83Gz5QfCsQiW706PQkI/ngH2VBjewyeZ6GzVJspSMiGY+hkkRIjG7vreeZy+hqdmjFG99Xe1UKZnR4HlIDVPRvUZLk4S+a/GnACiAXdd15OfS84iMaaTMt6nEqN2s15V4r3g56ugQDbodXztJOzZAwW4/o9WX69EsSQQyShNmc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R551e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNLx_1797328059;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNLx_1797328059 cluster:ay36)
+	t=1797328059; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=2juiCvGyPk2CzV3EQ0zIl42AueeldyseNgy1Xlrhi6s=;
+	b=VBvnulQJGFqX+Da/OopqWfOX/uuUJYYOQDLik0IVXaRSOrHxfnwN0Wk/0uEqpcptgauAfMyLFXnZpXAzYPwocvvUNGjdRXVbbhQ1p13PgGwqbH/XIeYmgH0nV5adPFIrrxbU2Ja2NIbfcTO5J4+5NSWxOR5m/NMO/EXBNmhJbTU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNLM_1797328057;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNLM_1797328057 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 17:47:39 +0800
+          Tue, 15 Dec 2026 17:47:37 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org
 Cc: Song Liu <song@kernel.org>,
@@ -57,13 +57,10 @@ Cc: Song Liu <song@kernel.org>,
 	linux-raid@vger.kernel.org,
 	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y 02/17] md: Don't ignore suspended array in md_check_recovery()
-Date: Tue, 15 Dec 2026 17:47:22 +0800
-Message-Id: <20261215094737.97638-3-yunye.zhao@linux.alibaba.com>
+Subject: [PATCH 6.6.y 00/17] md/dm-raid: fix reshape/suspend regressions
+Date: Tue, 15 Dec 2026 17:47:20 +0800
+Message-Id: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -75,77 +72,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yu Kuai <yukuai3@huawei.com>
+6.6.y picked up the md sync-thread and suspend/resume reworks on
+2026-10-21 as stable dependencies (a17d1bca5aba, 2284eab166f2,
+2ad6c244d65a, 863b9b7be824). These bring the dm-raid456 reshape IO hang
+and the related suspend/stop deadlocks that upstream fixed in a series
+tagged "Cc: stable # v6.7+". 6.6.y was skipped then for lack of the
+prerequisites; now that they are present, backport the fixes.
 
-[ Upstream commit 1baae052cccd08daf9a9d64c3f959d8cdb689757 ]
+17 patches in upstream order: the fix series plus the 2026 follow-ups
+(suspend wakeup, UAF, dm requeue, stale bi_status). 6.6 adaptations are
+noted per patch; patch 17 takes only the bi_status clearing from the
+llbitmap feature commit 661102bb87e4, as 6.6 has no bio split
+infrastructure.
 
-mddev_suspend() never stop sync_thread, hence it doesn't make sense to
-ignore suspended array in md_check_recovery(), which might cause
-sync_thread can't be unregistered.
+Tested on 6.6.165 + this series vs vanilla 6.6.165 (QEMU, KASAN,
+LVM2 2.03.31): shell/lvconvert-raid-reshape.sh hangs on baseline and
+passes with the series; a freeze-reshape + cross-position IO probe fails
+with -ENOMEM without patch 17 and completes with it; the
+STRIPE_WAIT_RESHAPE path is exercised with no KASAN reports.
 
-After commit f52f5c71f3d4 ("md: fix stopping sync thread"), following
-hang can be triggered by test shell/integrity-caching.sh:
+Thanks,
+Yunye
 
-1) suspend the array:
-raid_postsuspend
- mddev_suspend
+Benjamin Marzinski (3):
+  dm-raid: Fix WARN_ON_ONCE check for sync_thread in raid_resume
+  md/raid5: Fix UAF on IO across the reshape position
+  dm-raid: only requeue bios when dm is suspending
 
-2) stop the array:
-raid_dtr
- md_stop
-  __md_stop_writes
-   stop_sync_thread
-    set_bit(MD_RECOVERY_INTR, &mddev->recovery);
-    md_wakeup_thread_directly(mddev->sync_thread);
-    wait_event(..., !test_bit(MD_RECOVERY_RUNNING, &mddev->recovery))
+Yu Kuai (13):
+  md: cleanup pers->prepare_suspend()
+  md: Don't ignore suspended array in md_check_recovery()
+  md: Don't ignore read-only array in md_check_recovery()
+  md: Make sure md_do_sync() will set MD_RECOVERY_DONE
+  md: Don't register sync_thread for reshape directly
+  md: don't clear MD_RECOVERY_FROZEN for new dm-raid until resume
+  md: export helpers to stop sync_thread
+  md: add a new helper reshape_interrupted()
+  dm-raid: really frozen sync_thread during suspend
+  md/dm-raid: don't call md_reap_sync_thread() directly
+  dm-raid: add a new helper prepare_suspend() in md_personality
+  dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io
+    concurrent with reshape
+  md: wake raid456 reshape waiters before suspend
 
-3) sync thread done:
-md_do_sync
- set_bit(MD_RECOVERY_DONE, &mddev->recovery);
- md_wakeup_thread(mddev->thread);
+Yunye Zhao (1):
+  md/raid5: clear bio status after waiting for reshape
 
-4) daemon thread can't unregister sync thread:
-md_check_recovery
- if (mddev->suspended)
-   return; -> return directly
- md_read_sync_thread
- clear_bit(MD_RECOVERY_RUNNING, &mddev->recovery);
- -> MD_RECOVERY_RUNNING can't be cleared, hence step 2 hang;
+ drivers/md/dm-raid.c |  98 +++++++++++++++++++++++++-------
+ drivers/md/md.c      | 130 +++++++++++++++++++++++++++++++++----------
+ drivers/md/md.h      |  34 ++++++++++-
+ drivers/md/raid10.c  |  16 +-----
+ drivers/md/raid5.c   |  92 +++++++++++-------------------
+ 5 files changed, 244 insertions(+), 126 deletions(-)
 
-This problem is not just related to dm-raid, fix it by ignoring
-suspended array in md_check_recovery(). And follow up patches will
-improve dm-raid better to frozen sync thread during suspend.
-
-Reported-by: Mikulas Patocka <mpatocka@redhat.com>
-Closes: https://lore.kernel.org/all/8fb335e-6d2c-dbb5-d7-ded8db5145a@redhat.com/
-Fixes: 68866e425be2 ("MD: no sync IO while suspended")
-Fixes: f52f5c71f3d4 ("md: fix stopping sync thread")
-Cc: stable@vger.kernel.org # v6.7+
-Signed-off-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Song Liu <song@kernel.org>
-Link: https://lore.kernel.org/r/20240201092559.910982-2-yukuai1@huaweicloud.com
-
-[yunye: 6.6 md_check_recovery() uses is_md_suspended() after the
- MD_ALLOW_SB_UPDATE block; dropped that early return, kept the block.]
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
----
- drivers/md/md.c | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 860131166997..414eee2953bb 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -9520,9 +9520,6 @@ void md_check_recovery(struct mddev *mddev)
- 		wake_up(&mddev->sb_wait);
- 	}
- 
--	if (is_md_suspended(mddev))
--		return;
--
- 	if (mddev->bitmap)
- 		md_bitmap_daemon_work(mddev);
- 
 -- 
 2.19.1.6.gb485710b
 
