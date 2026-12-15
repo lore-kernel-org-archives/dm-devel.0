@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797328072;
-	b=B3IzkMAz737D8TYWgV0PzCvQA6UenajLKjwdZjy06kvRk7stZnUrF/4QgxYgOHdDG6X8
-	 lyww9uP/pcwKV8LR5cohQm17UjnmU+5pSBh48Qc/Z2xz2rtcFS2gSpavX0lWCDE/Pvc3/
-	 7Z14bkoz3pm/KzHH+iEWeqkAY8x3SIuiZ0y1+D6tYuWyDlp4GKo+3uiiqWfUWGtawe7c/
-	 Pwci6NFV0BW7cvMAM5Kzjl6g9goRT8GyV5QLqetP6lKjAirV7zmfSJmoOFUBIhA6R0J/G
-	 dCqsf9EOgNLieSvyU16nKxVIdhW52H2i/CziM8ftx5eAtLlRwmmtNKGMR7E3F5lzidQ==
+	b=z878r+Vj5v5yG69VY8j/3CO/6ZKXCFJxeljSpEzIAzc9KYLmletuaVwFLf1IzyGzIN4r
+	 lnDxEsbjvh9ktKEFX5j5O5polKUxVHfYQY7ZOFH2MHAY5n1DTpctbTUJJGMSK1/JYhrXF
+	 +IBMDksB40NggdJORwIGMLkfbPkEfC+FUqblS9xDjiu3GG60pjE22/X7pRpJoF0Wb5YLl
+	 EhJo/igS0H04jUfN9fYd5jKhXPZsbxCOZBm3gwdBC3zqyt5baLxAGnK1TM/FzTQiE1k6a
+	 fspjTv6Cm/7HaIJ2eSnqXda7LXylsQeqZgcBEnbbNhmiu2j7xcuU3qHR+Vsihr0c1Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797328072;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Fy1JsYLRlUpUyr28dC18Xd6LrPc5PAZSd9f6oHei6m4=;
-	b=Rm776RM/vD4rMB//phUGr89YqxLN6DHKZi3iJ2OEzr60c1xSF5Tm7/8H1yoa3rDpJHgw
-	 bahVs1cPLI8bY1zQ22OTxFhBBk2xvuG+un6PrS6cyguF7maps5ulwWLDMcyWhZOOkUpWr
-	 +hAh6CKezGMl45Hwz1XjIgPVrnuqhVxlSRvm97GpyVabl//6OIWX6KTrRQoUD/puBNcYi
-	 KEymHvURyv4F/JVRhjbSEpycHoCPFU4/UWlVsUwxUAegHF81mTeANhh3Eur+bQjhWVzJu
-	 vpOCEpNZuL8aCt3bo8JEGxwsgSt2JvMSaIEJ7MzjPu7HbjqgxiObQv3HRCa3pxUOpnA==
+	bh=x+DiVKideNLYMtejRHhGClRbHctAhzUkm/l5QtXqlI8=;
+	b=gArnxW+JxUFO1993Navhmo/g6VW5pfrrvNezCo2EP4x63lNf+7z5PtPSZXodAiaoytzo
+	 iX1XGJU212jgKkTenh8vwlvquGBcJUKAk40DKJMxHiRiAnmyktUkgfk9VYxW+Ha6qPp1k
+	 M4sV5nxTVXgPtcTd03jrnryI6IeWFCDS1XEUDeJ86CJH45HaOgTScOw/FBvKM+TNlTxNt
+	 ptiPCPRgcswsuoYEIfwzJtCqZXoDnS2Z3ioUhFBAXz73Z7ZbsVF0T+yMjUe2pqHTk3CKn
+	 yA6E9D7X8QXG6buuVsu6LJZE4/piU5UnwB8HCPiQzk/ZL4IBhoGzMn5Kw3VZw59HqTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gGDJID8J;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qFlJo15M;
 	arc=none smtp.remote-ip=115.124.30.111
 Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B28606A6BE
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 09:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4B28606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF8760A2609
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 09:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF8760A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gGDJID8J
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qFlJo15M
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797328068; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=Fy1JsYLRlUpUyr28dC18Xd6LrPc5PAZSd9f6oHei6m4=;
-	b=gGDJID8J0z+5e2ZYE5pmpD7C+CVCJgfSOGs9y7Vo9qG/goAOpHS4q7t4/yNDVe4xWFWPBCWc5e1GnDQxjB8MidOy3+Zvaoz5TajfrSW7Rg/1WuWPFzbs5zR1BIF5Bt2EE51ceZ02kAmdA/OWrJ+QaRQyCZ3hTiclltcplA8WBVk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNOg_1797328066;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNOg_1797328066 cluster:ay36)
+	t=1797328069; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=x+DiVKideNLYMtejRHhGClRbHctAhzUkm/l5QtXqlI8=;
+	b=qFlJo15MkO6QTe5dAIthCGGh7OU9NQMBJ0H/z2uXZMQ+dPgJh7wTm2IEdLPTPQuUUP42wY7OIeuOi9nOqKXCPMDap8JslZiuGBOdCV909WTsaFrdPOIMyEfZfxvldjbjwZhj2qoPcJClDydYfuIIf17ZLyGG0FbzVtHZpw7LU5s=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNPF_1797328068;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNPF_1797328068 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 17:47:46 +0800
+          Tue, 15 Dec 2026 17:47:48 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org
 Cc: Song Liu <song@kernel.org>,
@@ -57,11 +57,11 @@ Cc: Song Liu <song@kernel.org>,
 	linux-raid@vger.kernel.org,
 	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y 14/17] md: wake raid456 reshape waiters before suspend
-Date: Tue, 15 Dec 2026 17:47:34 +0800
-Message-Id: <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
+Subject: [PATCH 6.6.y 17/17] md/raid5: clear bio status after waiting for reshape
+Date: Tue, 15 Dec 2026 17:47:37 +0800
+Message-Id: <20261215094737.97638-18-yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <20261215094737.97638-14-yunye.zhao@linux.alibaba.com>
+In-Reply-To: <20261215094737.97638-17-yunye.zhao@linux.alibaba.com>
 References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
  <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
  <20261215094737.97638-3-yunye.zhao@linux.alibaba.com>
@@ -76,6 +76,9 @@ References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
  <20261215094737.97638-12-yunye.zhao@linux.alibaba.com>
  <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
  <20261215094737.97638-14-yunye.zhao@linux.alibaba.com>
+ <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
+ <20261215094737.97638-16-yunye.zhao@linux.alibaba.com>
+ <20261215094737.97638-17-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -87,77 +90,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yu Kuai <yukuai@fnnas.com>
+[ Upstream commit 661102bb87e43b7e476f3a2ff34e916b800b5627 ]
 
-[ Upstream commit cf86bb53b9c92354904a328e947a05ffbfdd1840 ]
+Commit 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for
+dm-raid456 while io concurrent with reshape"), patch 12 of this series,
+sets BLK_STS_RESOURCE on the md clone in the STRIPE_WAIT_RESHAPE path,
+and md_end_clone_io() propagates it to the original bio. Neither the
+md_handle_request() retry nor the block layer clears a stale bi_status
+on a successful retry (req_bio_endio() only writes bi_status on error),
+so a retried IO completes with BLK_STS_RESOURCE (-ENOMEM) even after
+success.
 
-During raid456 reshape, direct IO across the reshape position can sleep
-in raid5_make_request() waiting for reshape progress while still
-holding an active_io reference. If userspace then freezes reshape and
-writes md/suspend_lo or md/suspend_hi, mddev_suspend() kills active_io
-and waits for all in-flight IO to drain.
+Upstream clears this in commit 661102bb87e4 ("md/raid5: split reshape
+bios before bitmap accounting"), which is an llbitmap feature rework
+rather than a fix; its non-split path does 'front_bio->bi_status =
+BLK_STS_OK; return false'. 6.6 has no bio split infrastructure, so take
+only that status clearing: save front_bio before md_account_bio() and
+clear front_bio->bi_status after wait_for_completion() in the
+STRIPE_WAIT_RESHAPE path of raid5_make_request(). Without split,
+front_bio is the original bio, matching the upstream non-split path.
 
-This can deadlock: the IO needs reshape progress to continue, but the
-reshape thread is already frozen, so the active_io reference is never
-dropped and suspend never completes.
-
-raid5_prepare_suspend() already wakes wait_for_reshape for dm-raid. Do
-the same for normal md suspend when reshape is already interrupted, so
-waiting raid456 IO can abort, drop its reference, and let suspend
-finish.
-
-The mdadm test tests/25raid456-reshape-deadlock reproduces the hang.
-
-Fixes: 714d20150ed8 ("md: add new helpers to suspend/resume array")
-Link: https://lore.kernel.org/linux-raid/20260327140729.2030564-1-yukuai@fnnas.com/
-Signed-off-by: Yu Kuai <yukuai@fnnas.com>
-
-[yunye: added the wakeup to both 6.6 suspend paths (void mddev_suspend()
- and __mddev_suspend()); the waitqueue is wait_for_overlap in 6.6.]
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/md.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/md/raid5.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 5aa34b582c15..3b1b1205ff67 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -466,6 +466,16 @@ void mddev_suspend(struct mddev *mddev)
- 	set_bit(MD_ALLOW_SB_UPDATE, &mddev->flags);
- 	percpu_ref_kill(&mddev->active_io);
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 1bf829fd5709..5a91b5c93e82 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -6193,6 +6193,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 	const int rw = bio_data_dir(bi);
+ 	enum stripe_result res;
+ 	int s, stripe_cnt;
++	struct bio *front_bio;
  
-+	/*
-+	 * RAID456 IO can sleep in wait_for_reshape while still holding an
-+	 * active_io reference. If reshape is already interrupted or frozen,
-+	 * wake those waiters so they can abort and drop the reference instead
-+	 * of deadlocking suspend.
-+	 */
-+	if (mddev->pers && mddev->pers->prepare_suspend &&
-+	    reshape_interrupted(mddev))
-+		mddev->pers->prepare_suspend(mddev);
-+
- 	wait_event(mddev->sb_wait, percpu_ref_is_zero(&mddev->active_io));
- 	clear_bit_unlock(MD_ALLOW_SB_UPDATE, &mddev->flags);
- 	wait_event(mddev->sb_wait, !test_bit(MD_UPDATING_SB, &mddev->flags));
-@@ -527,6 +537,17 @@ int __mddev_suspend(struct mddev *mddev, bool interruptible)
+ 	if (unlikely(bi->bi_opf & REQ_PREFLUSH)) {
+ 		int ret = log_handle_flush_request(conf, bi);
+@@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 			md_write_end(mddev);
+ 		return true;
+ 	}
++	front_bio = bi;
+ 	md_account_bio(mddev, &bi);
+ 
+ 	/*
+@@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 		bio_endio(bi);
+ 
+ 		wait_for_completion(&done);
++		front_bio->bi_status = BLK_STS_OK;
+ 		return false;
  	}
  
- 	percpu_ref_kill(&mddev->active_io);
-+
-+	/*
-+	 * RAID456 IO can sleep in wait_for_reshape while still holding an
-+	 * active_io reference. If reshape is already interrupted or frozen,
-+	 * wake those waiters so they can abort and drop the reference instead
-+	 * of deadlocking suspend.
-+	 */
-+	if (mddev->pers && mddev->pers->prepare_suspend &&
-+	    reshape_interrupted(mddev))
-+		mddev->pers->prepare_suspend(mddev);
-+
- 	if (interruptible)
- 		err = wait_event_interruptible(mddev->sb_wait,
- 				percpu_ref_is_zero(&mddev->active_io));
 -- 
 2.19.1.6.gb485710b
 
