@@ -1,76 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329414;
-	b=rkF6Y+I+47GMqCccMKlF65Sd70b2HMEfbpMJj+xKe1FatIOHJpMp8VgqzK+S069068bH
-	 1L1YCclwcEiZVLV3Hg9BQ4eICG6AnQhE2fm+QeImal91KyGALaIHl1MPcUDnwswGi1cuK
-	 saPwg86ZQtZbfmB1oUOr8kSnXq0PfLKKCsTC7p2ctF7Wtx0wyOs9xXjiXn841Z4IemVol
-	 fcscpxGlLEKNVjikH1ZT55dGpwlrMDFyl+/JuzNivgBuUhVmrwGAcsRPHH4u8/V4xZ1L3
-	 o9y//9xOEQRJK4XcZ1/fJHzkvQvUv0k9YS6n5E5DeQ3PuT1c35/fL+XleXeyAIxb++Q==
+	t=1797330274;
+	b=vg9povov6bV/gK5LBvn9grc8O43e0Op+tFTpwx3DcFRWzwlKM95xz02Pxng2Lt16ecJi
+	 YlK2R/peLyckOJxhDQ3Yw4/DMaISgpw2lD1h80ALxzze5enlMnVBVtJ1uhFbrivXFSEoA
+	 +iVlvfrBIDXxQwFFDbeqVT2bUx5B1MMXqRVGUTbwSQbELb18JXCt3JMQfz0DgPwDplhPC
+	 PSzY2vR4PGAPrus6J0jaKJinO5leKoOemVxzsXENsgMZ4wuBqaGHkz9EpFa9F9JspPzDV
+	 XtqvYkLXlsX8QqBp3ocPY0HZU278f6domUH4HGswyVEa5c6dH+I8XU7Y2/QOrIG3GIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329414;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=taTwUXeO3TdohknxnLAP1rY3P+oJL81gakTsi6NiK+8=;
-	b=smwXC1V6N/d+M9jIi+KhcToGEZhj8Kx4HN+pYJCifbSbnVSxtYa3VTXxDxG2hBMw5dq4
-	 mDQq6g2EJZmctgjR2H7NimVvggFdrbhmYcWDItZgxbfQwrixXvcs6Qk/M94DnoqKG6MQE
-	 d3kaiBHMCL/Suf3hGbybrSUWz4SubBevi6Ip4fqEgW0cFCQ+nu+qYulvdd+C3mSsbh9r6
-	 cy9FqrGUJezWSkKYOaQ+ucpYd8xYI2NH432J6YDLBVSWBmJzCfeLvWNSzzyqLBD+jBSf5
-	 Es0ks1BORy49/3L7Mg+yAUenBl1jn24CSsu7CP11qBfci+eH0hlS5QssQaAAgYCmO6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330274;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=PPPfT5BoAzEJwEKYUcnOjx5/E0s+QuoMQAgDPMdiC1I=;
+	b=kLydlg6y97HLulPtv2ObyKbq7FjeAxiBAuJhPzSUZJ3AyPXbTu3r7otXD3AixjTOosdm
+	 pzanI675MzuPOoJZZ359/72GhXvaxspFs9iVmwUZGLrOXY55y9VUWGogy9ZGBxw7gZI+R
+	 u7BQwfW5OiLOmcxA6tAGNmYklwTJxkYblD65Eoqc0u/3r4clhN+VY8lrXsFYfgZi+8gZi
+	 oRvNUQdKz4j0vT/efk9pwBpSO5Ms3gwlcBJynvKGGQy75yi+MsHaigPiDgHi+GVku2dLk
+	 q3yYVf8y3FF12yufvvmJY9aTkkKUCF2U8pPNID8hIRJ14z0Aa/FJjUMPiaqEdmq52eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AomH5F0d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cdDBFM9C;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=NE+Gxttn;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD92606A31D;
-	Tue, 15 Dec 2026 10:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96674606A31D
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 10:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96674606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AomH5F0d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A8F1F00936;
-	Tue, 15 Dec 2026 10:10:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797329414;
-	bh=taTwUXeO3TdohknxnLAP1rY3P+oJL81gakTsi6NiK+8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AomH5F0d15aXixUmBcoi+w9Ev209qcLnzfC10xdu/fAS28KA7BrQXNUO1Yv+iEZqr
-	 Doc30I+zDU/I9WOyJ9aSK6911f4JCHtOvY65wSjm7JcPZUYC47IhBTUGYyT+dNo6Vr
-	 npAY+XqWFMeyjOpJmNm0lFDDeGYSBFAd9fCKN6Zz7fBMvIA/njKjTdTmosO1asuCum
-	 lUDtG3mTbhuopPoBlEGIMSqFvNkx7wLwJGkFO2D0kBFDS6GlYrs0UquC5YYzquWx0j
-	 8CqxZ11h1vZxYkQa3To2Y20eUHO9ArAtP5W0f+Jm011vmy6gx4bWmcMISc1Gn7Qnui
-	 7gEe0eouwWBeQ==
-Message-ID: <sashiko-outbox-270362@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y 17/17] md/raid5: clear bio status after waiting
- for reshape
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yunye Zhao" <yunye.zhao@linux.alibaba.com>
-Cc: "Song Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Yu Kuai" <yukuai@fnnas.com>, "Xiao
- Ni" <xiao@kernel.org>, "Li Nan" <magiclinan@didiglobal.com>, "Mikulas
- Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Alasdair
- Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, joseph.qi@linux.alibaba.com, linux-raid@vger.kernel.org, dm-devel@lists.linux.dev
-In-Reply-To: <20261215094737.97638-18-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-3-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-4-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-5-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-6-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-7-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-8-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-9-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-10-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-11-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-12-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-14-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-16-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-17-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-18-yunye.zhao@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=cdDBFM9C;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=NE+Gxttn
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id C7E311F7C1;
+	Tue, 15 Dec 2026 10:24:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797330271; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PPPfT5BoAzEJwEKYUcnOjx5/E0s+QuoMQAgDPMdiC1I=;
+	b=cdDBFM9Cx9/QfitpO0mUrhGKZ5z1vpt+oCCf6lM3qykWxwmQiNy3Frw76VYpq8mIiMEIe0
+	Iw/iudUU/oKZVgyMddETXzIzmqr5QZGuvA95/xlybJ4NcLTsx9jFvmOWhNDeUDuR2I0e7n
+	R8zZxKaCpoehr8PbnygPBSjcMr9ZCJo=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=NE+Gxttn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797330270; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PPPfT5BoAzEJwEKYUcnOjx5/E0s+QuoMQAgDPMdiC1I=;
+	b=NE+GxttnS1kpoV2SaUV8Tdn62PmWKApR5XOqfSN9n/lhPQM5qmgtpgC1sJl474x2Lai9ep
+	3yqLSmcmxyYb3NBhiPVRveoIfcONM2nE8RjmpMC8g4nErjf1+nGIVaAUPwmBJh1xvx1NH6
+	R5ynKq3698coBNuIKKtcT/jSsUkOTiA=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9DB8F13408;
+	Tue, 15 Dec 2026 10:24:30 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id yeQvJF4VIWupXgAAD6G6ig
+	(envelope-from <mwilck@suse.com>); Tue, 15 Dec 2026 10:24:30 +0000
+Message-ID: <c2e2ec01571ff0183af53228b2c3b6251daea110.camel@suse.com>
+Subject: Re: [PATCH v4 5/5] libmultipath: maybe_unmangle_wwid(): unmangle
+ repeatedly
+From: Martin Wilck <mwilck@suse.com>
+To: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>, 
+	dm-devel@lists.linux.dev
+Date: Tue, 15 Dec 2026 11:24:30 +0100
+In-Reply-To: <ayAiDQT4LT-vn2KM@redhat.com>
+References: <20261210225456.142668-1-mwilck@suse.com>
+	 <20261210225456.142668-6-mwilck@suse.com> <axzT4way8-o3h9Dz@redhat.com>
+	 <936e688a8608b25af159771617382855629c9748.camel@suse.com>
+	 <ayAiDQT4LT-vn2KM@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -80,178 +98,145 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:10:13 +0000
+X-Spamd-Result: default: False [-13.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:dkim,suse.com:email];
+	DKIM_TRACE(0.00)[suse.com:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: C7E311F7C1
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] md/raid5: unconditional front_bio->bi_status clear drops
-  chained bio errors
-- [High] md: md_submit_flush_data() fails PREFLUSH writes on
-  STRIPE_WAIT_RESHAPE
-- [High] md/raid5: CPU busy-loop in md_handle_request() on interrupted
-  reshape
-- [Medium] md/raid5: chunk_aligned_read() split leaks bio on
-  STRIPE_WAIT_RESHAPE
---
+On Mon, 2026-12-14 at 12:06 -0500, Benjamin Marzinski wrote:
+> On Mon, Dec 14, 2026 at 09:43:47AM +0100, Martin Wilck wrote:
+> > On Fri, 2026-12-11 at 23:56 -0500, Benjamin Marzinski wrote:
+> > > On Thu, Dec 10, 2026 at 11:54:55PM +0100, Martin Wilck wrote:
+>=20
+> [...]
+>=20
+> > > > =C2=A0size_t maybe_unmangle_wwid(char new_wwid[WWID_SIZE], const
+> > > > char
+> > > > *wwid)
+> > > > =C2=A0{
+> > > > =C2=A0=09char buf[WWID_SIZE], *dst;
+> > > > @@ -153,6 +177,20 @@ repeat:
+> > > > =C2=A0=09}
+> > > > =C2=A0
+> > > > =C2=A0=09*dst =3D '\0';
+> > > > +
+> > > > +=09/*
+> > > > +=09 * The WWID may have been mangled more than once, e.g.
+> > > > if
+> > > > the device's
+> > > > +=09 * WWID contained a \xHH sequence, which sg_inq
+> > > > mangles to
+> > > > \x5cxHH.
+> > > > +=09 * Such sequences must be strictly avoided in WWIDs
+> > > > used
+> > > > by multipathd,
+> > > > +=09 * because libdm mangling/unmangling will modify them,
+> > > > and
+> > > > because
+> > > > +=09 * libdm rejects "\x5cx" right away. Therefore
+> > > > unmangle
+> > > > until no \xHH
+> > > > +=09 * sequences are left. This terminates, because every
+> > > > pass
+> > > > shortens
+> > > > +=09 * the string by at least 3 characters.
+> > > > +=09 */
+> > > > +=09if (!bad && !invalid && mangled)
+> > > > +=09=09while (unmangle_in_place(buf) > 0)
+> > > > +=09=09=09;
+> > > > +
+> > >=20
+> > > If we do this, do we need to worry about this check above this,
+> > > where
+> > > we
+> > > retry to deal with a wwid with invalid and mangled characters?
+> > > Won't
+> > > all the
+> > > mangled characters be taken care of?
+> >=20
+> > After running through the first loop with !keep_invalid, there
+> > should
+> > be no invalid characters left in the WWID string itself. But they
+> > can
+> > be "recreated" from '\xHH' sequences by the libdm "round-trip" when
+> > we
+> > create maps.
+> >=20
+> > The unmangle_in_place loop is for the case where we still have
+> > '\xHH'
+> > sequences in the string. It can happen if the '\' itself was
+> > mangled.
+> > The test cases in wwid-mangle.c that are fixed by patch 5/5 are
+> > examples of such arguably weird "WWIDs".
+>=20
+> My oversight was that if we don't set invalid to false when mangled
+> is
+> true, we always pick the unmodified wwid, which then would have both
+> invalid and mangled characters.=20
+>=20
+> Also should the unmangling code (both in mangle_in_place() and in
+> maybe_unmangle_wwid() itself) check _is_whitelisted_char() and set
+> the
+> character to '_' if it's not whitelisted, instead of just checking
+> that
+> it's printable with unmangled_char().
 
-commit b30ad9ada15a336cf13574c51a845e00a488ff3a
-Author: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+IMO, no. "not whitelisted" characters in the WWID that multipathd
+internally uses are not a problem per se. libdm will mangle them anyway
+when we communicate with its lower layers (which is not even strictly
+necessary, because the kernel accepts almost every character as a map
+name).
 
-md/raid5: clear bio status after waiting for reshape
+What we're discussing here are characters that have been previously
+mangled, usually by sg_inq after the late changes. As argued in the
+commit message, we can't keep any `\xHH' sequences in WWIDs because
+libdm's mangle/unmangle "round trip" will corrupt the WWID. Other
+characters, even unprintable ones, are only a problem when they are
+printed and fed into other software. This is nothing new and has
+happened before my patch set. I believe that this patch set actually
+improves matters and makes multipathd's behavior more consistent,
+especially for "pathological" WWIDs.
 
-This patch saves the incoming bio in front_bio before md_account_bio()
-and resets front_bio->bi_status to BLK_STS_OK after waiting for
-completion in the STRIPE_WAIT_RESHAPE path of raid5_make_request().
+If you have examples for strings that the current code doesn't handle
+well, please let me know; I will add them to the set of test cases and
+try to figure out how to handle them better without breaking other
+cases. Otherwise I'd be grateful if we could come to an agreement on
+this patch set, and fix potential remaining issues later. I think that
+"sane" WWIDs are handled pretty well now, and that the remaining
+discussion is mostly about corner cases.
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 1bf829fd57091..5a91b5c93e829 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
-
-[ ... ]
-
-> @@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev,=
- struct bio * bi)
->  			md_write_end(mddev);
->  		return true;
->  	}
-> +	front_bio =3D bi;
->  	md_account_bio(mddev, &bi);
-
-[Severity: Medium]
-Can front_bio be a split bio from chunk_aligned_read() rather than the
-original bio, leaking the split bio and double-submitting the remainder
-on STRIPE_WAIT_RESHAPE?
-
-raid5_make_request() checks mddev->reshape_position =3D=3D MaxSector before
-calling chunk_aligned_read().  During raid5_start_reshape(),
-mddev_resume() runs before mddev->reshape_position is updated (leaving
-MD_RECOVERY_RUNNING clear):
-
-CPU0 (reshape)                    CPU1 (multi-chunk READ)
-raid5_start_reshape()
-  mddev_suspend()
-  mddev_resume()
-                                  md_handle_request(orig_bio)
-                                    raid5_make_request(orig_bio)
-                                      chunk_aligned_read()
-                                        split =3D bio_split(orig_bio, ...)
-                                        bio_chain(split, orig_bio)
-                                        submit_bio_noacct(orig_bio)
-                                        return split
-                                      front_bio =3D split
-  mddev->reshape_position =3D ...
-                                      make_stripe_request(split)
-                                        -> STRIPE_WAIT_RESHAPE
-                                      return false  <-- split leaked
-                                    goto check_suspended
-                                      -> resubmits orig_bio
-
-When raid5_read_one_chunk() falls back and returns split, returning
-false leaks split from conf->bio_split and causes md_handle_request() to
-resubmit the already-submitted orig_bio, risking bio corruption or
-use-after-free.
-
-Both completions of orig_bio then drop orig_bio->__bi_remaining to zero
-and finish the read with BLK_STS_OK even though the first chunk in split
-was never read.
-
-[ ... ]
-
-> @@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev,=
- struct bio * bi)
->  		bio_endio(bi);
-> =20
->  		wait_for_completion(&done);
-> +		front_bio->bi_status =3D BLK_STS_OK;
->  		return false;
->  	}
-
-[Severity: High]
-Can unconditionally clearing front_bio->bi_status drop real I/O errors
-recorded on a chained parent bio?
-
-md_submit_bio() splits oversized bios via bio_split_to_limits(), which
-chains the front split onto the remainder bio with bio_chain(split, bio)
-before the remainder enters raid5_make_request() as front_bio.
-
-If an earlier split fails with BLK_STS_IOERR, __bio_chain_endio()
-records it on front_bio->bi_status, and this patch overwrites it with
-BLK_STS_OK.  When the retried remainder succeeds, failed writes are
-silently lost and mpage_read_end_io() marks unread folios uptodate.
-
-There is also an unsynchronized data race on front_bio->bi_status when a
-chained child fails concurrently after md_end_clone_io() propagates
-BLK_STS_RESOURCE:
-
-CPU0 (raid5_make_request)         CPU1 (failed split child)
-md_end_clone_io()
-  orig_bio->bi_status =3D
-    BLK_STS_RESOURCE
-  complete(&done)
-                                  __bio_chain_endio()
-                                    if (bio->bi_status &&
-                                        !parent->bi_status)  <-- skipped
-                                      parent->bi_status =3D BLK_STS_IOERR
-front_bio->bi_status =3D BLK_STS_OK  <-- error lost
-
-Neither md_handle_request() nor dm-raid reads BLK_STS_RESOURCE from
-orig_bio->bi_status, so skipping status propagation in md_end_clone_io()
-when reshape_completion is non-NULL would avoid polluting
-orig_bio->bi_status in the first place.
-
-[Severity: High]
-Can returning false on STRIPE_WAIT_RESHAPE cause md_submit_flush_data()
-to trigger WARN_ON_ONCE and fail valid REQ_PREFLUSH writes with -EIO?
-
-On native MD RAID-4/5/6 without a journal or PPL, a write bio carrying
-REQ_PREFLUSH and data is queued via md_flush_request().  Once the disk
-flushes finish, md_submit_flush_data() invokes make_request() directly
-without retrying:
-
-drivers/md/md.c:md_submit_flush_data() {
-	...
-	if (WARN_ON_ONCE(!mddev->pers->make_request(mddev, bio)))
-		bio_io_error(bio);;
-}
-
-Because make_stripe_request() returns STRIPE_WAIT_RESHAPE whenever
-reshape_interrupted(mddev) is true on native MD (!mddev_is_dm(mddev)),
-raid5_make_request() returns false here and fails valid flush-data
-writes (such as journal commits) with -EIO instead of retrying.
-
-[Severity: High]
-Can returning false on STRIPE_WAIT_RESHAPE trigger a 100% CPU busy-loop
-in md_handle_request() when a native MD reshape is frozen?
-
-Freezing a reshape (echo frozen > sync_action) makes
-reshape_interrupted(mddev) true without suspending the array.  Any bio
-hitting LOC_INSIDE_RESHAPE or R5_Overlap then returns
-STRIPE_WAIT_RESHAPE without checking is_md_suspended(mddev).
-
-When no earlier stripes were attached, bio_endio(bi) completes &done
-synchronously so wait_for_completion(&done) never sleeps.  Because
-is_suspended(mddev, bio) is false, md_handle_request() loops directly
-back to check_suspended without sleeping or calling cond_resched():
-
-drivers/md/md.c:md_handle_request() {
-	...
-	if (!mddev->pers->make_request(mddev, bio)) {
-		percpu_ref_put(&mddev->active_io);
-		if (mddev_is_dm(mddev) && mddev->pers->prepare_suspend)
-			return false;
-		goto check_suspended;
-	}
-}
-
-This spins at 100% CPU (risking soft lockups) while hammering
-conf->device_lock in get_reshape_loc() and starving unrelated I/O;
-multi-stripe bios with earlier stripes attached also resubmit from
-scratch.
-
-Native MD should only return STRIPE_WAIT_RESHAPE when
-is_md_suspended(mddev) is true.
+Regards,
+Martin
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215094737.9763=
-8-1-yunye.zhao@linux.alibaba.com?part=3D17
+Dr. Martin Wilck <mwilck@suse.com>
+SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
+Germany
+Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+36809,AG N=C3=BCrnberg)
