@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349148;
-	b=kLzVy2pCTXuV4TdbHNcB3gqq93m0TcRAZod1RPmRoDwbXoJjmkolcPsmmWDWF6fRbk26
-	 mLt2d/qQJeTSjV4Xq+TC5RvxLCyNOyGGHoTXavIi2VK5SQr6SJ0ZQdxbVl4fKIjbFtREN
-	 ng8qLdtBiWWXFo07euWJ+KCHAZqgRUxYuYXU+3aYooBLJUC1NotPHC9seaJXhi9fl50JI
-	 RwScwqpvr+j3wStd7+U5ZO8lG25z2N4iUIvMxjX9eV8PPRAWgPYrm2chrWBzj9GuI1ekr
-	 GmAYyhBuETObL3O8Yte6ruf8nP+/4hHyBaAUxDaTSEJg9ZLwA6AuuvKucCb404GKAkQ==
+	t=1797349149;
+	b=4wDr2KcCh1K0JIs5ncaq+Pr7DwBdBgs+xGM1hiftgfFHZj09cISPCgHcaxqrCigWSLGK
+	 M33xZzJGpKDopu+IeL+YXf6XJEhDkWAzc4vaKUZ/u6e39hMAc/D5o1eDsze/jSzlXNzP+
+	 gbSLmtuL3EV/04/zIxrPYllraQlChj/fY/db4EiGWR2bQVL2b7UXhW9jJHWC69WUXzkSJ
+	 SRdmmG305B0VdTJKXVuzupXApCccpGXQyUIrgIUeVu0E2h5poXYBmGTeg57A40qD0Y2D8
+	 97jCmVXcz5bRwa+i1hhMUI689D5br8DyfxGgEBbmYNv5xSNgqGoxGeaICd0fM2min1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349149;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:To:Cc:In-Reply-To:References:Date:
 	 Message-Id:X-Mailer;
-	bh=H67KaR4pufdWNLVSxAiftmZiqX37VCYUDUg7axUuVfw=;
-	b=kGeJ7qmshi6WdK7gpyqFU/9gm5MGlUR7v3SkKxLwgu26LIZBrq9Gb1MLwLXAMlPualUs
-	 eyV6OktJ45C3iRgw6Lu92pQY4osdky24zlL2KXAggEN41U5MRl7IBIGxh9sT1rdmXqv7q
-	 OARB+NtfwOV6FL4Wy+Uu28xIHFvmZhcGCVNELia6kfjIfmVnizrhkultOHxm54VmDbdgz
-	 IUTR85DAJ2UykrFhQHOKi36kqL8s/jJpvTFnLTGobcXrb9Sb5ZqfxX/w1Zc2jTqnPuojc
-	 OyYzpmWD7oyKl8nazdNDSnebIUaIC3IOuAdBbsyRgVrRZG128hYt+SOqcSA8fZqV65Q==
+	bh=j+5NaQTkRW7/Py4w+9xKivkwgSrFbt/R+tvpjbXEjtY=;
+	b=kaexEtN3CsooPKvXbiJ300KnBbHMvChRMam9kF94OKsFF86yJ0LG6RJPz3rbBu+B4/C7
+	 Lf76ffZs1UtYohQoMS7ym6lU7PVo4IZZwN+gQkKkKf/u9FkZFwq55oQwKDiOc2y3ltXYU
+	 ksVDqBCGHLGjuvA6xBZRr4vh63gYH8V48yAA1ZJ0MLH5ZTRoLiKo4tgKOQhcMs8OP5wVW
+	 Vm0FWOe2K66WxnOMP9vYZ3NvXjbHcRcGq580SSFd1/AxiM/EeUdTGTLw7RP43EAOYFZoh
+	 vZK+NYNvuleLK6n1kq3nwQxExWABThukYPTLnf0DfV6gXO9xMN+UxEBYEwzJT6tgcWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EouOWohU;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=P3+rOsPE;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6415606A33D
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 15:39:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6415606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E108D606A33A
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 15:39:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E108D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EouOWohU
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so7999655e9.1
-        for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 07:39:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=P3+rOsPE
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5198302d38so156905866b.0
+        for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 07:39:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797349146; x=1797953946; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1797349147; x=1797953947; darn=lists.linux.dev;
         h=message-id:date:references:in-reply-to:cc:to:subject
          :content-transfer-encoding:content-type:mime-version:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=H67KaR4pufdWNLVSxAiftmZiqX37VCYUDUg7axUuVfw=;
-        b=EouOWohUw0X4PAah+afwlZmPwd2IvLT+PTM6xGUbN2jae082CBrEe7hzHujTmTdb82
-         2KA8y6m4TMSjjgUmxTBvphe9/1hsuTflYEinY41ggXGNOEjwAWj6I+frGfN8awyB8D2v
-         3w9b+sItQlVd0TVJkFaO/WAGtkaQDdKWdseUXCmd0wu6MMYwMcfK+iAIWu/ruO5Cma8o
-         FPAHK5t6V6j2Q89l5SI9tv3CodfIGFtqOnu7MV/QJQzMfLoxyz9Rzkh4H9clk8+8F5LK
-         UlDGiexGEFcdmMgMArnCbla+pE9wgQUZFNyZ2Zo0bza7kSyD8C+hVpCKF69IRs0NwQIR
-         rwug==
+        bh=j+5NaQTkRW7/Py4w+9xKivkwgSrFbt/R+tvpjbXEjtY=;
+        b=P3+rOsPEBEdM9S02CMf2YCi8Yg2g/f80kjcvmlXCBeqJMkUdRbN5JVGSygkanjVplz
+         AU97xwJPau2CaZG2pLn6NOyQWe5PyO76mAL92y8zM0nV/DlkLRR/DOszkweS5dCAMbIq
+         NMFaKH4DrsJXfb5m/om9ZcevE/8PZdJeOFURYvpflUCwHv5yupSyke7Z3Bk0U/xnUZI8
+         gA+X87IIzhkeLVBCvECW04vPq5zFcj/265tsKGTnMhNFf4SRHJvujC3Mc5fNL6R1suWB
+         Ci0V+7anEvt2NU8g/3liIBCUfZAw70XtbWi00wxz4w3siGI10SIjYg/WTKM0h4Q3/nl7
+         Ep/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349146; x=1797953946;
+        d=1e100.net; s=20260707; t=1797349147; x=1797953947;
         h=message-id:date:references:in-reply-to:cc:to:subject
          :content-transfer-encoding:content-type:mime-version:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H67KaR4pufdWNLVSxAiftmZiqX37VCYUDUg7axUuVfw=;
-        b=eJxamiqhxAaiH3tjM1VpDR3JOmgGksRpDPWINiL12xJixPpGu5Im9XDObgNinLSGrm
-         Pm08UFHDTtbHfZ9DZYbeloebMEfLHgwCOkHk0cuI9BeQLPsdlIb2pumgRsjoKpMXT1NC
-         YVeRYNx2GsH0b2B8m9PyAdsLlF3Ez7Y3Y2YQen+UBtA/gvEqtCiG8yQl1KnCLGQQzIm6
-         YUs2y3RDMXkr4japCSkZyarKbNCTEzyi6tczvGXtM1y6tfshbM3kkxUcGtUmm833bZu+
-         3NCxnuIikM/Ix2mRDSaUkHZhoyzNdVvT3oBHbVJXcVOSu5OIVSCCLIOE/7emPFjl9vwe
-         /QIA==
-X-Forwarded-Encrypted: i=1; AL+hErHY9SwEoT2tQoBiy2MJpNWDt1eJ/N3sLjOO0jdG280/o1aG3EBUbVAmXmgkHng4yu2J9B9G+gs15A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGquVAX8gfZ9YxO6hYmsub+W4qLYuYKpvoIkNtkTd5y5Np583mw
-	K0l8WTPbqFRhdniFrAxlWpBDVuW6sC3lvSodc/18IQu5M3yzN2G8BKdY2pCtjZoVtAPARsV7Rx1
-	6Om/m/G0=
-X-Gm-Gg: AZFdTZdjJJBrltGV6BP2mBHUfoky4vh1Nvdbh6YLNI7rDPBTBj2t60a2VjFyUtgsaLp
-	AXndEqnMoGEU72GnN/KFGHm3+Xk+ZoyxOnJrnkh8jh6tPQ2onR75CkzZk/2DgBLxCTPaBareaZc
-	QYA6iEhc7iK38unnEDbOWJLe6mtTdAg8ljVZJVWKTnjL4U5x0OdJY2M9ighxVX13Dlm/itykCvk
-	tjv1OdNKQgvw1UYDoCed+r5/ZP0jFGU7m4GKRA1k/FOonZ8hhNlIWACSsCaXFTrHobdTMGAKw4E
-	4yKUnWC4f4BX8UQMDqIM26TEyC/2Z4LG2dLi+/Vzb6JBZ8zdD4SwnedV4FOOOa29AvGnrP/JJUX
-	IWPeR8Xoy90/ggqOVXlQBfVjlPUVxmh/8wcQ39UNzAbb6fyHdBhHBv12FVDQffvrysbJTBKDo32
-	XtRx3q7wdm2C5RfHefAbc1tb2a/Pcx8/PuqZd/sfKRkB6QGLfXlXyV1Wi3at+k8WbtYgisH4eFf
-	9nUiN+8CQIuViJWWAgJS0EZxL9LFd7FbTpg8OIhqJrmUrgi9cQUQqGc/9z38rFByE0O6QSioCTT
-	cgDd2FQRqrOEASMtko/AIvZTx4p11MQryoEhot6l4Ufk6GvDctR1LQG668P/aYziJNCDgFW2l4n
-	4CkUW04FzWkQOntx8eI7t3sx0SQ54BWazsppiig==
-X-Received: by 2002:a05:600d:6504:20b0:4bd:88c7:f604 with SMTP id 5b1f17b1804b1-4bd88c7fb09mr63802215e9.24.1797349145908;
-        Tue, 15 Dec 2026 07:39:05 -0800 (PST)
+        bh=j+5NaQTkRW7/Py4w+9xKivkwgSrFbt/R+tvpjbXEjtY=;
+        b=RS0yK/dyAoY5/qzT8+5PKnD6b+j12A6VHp5iNM46bwV9AkcBQSZJzHAG6rPfyAq3hr
+         D6ax8Clwsav859rXuRv5pkMPFqoh26TyvVWwTYwrA9mV5ChWt3p9tV6mMI5zzrnIIpEp
+         YBmuBBdiHBtUmHbIgs1Zs7LXfGblGwLG4kH9G8mE/yzL9FZRRbmvJ1+oWYyrlpreCwNP
+         WSkRp02IdXOp0VnXcxvz/EsJBa2qIgEA13NY28+feeQ1FBqClMPI5mX8kE8Z1Alz5c5E
+         23zYO2eGRKhuoCdYjgfsZHxsHZGjoK52GQkuRjR/ooXSCeHlos7E59pUetI0Ds5P0eRe
+         wgoA==
+X-Forwarded-Encrypted: i=1; AL+hErEr6HqIUdirH1CD2QL3bkLSVdIC+vp5aPYzByl1ZKAL+BKF+IulxqWEb/XLagFWyXmK/bt3X7f/kA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/qSSEsAL7ccgo5Tluj6Lw6gr0xIQA4vx6CkhJoLxQabJEK9LXS
+	72a9n6cOtRqYX67v/g3zPI0bSJHhMTeFkDxICMJKTlISbMn8Z9E3pln4LimpDycAp2M=
+X-Gm-Gg: AZFdTZdho0GsS7wW4B3wS1W2bPtqNAAKpm1zCrN+cUc1V3BhPXSIIu5QDbMJlGhpf5B
+	E7HzbpQBd63Megcg2hTqbPdd4S9uLIR9LDniyJ8yMFsa7LovGTgLNfvoCOviUjJ1av7Oh3XmMBW
+	Yd5YUcbra6FewBNfV4v6c6h0YBXmEVd2TqYIGfyJjBjrVDgoZKBywwMFbZA63cdFAX5JEen72Vx
+	mxiANm+SEnPmGz5ah9fayceJpvhwroppwxN/xj/yucUXhC+MZ4o2bfXvUMoSGcZTxKEJBuJvnWh
+	K82nOzGOCcGNDJmgrTNp33J0tY4qMVBiNyotlrNxytvG4Yr9tTd+TUlEnDe5tf7vx2NHFa9qUW4
+	nZFipRjUPgYdPVI9Aq1BRse0M6wQD78OF/ijdAmMyiiokHpCqO71sMWCWFG9xFAB/YlDZUvz9it
+	jF6m0HBOdIucIpfpRwIEpZnGcHPts3uYwqMz+coSVOrShugVOxGkWXoaa2MGrhTR3xN4c2tt6/f
+	dDbwml6XKDwBGjS402wFKpUJ7tpYYhdVDSZgJPIEdZX3+hiex+5xCEpNyN9xSheN03qBQhU5C58
+	Trm0gjlUdnJfsU1G8IowOGAqLkWvC8C+NHQK/yMUcSAxfl14+RBcgq3ZGr11qooHBSc10XXelXm
+	qRbXMEx8/i+kTR11dhl04+lsZqeGCnI0N6/PVuA==
+X-Received: by 2002:a17:907:3e1a:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c564b369ab0mr214302766b.28.1797349146987;
+        Tue, 15 Dec 2026 07:39:06 -0800 (PST)
 Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e967168002sm3963505f8f.14.2026.12.15.07.39.04
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e95e8f5a29sm4494746f8f.31.2026.12.15.07.39.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:39:05 -0800 (PST)
+        Tue, 15 Dec 2026 07:39:06 -0800 (PST)
 From: Martin Wilck <martin.wilck@suse.com>
 X-Google-Original-From: Martin Wilck <mwilck@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -95,157 +94,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] multipathd: add an interactive help command
+Subject: Re: [PATCH v2 2/2] multipathd: add an interactive show version
+ command
 To: Ganesh Andhale <gandhale@redhat.com>
 Cc: christophe.varoqui@opensvc.com, dm-devel@lists.linux.dev, 
  bmarzins@redhat.com, mwilck@suse.com
-In-Reply-To: <20261214171340.75333-1-gandhale@redhat.com>
+In-Reply-To: <20261214171340.75333-2-gandhale@redhat.com>
 References: <20261214171340.75333-1-gandhale@redhat.com>
+ <20261214171340.75333-2-gandhale@redhat.com>
 Date: Tue, 15 Dec 2026 16:38:59 +0100
-Message-Id: <179734913972.76906.890226212735406366.b4-review@b4>
+Message-Id: <179734913973.76906.7029083252319404123.b4-review@b4>
 X-Mailer: b4 0.17-dev
 
-> Add help and its ? alias so users can list supported commands directly.
-> Reuse the generated command reference to keep the output in sync with the
-> registered commands. Allow non-root users to run help without taking the
-> map state lock.
+> Collect the multipath-tools, libdevmapper, kernel device-mapper, and
+> dm-multipath target versions in one reply for troubleshooting. Reuse
+> libmp_get_version() and print unknown for any unavailable component.
 > 
-> Document the command and cover both spellings in the parser tests.
+> Register the command without the map state lock. Both show version and
+> list version are available to non-root users. Document the command and
+> test both spellings and their supported abbreviations.
 > 
 > Suggested-by: Martin Wilck <mwilck@suse.com>
 > Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
-> Reviewed-by: Benjamin Marzinski <bmarzins@redhat.com>
-
-
-This patch doesn't apply cleanly either, apparently because you based
-it on your "reload flush" set. You can do this if the previous series
-is reviewed and applied, but not otherwise. You'd at least need to
-tell us how to apply the patch.
-
-In general, you could have sent both the "reload flush" set and this
-one in a single "misc enhancements" series. Since there are open review
-comments on both series, you could actually join them into a single v3
-series.
-
-
 > ---
->  multipathd/callbacks.c     |  1 +
->  multipathd/cli.c           | 10 +++++++---
->  multipathd/cli.h           |  3 ++-
->  multipathd/cli_handlers.c  |  9 +++++++++
->  multipathd/multipathd.8.in |  5 +++++
->  multipathd/uxlsnr.c        |  3 ++-
->  tests/cli.c                |  4 ++++
->  7 files changed, 30 insertions(+), 5 deletions(-)
+>  multipathd/callbacks.c     |  2 ++
+>  multipathd/cli.c           |  1 +
+>  multipathd/cli.h           |  2 ++
+>  multipathd/cli_handlers.c  | 36 ++++++++++++++++++++++++++++++++++++
+>  multipathd/multipathd.8.in |  7 +++++++
+>  tests/cli.c                |  8 ++++++++
+>  6 files changed, 56 insertions(+)
 >
 > diff --git a/multipathd/callbacks.c b/multipathd/callbacks.c
-> index 8637506..6ff1b76 100644
+> index 6ff1b76..d0c2a76 100644
 > --- a/multipathd/callbacks.c
 > +++ b/multipathd/callbacks.c
-> @@ -1,5 +1,6 @@
->  void init_handler_callbacks(void)
->  {
-> +	set_unlocked_handler_callback(VRB_HELP, HANDLER(cli_help));
->  	set_handler_callback(VRB_LIST | Q1_PATHS, HANDLER(cli_list_paths));
->  	set_handler_callback(VRB_LIST | Q1_PATHS | Q2_FMT, HANDLER(cli_list_paths_fmt));
->  	set_handler_callback(VRB_LIST | Q1_PATHS | Q2_RAW | Q3_FMT,
+> @@ -9,6 +9,8 @@ void init_handler_callbacks(void)
+>  	set_handler_callback(VRB_LIST | Q1_MAPS, HANDLER(cli_list_maps));
+>  	set_handler_callback(VRB_LIST | Q1_STATUS, HANDLER(cli_list_status));
+>  	set_unlocked_handler_callback(VRB_LIST | Q1_DAEMON, HANDLER(cli_list_daemon));
+> +	set_unlocked_handler_callback(VRB_LIST | Q1_VERSION,
+> +				      HANDLER(cli_list_version));
+>  	set_handler_callback(VRB_LIST | Q1_MAPS | Q2_STATUS,
+>  			     HANDLER(cli_list_maps_status));
+>  	set_handler_callback(VRB_LIST | Q1_MAPS | Q2_STATS,
 > diff --git a/multipathd/cli.c b/multipathd/cli.c
-> index 6e8a3b6..445231a 100644
+> index 445231a..03a0722 100644
 > --- a/multipathd/cli.c
 > +++ b/multipathd/cli.c
-> @@ -176,6 +176,8 @@ load_keys (void)
->  
->  	r += add_key(keys, "list", VRB_LIST, 0);
->  	r += add_key(keys, "show", VRB_LIST, 0);
-> +	r += add_key(keys, "help", VRB_HELP, 0);
-> +	r += add_key(keys, "?", VRB_HELP, 0);
-
-"help" is ok, but I'd rather not have "?" here. The effect for the user
-is almost the same anyway.
-
->  	r += add_key(keys, "add", VRB_ADD, 0);
->  	r += add_key(keys, "remove", VRB_DEL, 0);
->  	r += add_key(keys, "del", VRB_DEL, 0);
-> @@ -445,11 +447,13 @@ do_genhelp(struct strbuf *reply, const char *cmd, int error) {
->  	return get_strbuf_len(reply) - initial_len;
->  }
->  
-> -
-> -void genhelp_handler(const char *cmd, int error, struct strbuf *reply)
-> +int genhelp_handler(const char *cmd, int error, struct strbuf *reply)
->  {
-> -	if (do_genhelp(reply, cmd, error) == -1)
-> +	if (do_genhelp(reply, cmd, error) == -1) {
->  		condlog(0, "genhelp_handler: out of memory");
-> +		return 1;
-> +	}
-> +	return 0;
->  }
->  
->  char *
+> @@ -203,6 +203,7 @@ load_keys (void)
+>  	r += add_key(keys, "group", KEY_GROUP, 1);
+>  	r += add_key(keys, "reconfigure", VRB_RECONFIGURE, 0);
+>  	r += add_key(keys, "daemon", KEY_DAEMON, 0);
+> +	r += add_key(keys, "version", KEY_VERSION, 0);
+>  	r += add_key(keys, "status", KEY_STATUS, 0);
+>  	r += add_key(keys, "stats", KEY_STATS, 0);
+>  	r += add_key(keys, "topology", KEY_TOPOLOGY, 0);
 > diff --git a/multipathd/cli.h b/multipathd/cli.h
-> index 8de7d5b..e903d63 100644
+> index e903d63..60ee74e 100644
 > --- a/multipathd/cli.h
 > +++ b/multipathd/cli.h
-> @@ -41,6 +41,7 @@ enum {
->  	VRB_GETPRHOLD		= 26,
->  	VRB_SETPRHOLD		= 27,
->  	VRB_UNSETPRHOLD		= 28,
-> +	VRB_HELP		= 29,
+> @@ -65,6 +65,7 @@ enum {
+>  	KEY_KEY			= 83,
+>  	KEY_PATHLIST		= 84,
+>  	KEY_FLUSH_IO		= 85,
+> +	KEY_VERSION		= 86,
+>  };
 >  
->  	/* Qualifiers, values must be different from verbs */
->  	KEY_PATH		= 65,
-> @@ -150,7 +151,7 @@ int set_handler_callback__ (uint32_t fp, cli_handler *fn, bool locked);
+>  /*
+> @@ -86,6 +87,7 @@ enum {
+>  	Q1_ALL			= KEY_ALL << 8,
+>  	Q1_DAEMON		= KEY_DAEMON << 8,
+>  	Q1_STATUS		= KEY_STATUS << 8,
+> +	Q1_VERSION		= KEY_VERSION << 8,
 >  
->  int get_cmdvec (char *cmd, vector *v, bool allow_incomplete);
->  struct handler *find_handler_for_cmdvec(const struct vector_s *v);
-> -void genhelp_handler (const char *cmd, int error, struct strbuf *reply);
-> +int genhelp_handler (const char *cmd, int error, struct strbuf *reply);
->  
->  int load_keys (void);
->  char * get_keyparam (vector v, uint8_t code);
+>  	/* byte 2: qualifier 2 */
+>  	Q2_FMT			= KEY_FMT << 16,
 > diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-> index fc62396..fa08332 100644
+> index fa08332..4b61e6b 100644
 > --- a/multipathd/cli_handlers.c
 > +++ b/multipathd/cli_handlers.c
-> @@ -33,6 +33,15 @@
->  #include "cli_handlers.h"
->  #include <ctype.h>
+> @@ -42,6 +42,42 @@ static int cli_help(void *v, struct strbuf *reply, void *data)
+>  	return 0;
+>  }
 >  
-> +static int cli_help(void *v, struct strbuf *reply, void *data)
+> +static int cli_list_version(void *v, struct strbuf *reply, void *data)
+
+Nit: add condlog(3, "list version (operator)"); like the other list
+handlers (e.g. cli_list_daemon()).
+
 > +{
-> +	if (genhelp_handler("help", 0, reply)) {
-> +		truncate_strbuf(reply, 0);
-> +		return 1;
+> +	static const struct {
+> +		int source;
+> +		const char *name;
+> +	} components[] = {
+> +		{ MULTIPATH_VERSION, "multipath-tools" },
+> +		{ DM_LIBRARY_VERSION, "libdevmapper" },
+> +		{ DM_KERNEL_VERSION, "kernel device-mapper" },
+> +		{ DM_MPATH_TARGET_VERSION, "kernel dm-multipath target" },
+> +	};
+> +	unsigned int version[3];
+> +
+> +	for (size_t i = 0; i < ARRAY_SIZE(components); i++) {
+> +		int ret;
+> +
+> +		if (libmp_get_version(components[i].source, version))
+> +			ret = print_strbuf(reply, "%s: unknown\n",
+> +					   components[i].name);
+> +		else if (components[i].source == DM_LIBRARY_VERSION)
+> +			ret = print_strbuf(reply, "%s: %u.%.2u.%.2u\n",
+> +					   components[i].name, version[0],
+> +					   version[1], version[2]);
+> +		else
+> +			ret = print_strbuf(reply, "%s: %u.%u.%u\n",
+> +					   components[i].name, version[0],
+> +					   version[1], version[2]);
+> +		if (ret < 0) {
+> +			truncate_strbuf(reply, 0);
+> +			return 1;
+> +		}
 > +	}
+> +
 > +	return 0;
 > +}
-
-Nit: please add a condlog(3) message here, like for the other list/show commands.
-
 > +
 >  static struct path *
 >  find_path_by_str(const struct vector_s *pathvec, const char *str,
 >  		  const char *action_str)
 > diff --git a/multipathd/multipathd.8.in b/multipathd/multipathd.8.in
-> index 7034646..26fcebd 100644
+> index 26fcebd..0bf1b7e 100644
 > --- a/multipathd/multipathd.8.in
 > +++ b/multipathd/multipathd.8.in
-> @@ -137,6 +137,11 @@ was set for the daemon using \fImultipathd.socket\fR or the
->  The following commands can be used in interactive mode:
+> @@ -236,6 +236,13 @@ paths, and whether multipathd is currently handling a uevent.
+>  Show the current state of the multipathd daemon.
 >  .
 >  .TP
-> +.B help|?
-> +Show the list of supported interactive commands. This command is available to
-> +non-root users.
+> +.B list|show version
+> +Show the versions of multipath-tools, libdevmapper, kernel device-mapper, and
+> +the kernel dm-multipath target. Unavailable versions are shown as
+> +.BR unknown .
+> +This command is available to non-root users.
 
-Remove the '?'.
-
-Further down, the man page still states "multipathd will accept \fBlist|show\fR
-commands from any user". Please fix that, too.
-
-Regards
-Martin
+Remove this sentence. It's stated elswhere that list|show commands are available
+to any user.
 
 -- 
 Martin Wilck <mwilck@suse.com>
