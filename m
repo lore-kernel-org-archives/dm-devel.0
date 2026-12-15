@@ -1,93 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291920;
-	b=U2ySL1imT7HRo8iH1ef19i3Dtto1b21oLblKjhELrPTyumy+zLZA+quOSS2B3XFcif+p
-	 pmJ292MMT8t6wONvTcQPshBOnjV8bN2Q/9eWifnVPe7SuIIxgC6uswk2oNA2fxsO9ialc
-	 bM6E+8W3o/SOyYh1HovmN1qbAY29jq0Rq4UcLY4dmOzKd22rGloYwiu8KyW+6SKZOPSi6
-	 m43+MzZZ32UI0fzbVoy9pRBngU20qtJjMv12PFqB+3yibhhvIh5HM4C/F32i8vRa7YKNj
-	 ipCQ+ui5e6L9qDlfh/pscKbOJf6i7l8YihrejY0DmqnawiHs3PyCsPfT6qkupwVqLAA==
+	t=1797303184;
+	b=GmJC7BOYZpsVJOMNf+9sk07flmzSGR8MVyezefJ0KmW3+rH8NBY5gqWK0yQ0MPAfSFeg
+	 uzY5ExEQv/zbtCGztItD/Lryc5Id8WJb66mJMi0htv4QFOF6br4ca9u3PORCIUWZe/080
+	 jcfyCszZtoykWKSCxYCQaztR0/y23lduz+Thtc+5ZI+d3Rr/etWffWsRfiJNTCPe7uQap
+	 1hmQ5xY9IjhziLi8MN0Hl2vf/ozO3AWW95Xj075Bx84lr9+k4WYHlqmH+RhkmVq2XU1Tf
+	 Bxekxwy5roLdhTGjd55WPPGMOfvT8DvNXrFf1Aw2hW0GqKXA9xHKma6rY4767PshVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291920;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MSEZYBLGPqukdJXr8B0ryUXq+CliqwDwyMyXP2mQjJQ=;
-	b=H1unoSpNtlEIw3w+UVtq3vttS18TNnYkqxoIvkBCWFukEb7HWDdV+4/d8gbIGM/uQ3dA
-	 g2Y+sXkGJdXVV4BwiGVImMBn8bLRenu3Pa9XwxphJGEd1u2jruPx4YF095YeRdXRqAKhk
-	 ULgKSaHR8rJizmnDokh79jDkYr8NlgZ/tGR89+kqnkME0jRDbcEs1+Vbuk4+Y9NksKjVN
-	 xQVvq01XzGYVCwDlE4tBuYzLVXZyKR5VI2bqf3Q+TNeNssj7xdUec6wwHZ7kTe1KRoQt+
-	 7+W92yhyxBiX2+zZS2oZq7WmOFnfSCSzZMVdpUHQ0OOUb/fyAMCoML/PAVsztY/cQtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303184;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cankup6tGnZuenM55AAXDdRK4oTOWw1dbCizjRpkEXc=;
+	b=CMY6UCqdtlA/dCGsI3ZvMuAemCfqLpkGPtT9iZHo6VsQuptGPYndoJfk3z7Q2Botzs2n
+	 vQeHcYodRkAhhpXmvZPpACaKHNROwTIYQWHLBUqaO5uixgyKfZ/pclD7v+Yzriw+QYApb
+	 Cbx/WO1cJVuc2sYiEpkhIibPL2E4hUHjyF7NkRmSJd8V+q61/0bCaT1Ykor1vU1vmotoX
+	 M3qKhbh5M2Vy/TiC9hrfFQ49oNEHXrEn6O/esoNoY1AOKT21jaarQWK1sinSVqIyHo17l
+	 +CGjxD7DkteO3OquVeCq0GuY99bRIpU4JLplFkJ112Z0aOUG4ugRuM6z6eLxMhWRyDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=D8b0YTOV;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A97606A322
-	for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 23:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A97606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=J2wqgq93;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FEC6606A31F
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 02:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=D8b0YTOV
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a18d15c4cso134352eec.1
-        for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 15:45:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=J2wqgq93
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797291919; x=1797896719; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MSEZYBLGPqukdJXr8B0ryUXq+CliqwDwyMyXP2mQjJQ=;
-        b=D8b0YTOVtrsrDhuYDd90mHf1hGzIFGAEPr2VRQxDSekWf4gfMRKLU90Kr8Vryh/LA2
-         fGX2Cg7l4BSRPBpC5Vq+xLCx9bF9xe/ZFzm7OdCTez0ZuCsfhc1fJKzIEQ/njQTVlEhz
-         Ta2jhNsppmolzpw3erdBNgMC1NQRoWh1PINMpJYkTtllg4j50WSdiO33Ndpl4pedHKgU
-         v4wid9dwnaI6IZZDBTR7ecuLHVVPT7VVFhjMCIDXpVasog5r//LFEsXVEh3x5JPCsEYa
-         5I7SGCUeeHTYTMeUO5Rv6nKCrpRANb00SfscMSfebhOg9RCfG/+AxoYDvs9Bdtvl8dR6
-         +UCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291919; x=1797896719;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MSEZYBLGPqukdJXr8B0ryUXq+CliqwDwyMyXP2mQjJQ=;
-        b=j548djbCh30ffeZ8uAy8Wv5RwW0NLT6D2YZzPlBWqRKFreR8BhcxkqIe5UM9bJGEVm
-         tLqDKX0/SvbAbJG9J0pzbXkFRsJIHLxl1wPlbXbrBRRVjwOjRFj+eBPOYodUs/2AXxrA
-         ab7b9QyG74cvxs26u3rFqCTQ3cZX5EYdZbMZVrRINwXCNBcpnB+SpGWqZZtMdWHR+bQ0
-         y7lRmiTf2EN7XWBCvGBSSs/47Rz7P8z8GHvalz8qlSsQTRodQn2SGSkqCsPuRha990ar
-         XSodv5NgIdUtZiBep0XU504Ojp7BLwi0ncGcL0VkZiiom1aS36Rv2AO6/KwGAZY40nw6
-         IJow==
-X-Gm-Message-State: AB4q+uFCGBN5MbUxTvoG2P1QTFKomVMrmSacnyhIqY5K053dBlhvz5HP
-	7UgRlSZdWvOc1oPq6IDVYeDJmXslhiWUNmk1MNR0MqjrvRzVhNEUIKJ0e6c6We5tG5pbfAMyIgE
-	Odl20CxMrLoM/2WmQLDHn5DTTiCTDpmErxJZsVjeeSi+YnXiTCDXggtUuu0Mqh9vlutKCkk/eBX
-	ngOFfqFUaAo58/c6cYfBRqzPe0+H38DP1iN7khI9YGnan3Ob8=
-X-Gm-Gg: AZFdTZd18upAeM3GGepqPqXJjl/V/l6xAVe2xSLZW4S5BNd85iaj+qwLg5oxoMH55Gl
-	APIihEK3RXiP4AzRFieWRbIotyi+Ed4pGF0vqu7MG7B3olnFgxH+zYich++Q8+dl+au4l7yBn3D
-	tWCNaW8TJSJoNuz6VV26B1b/nRZY376nEcneKhl3Km/2DeKluqiHvCA0OWkFOrElWbctimdNdij
-	S2k33uGXXRY3VwIUH09pWbWZM3me4kJrmsmYpx9vqMqanXCaE+hwpKhXT/tyvKwzpBxtPK0jB4k
-	JPACxFqYLM92x76Kq0wvXr0QoH3bSpnsK6hHqATfLj2UB7DBqHz1tG8CxFzdBE7B+fUXVuTwayN
-	U84ko3wqAH/UcG8BOEO8If3Y/TDgpPVpl4eGapprYaphE+6x36rpGeHR4EYmrkEojtj/mFJiqHw
-	9EulN6W3czRdvjJHDqccaxIO6iq7okarNj5ep/douLR4Gg93dA5AN7XHoBCJVTJjxgx31inh2HN
-	Zme9MonZZqci39Zeg385DiasuKL7Q+DN7gmovUi3J5Lwiy3MSqMeqf9JysX8I0LkQMde68ut/px
-	Pk2sy39W3Ra6Ko/WfwiwruS1JQU5PKmBbXMp8vS9/vO9njcs0claI+J41gVs43DOyUCPgTOeZ6/
-	rGNLZ6knnxMGf9Sny2pu7shGQ7iW/pA/I+5lFPW9Aqz/yf4B7ZXOTmawmk9BPskEZC6S7VHGnTc
-	oMCHoZMd9bm+fq5VLcIJiXn5Ns
-X-Received: by 2002:a05:7300:5bab:b0:383:71a:2b14 with SMTP id 5a478bee46e88-38a40add92amr434570eec.10.1797291918822;
-        Mon, 14 Dec 2026 15:45:18 -0800 (PST)
-Received: from brian--MacBookPro18.purestorage.com ([170.85.201.42])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a003basm290911eec.14.2026.12.14.15.45.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 15:45:18 -0800 (PST)
-From: Brian Bunker <brian@purestorage.com>
-To: dm-devel@lists.linux.dev
-Cc: Benjamin Marzinski <bmarzins@redhat.com>,
-	Martin Wilck <mwilck@suse.com>,
-	Christophe Varoqui <christophe.varoqui@opensvc.com>
-Subject: [PATCH v7 1/1] multipathd: recheck WWIDs of re-added paths with the device
-Date: Mon, 14 Dec 2026 15:45:06 -0800
-Message-ID: <20261214234506.72037-2-brian@purestorage.com>
-X-Mailer: git-send-email 2.56.0
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=J2wqgq938mlVSc0TEfcHITG8H/W9deyKb0a7W9LC+bW77WcNjILnU5zl1O88p1hU2MaEeoBeTv7ui
+	 z+/KX8tbTiosw7Pt8RKXjuEdPScofsq30hy0Uk1zjjyrk78aV2xTQTeVh2R5li9Fk8ZtmsKaoRQ3wG
+	 Ef7MfaxCQ2TUUAQY=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b20ab8bd51-fe7ff;
+	Tue, 15 Dec 2026 10:52:59 +0800 (CST)
+X-RM-TRANSID:2ee56b20ab8bd51-fe7ff
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[10.55.1.72])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b20ab88125-95c07;
+	Tue, 15 Dec 2026 10:52:59 +0800 (CST)
+X-RM-TRANSID:2ee26b20ab88125-95c07
+From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>
+Cc: tongzhiwei@cmss.chinamobile.com,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	dm-devel@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] block: warn about and reject a sub-sector discard granularity
+Date: Tue, 15 Dec 2026 10:52:19 +0800
+Message-ID: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.45.0.windows.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -99,292 +76,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-multipathd takes a path's WWID from udev. When a change uevent reports
-a different WWID, uev_update_path() removes the path from its map and
-re-adds it through uev_add_path(), which places it in whatever map owns
-the new WWID. The removal can block for seconds while the map is
-suspended, so by the time the path is re-added, the WWID in the uevent
-may no longer be what the device reports. If it is wrong, the path goes
-into the map of a different LUN and I/O for one LUN is silently sent to
-another.
+NOTE: this commit is reviewed and worked by LLM and human.
 
-If recheck_wwid is set, confirm the WWID with the device over SG_IO
-before such a re-add puts the path into a map, as recheck_wwid already
-does when a failed path comes back. If the device doesn't confirm it,
-or its WWID can't be read, leave the path out of the map: orphan it,
-clear its WWID and mark it INIT_MISSING_UDEV, so the checker retriggers
-udev after retrigger_delay and the path is re-added from fresh data.
-Do the same if the path state is still pending: the kernel treats a
-new path as usable, and waiting for the state or for SG_IO would stall
-the uevent handler. A path that is down is checked by recheck_wwid once
-it comes up.
+NOTE: verified statically only (git apply, checkpatch.pl on top of
+v7.4-rc6); not built or runtime tested.
 
-To tell these re-adds from ordinary adds, turn the need_do_map argument
-of uev_add_path() and ev_add_path() into a set of enum add_path_flags:
-ADD_PATH_LOAD_MAP, as before, and the new ADD_PATH_CHECK_WWID. The
-latter is passed only for the re-add at the end of uev_update_path()
-after udev reported a changed WWID. The re-add after a udev retrigger,
-and ordinary adds, are unchanged, so udev data obtained by a retrigger
-is trusted.
+A discard granularity smaller than a sector makes no sense: the
+discard alignment calculation divides by the granularity in
+512-byte sectors, so such a value shifts down to zero.
+blk_validate_limits() silently replaces the value, which hides
+the producer bug, so warn about it before the value is replaced.
 
-Split check_path_wwid() out of check_path_wwid_change() so that a
-failure to read the device's WWID can be told apart from a match.
-check_path_wwid_change() still returns true only on a mismatch.
+blk_stack_limits() has no equivalent check:
+dm_calculate_queue_limits() applies the target's io_hints()
+callback to a temporary queue_limits that has never been
+validated and stacks it directly, and that is how the
+sector-unit chunk size of the since-fixed snapshot_io_hints(),
+commit d7216d7be2bb ("dm snapshot: fix discard_granularity unit
+in snapshot_io_hints"), reached the sector division in
+queue_limit_discard_alignment() and crashed with a divide by
+zero.  The bad value is visible only in the intermediate
+limits: blk_stack_limits() takes the maximum of the two
+granularities, so the error would have to be caught there,
+before the intermediate limits are folded into the table limits
+and the value disappears.
 
-Document the new case under recheck_wwid in multipath.conf(5).
+When blk_stack_limits() returns -EINVAL, dm_calculate_queue_limits()
+must fail the table load instead of printing a warning and
+loading a table whose limits do not reflect the target.  This
+is not a new error path: it already returns -EINVAL when a
+target's device areas are invalid, and both callers,
+dm_setup_md_queue() and dm_swap_table(), propagate any error
+unchanged, so the error reaches the caller of the DM_TABLE_LOAD
+ioctl or of the resume that swaps the table.
 
-Signed-off-by: Brian Bunker <brian@purestorage.com>
+Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinamobile.com
+
+Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
 ---
- multipath/multipath.conf.5.in |  9 +++--
- multipathd/cli_handlers.c     |  2 +-
- multipathd/main.c             | 70 ++++++++++++++++++++++++++---------
- multipathd/main.h             | 13 ++++++-
- 4 files changed, 72 insertions(+), 22 deletions(-)
+Thanks to Christoph Hellwig for the review and the encouragement
+to work on this issue.
 
-diff --git a/multipath/multipath.conf.5.in b/multipath/multipath.conf.5.in
-index a577dfc8..c3568e75 100644
---- a/multipath/multipath.conf.5.in
-+++ b/multipath/multipath.conf.5.in
-@@ -1382,9 +1382,12 @@ The default is: \fB\(dqNONE\(dq\fR
- If set to \fIyes\fR, when a failed path is restored, its wwid is rechecked. If
- the wwid has changed, the path is removed from the current multipath device,
- and re-added as a new path. Multipathd will also recheck a path's wwid if it is
--manually re-added. This option only works for SCSI devices that are configured
--to use the default uid_attribute, \fIID_SERIAL\fR, or sysfs for getting their
--wwid.
-+manually re-added, and before re-adding a path whose wwid udev reported as
-+changed. If the device doesn't confirm the new wwid, its wwid can't be read, or
-+the path's state isn't known yet, the path is left out of the multipath device
-+and udev is asked to report its wwid again. This option only works for SCSI
-+devices that are configured to use the default uid_attribute, \fIID_SERIAL\fR,
-+or sysfs for getting their wwid.
- .RS
- .TP
- The default is: \fBno\fR
-diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-index f5a13c46..4b28917f 100644
---- a/multipathd/cli_handlers.c
-+++ b/multipathd/cli_handlers.c
-@@ -673,7 +673,7 @@ cli_add_path (void *v, struct strbuf *reply, void *data)
- 			return 1;
- 		}
- 	}
--	return ev_add_path(pp, vecs, 1);
-+	return ev_add_path(pp, vecs, ADD_PATH_LOAD_MAP);
- blacklisted:
- 	append_strbuf_str(reply, "blacklisted\n");
- 	condlog(2, "%s: path blacklisted", param);
-diff --git a/multipathd/main.c b/multipathd/main.c
-index 9bce4d6b..29203b1d 100644
---- a/multipathd/main.c
-+++ b/multipathd/main.c
-@@ -1086,15 +1086,25 @@ handle_path_wwid_change(struct path *pp, struct vectors *vecs)
- 	return removed;
- }
+ block/blk-settings.c  | 11 ++++++++++-
+ drivers/md/dm-table.c |  9 ++++++++-
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -439,6 +439,9 @@
  
--bool
--check_path_wwid_change(struct path *pp)
-+enum wwid_check_result {
-+	WWID_CHECK_MATCH,
-+	WWID_CHECK_MISMATCH,
-+	WWID_CHECK_FAILED,
-+};
+ 	lim->max_discard_sectors =
+ 		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
++	WARN_ON_ONCE(lim->discard_granularity &&
++		     lim->discard_granularity < SECTOR_SIZE);
 +
-+/*
-+ * Compare pp->wwid with the WWID that the device reports over SG_IO.
-+ * WWID_CHECK_FAILED means that the device's WWID couldn't be read, so
-+ * nothing is known about whether it matches.
-+ */
-+static enum wwid_check_result check_path_wwid(struct path *pp)
- {
- 	char wwid[WWID_SIZE];
- 	int len = 0;
- 	size_t i;
  
- 	if (!strlen(pp->wwid))
--		return false;
-+		return WWID_CHECK_MATCH;
- 
- 	/* Get the real fresh device wwid by sgio. sysfs still has old
- 	 * data, so only get_vpd_sgio will work to get the new wwid */
-@@ -1103,7 +1113,7 @@ check_path_wwid_change(struct path *pp)
- 	if (len <= 0) {
- 		condlog(2, "%s: failed to check wwid by sgio: len = %d",
- 			pp->dev, len);
--		return false;
-+		return WWID_CHECK_FAILED;
- 	}
- 
- 	/*Strip any trailing blanks */
-@@ -1115,10 +1125,15 @@ check_path_wwid_change(struct path *pp)
- 	if (strncmp(wwid, pp->wwid, WWID_SIZE)) {
- 		condlog(0, "%s: wwid '%s' doesn't match wwid '%s' from device",
- 			pp->dev, pp->wwid, wwid);
--		return true;
-+		return WWID_CHECK_MISMATCH;
- 	}
- 
--	return false;
-+	return WWID_CHECK_MATCH;
-+}
-+
-+bool check_path_wwid_change(struct path *pp)
-+{
-+	return check_path_wwid(pp) == WWID_CHECK_MISMATCH;
- }
- 
- /*
-@@ -1127,8 +1142,7 @@ check_path_wwid_change(struct path *pp)
+ 	/*
+ 	 * When discard is not supported, discard_granularity should be reported
+@@ -783,13 +786,19 @@
+  *    ensure alignment with the bottom device. If no compatible sizes
+  *    and alignments exist, -1 is returned and the resulting top
+  *    queue_limits will have the misaligned flag set to indicate that
+- *    the alignment_offset is undefined.
++ *    the alignment_offset is undefined.  If the bottom limits contain
++ *    a value that is invalid outright, -EINVAL is returned without
++ *    touching the top limits.
   */
- static int uev_update_path (struct uevent *uev, struct vectors * vecs);
- 
--static int
--uev_add_path (struct uevent *uev, struct vectors * vecs, int need_do_map)
-+static int uev_add_path(struct uevent *uev, struct vectors *vecs, unsigned int flags)
+ int blk_stack_limits(struct queue_limits *t, struct queue_limits *b,
+ 		     sector_t start)
  {
- 	struct path *pp;
- 	int ret = 0, i;
-@@ -1180,7 +1194,7 @@ uev_add_path (struct uevent *uev, struct vectors * vecs, int need_do_map)
- 				     DI_ALL | DI_BLACKLIST);
- 			pthread_cleanup_pop(1);
- 			if (r == PATHINFO_OK && !prev_mpp)
--				ret = ev_add_path(pp, vecs, need_do_map);
-+				ret = ev_add_path(pp, vecs, flags);
- 			else if (r == PATHINFO_OK &&
- 				 !strncmp(pp->wwid, prev_mpp->wwid, WWID_SIZE)) {
- 				/*
-@@ -1255,7 +1269,7 @@ uev_add_path (struct uevent *uev, struct vectors * vecs, int need_do_map)
- 		conf = get_multipath_config();
- 		pp->checkint = conf->checkint;
- 		put_multipath_config(conf);
--		ret = ev_add_path(pp, vecs, need_do_map);
-+		ret = ev_add_path(pp, vecs, flags);
- 	} else {
- 		condlog(0, "%s: failed to store path info, "
- 			"dropping event",
-@@ -1297,8 +1311,7 @@ sysfs_get_ro (struct path *pp)
-  * 0: added
-  * 1: error
-  */
--int
--ev_add_path (struct path * pp, struct vectors * vecs, int need_do_map)
-+int ev_add_path(struct path *pp, struct vectors *vecs, unsigned int flags)
- {
- 	struct multipath * mpp;
- 	char *params __attribute__((cleanup(cleanup_charp))) = NULL;
-@@ -1315,6 +1328,27 @@ ev_add_path (struct path * pp, struct vectors * vecs, int need_do_map)
- 		condlog(0, "%s: failed to get path uid", pp->dev);
- 		goto fail; /* leave path added to pathvec */
- 	}
-+	/*
-+	 * The path is re-added because udev reported a new WWID, possibly in
-+	 * an old uevent. Confirm it with the device before the path can end up
-+	 * in the map of another LUN. If that fails, or the path state isn't
-+	 * known yet, leave the path out and retrigger udev.
-+	 */
-+	if ((flags & ADD_PATH_CHECK_WWID) && pp->recheck_wwid == RECHECK_WWID_ON &&
-+	    (pp->state == PATH_PENDING ||
-+	     ((pp->state == PATH_UP || pp->state == PATH_GHOST) &&
-+	      check_path_wwid(pp) != WWID_CHECK_MATCH))) {
-+		struct config *conf;
+ 	unsigned int top, bottom, alignment;
+ 	int ret = 0;
 +
-+		condlog(2, "%s: not adding path, wwid '%s' not confirmed by device",
-+			pp->dev, pp->wwid);
-+		memset(pp->wwid, 0, WWID_SIZE);
-+		pp->initialized = INIT_MISSING_UDEV;
-+		conf = get_multipath_config();
-+		pp->tick = conf->retrigger_delay;
-+		put_multipath_config(conf);
-+		goto fail;
-+	}
- 	mpp = find_mp_by_wwid(vecs->mpvec, pp->wwid);
- 	if (mpp && pp->size && mpp->size != pp->size) {
- 		condlog(0, "%s: failed to add new path %s, device size mismatch", mpp->alias, pp->dev);
-@@ -1375,7 +1409,7 @@ rescan:
- 	if (ro == 1)
- 		mpp->force_readonly = 1;
++	if (WARN_ON_ONCE(b->discard_granularity &&
++			 b->discard_granularity < SECTOR_SIZE))
++		return -EINVAL;
  
--	if (!need_do_map)
-+	if (!(flags & ADD_PATH_LOAD_MAP))
- 		return 0;
+ 	t->features |= (b->features & BLK_FEAT_INHERIT_MASK);
  
- 	if (!dm_map_present(mpp->alias)) {
-@@ -1656,6 +1690,7 @@ uev_update_path (struct uevent *uev, struct vectors * vecs)
- 	struct path * pp;
- 	struct config *conf;
- 	int needs_reinit = 0;
-+	unsigned int reinit_flags = ADD_PATH_LOAD_MAP;
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -1781,6 +1781,7 @@
+ 	struct queue_limits ti_limits;
+ 	unsigned int zone_sectors = 0;
+ 	bool zoned = false;
++	int r;
  
- 	switch ((rc = change_foreign(uev->udev))) {
- 	case FOREIGN_OK:
-@@ -1706,6 +1741,7 @@ uev_update_path (struct uevent *uev, struct vectors * vecs)
- 				uev->kernel, wwid, pp->wwid);
- 			ev_remove_path(pp, vecs, 1);
- 			needs_reinit = 1;
-+			reinit_flags = ADD_PATH_LOAD_MAP | ADD_PATH_CHECK_WWID;
- 			goto out;
- 		} else if (pp->initialized == INIT_PARTIAL) {
- 			udev_device_unref(pp->udev);
-@@ -1789,7 +1825,7 @@ out:
- 	}
- 	/* pp->initialized must not be INIT_PARTIAL if needs_reinit is set */
- 	if (needs_reinit)
--		retval = uev_add_path(uev, vecs, 1);
-+		retval = uev_add_path(uev, vecs, reinit_flags);
- 	return retval;
- }
+ 	dm_set_stacking_limits(limits);
  
-@@ -1911,7 +1947,7 @@ uev_trigger (struct uevent * uev, void * trigger_data)
- 	}
- 
- 	if (!strncmp(uev->action, "add", 3))
--		r += uev_add_path(uev, vecs, 1);
-+		r += uev_add_path(uev, vecs, ADD_PATH_LOAD_MAP);
- 	if (!strncmp(uev->action, "remove", 6))
- 		r += uev_remove_path(uev, vecs, 1);
- 	if (!strncmp(uev->action, "change", 6))
-@@ -3015,7 +3051,7 @@ update_uninitialized_path(struct vectors * vecs, struct path * pp)
- 		pthread_cleanup_pop(1);
- 		/* INIT_OK implies ret == PATHINFO_OK */
- 		if (pp->initialized == INIT_OK) {
--			ev_add_path(pp, vecs, 1);
-+			ev_add_path(pp, vecs, ADD_PATH_LOAD_MAP);
- 			pp->tick = 1;
- 		} else if (ret == PATHINFO_SKIPPED) {
- 			int i;
-@@ -3036,7 +3072,7 @@ update_uninitialized_path(struct vectors * vecs, struct path * pp)
- 					CHECK_PATH_REMOVED :
- 					CHECK_PATH_SKIPPED;
- 		}
--		ev_add_path(pp, vecs, 1);
-+		ev_add_path(pp, vecs, ADD_PATH_LOAD_MAP);
- 		pp->tick = 1;
- 	}
- 	return CHECK_PATH_CHECKED;
-diff --git a/multipathd/main.h b/multipathd/main.h
-index b66208ec..3ea68b20 100644
---- a/multipathd/main.h
-+++ b/multipathd/main.h
-@@ -36,7 +36,18 @@ enum daemon_status wait_for_state_change_if(enum daemon_status oldstate,
- 					    unsigned long ms);
- void schedule_reconfigure(enum force_reload_types requested_type);
- int need_to_delay_reconfig (struct vectors *);
--int ev_add_path (struct path *, struct vectors *, int);
-+/*
-+ * ADD_PATH_LOAD_MAP: put the path into a map. Without it, the path is only
-+ * added to the multipath structures (merged uevents).
-+ * ADD_PATH_CHECK_WWID: the path is being re-added because udev reported a
-+ * different WWID than it had before. If recheck_wwid is set, confirm the
-+ * WWID with the device before the path is put into a map.
-+ */
-+enum add_path_flags {
-+	ADD_PATH_LOAD_MAP = (1 << 0),
-+	ADD_PATH_CHECK_WWID = (1 << 1),
-+};
-+int ev_add_path(struct path *, struct vectors *, unsigned int);
- int ev_remove_path (struct path *, struct vectors *, int);
- int ev_add_map (char *, const char *, struct vectors *);
- int flush_map(struct multipath *, struct vectors *);
+@@ -1836,7 +1837,13 @@
+ 		 * Merge this target's queue limits into the overall limits
+ 		 * for the table.
+ 		 */
+-		if (blk_stack_limits(limits, &ti_limits, 0) < 0)
++		r = blk_stack_limits(limits, &ti_limits, 0);
++		if (r == -EINVAL) {
++			DMWARN("%s: target '%s' returned invalid queue limits",
++			       dm_device_name(t->md), ti->type->name);
++			return -EINVAL;
++		}
++		if (r < 0)
+ 			DMWARN("%s: adding target device (start sect %llu len %llu) "
+ 			       "caused an alignment inconsistency",
+ 			       dm_device_name(t->md),
+
 -- 
-2.56.0
+2.43.0
+
 
