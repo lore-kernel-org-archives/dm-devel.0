@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331752;
-	b=0f9BXgQjmD50SV16YdjydELv2aGGrUgQtmxtdgMFUxEFZhWsvKtpKilaAEqHHoq6In1o
-	 WkB3DLa+Rogu9ArO0Z4+v7WaXCQpSxiPAOB/k/NdpSa25Rd5RmiRWdKL1a0hbJwIroCig
-	 6k8AW8G+XjLMs28RBBSRIgVgwS8vsUKOfVP/229Clh/G07haatc5mSf7QIdpSYOQ+cAlh
-	 bA+3gcdc+OdrdJLjdENiEkUy5GFLIQ8PysbSsAxWNNf2pLKxaHvWg+U8Y2Qz7TXbzfOj2
-	 AKC0AkJ09SZzF3g6fXNVs6e37Zq4W09XnMaayfUFhvu5xq4ghUGipnQLyFW15zP8lcg==
+	t=1797334902;
+	b=4nWk79R+bAvapBnpfzWQtZ0wrqzoKnuhy5GaSz5s51gtWNaBRnenc3NMn1A7yjqOISrr
+	 IvV6VZ+V0z2DwT5vMAwaz0Fbm1/gHTGc10jcqSz3/YMOuTmHYHhiVxNpoqaDSZXeezFK5
+	 chOhvMxXnBFGMYFfi2wKrkhiBspXCijOieKQC/N0pv3Ccpmw1XCGc6kvisNsfGk70qUjk
+	 x3g0UF8jTW9VkGIleMae3E/rFQxLw8dv48O+MEi9lxglJD8StscyKPu5Kr1cQOD734Cxd
+	 c0lbdo2xCFqlOFscmcjdZKZfkzNcvfkZRuAHYTAF4sOshrQrDqPIJLe/j7X46R0pFjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331752;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rvq60ChJLMmiR39tkpz2U2VbiQBhIPOcTD3BhiR+NPk=;
-	b=1LUWu9/qkgso9WBzJmQa2Drr3MZujzEHQ845/TglXzdwyqaZwpt7jbKizy2PBssbHFzR
-	 07BB4FryitWiHIGxTvFqURb+tD1gIh8+JfpSvZCjkrajkvNBgSCupB7LfqDZqeXi+9Z+1
-	 MquQnRGJjgPuLrgsLvcymQaRzrWHIMdtIv6UQEFB4Y7bP6dp/f+JyjFne+HWsKK4/+5H4
-	 1nnpBHaEv2Z93ROkfaIW17+rxhvyumGBzn3K84rTQB8OPciKFoSRfeoBjd3m7hIaBapLa
-	 oJOp3DJnU+SuLbCw6uCJZAZ6NeTYzyxFNPSDHQDK8ys9e3qAWOsPvyb9ZSoXArHKBkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334902;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=B/ODE6gRX1KjeZvlg7rOzkvyrm4LK1I7cpawyOEVnLE=;
+	b=Wl68/uFp6t49XbgE9dCAzQJcNhA6ocM1vSKndMbaJmskGLDSUAGYzlqTGFkFAQJIodPf
+	 kCDOlhR0OyI+lE+rcURpawGkpyY1ICRhcUSgKKToKl7NwHZG5DziqpS5uLU2NCT35oyMx
+	 6IMBrNMrqA8tqrtlo+8fLHumH8u+GSwtcK/w4YMmCCw/3p2zecS4CMxr6lrONa17oeQo0
+	 HCs4xCeDRnfv46zk8WziPd4c2V+OmLKbZW9toxgyItLfLqLGrWQ9p8wJo5cIuUyarOsQh
+	 sY+IASZlnB8HxUPsbFWYE4p1LNGsgGaN5LcrfSjLNm0wvE7PGPSGP/tx0P7dGG9JiDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PiqxnAbQ;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="c5NQ/X7k";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="c5NQ/X7k";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA515606A31D
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 10:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA515606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C112606A31D
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 11:41:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C112606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PiqxnAbQ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797331741; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=rvq60ChJLMmiR39tkpz2U2VbiQBhIPOcTD3BhiR+NPk=;
-	b=PiqxnAbQ5YuIkUxyOGBoTxUL5Z5uhvy8X6HcWFxDMoxgHffMABXPk2Ph4xKvnp8i5TWKtYIEGclvgHWE83yZ+gKyVfDPi3qVFnoTmEPb/NGcAT1ht/TjHJuFaQzisbXItILsCDQFKqVNhKhrgqR9vn/G8yc3TxVdwKCwNmXLy50=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHQ5zq5_1797331740;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHQ5zq5_1797331740 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 18:49:01 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: stable@vger.kernel.org
-Cc: linux-raid@vger.kernel.org,
-	dm-devel@lists.linux.dev,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.6.y 14/17] md: wake raid456 reshape waiters before suspend
-Date: Tue, 15 Dec 2026 18:49:00 +0800
-Message-Id: <20261215104900.34107-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <sashiko-outbox-270355@kernel.org>
-References: <sashiko-outbox-270355@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=c5NQ/X7k;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=c5NQ/X7k
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 89BA21F385;
+	Tue, 15 Dec 2026 11:41:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797334899; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B/ODE6gRX1KjeZvlg7rOzkvyrm4LK1I7cpawyOEVnLE=;
+	b=c5NQ/X7k2gXfeSlKvl0Lw8runl3dNA2f8Ym8mtx6jg0AIP4IhFr49e+64aa5gQnLMKu0jh
+	w/P4n4v2SdL2Q6SuNxeQQEfsjgrkXXFX1C5KS/wO05UmvQd/usoSXQkq+RzzkFz1nPXSz+
+	ffEWaxPtvSogAT5lpzX/MS7FEqVR9g0=
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b="c5NQ/X7k"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797334899; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B/ODE6gRX1KjeZvlg7rOzkvyrm4LK1I7cpawyOEVnLE=;
+	b=c5NQ/X7k2gXfeSlKvl0Lw8runl3dNA2f8Ym8mtx6jg0AIP4IhFr49e+64aa5gQnLMKu0jh
+	w/P4n4v2SdL2Q6SuNxeQQEfsjgrkXXFX1C5KS/wO05UmvQd/usoSXQkq+RzzkFz1nPXSz+
+	ffEWaxPtvSogAT5lpzX/MS7FEqVR9g0=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5A6D413408;
+	Tue, 15 Dec 2026 11:41:39 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id gCoZEnMnIWvdLwAAD6G6ig
+	(envelope-from <mwilck@suse.com>); Tue, 15 Dec 2026 11:41:39 +0000
+Message-ID: <74f699076a073b78c21d36b9d339f6ec33616de3.camel@suse.com>
+Subject: Re: [PATCH 1/1] multipathd: add a flushing reload command
+From: Martin Wilck <mwilck@suse.com>
+To: Ganesh Andhale <gandhale@redhat.com>, Benjamin Marzinski
+	 <bmarzins@redhat.com>
+Cc: christophe.varoqui@opensvc.com, dm-devel@lists.linux.dev
+Date: Tue, 15 Dec 2026 12:41:38 +0100
+In-Reply-To: <CADDVwmAv4NWb90-_wPQutHWhL7VwL9dy_oQ18XTwZbTmKrp8EQ@mail.gmail.com>
+References: <20261214172326.75443-1-gandhale@redhat.com>
+	 <20261214172326.75443-2-gandhale@redhat.com> <ayBXDj4CHwQovgnS@redhat.com>
+	 <CADDVwmCnrB=a5gtF6Kh3_5Hj7JmrpXvqgtOs0ssXLoPy556MMw@mail.gmail.com>
+	 <CADDVwmAv4NWb90-_wPQutHWhL7VwL9dy_oQ18XTwZbTmKrp8EQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -62,29 +97,62 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 89BA21F385
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_THREE(0.00)[4];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.com:dkim];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.com:+]
+X-Spam-Level: 
+X-Spam-Score: -13.51
 
-On Tue, 15 Dec 2026, sashiko-bot@kernel.org wrote:
-> Can waking raid456 waiters trap normal md IO submitters in a busy-spin
-> livelock once the array resumes?
+On Tue, 2026-12-15 at 14:15 +0530, Ganesh Andhale wrote:
+> Hi Ben,
+>=20
+> Dm-devel rejected my resend because my mail client sent it with an
+> HTML part. I will resend the patch as plain text.
 
-Real, but upstream-common: native md STRIPE_WAIT_RESHAPE -> return false
--> md_handle_request retries with no scheduling point. Introduced by
-41425f96d7aa / 418b3e64e445 / 97cb8be0fd4c upstream, not by this backport.
+I can see the v2, strangely with an earlier time stamp than your reply
+here.
 
-> Can this wakeup cause md_submit_flush_data() to WARN_ON_ONCE and fail
-> non-empty REQ_PREFLUSH writes with -EIO?
+When you send a v2 next time, please use exactly the same subject line
+for the cover letter (except for the "v2", of course), unless the
+subject would be completely wrong (in which case it wouldn't be a v2,
+anyway). You used "allow flushing reloads" for v1 and "support flushing
+reloads" for v2. This confuses the "b4" tool, and myself, too.
 
-md_submit_flush_data() is 6.6's old flush handling, which upstream
-removed in b75197e86e6d ("md: Remove flush handling", v6.12); 6.6 lacks
-that rework. It WARNs on a false make_request return, triggered by the
-same upstream-common native-md false return as above.
+In general, while basing series on the "queue" branch as pointed out by
+Ben is preferred, series based on "tip" or "master" (aka
+https://github.com/opensvc/multipath-tools) is also ok. But if you
+don't use "queue" as base, please indicate that in the cover letter.
 
-> Can reading mddev->pers without reconfig_mutex race with __md_stop()
-> (use-after-free)?
+Martin
 
-Upstream-common: mainline mddev_suspend() reads pers under suspend_mutex
-only (cf86bb53b9c9). Same narrow race, not a backport regression.
-
-Thanks,
-Yunye
+--=20
+Dr. Martin Wilck <mwilck@suse.com>
+SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
+Germany
+Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
+36809,AG N=C3=BCrnberg)
