@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303494;
-	b=AhilX0Mtc3yyQt1QWEEiY6ZvqHfw/OKzqJDdbrLIBeVgfwBocPSI9ZfWrtZ9AnLUz1qg
-	 Fgg4SSu/YnWnx5nhRbSfxRuC4HF+IATYevXpkofrihjy6nAT8U44gjnO96TwTnTrnBN0W
-	 WZBrG3hhlrJyfSgBt+6TACFZtys1jnlQAQxAQb3nnxCsNZN5m3c8Y+iS1JtWxpC6j2P5q
-	 QuearONUGOUcog21pkjA8KcOB7m6qJOwvlBpSsufKj1+5DYUlXM7i2Ac43qfExBDl5gSV
-	 4TgLiWDG3Y4TaJdLG1pAA/aimHo0GZEYLtJuvQNr5ZlhB+QYaDPyMqEdi7QeQT1yZjg==
+	t=1797303906;
+	b=p+GoYnvmiwIExa8qkmsJ1z9GXYJ3Re9kPJJs06C/XhoBxqmXxJqklnA5pE8e07XVatyr
+	 QE6zKx/thq7o9Na+x/Qvd83yIWU3H6S1KNTKKxUE/vypFO2LPbXxIctL6YyHp4zMDkLsf
+	 NRpuxhQOfuHtujw4ZZIp245Z/oSiljvHGIYaxUbsJTjvaU8fm5d1s4bt0t4j5NMQBX5VF
+	 7rbp4qxUdkht+5XzkTyFIH6B0Ugg09jIkalkMEf7HcYT9c3A7t0/V9Vp5n4AZrpX9s1i1
+	 afe4Oj94pHBVeYCXblMzATpZ4qhDzME5RddcY9Sr8pwwL6mmR4JJmkB5Vyfr6p0nbSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Euhqv9ys7RFaFvlAXQqxVUI0zGFNcfVStwKvr9Cvotc=;
-	b=LTGs7g4ngYCrRcD1gk0sWHa4JRF59+wamqDlN7MCpIu0jqAiUrQ8q1Pq5enfKRq8maQa
-	 ttkZ9nEV3ez8l6OCVDEZ4HV9TG8S6bhk21UOGq2/knV8VcyGGi6pxG6fL4WcQCkzD+qmf
-	 roN7Fy+vPw48GXbKjHeDiKa/jxWm27/0+wTjzWbfy12XM9y5NqDCzDlqB7vQztTOIG+B5
-	 VaPYXO0clESKqXShhjmW9mZL8YUhCi57gIid1lHwErGV0/qIITxWBd6KpRvg6VUorE7cI
-	 wcleG3ThtgpGrjtCUvbMXUbWD55uF9F/oxDRs2ucSyCMGSCITYnUH4O6usY1hGP6dtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303906;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YUfik5EBnACDcL0uqvjESFlu8mBDeP08cHy21tF/dUk=;
+	b=h3UZ71Z6bJAMw+B2+Sc5wtOY2Us1kOgoloVTvQ/RpsW3JQkP6NG5+Y8gBLwnD/OpB8EZ
+	 4Ep0voYYjdgJzJp4q8RGTI39RyAIfiweA0xHtqnNVc6GuYyNIZF1Sbun6P2hufysZtxD2
+	 f/gTT7HgdDRw5JKpF86QuSSYmRpjQHeb1wcy1pRJrIpcTuB2n7Nt1+jOd935z2Vl07YLA
+	 OALYBvgucGR/T8f2rbdjNcc4Kldhxwk30iBvjd5W3vQb9/RpRj3KcNK31/LNmqklZtPY2
+	 Md356BRnsjmmaH3p519iECBdpkwuV9/s4YhSNelzNoCYoqzj9ara+zbXJcvBrP7xGFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HwHrHoRM;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEqP+Lk3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA31606A32E
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 02:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA31606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327DA606A31D
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 03:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HwHrHoRM
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a2a394335so314756eec.1
-        for <dm-devel@lists.linux.dev>; Mon, 14 Dec 2026 18:58:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797303493; x=1797908293; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Euhqv9ys7RFaFvlAXQqxVUI0zGFNcfVStwKvr9Cvotc=;
-        b=HwHrHoRMVmuRTywMaEnIAIDnEMtKAabT7TlIahWhicB9GETo+zrAH/gT0+Bf06H1Ra
-         uHKd0yXGCVLGaUY2r6cj7w+cxsuXPhHbRTLmU2ByIlZp8ixyvTsulHPuVvZdYE25EhwK
-         Ok8j3uflbpC+hPg63OHKFzm0w7OdNSNu3gdCe4ilQEPqGj1B5OTc41YGlCibzQj1Vt8L
-         OHNXcrNYpi5cX9Iq8xJkI932wV8Ta+JBHb9BvFup0KTYC3PqM9elpbsefjfSFo0j2jFa
-         l8OgKtPRDZ+l1XmndgshV93gTwXSS8cesuHJBGRmxXhrFx487mn2Ez+UJupJ6Rur3zZP
-         CyUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303493; x=1797908293;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Euhqv9ys7RFaFvlAXQqxVUI0zGFNcfVStwKvr9Cvotc=;
-        b=GjH7Pkc71rXtId/hvP8hB7KlWek0nJLpNRCCOI3+Poqmppemv5b3eKhWELDEKcQrCw
-         BBVJYLgC4tBfF2Ix0eTwizU8sHoE3rMHVL173d09dQJooYae7mMuYHGRFtUFNWyj7+Qb
-         r6v5XG+wd747LfOUC2bUAxLaa88AntZ2BEPOrxEQo4pZtGkgU4+RDJUxtHyViJRgQhHA
-         PwTvnswRG+73H+OrpO+Wb9dOaL+f9DqZ1krdGECQ3W6iD3YzJ7l6oH1cew2nIM364LB0
-         TL1Q7a5VkJyFgIp8eBglwgASlgK2vV+H6nPmwcdvMi7UxiC/nSLs0srmB2IsU20L/pBV
-         0V9w==
-X-Forwarded-Encrypted: i=1; AL+hErEUoxbptPNMPE/aw6N86EyzlQdy4igOUdX9ej9SlE7S2cUarXP6yZpeoUuVN2kz05GUiIV+lc10dw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG94j5u0u6T4c3BcqsURlfWMvpA9svITwPOBeCjZk4vXC8F2wfO
-	+cqTSWBvku88srzyHHg3cXHH8vGBL0MxVxMzzYBtNqvBXymBiwE38o8qIUOU6N6ImGM=
-X-Gm-Gg: AZFdTZeer694WWPVaJ1s4d6iUyYbv93bJEU2Vp1JktqHzW85yC8TNVa0kgjPmz/Hk4U
-	wFkmDJ+hPowyolTw0TQ5ND47rapPvMyQiHu/jQh71ytSWjTY2XCn5qV/HPqmSQx0raw9y8s5mge
-	oURxC8ELo1qlRx8Tb22XEnZx1OgjFGo6QYIBk54s/tsn1vTA641CqWg8pLryL9WIQoIftbcZ4ax
-	C3L8BwtuVoZixiCrOO37bewFPMsvtl8VeDs7HelLmxxUlSbi38Wd7kjPsdLBZ9yPboS5whHqBUq
-	Pqt5LOG2usW58+3EPP0zh56ZpS2co+wM5VR7P+e7Y3R2/n+T16YIPpZZ141F5pVllAK/l7Ypbr3
-	1zeb/HeOB0P0zMKDVLDVM8lli19LQfq1vAs5JhtHicq77FBtd6wnI6fy0ro6bpmOVSpV6x6vN9h
-	yefHa1nC5wfxV5IiHYiqYm8piR15+ejIPi88sjD71WQwIU21csISRXm8oGIJnLjmODCzhhsZDoL
-	3iWKLTgpRJVwi89R025mu+ANaZaNfMm/BnCUva86IS5QOVG8TqOp8OKXc7U3j5rcbFhZNEm50iX
-	aTmMOjpmadYKUDQJ/ewRiaHQ34OdMGe8Toa1QCXxhkRFUm7oejuNQE2zvFslh4WiH2TaUP1XGlY
-	p6DRDSoIE4p88v0GMDzty+zwcihKNGqwfOyH/RUAYfxzdjrjvIw==
-X-Received: by 2002:a05:7300:a54c:b0:36f:4981:da16 with SMTP id 5a478bee46e88-389fc962701mr9675935eec.25.1797303493007;
-        Mon, 14 Dec 2026 18:58:13 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm1304354eec.26.2026.12.14.18.58.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 18:58:12 -0800 (PST)
-Message-ID: <bb353742-4340-4b35-815b-60673ba7edae@kernel.dk>
-Date: Mon, 14 Dec 2026 19:58:11 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEqP+Lk3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6615E1F00936;
+	Tue, 15 Dec 2026 03:05:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303905;
+	bh=YUfik5EBnACDcL0uqvjESFlu8mBDeP08cHy21tF/dUk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OEqP+Lk3rkagVj/VZbA/6xKUaaAH+fWbC0YLCBMaPI43aey6c++9Q1PeTqYC7aox6
+	 cjzjSY/8ycHsuRhWRknsgtgfVF7uZwZvZqHDkHgPA6tHV09LC5PlnjlWu7ir+R3Fgy
+	 X9xfvlEZnD1/WSRxWkcJVbVqsssUpBx2oGH9Rgclb7zfL2xGomqnvcnBW0UZDpasYk
+	 civdEK2VZXuwyrr1aownB6OKfgm++2FIwrlGDOMKmzQIyW77BGngHd6nvJws426Oip
+	 eQNOIhF1t3UtmcDy9rcWTTA8jhA3PK2ObsWYRHdrTJZIglvRmfuJjCR43FyW/fKnhM
+	 nXY/kroWdAAjA==
+Message-ID: <sashiko-outbox-269882@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] block: warn about and reject a sub-sector discard
+ granularity
+Reply-To: sashiko-reviews@lists.linux.dev
+To: tongzhiwei <tongzhiwei@cmss.chinamobile.com>, "Jens Axboe" <axboe@kernel.dk>, "Alasdair
+ Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>
+Cc: "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, "Christoph
+ Hellwig" <hch@infradead.org>, dm-devel@lists.linux.dev
+In-Reply-To: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
+References: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -91,31 +62,53 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] block: warn about and reject a sub-sector discard
- granularity
-To: tongzhiwei <tongzhiwei@cmss.chinamobile.com>,
- Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>
-Cc: Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>,
- Christoph Hellwig <hch@infradead.org>, dm-devel@lists.linux.dev,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
-From: Jens Axboe <axboe@kernel.dk>
-Content-Language: en-US
-In-Reply-To: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 03:05:04 +0000
 
-On 12/14/26 7:52 PM, tongzhiwei wrote:
-> NOTE: this commit is reviewed and worked by LLM and human.
-> 
-> NOTE: verified statically only (git apply, checkpatch.pl on top of
-> v7.4-rc6); not built or runtime tested.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] block: WARN_ON_ONCE in blk_validate_limits() reachable from
+  external inputs
+--
 
-Ask your LLM (or tell it, rather) what a good commit message looks like.
-Both in terms of this kind of stuff, which clearly belongs below the
-'---' line, and also in being concise in the commit message.
+commit c43b751bc303de53bc0c1da9228a535dee13ba81
+Author: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
 
--- 
-Jens Axboe
+block: warn about and reject a sub-sector discard granularity
+
+This commit adds a warning for sub-sector discard_granularity values in
+blk_validate_limits() and rejects them with -EINVAL in blk_stack_limits(),
+propagating that error out of dm_calculate_queue_limits().
+
+Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinam=
+obile.com
+
+> diff --git a/block/blk-settings.c b/block/blk-settings.c
+> index 1f5ee2453269f..20401828e349f 100644
+> --- a/block/blk-settings.c
+> +++ b/block/blk-settings.c
+> @@ -439,6 +439,9 @@ int blk_validate_limits(struct queue_limits *lim)
+> =20
+>  	lim->max_discard_sectors =3D
+>  		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
+> +	WARN_ON_ONCE(lim->discard_granularity &&
+> +		     lim->discard_granularity < SECTOR_SIZE);
+
+[Severity: High]
+Can untrusted userspace trigger this WARN_ON_ONCE() and panic a system with
+panic_on_warn=3D1?
+
+ublk_validate_params() only rejects a zero discard_granularity, so an
+unprivileged UBLK_F_UNPRIVILEGED_DEV daemon can pass a value in 1..511.
+ublk_ctrl_start_dev() copies it into lim.discard_granularity and passes it
+to blk_mq_alloc_disk() -> blk_validate_limits().
+
+Loop over FUSE, rnbd-clt, and xen-blkfront also forward externally supplied
+discard_granularity values without a SECTOR_SIZE lower bound.
+
+Using pr_warn_once() here (like the logical and physical block size checks
+above), or validating discard_granularity in those callers first, would
+avoid a userspace-triggerable kernel warning.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025224.1021=
+-1-tongzhiwei@cmss.chinamobile.com?part=3D1
