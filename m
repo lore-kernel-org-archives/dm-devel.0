@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303906;
-	b=p+GoYnvmiwIExa8qkmsJ1z9GXYJ3Re9kPJJs06C/XhoBxqmXxJqklnA5pE8e07XVatyr
-	 QE6zKx/thq7o9Na+x/Qvd83yIWU3H6S1KNTKKxUE/vypFO2LPbXxIctL6YyHp4zMDkLsf
-	 NRpuxhQOfuHtujw4ZZIp245Z/oSiljvHGIYaxUbsJTjvaU8fm5d1s4bt0t4j5NMQBX5VF
-	 7rbp4qxUdkht+5XzkTyFIH6B0Ugg09jIkalkMEf7HcYT9c3A7t0/V9Vp5n4AZrpX9s1i1
-	 afe4Oj94pHBVeYCXblMzATpZ4qhDzME5RddcY9Sr8pwwL6mmR4JJmkB5Vyfr6p0nbSw==
+	t=1797309659;
+	b=p55d6EFVcMmHDnJS+XBgzSjNsGBwmUWsS30GJqC7KVugAgeYEJKwVfST38o7J5gGL563
+	 qGoJWbiht+k+KgylaG7Gsu0uhomnAtIA0oaUf4aATO97Fcpgt9JTN7Q3CFSCborw5oR00
+	 peEziZUrsMYMPHVcdUEFZ12a9GLFzgxEQi/8m3CP5Arb+ZgN8ed6JMZyDsTAa9uFEpzTy
+	 LOClegUMDlGzGyuVRw7kyGWo/N7Eq94Tzk2OpIyauPm4iY81p/IlwIS84SswP8dskA/K1
+	 V1MMHMI0AOktjtg6qAB4NzAQJTj/+76MohcSShAEDi8TeUZYJckPGOILZ9SkuQ7pndw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303906;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YUfik5EBnACDcL0uqvjESFlu8mBDeP08cHy21tF/dUk=;
-	b=h3UZ71Z6bJAMw+B2+Sc5wtOY2Us1kOgoloVTvQ/RpsW3JQkP6NG5+Y8gBLwnD/OpB8EZ
-	 4Ep0voYYjdgJzJp4q8RGTI39RyAIfiweA0xHtqnNVc6GuYyNIZF1Sbun6P2hufysZtxD2
-	 f/gTT7HgdDRw5JKpF86QuSSYmRpjQHeb1wcy1pRJrIpcTuB2n7Nt1+jOd935z2Vl07YLA
-	 OALYBvgucGR/T8f2rbdjNcc4Kldhxwk30iBvjd5W3vQb9/RpRj3KcNK31/LNmqklZtPY2
-	 Md356BRnsjmmaH3p519iECBdpkwuV9/s4YhSNelzNoCYoqzj9ara+zbXJcvBrP7xGFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309659;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=luZP97OjilzG6eAv31owiys4W3R1iFNRXDy8jEI8FSs=;
+	b=h0SiGh4JIFV2Dre1SebjUhZMemo745DilwazXUCN1PVyDia9jt/sz4vmNcw7Y1A1JcgI
+	 PybYVctxyS/bD/HjQ3CT5gtKfLXjh8zmWByUeo5ARTHdT62/TA70VUHa4I1Zi1pymmHvk
+	 b+wseUAyTp4WEkeUL4rQVNgEhjAKBTDP58w6FOBm83SG4WBMDV+sxEGEebu6Auq5JAjKP
+	 8HxdeHIWr6e2UAIraBFVbF8NZwBmujFYbjgPKpi+nsTp2YzCTjTuvCt14cIBFp4pD44Yx
+	 LQ8jj2klIRLhOpn76Q2CBxCEhB8kcuPQIEcI9TPVQfeBqzJSHEPXd6DlRfsn3eP4bgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEqP+Lk3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327DA606A31D
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 03:05:05 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=JSdwjrxL;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CAE9606A31D
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 04:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CAE9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEqP+Lk3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6615E1F00936;
-	Tue, 15 Dec 2026 03:05:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303905;
-	bh=YUfik5EBnACDcL0uqvjESFlu8mBDeP08cHy21tF/dUk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OEqP+Lk3rkagVj/VZbA/6xKUaaAH+fWbC0YLCBMaPI43aey6c++9Q1PeTqYC7aox6
-	 cjzjSY/8ycHsuRhWRknsgtgfVF7uZwZvZqHDkHgPA6tHV09LC5PlnjlWu7ir+R3Fgy
-	 X9xfvlEZnD1/WSRxWkcJVbVqsssUpBx2oGH9Rgclb7zfL2xGomqnvcnBW0UZDpasYk
-	 civdEK2VZXuwyrr1aownB6OKfgm++2FIwrlGDOMKmzQIyW77BGngHd6nvJws426Oip
-	 eQNOIhF1t3UtmcDy9rcWTTA8jhA3PK2ObsWYRHdrTJZIglvRmfuJjCR43FyW/fKnhM
-	 nXY/kroWdAAjA==
-Message-ID: <sashiko-outbox-269882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] block: warn about and reject a sub-sector discard
- granularity
-Reply-To: sashiko-reviews@lists.linux.dev
-To: tongzhiwei <tongzhiwei@cmss.chinamobile.com>, "Jens Axboe" <axboe@kernel.dk>, "Alasdair
- Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>
-Cc: "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, "Christoph
- Hellwig" <hch@infradead.org>, dm-devel@lists.linux.dev
-In-Reply-To: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
-References: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=JSdwjrxL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=JSdwjrxLIBmqsEM9mAb520XTI0KYE9fzI6BbbxnYkEwplH9rM1lASJojPNP5N0ocqqXSYLKA56k4T
+	 +ODOOg8RiFF7p3puOa8nbqtm3AtTKBDzsVpS+IQCbcWQvqZzECI2vnHfN3oOvFQ45yRc9MaMXjt64R
+	 5dtAGw0JUeQmmB8k=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b20c4d61a8-cf218;
+	Tue, 15 Dec 2026 12:40:54 +0800 (CST)
+X-RM-TRANSID:2ee36b20c4d61a8-cf218
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[10.55.1.72])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b20c4d39f0-49ec9;
+	Tue, 15 Dec 2026 12:40:54 +0800 (CST)
+X-RM-TRANSID:2ee76b20c4d39f0-49ec9
+From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+To: Mikulas Patocka <mpatocka@redhat.com>
+Cc: tongzhiwei@cmss.chinamobile.com,
+	Dongsheng Yang <dongsheng.yang@linux.dev>,
+	Zheng Gu <cengku@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-pcache: fix use-after-free of cache segments on teardown
+Date: Tue, 15 Dec 2026 12:38:28 +0800
+Message-ID: <20261215043831.1065-2-tongzhiwei@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.45.0.windows.1
+In-Reply-To: <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
+References: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com> <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -62,53 +72,20 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:05:04 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] block: WARN_ON_ONCE in blk_validate_limits() reachable from
-  external inputs
---
+Hi Mikulas,
 
-commit c43b751bc303de53bc0c1da9228a535dee13ba81
-Author: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+Thank you for the review and the cleanup.
+I duplicated the static function to avoid widening
+what cache.c exports, but I agree with your version.
 
-block: warn about and reject a sub-sector discard granularity
+One minor request (feel free to disregard it if it is too late):
+could you drop the "NOTE: this fix is found by LLM but reviewed by
+human." line from the commit message?  That kind of note belongs
+below the '---' line rather than in the permanent message, and the
+LLM-claim is already on record in the list archive.
 
-This commit adds a warning for sub-sector discard_granularity values in
-blk_validate_limits() and rejects them with -EINVAL in blk_stack_limits(),
-propagating that error out of dm_calculate_queue_limits().
+tongzhiwei
 
-Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinam=
-obile.com
 
-> diff --git a/block/blk-settings.c b/block/blk-settings.c
-> index 1f5ee2453269f..20401828e349f 100644
-> --- a/block/blk-settings.c
-> +++ b/block/blk-settings.c
-> @@ -439,6 +439,9 @@ int blk_validate_limits(struct queue_limits *lim)
-> =20
->  	lim->max_discard_sectors =3D
->  		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
-> +	WARN_ON_ONCE(lim->discard_granularity &&
-> +		     lim->discard_granularity < SECTOR_SIZE);
-
-[Severity: High]
-Can untrusted userspace trigger this WARN_ON_ONCE() and panic a system with
-panic_on_warn=3D1?
-
-ublk_validate_params() only rejects a zero discard_granularity, so an
-unprivileged UBLK_F_UNPRIVILEGED_DEV daemon can pass a value in 1..511.
-ublk_ctrl_start_dev() copies it into lim.discard_granularity and passes it
-to blk_mq_alloc_disk() -> blk_validate_limits().
-
-Loop over FUSE, rnbd-clt, and xen-blkfront also forward externally supplied
-discard_granularity values without a SECTOR_SIZE lower bound.
-
-Using pr_warn_once() here (like the logical and physical block size checks
-above), or validating discard_granularity in those callers first, would
-avoid a userspace-triggerable kernel warning.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025224.1021=
--1-tongzhiwei@cmss.chinamobile.com?part=3D1
