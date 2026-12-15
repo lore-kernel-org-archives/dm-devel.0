@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317545;
-	b=5aDabWcaozyTsXYgsE33XHK37HRUsaY+SlfBxjCAt05ovYwZPAIyOR+6kpensrz57MIE
-	 nF5gcCxIz1EvUyo/6uo3HhJQugck1KtwZsVQFUJAU9Nalwrr3dZXEmhGalzmP7un+4wFN
-	 3g49xSh8uFP4wbPo1gflT+VngCGZD3x8vaALT7RGh8pqzl20OfzSInHXESJPyC2lXHpUQ
-	 14ABo7qLVLJhm2LWUKfCWAoZfOB1cY8FrroJc8QvWhSe8ydAWxhw4p8iMOYq7ubD3yq00
-	 xb/vIqyGp7vSfrlMaUZjgGcnG/MDSCtPs2qpZRLGJVOI/jLhwEBgSfa5e1W6Vye3fBQ==
+	t=1797320928;
+	b=1/9rJdv2e7SRXBjdo99nXzDDfuyMXJ02EmsVWehJPBGALFXLFLLtCR+iaIGhOD7sUvxa
+	 gdB39e2QV4LTLW9NJPKgNb6EgNns4CMDZ3jHDcBDE5Ff4+lYh2VMqw8cyRC/Mxbj4ZSbI
+	 OqE75+1Lddg3i6QfUEJl0KRG+2014uNZ73OIrWgIwcWByN4zoU+mbzVE5Wq8E0ldAdFo3
+	 HhSJCKyA9VgwTjlkYQxqa+edd/J7CJ12SoUcgbVQdkeKv3MVGhI2CUyy88HWiWXKoSXMo
+	 yKeQi9SPa6ze1CYWiLRAbzdLdtgoeOk8a0Ef7BpQmAF8VmgOr8c/xcdI2Er0Yh+xb5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317545;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=dD2r68+YECH13jFN5i3THRefk0QmoE6nBx2cx0ZyIBI=;
-	b=2QULH65B950qL2D5q99Jlfw7W5eoSJ/69glKtwxtxStkyS6MUp2GmX36Zt0272O2/zDv
-	 FGmAWZhkGxEsr86oZIECHxbc4pNnK1z8+xcS0Q61kfuEjola14mgdUWaZA2VGvyUdfTMB
-	 /N8UIkOb8LfXOSyTG6Y7q4TLNt2VFkmpgyLzcysbF56q1ZMW7Y1Lm1rAmqSrPKDmfRSTb
-	 pi4CDzNRtiZkU7gU9I4VjuLq/E0KdFMqesERWNwZ+kCc+GsozfvTgt/ueVArOlDxm/r0z
-	 d5P4ZqUfNdTGygtytbDkkA4s/nHqInqg/qDvpTggFITso35tYZJ0YqeSyaCg0/R+zCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320928;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YOAoIS4htotHodzOgg/v60pTBPdPJAjUmKR8M+KsPhA=;
+	b=fWYEsXYyCDUZVXtljdmBq31cRSWDhMtZnJVeIYSTleB87mh3lKAIoeT84RFXgZogRkZX
+	 kaspJNnCxiBsce6H8QgzexUDECh3uYOME8bcZLSVloB3JwcpPMJHLGiKFKzR3U0SorY+w
+	 VRJhfmlHcMCngvPPPzj5lyFJ50DvYkPNMzpyZVSuAdP897H+ywon6GxZlNAuUbKTpm7og
+	 +Ze3XELnAspJx7FMfd+bgnBj8XgXCmhPjJnoBTmoHT0BZouCbj7/XZ7jURei1po1WuZBQ
+	 wjwk74HvmWNTMXtQKuTclHSpqeVF5sm8VJc2tmWWHaHEnkiucssEyMppObRjw1wl9VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cEqVCvKY;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC93606A322
-	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 06:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC93606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=FY9k7bT5;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5B20606A32C
+	for <dm-devel@lists.linux.dev>; Tue, 15 Dec 2026 07:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B20606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cEqVCvKY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797317544;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dD2r68+YECH13jFN5i3THRefk0QmoE6nBx2cx0ZyIBI=;
-	b=cEqVCvKYcecM4O/ScvoRqovVmeSJ7KYCwO941hk+5m6ou6jANrKYY9z53WKgt12+9x6DHn
-	EWtfjn9QSpWtfz3mp9eHj0kcG7kSxPOnUFYASIZB1MMsPmyvfeCol2+AnsLnV9MIBpGRv3
-	dV2Uq1xRDt4IIaxbLkIWk0tkg7l5Y74=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-623-48AoPKWyOdmgOLEPRQzXVA-1; Tue,
- 15 Dec 2026 06:52:22 +0000
-X-MC-Unique: 48AoPKWyOdmgOLEPRQzXVA-1
-X-Mimecast-MFC-AGG-ID: 48AoPKWyOdmgOLEPRQzXVA_1797317541
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1EEA7180049F;
-	Tue, 15 Dec 2026 06:52:21 +0000 (UTC)
-Received: from gandhale-mac.redhat.com (unknown [10.67.32.28])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6B8671956086;
-	Tue, 15 Dec 2026 06:52:17 +0000 (UTC)
-From: Ganesh Andhale <gandhale@redhat.com>
-To: christophe.varoqui@opensvc.com
-Cc: dm-devel@lists.linux.dev,
-	bmarzins@redhat.com,
-	mwilck@suse.com
-Subject: [PATCH v2 1/1] multipathd: add a flushing reload command
-Date: Tue, 15 Dec 2026 12:22:12 +0530
-Message-ID: <20261215065212.81757-2-gandhale@redhat.com>
-In-Reply-To: <20261215065212.81757-1-gandhale@redhat.com>
-References: <20261215065212.81757-1-gandhale@redhat.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=FY9k7bT5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=FY9k7bT5kqF5Sh+Yd0/w7AcbTkWmjBNT4MuyKPRZjC5PggsgpWjCJSyx01lBCUjRDGrRirdOY3hI/
+	 wK+gvAx7hKHPgcfrMuH8dFTD21aF7dkVt8k+jhyql3U6bANcG2veP6HjI/LDRBhJDxBKQTklyQhkHN
+	 HYWPWomVXsoOzJG0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b20f0dae47-d1191;
+	Tue, 15 Dec 2026 15:48:43 +0800 (CST)
+X-RM-TRANSID:2ee66b20f0dae47-d1191
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[10.55.1.72])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b20f0d9fbe-4b80a;
+	Tue, 15 Dec 2026 15:48:43 +0800 (CST)
+X-RM-TRANSID:2eea6b20f0d9fbe-4b80a
+From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>
+Cc: tongzhiwei@cmss.chinamobile.com,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	dm-devel@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] block: warn about and reject a sub-sector discard granularity
+Date: Tue, 15 Dec 2026 15:47:36 +0800
+Message-ID: <20261215074738.1133-2-tongzhiwei@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.45.0.windows.1
+In-Reply-To: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
+References: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -80,344 +76,121 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: wuH_Z5AbHyZclK8sCA4a2FnUL7ZVyVzAqCBqavTmcrI_1797317541
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
 
-Multipath maps keep their existing queue limits on a noflush reload,
-even if a user changes a queue limit on an underlying path device.
-A resize uses a flushing reload, but there is no command to request
-one when the map size stays the same. Users must remove and recreate
-the map to pick up the new limits in that case.
+A discard granularity smaller than a sector makes no sense: the
+discard alignment calculation divides by the granularity in
+512-byte sectors, so such a value shifts down to zero.
+blk_validate_limits() silently replaces the value, which hides
+the producer bug, so warn about it before the value is replaced.
 
-Add "reload map <map> flushio" to let users refresh queue limits on
-an existing map. Reuse the flushing reload path used by resize and
-preserve the behavior of plain reload. Document the risk of failing
-queued I/O and add a CLI parser test.
+blk_stack_limits() has no equivalent check, but it also receives
+unvalidated input: dm_calculate_queue_limits() applies the
+target's io_hints() callback to a temporary queue_limits and
+stacks it directly, and that is how the since-fixed sector-unit
+chunk size of snapshot_io_hints() (commit d7216d7be2bb) crashed
+with a divide by zero in queue_limit_discard_alignment().
+Because stacking takes the maximum of the two granularities,
+the bad value has to be caught at the entry of blk_stack_limits(),
+before it disappears into the combined limits.
 
-Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
+When blk_stack_limits() returns -EINVAL, dm_calculate_queue_limits()
+must fail the table load instead of printing a warning and
+loading a table whose limits do not reflect the target.  It
+already returns -EINVAL for invalid device areas, and its
+callers, dm_setup_md_queue() and dm_swap_table(), propagate
+errors unchanged, so this reaches the DM_TABLE_LOAD ioctl or
+the table swap.
+
+Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinamobile.com
+Tested-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+
+Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
 ---
- libmultipath/configure.c   |  1 +
- libmultipath/configure.h   |  2 ++
- libmultipath/print.c       |  2 ++
- multipathd/callbacks.c     |  2 ++
- multipathd/cli.c           |  1 +
- multipathd/cli.h           |  2 ++
- multipathd/cli_handlers.c  | 28 ++++++++++++++++++++--------
- multipathd/fpin_handlers.c |  4 ++--
- multipathd/main.c          | 18 ++++++++++--------
- multipathd/main.h          |  3 ++-
- multipathd/multipathd.8.in | 13 ++++++++++++-
- tests/cli.c                |  3 +++
- 12 files changed, 59 insertions(+), 20 deletions(-)
+Changes since v1:
+- move the notes below the --- separator and shorten the
+  commit message, per review
+- use pr_warn_once() instead of WARN_ON_ONCE() in
+  blk_validate_limits(), because unprivileged input such as
+  an UBLK_F_UNPRIVILEGED_DEV ublk daemon can carry the value
+  and must not be able to trip panic_on_warn
+- return -EINVAL from blk_stack_limits() without WARN, to avoid
+  triggering panic_on_warn
+- add runtime testing
 
-diff --git a/libmultipath/configure.c b/libmultipath/configure.c
-index 9d6aec4d..ad2576f7 100644
---- a/libmultipath/configure.c
-+++ b/libmultipath/configure.c
-@@ -939,6 +939,7 @@ int domap(struct multipath *mpp, char *params, int is_daemon)
- 		r = dm_addmap_reload(mpp, params, 0);
- 		break;
+NOTE: this commit is reviewed and worked by LLM and human.
+
+Thanks to Christoph Hellwig for the review and the encouragement
+to work on this issue.
+
+ block/blk-settings.c  | 13 ++++++++++++-
+ drivers/md/dm-table.c |  9 ++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -439,6 +439,11 @@
  
-+	case ACT_RELOAD_FLUSH:
- 	case ACT_RESIZE:
- 	case ACT_RESIZE_RENAME:
- 		if (mpp->ghost_delay_tick > 0 && pathcount(mpp, PATH_UP))
-diff --git a/libmultipath/configure.h b/libmultipath/configure.h
-index 45ac54fd..01fc9a5b 100644
---- a/libmultipath/configure.h
-+++ b/libmultipath/configure.h
-@@ -11,6 +11,7 @@
- #define ACT_RENAME_STR          "rename"
- #define ACT_CREATE_STR          "create"
- #define ACT_RESIZE_STR          "resize"
-+#define ACT_RELOAD_FLUSH_STR    "reload_flush"
- 
- enum actions {
- 	ACT_UNDEF,
-@@ -26,6 +27,7 @@ enum actions {
- 	ACT_IMPOSSIBLE,
- 	ACT_RESIZE_RENAME,
- 	ACT_SWITCHPG_RENAME,
-+	ACT_RELOAD_FLUSH,
- };
- 
- /*
-diff --git a/libmultipath/print.c b/libmultipath/print.c
-index 5d64e01a..6953c6d5 100644
---- a/libmultipath/print.c
-+++ b/libmultipath/print.c
-@@ -412,6 +412,8 @@ snprint_action (struct strbuf *buff, const struct multipath * mpp)
- 		return snprint_str(buff, ACT_RENAME_STR);
- 	case ACT_RELOAD:
- 		return snprint_str(buff, ACT_RELOAD_STR);
-+	case ACT_RELOAD_FLUSH:
-+		return snprint_str(buff, ACT_RELOAD_FLUSH_STR);
- 	case ACT_CREATE:
- 		return snprint_str(buff, ACT_CREATE_STR);
- 	case ACT_SWITCHPG:
-diff --git a/multipathd/callbacks.c b/multipathd/callbacks.c
-index 2027c3a6..8637506b 100644
---- a/multipathd/callbacks.c
-+++ b/multipathd/callbacks.c
-@@ -48,6 +48,8 @@ void init_handler_callbacks(void)
- 	set_handler_callback(VRB_RESUME | Q1_MAP, HANDLER(cli_resume));
- 	set_handler_callback(VRB_RESIZE | Q1_MAP, HANDLER(cli_resize));
- 	set_handler_callback(VRB_RELOAD | Q1_MAP, HANDLER(cli_reload));
-+	set_handler_callback(VRB_RELOAD | Q1_MAP | Q2_FLUSH_IO,
-+			     HANDLER(cli_reload_flush));
- 	set_handler_callback(VRB_RESET | Q1_MAP, HANDLER(cli_reassign));
- 	set_handler_callback(VRB_REINSTATE | Q1_PATH, HANDLER(cli_reinstate));
- 	set_handler_callback(VRB_FAIL | Q1_PATH, HANDLER(cli_fail));
-diff --git a/multipathd/cli.c b/multipathd/cli.c
-index 0d679c86..6e8a3b61 100644
---- a/multipathd/cli.c
-+++ b/multipathd/cli.c
-@@ -188,6 +188,7 @@ load_keys (void)
- 	r += add_key(keys, "resize", VRB_RESIZE, 0);
- 	r += add_key(keys, "reset", VRB_RESET, 0);
- 	r += add_key(keys, "reload", VRB_RELOAD, 0);
-+	r += add_key(keys, "flushio", KEY_FLUSH_IO, 0);
- 	r += add_key(keys, "forcequeueing", VRB_FORCEQ, 0);
- 	r += add_key(keys, "disablequeueing", VRB_DISABLEQ, 0);
- 	r += add_key(keys, "restorequeueing", VRB_RESTOREQ, 0);
-diff --git a/multipathd/cli.h b/multipathd/cli.h
-index 3e607389..8de7d5b4 100644
---- a/multipathd/cli.h
-+++ b/multipathd/cli.h
-@@ -63,6 +63,7 @@ enum {
- 	KEY_GROUP		= 82,
- 	KEY_KEY			= 83,
- 	KEY_PATHLIST		= 84,
-+	KEY_FLUSH_IO		= 85,
- };
- 
- /*
-@@ -96,6 +97,7 @@ enum {
- 	Q2_GROUP		= KEY_GROUP << 16,
- 	Q2_KEY			= KEY_KEY << 16,
- 	Q2_PATHLIST		= KEY_PATHLIST << 16,
-+	Q2_FLUSH_IO		= KEY_FLUSH_IO << 16,
- 
- 	/* byte 3: qualifier 3 */
- 	Q3_FMT			= KEY_FMT << 24,
-diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-index f5a13c46..fc623960 100644
---- a/multipathd/cli_handlers.c
-+++ b/multipathd/cli_handlers.c
-@@ -800,14 +800,14 @@ cli_del_maps (void *v, struct strbuf *reply, void *data)
- }
- 
- static int
--cli_reload(void *v, struct strbuf *reply, void *data)
-+do_reload(void *v, struct vectors *vecs, bool flush)
- {
--	struct vectors * vecs = (struct vectors *)data;
--	char * mapname = get_keyparam(v, KEY_MAP);
-+	char *mapname = get_keyparam(v, KEY_MAP);
- 	struct multipath *mpp;
- 
- 	mapname = convert_dev(mapname, 0);
--	condlog(2, "%s: reload map (operator)", mapname);
-+	condlog(2, "%s: reload map%s (operator)", mapname,
-+		flush ? " with flush" : "");
- 	mpp = find_mp_by_str(vecs->mpvec, mapname);
- 
- 	if (!mpp)
-@@ -820,7 +820,19 @@ cli_reload(void *v, struct strbuf *reply, void *data)
- 	}
- 
- 	mpp->force_udev_reload = 1;
--	return reload_and_sync_map(mpp, vecs);
-+	return reload_and_sync_map(mpp, vecs, flush);
-+}
+ 	lim->max_discard_sectors =
+ 		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
++	if (lim->discard_granularity &&
++	    lim->discard_granularity < SECTOR_SIZE)
++		pr_warn_once("discard_granularity %u is smaller than a sector\n",
++			      lim->discard_granularity);
 +
-+static int
-+cli_reload(void *v, struct strbuf *reply, void *data)
-+{
-+	return do_reload(v, data, false);
-+}
-+
-+static int
-+cli_reload_flush(void *v, struct strbuf *reply, void *data)
-+{
-+	return do_reload(v, data, true);
- }
  
- static int
-@@ -1503,7 +1515,7 @@ static int cli_set_marginal(void * v, struct strbuf *reply, void * data)
- 	}
- 	pp->marginal = 1;
- 
--	return reload_and_sync_map(pp->mpp, vecs);
-+	return reload_and_sync_map(pp->mpp, vecs, false);
- }
- 
- static int cli_unset_marginal(void * v, struct strbuf *reply, void * data)
-@@ -1530,7 +1542,7 @@ static int cli_unset_marginal(void * v, struct strbuf *reply, void * data)
- 	}
- 	pp->marginal = 0;
- 
--	return reload_and_sync_map(pp->mpp, vecs);
-+	return reload_and_sync_map(pp->mpp, vecs, false);
- }
- 
- static int cli_unset_all_marginal(void * v, struct strbuf *reply, void * data)
-@@ -1561,7 +1573,7 @@ static int cli_unset_all_marginal(void * v, struct strbuf *reply, void * data)
- 		vector_foreach_slot (pgp->paths, pp, j)
- 			pp->marginal = 0;
- 
--	return reload_and_sync_map(mpp, vecs);
-+	return reload_and_sync_map(mpp, vecs, false);
- }
- 
- #define HANDLER(x) x
-diff --git a/multipathd/fpin_handlers.c b/multipathd/fpin_handlers.c
-index 92a61bb1..681452e4 100644
---- a/multipathd/fpin_handlers.c
-+++ b/multipathd/fpin_handlers.c
-@@ -125,7 +125,7 @@ empty:
- 	/* walk backwards because reload_and_sync_map() can remove mpp */
- 	vector_foreach_slot_backwards(vecs->mpvec, mpp, i) {
- 		if (mpp->fpin_must_reload) {
--			ret = reload_and_sync_map(mpp, vecs);
-+			ret = reload_and_sync_map(mpp, vecs, false);
- 			if (ret == 2)
- 				condlog(2, "map removed during reload");
- 			else
-@@ -426,7 +426,7 @@ static int  fpin_chk_wwn_setpath_marginal(uint16_t host_num,  struct vectors *ve
- 	/* walk backwards because reload_and_sync_map() can remove mpp */
- 	vector_foreach_slot_backwards(vecs->mpvec, mpp, i) {
- 		if (mpp->fpin_must_reload) {
--			ret = reload_and_sync_map(mpp, vecs);
-+			ret = reload_and_sync_map(mpp, vecs, false);
- 			if (ret == 2)
- 				condlog(2, "map removed during reload");
- 			else
-diff --git a/multipathd/main.c b/multipathd/main.c
-index 17b35bf9..24577de7 100644
---- a/multipathd/main.c
-+++ b/multipathd/main.c
-@@ -1768,7 +1768,7 @@ uev_update_path (struct uevent *uev, struct vectors * vecs)
- 			if (mpp->wait_for_udev != UDEV_WAIT_DONE)
- 				mpp->wait_for_udev = UDEV_WAIT_RELOAD;
- 			else {
--				retval = reload_and_sync_map(mpp, vecs);
-+				retval = reload_and_sync_map(mpp, vecs, false);
- 				if (retval == 2)
- 					condlog(2, "%s: map removed during reload", pp->dev);
- 				else
-@@ -2362,7 +2362,7 @@ static bool update_prio(struct multipath *mpp, bool refresh_all)
- }
- 
- static int reload_map(struct vectors *vecs, struct multipath *mpp,
--		      int is_daemon)
-+		      int is_daemon, bool flush)
+ 	/*
+ 	 * When discard is not supported, discard_granularity should be reported
+@@ -783,13 +788,19 @@
+  *    ensure alignment with the bottom device. If no compatible sizes
+  *    and alignments exist, -1 is returned and the resulting top
+  *    queue_limits will have the misaligned flag set to indicate that
+- *    the alignment_offset is undefined.
++ *    the alignment_offset is undefined.  If the bottom limits contain
++ *    a value that is invalid outright, -EINVAL is returned without
++ *    touching the top limits.
+  */
+ int blk_stack_limits(struct queue_limits *t, struct queue_limits *b,
+ 		     sector_t start)
  {
- 	char *params __attribute__((cleanup(cleanup_charp))) = NULL;
- 	int r;
-@@ -2372,23 +2372,25 @@ static int reload_map(struct vectors *vecs, struct multipath *mpp,
- 		condlog(0, "%s: failed to setup map", mpp->alias);
- 		return 1;
- 	}
--	mpp->action = ACT_RELOAD;
-+	mpp->action = flush ? ACT_RELOAD_FLUSH : ACT_RELOAD;
- 
- 	r = domap(mpp, params, is_daemon);
- 	if (r == DOMAP_FAIL || r == DOMAP_RETRY) {
--		condlog(3, "%s: domap (%u) failure "
--			"for reload map", mpp->alias, r);
-+		condlog(3, "%s: domap (%u) failure for %s map",
-+			mpp->alias, r,
-+			flush ? "reload-flush" : "reload");
- 		return 1;
- 	}
- 
- 	return 0;
- }
- 
--int reload_and_sync_map(struct multipath *mpp, struct vectors *vecs)
-+int reload_and_sync_map(struct multipath *mpp, struct vectors *vecs,
-+			bool flush)
- {
+ 	unsigned int top, bottom, alignment;
  	int ret = 0;
++
++	if (b->discard_granularity &&
++	    b->discard_granularity < SECTOR_SIZE)
++		return -EINVAL;
  
--	if (reload_map(vecs, mpp, 1))
-+	if (reload_map(vecs, mpp, 1, flush))
- 		ret = 1;
- 	if (setup_multipath(vecs, mpp) != 0)
- 		return 2;
-@@ -3230,7 +3232,7 @@ static void checker_finished(struct vectors *vecs, unsigned int ticks,
- 			if (mpp->wait_for_udev != UDEV_WAIT_DONE) {
- 				mpp->need_reload = false;
- 				mpp->wait_for_udev = UDEV_WAIT_RELOAD;
--			} else if (reload_and_sync_map(mpp, vecs) == 2) {
-+			} else if (reload_and_sync_map(mpp, vecs, false) == 2) {
- 				/* multipath device deleted */
- 				i--;
- 				continue;
-diff --git a/multipathd/main.h b/multipathd/main.h
-index b66208ec..c35dfd47 100644
---- a/multipathd/main.h
-+++ b/multipathd/main.h
-@@ -45,7 +45,8 @@ void handle_signals(bool);
- int refresh_multipath(struct vectors * vecs, struct multipath * mpp);
- int setup_multipath(struct vectors * vecs, struct multipath * mpp);
- int update_multipath(struct vectors *vecs, char *mapname);
--int reload_and_sync_map(struct multipath *mpp, struct vectors *vecs);
-+int reload_and_sync_map(struct multipath *mpp, struct vectors *vecs,
-+			bool flush);
+ 	t->features |= (b->features & BLK_FEAT_INHERIT_MASK);
  
- bool handle_path_wwid_change(struct path *pp, struct vectors *vecs);
- bool check_path_wwid_change(struct path *pp);
-diff --git a/multipathd/multipathd.8.in b/multipathd/multipathd.8.in
-index 71228fac..70346460 100644
---- a/multipathd/multipathd.8.in
-+++ b/multipathd/multipathd.8.in
-@@ -296,7 +296,18 @@ of its path devices.
- .
- .TP
- .B reload map|multipath $map
--Reload a multipath device.
-+Reload a multipath device. A regular reload leaves the map's queue limits
-+unchanged when the underlying path devices' queue limits change.
-+.
-+.TP
-+.B reload map|multipath $map flushio
-+Reload a multipath device and flush outstanding I/O so the map refreshes
-+its queue limits from the underlying paths.
-+.IP
-+.B Note:
-+I/O cannot remain queued during a flushing reload. If the map is configured
-+to queue I/O when no usable paths are available, the reload can cause that
-+I/O to fail.
- .
- .TP
- .B fail path $path
-diff --git a/tests/cli.c b/tests/cli.c
-index fbcca095..033f487c 100644
---- a/tests/cli.c
-+++ b/tests/cli.c
-@@ -169,6 +169,8 @@ client_2param(show_map_xy_raw_format_h, "show map xy raw form %h",
- client_test(show_map_xy_format_h_raw, "show map xy form %h raw", 0,
- 	    VRB_LIST|(KEY_MAP<<8)|(KEY_FMT<<16)|(KEY_RAW<<24), false);
- client_param(list_path_sda, "list path sda", VRB_LIST|Q1_PATH, "sda");
-+client_param(reload_map_flushio, "reload map mpatha flushio",
-+	     VRB_RELOAD|Q1_MAP|Q2_FLUSH_IO, "mpatha");
- client_param(add_path_sda, "add path sda", VRB_ADD|Q1_PATH, "sda");
- client_test(list_list_path_sda, "list list path sda", 0,
- 	    VRB_LIST|(VRB_LIST<<8)|(KEY_PATH<<16), false);
-@@ -220,6 +222,7 @@ static int client_tests(void)
- 		cmocka_unit_test(client_test_show_map_xy_format_h_raw),
- 		cmocka_unit_test(client_param_list_path_sda),
- 		cmocka_unit_test(client_param_add_path_sda),
-+		cmocka_unit_test(client_param_reload_map_flushio),
- 		cmocka_unit_test(client_test_list_list_path_sda),
- 	};
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -1781,6 +1781,7 @@
+ 	struct queue_limits ti_limits;
+ 	unsigned int zone_sectors = 0;
+ 	bool zoned = false;
++	int r;
  
+ 	dm_set_stacking_limits(limits);
+ 
+@@ -1836,7 +1837,13 @@
+ 		 * Merge this target's queue limits into the overall limits
+ 		 * for the table.
+ 		 */
+-		if (blk_stack_limits(limits, &ti_limits, 0) < 0)
++		r = blk_stack_limits(limits, &ti_limits, 0);
++		if (r == -EINVAL) {
++			DMWARN("%s: target '%s' returned invalid queue limits",
++			       dm_device_name(t->md), ti->type->name);
++			return -EINVAL;
++		}
++		if (r < 0)
+ 			DMWARN("%s: adding target device (start sect %llu len %llu) "
+ 			       "caused an alignment inconsistency",
+ 			       dm_device_name(t->md),
+
 -- 
-2.56.0
+2.43.0
+
 
