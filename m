@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797415492;
-	b=Va/aTA4MW9/AIGUuRVwXBa1BF8zzVip/lHJ5Eyk3Y/c183WM/ggE4lpVobWypt+zyfpj
-	 7HO43WOe2qxwGYOKk85TK+eQCWF6FHoRk4obIUMBwCtUvidodkSXP5EAmL5R4fVL/Cq5V
-	 1KWAIhdMqZdLIV8aiYOVt6VSUhBpRhWVjxOmMUAp28wcVHANQRg/BTqXvCwq4iBzdvygl
-	 UIxnXc6lzvMaQp6gSQx4458RoON6qVHUpnTp1Fd+mWEarR8OeJRr1iQ1xWqyDiRGW5fui
-	 pnlpBCVYujKOSuIk9YYdPO1Ve4FU30AIwCOdMs1RvPj3sujaVRV25ZoBPhHeWL7UY2Q==
+	b=4cutXBsvEfY+JoxoT6T0peOYTofsuFwDBePDSVc0f45nGRn/XPnfBu+ZuciKAcyT7TT0
+	 DSmLwukv6LiWcVauPp1FY8PutgyVpBJ6n70ckZI6tEKTagH0bFpS/bptpqf+UcD7q0yG2
+	 B9ECfxeEnGTA7clTvhuRUn9N61ABKXKbEdJLno3k/rcbX7qUEnnW51a49LF/s5qacNUUK
+	 i6YQ2aw0KRKmFPuSgPCaAMBCPLdfbQK/gWBlrnRHvebAzAhr+fVYBPXLZ/BMqsZkpfIiz
+	 wZxBLKHbWNUlqc8J+qjwMd3XBgcMzvdvL2OfoUeyFoW15vJ2BQlZlgveDS4wcbD/AOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797415492;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=P0PrrdpYpeNHVNck3iEOqmbWINH5iwylhpB/BtNkcsY=;
-	b=iJvRo2V/ueBlx+dll9AoxwvxUN1XXtRvgOii4DYjdU8QVcvMTWZN2+JF6QwMTQojg76+
-	 POhVHRNKic7siUQTDrBV85s1v9lLOqLsrNHrnJLWeXWrRWU1Y+od0RUgOVNsRMjrqEBeG
-	 Iow/4ZjesMJFXu/APWhsXnSrHn6l7q+b9jLR1mZijs4jgTvTxBvXX0YbclgYxF9ghiXaa
-	 7aRSHAa7qItt13p5TD2vQa/Ob2cAlc9Rmu3MVkN5sfJGZOO372E2hnVYsrTtz/t1ixt0k
-	 sW3sUx9uLB4fNiD14MX9dkk21R+G8rKviBkTA+nafjUOvEtpvmS+kKpG2tf8JudabgA==
+	bh=wqNee9QKvI6Pyf9KnnY0CBhXtg4/Vz/7/MFTjT0i9cU=;
+	b=Wu4gLBFCQ3Zg0fhm+Wx4lWad9RMw90C1N4+MpEnffsXcdOn66sm9RD50wKKVeoWsC8Ww
+	 N2omiPce6hOGAtxdSI6AuqS9RKj0JL+WghPWb7MypvmXQAHQw1d1IU1QCSh2JgjjCO2HH
+	 uuxzvOj9u83x1li0nAI1yd8j1lMOqgXanMqckZ79E/1s24G5Q/pjsYrvhlo0pLeQDCKPB
+	 SsgQ1ekz5QgvpT2xQf4iD4tPznrUSQePiEQsf65qpAgGkauDT4l8ye5W6kVxT6YP2WpXp
+	 tOMKn5e03VTF9DdjeyFiFYI1YOYwQ6W6Na8sE8x1zE7SPflQj+JylyJmRTvKq725U7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=byX1n4Nu;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ycpmXaK4;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555D960A3816
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50949606A6AA
 	for <dm-devel@lists.linux.dev>; Wed, 16 Dec 2026 10:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555D960A3816
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50949606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=byX1n4Nu
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ycpmXaK4
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797415488; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=P0PrrdpYpeNHVNck3iEOqmbWINH5iwylhpB/BtNkcsY=;
-	b=byX1n4NuIGBHuEDtAookfVwldrPRDOnXHb6IycZiJ6IB9OFEJxuw7DqO8jDbUWmoPTZGA0W6oCZ8JWdIRnaNtO0f2jS9Zr9/XFXLocFO6d4XzFMPcwqyz8ryZNDxF9Kim5K9/Wycy2ddQD1nRfrRpMKuL/138W/TUudaniVoiv4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2M9_1797415487;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2M9_1797415487 cluster:ay36)
+	t=1797415487; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=wqNee9QKvI6Pyf9KnnY0CBhXtg4/Vz/7/MFTjT0i9cU=;
+	b=ycpmXaK4pyoi/VLAcVO0BwiQcLQPw+PsTkw9zbeiZf5h12YUkRyk1AxG01z97njksrv2VqO94ddpT/NBT0fptNOrzSGJwaf6WD/umpaP2b8DhfmJdwf89hC9m8H05ysG7IcvBsjt7dzQak5ec3teIZ2s2IbMOfmX3wril3EoM4U=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R681e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2Lt_1797415486;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Lt_1797415486 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:47 +0800
+          Wed, 16 Dec 2026 18:04:46 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org,
 	linux-raid@vger.kernel.org
@@ -60,9 +60,9 @@ Cc: Song Liu <song@kernel.org>,
 	yunye.zhao@linux.alibaba.com,
 	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y v2 19/19] md/raid5: clear bio status after waiting for reshape
-Date: Wed, 16 Dec 2026 18:04:34 +0800
-Message-Id: <a8fcff6907df56623d2dafaf3943226e171136a7.1797408897.git.yunye.zhao@linux.alibaba.com>
+Subject: [PATCH 6.6.y v2 18/19] dm-raid: only requeue bios when dm is suspending
+Date: Wed, 16 Dec 2026 18:04:33 +0800
+Message-Id: <371cf578a976de42322458900d32d0c01093a682.1797408898.git.yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
 In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
@@ -77,61 +77,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for
-dm-raid456 while io concurrent with reshape"), patch 14 of this series,
-sets BLK_STS_RESOURCE on the md clone in the STRIPE_WAIT_RESHAPE path,
-and md_end_clone_io() propagates it to the original bio. Neither the
-md_handle_request() retry nor the block layer clears a stale bi_status
-on a successful retry (req_bio_endio() only writes bi_status on error),
-so a retried IO completes with BLK_STS_RESOURCE (-ENOMEM) even after
-success.
+From: Benjamin Marzinski <bmarzins@redhat.com>
 
-Upstream clears this in commit 661102bb87e4 ("md/raid5: split reshape
-bios before bitmap accounting"), which is an llbitmap feature rework
-rather than a fix; its non-split path does 'front_bio->bi_status =
-BLK_STS_OK; return false'. 6.6 has no bio split infrastructure, so take
-only that status clearing: save front_bio before md_account_bio() and
-clear front_bio->bi_status after wait_for_completion() in the
-STRIPE_WAIT_RESHAPE path of raid5_make_request(). Without split,
-front_bio is the original bio, matching the upstream non-split path.
+[ Upstream commit 97cb8be0fd4c50d310988e0822f7e91d1711e6f8 ]
 
-This is a stable-only patch rather than a full backport of the feature
-commit.
+returning DM_MAPIO_REQUEUE from the target map() function only requeues
+the bio during noflush suspends. During regular operations or during
+flushing suspends, it fails the bio. Failing the bio during flushing
+suspends is the correct behavior here. We cannot handle the bio, and we
+cannot suspends while it is outstanding. But during normal operations,
+we should not push the bio back to dm. Instead, wait for the reshape
+to be resumed.
 
-Fixes: 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape")
+Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+
+[yunye: added mddev_is_dm() from 176df894d797 ("md: add a mddev_is_dm
+ helper") and only MD_DM_SUSPENDING to enum mddev_flags; kept the 6.6
+ raid_postsuspend() locking. 6.6 lacks 03e792eaf18e ("md: change the
+ return value type of md_write_start to void"), so md_write_start() is
+ still bool. Gate the dm requeue in md_handle_request() on
+ MD_DM_SUSPENDING so that only the STRIPE_WAIT_RESHAPE wait is requeued to
+ dm, matching the upstream behaviour of requeuing only reshape waits.]
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/raid5.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/md/dm-raid.c |  6 ++++++
+ drivers/md/md.c      |  3 ++-
+ drivers/md/md.h      | 10 ++++++++++
+ drivers/md/raid5.c   |  7 +++++--
+ 4 files changed, 23 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+index f202d56b37af..f1528b4fda49 100644
+--- a/drivers/md/dm-raid.c
++++ b/drivers/md/dm-raid.c
+@@ -3817,6 +3817,7 @@ static void raid_presuspend(struct dm_target *ti)
+ 	 * resume, raid_postsuspend() is too late.
+ 	 */
+ 	set_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
++	set_bit(MD_DM_SUSPENDING, &mddev->flags);
+ 
+ 	if (!reshape_interrupted(mddev))
+ 		return;
+@@ -3833,13 +3834,16 @@ static void raid_presuspend(struct dm_target *ti)
+ static void raid_presuspend_undo(struct dm_target *ti)
+ {
+ 	struct raid_set *rs = ti->private;
++	struct mddev *mddev = &rs->md;
+ 
++	clear_bit(MD_DM_SUSPENDING, &mddev->flags);
+ 	clear_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
+ }
+ 
+ static void raid_postsuspend(struct dm_target *ti)
+ {
+ 	struct raid_set *rs = ti->private;
++	struct mddev *mddev = &rs->md;
+ 
+ 	if (!test_and_set_bit(RT_FLAG_RS_SUSPENDED, &rs->runtime_flags)) {
+ 		/*
+@@ -3851,6 +3855,8 @@ static void raid_postsuspend(struct dm_target *ti)
+ 		mddev_suspend(&rs->md);
+ 		mddev_unlock(&rs->md);
+ 	}
++	clear_bit(MD_DM_SUSPENDING, &mddev->flags);
++
+ }
+ 
+ static void attempt_restore_of_faulty_devices(struct raid_set *rs)
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 7a7a3fba2fa7..4bb114a9f115 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -400,7 +400,8 @@ bool md_handle_request(struct mddev *mddev, struct bio *bio)
+ 	}
+ 	if (!mddev->pers->make_request(mddev, bio)) {
+ 		percpu_ref_put(&mddev->active_io);
+-		if (!mddev->gendisk && mddev->pers->prepare_suspend)
++		if (mddev_is_dm(mddev) && mddev->pers->prepare_suspend &&
++		    test_bit(MD_DM_SUSPENDING, &mddev->flags))
+ 			return false;
+ 		goto check_suspended;
+ 	}
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index 93770b40b21f..a05d128b8acf 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -256,6 +256,7 @@ struct md_cluster_info;
+  *		   array is ready yet.
+  * @MD_BROKEN: This is used to stop writes and mark array as failed.
+  * @MD_DELETED: This device is being deleted
++ * @MD_DM_SUSPENDING: This DM raid device is suspending.
+  *
+  * change UNSUPPORTED_MDDEV_FLAGS for each array type if new flag is added
+  */
+@@ -273,6 +274,7 @@ enum mddev_flags {
+ 	MD_NOT_READY,
+ 	MD_BROKEN,
+ 	MD_DELETED,
++	MD_DM_SUSPENDING,
+ };
+ 
+ enum mddev_sb_flags {
+@@ -583,6 +585,14 @@ static inline bool md_is_rdwr(struct mddev *mddev)
+ 	return (mddev->ro == MD_RDWR);
+ }
+ 
++/*
++ * MD devices can be used undeneath by DM, in which case ->gendisk is NULL.
++ */
++static inline bool mddev_is_dm(struct mddev *mddev)
++{
++	return !mddev->gendisk;
++}
++
+ static inline bool is_md_suspended(struct mddev *mddev)
+ {
+ 	return percpu_ref_is_dying(&mddev->active_io);
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 1bf829fd5709..5a91b5c93e82 100644
+index a0cf3b1fbfb5..1bf829fd5709 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -6193,6 +6193,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	const int rw = bio_data_dir(bi);
- 	enum stripe_result res;
- 	int s, stripe_cnt;
-+	struct bio *front_bio;
- 
- 	if (unlikely(bi->bi_opf & REQ_PREFLUSH)) {
- 		int ret = log_handle_flush_request(conf, bi);
-@@ -6252,6 +6253,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 			md_write_end(mddev);
- 		return true;
+@@ -6142,8 +6142,11 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
+ 	raid5_release_stripe(sh);
+ out:
+ 	if (ret == STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev)) {
+-		bi->bi_status = BLK_STS_RESOURCE;
+-		ret = STRIPE_WAIT_RESHAPE;
++		if (!mddev_is_dm(mddev) ||
++		    test_bit(MD_DM_SUSPENDING, &mddev->flags)) {
++			bi->bi_status = BLK_STS_RESOURCE;
++			ret = STRIPE_WAIT_RESHAPE;
++		}
+ 		pr_err_ratelimited("dm-raid456: io across reshape position while reshape can't make progress");
  	}
-+	front_bio = bi;
- 	md_account_bio(mddev, &bi);
- 
- 	/*
-@@ -6314,6 +6316,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 		bio_endio(bi);
- 
- 		wait_for_completion(&done);
-+		front_bio->bi_status = BLK_STS_OK;
- 		return false;
- 	}
- 
+ 	return ret;
 -- 
 2.19.1.6.gb485710b
 
