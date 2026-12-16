@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424496;
-	b=DXTo2Ybsp+7jQ9cUQfN7ZyJziDey40Q1/qqHJbXoKr1GdW2T+upj2u5GsTkkx6tXRNKH
-	 8mp/+RM+f+Mw+RnqYeZM3zLd8P1IF1rBXE1jm7D1ilu2fGtw//PIkRYlrY9muggZt/5bY
-	 pS7M2tMhVswnYXJNuQcg3z1WbPniEzCYQlvOi1YNqeNZIQAVX03HLtQ8W421j1dTfmq+n
-	 SG96pWHt5LZoeiNJKJ+F0jAao7I0o2YOPC5WesHjPIjZWQedV3YxUIxn3/lmJ0iejp55z
-	 0O8H/mmIbh/3SFk/M0MWTjxk6a1zIPdCL0bUYN6hARRiJI1HX4Js/pWfyUxX4WAemIQ==
+	t=1797424499;
+	b=t0z+mEOAgpSdtbie1PnfhaXZ1iPpi4X1JUSu2wxUSV8lRWRX6TK6mNpUWzduN4bgkHM/
+	 5y02Dw7IjUeS1BthA4TH7mrkw3uQfBtuFPpc3bqEK2mUsx9qehz+XTxQLV9OyeNfbxrXf
+	 kJdivSiw8yOqKKjsR97zfY2N5SBkhPj9wSPEAYzgK+KQ3pANE0IOTYHkPRB2FSR27NVN8
+	 EC01xZpsUl4EinUmawrphiMnf3ka/ZImUak4BGQtdt8DdGB2Np4ymu7DP5P+xXGdKdexQ
+	 MiBbNH+wAf6XJZwcMsXNdZRB+LZaK6yiCe/FmzV2fTlJhZhhfPnyQqJoobaHahO4fjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424499;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Transfer-Encoding:content-type;
-	bh=oXaW0vYNpk7NVvbuO4vzQlxGpAWXpB+/JC13UR334CQ=;
-	b=25XfbKwJOL+LB3K3wbuz7ACqfPcgR1cnUKwT7bQL8kfyQXjjeMF9YuuXa8yEfMGRYJr+
-	 43UD1w/l1NQe8Ih4SkXzO+Bfwsdq6PlH7kpvZG1gRFp8O+4SavWBwP7zo5e/VvVYlMoD/
-	 hfFC70XuHS9tbttXdvt926hnXWodn/nHzvfH9NX9xMYaLHnBCimvvc02ENrzuDFNL8C3a
-	 j+dNchMxUlitIpMB/BMScZAuaVCdb7DicXfF6upb1Zq4uCsROotMDbWIjl6hJ4XaHFAaK
-	 20jUyTX9wfAN2FtOIakxsy6yyTqlTGd/NF3jzYYSCUzfXGreRd7DBiUbuOm1LYUWnOw==
+	bh=EmeTNOcSNgoZCxuq1mipZOOrcwEjU2h8IlOPWFQotQU=;
+	b=3E/LjHqF6C2hW/GhQMCnsLAGRisxNJSOux2G5hjiQm3qwd9FWIiYLoLGWSS9gxSq+yHn
+	 vGSzk6qjP2z51iJNnT0ZJ2xsjtEJBdHzjInGwHF0Cm69eN6MTOl5nIOxXZkAVDNSr5s7i
+	 V3nUh6IQLkzn6WEgKHbiCeCW/x/GWk7qyqO4csPlUjm1idkn34/OLGl2bnefsY7wrNY8Q
+	 ZgoJ419VaCLbjIeN5UNGXLxW7fsmMalyovBSq4XiF1XfQnGM3Gw0w7tHMSv9RMXERd7cU
+	 WN1m5+gdEVpOMX+IsfmANMHp4aKa0hO032QtQVSJ1pqzIIywL7t0eddSR5OC4JP0a6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z2mTx7fk;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DF+fDX80;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9641F606A320
-	for <dm-devel@lists.linux.dev>; Wed, 16 Dec 2026 12:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9641F606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B2E606A326
+	for <dm-devel@lists.linux.dev>; Wed, 16 Dec 2026 12:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B2E606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z2mTx7fk
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DF+fDX80
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797424494;
+	s=mimecast20190719; t=1797424497;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=oXaW0vYNpk7NVvbuO4vzQlxGpAWXpB+/JC13UR334CQ=;
-	b=Z2mTx7fkmCGGVV8jMuQYlGN6GPZ0yQw/inID9Ylf1gxGTF9ZOwwvgdyE0KX0dJSlBkKkTh
-	f1vpaZBDrkxk2Lug/LMMDkhqhlJaXmXSQyzULSFVHeH9nHJoco3niGZSQoVr4hwDjEu7Es
-	/lxgIDKB5z/hvBSNoB/WXyQR8XDn0do=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=EmeTNOcSNgoZCxuq1mipZOOrcwEjU2h8IlOPWFQotQU=;
+	b=DF+fDX80RoqkKv3ggLzd4vvrlwFZU4nxF/z4lNUE6BZiaSBQX6pEcQ10/K72uQGtxxhXkr
+	MZWRUaq3NHwoLCgYINob046WYC9rSTZNoIffm/NSLoIg7Z/4FK/+ialKxloo6q9YXzTG9V
+	rXURIf0Rw1AnEIIANqi7/5v5Lk2HKVA=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-642-0mmFbBZlPu2ZBEygPQXA_Q-1; Wed,
- 16 Dec 2026 12:34:49 +0000
-X-MC-Unique: 0mmFbBZlPu2ZBEygPQXA_Q-1
-X-Mimecast-MFC-AGG-ID: 0mmFbBZlPu2ZBEygPQXA_Q_1797424488
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-656-wY-g8K2bOwOrnedTOg8lCA-1; Wed,
+ 16 Dec 2026 12:34:51 +0000
+X-MC-Unique: wY-g8K2bOwOrnedTOg8lCA-1
+X-Mimecast-MFC-AGG-ID: wY-g8K2bOwOrnedTOg8lCA_1797424490
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 22F421956040;
-	Wed, 16 Dec 2026 12:34:48 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C2DB118004E0;
+	Wed, 16 Dec 2026 12:34:50 +0000 (UTC)
 Received: from gandhale-mac.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 20DF83000707;
-	Wed, 16 Dec 2026 12:34:45 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BEC813000709;
+	Wed, 16 Dec 2026 12:34:48 +0000 (UTC)
 From: Ganesh Andhale <gandhale@redhat.com>
 To: christophe.varoqui@opensvc.com
 Cc: dm-devel@lists.linux.dev,
 	bmarzins@redhat.com,
 	mwilck@suse.com
-Subject: [PATCH v3 2/3] multipathd: add an interactive help command
-Date: Wed, 16 Dec 2026 18:04:36 +0530
-Message-ID: <20261216123437.19289-3-gandhale@redhat.com>
+Subject: [PATCH v3 3/3] multipathd: add an interactive show version command
+Date: Wed, 16 Dec 2026 18:04:37 +0530
+Message-ID: <20261216123437.19289-4-gandhale@redhat.com>
 In-Reply-To: <20261216123437.19289-1-gandhale@redhat.com>
 References: <20261216123437.19289-1-gandhale@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -82,108 +82,118 @@ Precedence: list
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 70yJApLI1fCYG1EP1QpN0i30kIO5Y28OVM_8rDpKdSM_1797424488
+X-Mimecast-MFC-PROC-ID: 2ypnLFGpntFdd-mfVfGL4RolLFrENaZZeWxQA2WaMOU_1797424490
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-Add help so users can list supported commands directly.
-Reuse the generated command reference to keep the output in sync with the
-registered commands. Allow non-root users to run help without taking the
-map state lock.
+Collect the multipath-tools, libdevmapper, kernel device-mapper, and
+dm-multipath target versions in one reply for troubleshooting. Reuse
+libmp_get_version() and print unknown for any unavailable component.
 
-Document help and test that the parser accepts help and rejects ?.
+Register the command without the map state lock. Both show version and
+list version are available to non-root users. Document the command and
+test both spellings and their supported abbreviations.
 
 Suggested-by: Martin Wilck <mwilck@suse.com>
 Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
-Reviewed-by: Benjamin Marzinski <bmarzins@redhat.com>
 ---
- multipathd/callbacks.c     |  1 +
- multipathd/cli.c           |  9 ++++++---
- multipathd/cli.h           |  3 ++-
- multipathd/cli_handlers.c  | 11 +++++++++++
- multipathd/multipathd.8.in |  8 ++++++--
- multipathd/uxlsnr.c        |  3 ++-
- tests/cli.c                |  4 ++++
- 7 files changed, 32 insertions(+), 7 deletions(-)
+ multipathd/callbacks.c     |  2 ++
+ multipathd/cli.c           |  1 +
+ multipathd/cli.h           |  2 ++
+ multipathd/cli_handlers.c  | 38 ++++++++++++++++++++++++++++++++++++++
+ multipathd/multipathd.8.in |  6 ++++++
+ tests/cli.c                |  8 ++++++++
+ 6 files changed, 57 insertions(+)
 
 diff --git a/multipathd/callbacks.c b/multipathd/callbacks.c
-index 8637506b..6ff1b764 100644
+index 6ff1b764..d0c2a761 100644
 --- a/multipathd/callbacks.c
 +++ b/multipathd/callbacks.c
-@@ -1,5 +1,6 @@
- void init_handler_callbacks(void)
- {
-+	set_unlocked_handler_callback(VRB_HELP, HANDLER(cli_help));
- 	set_handler_callback(VRB_LIST | Q1_PATHS, HANDLER(cli_list_paths));
- 	set_handler_callback(VRB_LIST | Q1_PATHS | Q2_FMT, HANDLER(cli_list_paths_fmt));
- 	set_handler_callback(VRB_LIST | Q1_PATHS | Q2_RAW | Q3_FMT,
+@@ -9,6 +9,8 @@ void init_handler_callbacks(void)
+ 	set_handler_callback(VRB_LIST | Q1_MAPS, HANDLER(cli_list_maps));
+ 	set_handler_callback(VRB_LIST | Q1_STATUS, HANDLER(cli_list_status));
+ 	set_unlocked_handler_callback(VRB_LIST | Q1_DAEMON, HANDLER(cli_list_daemon));
++	set_unlocked_handler_callback(VRB_LIST | Q1_VERSION,
++				      HANDLER(cli_list_version));
+ 	set_handler_callback(VRB_LIST | Q1_MAPS | Q2_STATUS,
+ 			     HANDLER(cli_list_maps_status));
+ 	set_handler_callback(VRB_LIST | Q1_MAPS | Q2_STATS,
 diff --git a/multipathd/cli.c b/multipathd/cli.c
-index 6e8a3b61..2f2ac8e8 100644
+index 2f2ac8e8..e7808aab 100644
 --- a/multipathd/cli.c
 +++ b/multipathd/cli.c
-@@ -176,6 +176,7 @@ load_keys (void)
- 
- 	r += add_key(keys, "list", VRB_LIST, 0);
- 	r += add_key(keys, "show", VRB_LIST, 0);
-+	r += add_key(keys, "help", VRB_HELP, 0);
- 	r += add_key(keys, "add", VRB_ADD, 0);
- 	r += add_key(keys, "remove", VRB_DEL, 0);
- 	r += add_key(keys, "del", VRB_DEL, 0);
-@@ -445,11 +446,13 @@ do_genhelp(struct strbuf *reply, const char *cmd, int error) {
- 	return get_strbuf_len(reply) - initial_len;
- }
- 
--
--void genhelp_handler(const char *cmd, int error, struct strbuf *reply)
-+int genhelp_handler(const char *cmd, int error, struct strbuf *reply)
- {
--	if (do_genhelp(reply, cmd, error) == -1)
-+	if (do_genhelp(reply, cmd, error) == -1) {
- 		condlog(0, "genhelp_handler: out of memory");
-+		return 1;
-+	}
-+	return 0;
- }
- 
- char *
+@@ -202,6 +202,7 @@ load_keys (void)
+ 	r += add_key(keys, "group", KEY_GROUP, 1);
+ 	r += add_key(keys, "reconfigure", VRB_RECONFIGURE, 0);
+ 	r += add_key(keys, "daemon", KEY_DAEMON, 0);
++	r += add_key(keys, "version", KEY_VERSION, 0);
+ 	r += add_key(keys, "status", KEY_STATUS, 0);
+ 	r += add_key(keys, "stats", KEY_STATS, 0);
+ 	r += add_key(keys, "topology", KEY_TOPOLOGY, 0);
 diff --git a/multipathd/cli.h b/multipathd/cli.h
-index 8de7d5b4..e903d638 100644
+index e903d638..60ee74e2 100644
 --- a/multipathd/cli.h
 +++ b/multipathd/cli.h
-@@ -41,6 +41,7 @@ enum {
- 	VRB_GETPRHOLD		= 26,
- 	VRB_SETPRHOLD		= 27,
- 	VRB_UNSETPRHOLD		= 28,
-+	VRB_HELP		= 29,
+@@ -65,6 +65,7 @@ enum {
+ 	KEY_KEY			= 83,
+ 	KEY_PATHLIST		= 84,
+ 	KEY_FLUSH_IO		= 85,
++	KEY_VERSION		= 86,
+ };
  
- 	/* Qualifiers, values must be different from verbs */
- 	KEY_PATH		= 65,
-@@ -150,7 +151,7 @@ int set_handler_callback__ (uint32_t fp, cli_handler *fn, bool locked);
+ /*
+@@ -86,6 +87,7 @@ enum {
+ 	Q1_ALL			= KEY_ALL << 8,
+ 	Q1_DAEMON		= KEY_DAEMON << 8,
+ 	Q1_STATUS		= KEY_STATUS << 8,
++	Q1_VERSION		= KEY_VERSION << 8,
  
- int get_cmdvec (char *cmd, vector *v, bool allow_incomplete);
- struct handler *find_handler_for_cmdvec(const struct vector_s *v);
--void genhelp_handler (const char *cmd, int error, struct strbuf *reply);
-+int genhelp_handler (const char *cmd, int error, struct strbuf *reply);
- 
- int load_keys (void);
- char * get_keyparam (vector v, uint8_t code);
+ 	/* byte 2: qualifier 2 */
+ 	Q2_FMT			= KEY_FMT << 16,
 diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-index fc623960..b7e77e0e 100644
+index b7e77e0e..8ef97b28 100644
 --- a/multipathd/cli_handlers.c
 +++ b/multipathd/cli_handlers.c
-@@ -33,6 +33,17 @@
- #include "cli_handlers.h"
- #include <ctype.h>
+@@ -44,6 +44,44 @@ static int cli_help(void *v, struct strbuf *reply, void *data)
+ 	return 0;
+ }
  
-+static int cli_help(void *v, struct strbuf *reply, void *data)
++static int cli_list_version(void *v, struct strbuf *reply, void *data)
 +{
-+	condlog(3, "help (operator)");
++	static const struct {
++		int source;
++		const char *name;
++	} components[] = {
++		{ MULTIPATH_VERSION, "multipath-tools" },
++		{ DM_LIBRARY_VERSION, "libdevmapper" },
++		{ DM_KERNEL_VERSION, "kernel device-mapper" },
++		{ DM_MPATH_TARGET_VERSION, "kernel dm-multipath target" },
++	};
++	unsigned int version[3];
 +
-+	if (genhelp_handler("help", 0, reply)) {
-+		truncate_strbuf(reply, 0);
-+		return 1;
++	condlog(3, "list version (operator)");
++
++	for (size_t i = 0; i < ARRAY_SIZE(components); i++) {
++		int ret;
++
++		if (libmp_get_version(components[i].source, version))
++			ret = print_strbuf(reply, "%s: unknown\n",
++					   components[i].name);
++		else if (components[i].source == DM_LIBRARY_VERSION)
++			ret = print_strbuf(reply, "%s: %u.%.2u.%.2u\n",
++					   components[i].name, version[0],
++					   version[1], version[2]);
++		else
++			ret = print_strbuf(reply, "%s: %u.%u.%u\n",
++					   components[i].name, version[0],
++					   version[1], version[2]);
++		if (ret < 0) {
++			truncate_strbuf(reply, 0);
++			return 1;
++		}
 +	}
++
 +	return 0;
 +}
 +
@@ -191,67 +201,48 @@ index fc623960..b7e77e0e 100644
  find_path_by_str(const struct vector_s *pathvec, const char *str,
  		  const char *action_str)
 diff --git a/multipathd/multipathd.8.in b/multipathd/multipathd.8.in
-index 70346460..5d885b6f 100644
+index 5d885b6f..349857c4 100644
 --- a/multipathd/multipathd.8.in
 +++ b/multipathd/multipathd.8.in
-@@ -113,8 +113,8 @@ abstract namespace socket and the \fI@PATHNAME_SOCKET@\fR socket file.
- libmpathcmd will use either of these sockets to connect to multipathd. The
- socket file can be useful to communicate with multipathd from different
- namespaces since it can be bind mounted in them, unlike the abstract namespace
--socket. Multipathd will accept \fBlist|show\fR commands from any user. All
--other commands must be issued by root.
-+socket. Multipathd accepts \fBlist|show\fR and \fBhelp\fR commands from
-+any user. All other commands must be issued by root.
- .PP
- It is possible to change the sockets that multipathd listens on. If
- \fImultipathd.socket\fR is running, multipathd will use the sockets it listens
-@@ -137,6 +137,10 @@ was set for the daemon using \fImultipathd.socket\fR or the
- The following commands can be used in interactive mode:
+@@ -235,6 +235,12 @@ paths, and whether multipathd is currently handling a uevent.
+ Show the current state of the multipathd daemon.
  .
  .TP
-+.B help
-+Show the list of supported interactive commands.
++.B list|show version
++Show the versions of multipath-tools, libdevmapper, kernel device-mapper, and
++the kernel dm-multipath target. Unavailable versions are shown as
++.BR unknown .
 +.
 +.TP
- .B list|show paths
- Show the paths that multipathd is monitoring, and their state.
+ .B reset maps|multipaths stats
+ Reset the statistics of all multipath devices.
  .
-diff --git a/multipathd/uxlsnr.c b/multipathd/uxlsnr.c
-index b8207306..d9af3c9f 100644
---- a/multipathd/uxlsnr.c
-+++ b/multipathd/uxlsnr.c
-@@ -523,7 +523,8 @@ static int client_state_machine(struct client *c, struct vectors *vecs,
- 			/* Permission check */
- 			struct key *kw = VECTOR_SLOT(c->cmdvec, 0);
- 
--			if (!c->is_root && kw->code != VRB_LIST) {
-+			if (!c->is_root && kw->code != VRB_LIST &&
-+			    kw->code != VRB_HELP) {
- 				c->error = -EPERM;
- 				condlog(0, "%s: cli[%d]: unauthorized cmd \"%s\"",
- 					__func__, c->fd, c->cmd);
 diff --git a/tests/cli.c b/tests/cli.c
-index 033f487c..8e80d3a1 100644
+index 8e80d3a1..e02c1fde 100644
 --- a/tests/cli.c
 +++ b/tests/cli.c
-@@ -115,6 +115,8 @@ client_test(empty, "", ENOMEM, 0, false);
- client_test(bogus, "bogus", ESRCH, 0, false);
- client_test(list, "list", 0, VRB_LIST, false);
- client_test(show, "show", 0, VRB_LIST, false);
-+client_test(help, "help", 0, VRB_HELP, true);
-+client_test(question_mark, "?", ESRCH, 0, false);
- client_test(s, "s", ESRCH, 0, false);
+@@ -121,6 +121,10 @@ client_test(s, "s", ESRCH, 0, false);
  /* partial match works if it's unique */
  client_test(sh, "sh", ESRCH, 0, false);
-@@ -183,6 +185,8 @@ static int client_tests(void)
- 		cmocka_unit_test(client_test_bogus),
- 		cmocka_unit_test(client_test_list),
- 		cmocka_unit_test(client_test_show),
-+		cmocka_unit_test(client_test_help),
-+		cmocka_unit_test(client_test_question_mark),
+ client_test(sho, "sho", 0, VRB_LIST, false);
++client_test(show_version, "show version", 0, VRB_LIST | Q1_VERSION, true);
++client_test(list_version, "list version", 0, VRB_LIST | Q1_VERSION, true);
++client_test(show_ver, "show ver", 0, VRB_LIST | Q1_VERSION, true);
++client_test(sho_version, "sho version", 0, VRB_LIST | Q1_VERSION, true);
+ client_test(add, "add", 0, VRB_ADD, false);
+ client_test(resume, "resume", 0, VRB_RESUME, false);
+ client_test(disablequeueing, "disablequeueing", 0, VRB_DISABLEQ, false);
+@@ -190,6 +194,10 @@ static int client_tests(void)
  		cmocka_unit_test(client_test_s),
  		cmocka_unit_test(client_test_sh),
  		cmocka_unit_test(client_test_sho),
++		cmocka_unit_test(client_test_show_version),
++		cmocka_unit_test(client_test_list_version),
++		cmocka_unit_test(client_test_show_ver),
++		cmocka_unit_test(client_test_sho_version),
+ 		cmocka_unit_test(client_test_add),
+ 		cmocka_unit_test(client_test_resume),
+ 		cmocka_unit_test(client_test_disablequeueing),
 -- 
 2.56.0
 
