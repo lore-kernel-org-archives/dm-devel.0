@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497371;
-	b=Rnw30LtYIcHYeUsBTyuGMlkkHTKJrirGh5mPe6oRuivjtDhdgvP/CX2j2zvfJuYrMHaF
-	 Pb/EnKpr/PgyV+Ki/D59F/ndxCiWdePFGNZ9sDZ8d+b2mFfp0uLuRMDSR/+475ool/mt6
-	 JrP337RVgApRQxGCPneCWDT6K+KtEpOI663HnqIYGYxzqzy73C+3utWL2QSPmWg1eNwyI
-	 lepWQywozBSTDFHc2eDvu0iylTNChr+O5UGCnRONuKxK6nnuC4kfZGfT5wolF/TZuRkZa
-	 G4Xyw6ZsGst6Q/f9HI25WlPHkfH2x6AHu3r0Mpdn7DrjB7M+aBRuzonFJH5S86O6BSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497371;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u4AYhau6vPzeKlirXmCEJVLhMrCwjp5n6AnUkeu1xSw=;
-	b=Xwe2xnfk+spp3ISbEjnwnLPbpnEoUSD01lOqbufHRW5B076WILz8yvdwxPMYDcaGhPtI
-	 GhKDL0/zWLg/8h1+SuhpPf9SdCwl22r/0SnvLQ4pgv8TlLnjhS0+vCw7+9uEOYuSsUSmk
-	 37lv1zlESNnSovT6Nno49c9wQWZ51RGUaIuYHGqF1Goehw6JSehUea74dBNUn/3klYTZI
-	 IdgQYOhtMF5JS47JA6Ln28jeQ6lSmIahep40F7GjO/J3vPq0S2BLth7iizSrExq0ZJw2e
-	 zos/gzMwpkCo7RtBpsScXJXb/QMndRzdyfT9BM6L9KMTfYXdZ36eiul8zS60bygxScQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrAdF5j7;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797517727;
+	b=SYNIkcFyYEyrq1V66mmHdeKS+9XwKvbwYgwkSnodxvEh4zHOiuvPMPrGjp6lZiLiDlYt
+	 FikmcYAJNvx2GFk5ma7LxLyf7AKGD8pIeFohXx7OzyTrphzYh/uLuTnhi6NQg5eBCM4p2
+	 vc5JmstQEfCK/AZ2XA0aPA/mbd2S7o/qDO1Tmqkg+Ik1eqtWDWDBjVPA9N4au2KGKYZ8r
+	 o6OwPPAhYzpAEZnHgfB9mR9kQH3P2ktymUDqNxqvH73LV6WRiDN6q9dPW+Fd2DWvEltIX
+	 nV1dFJ3lJsQtGJNjQnj/MyjXYGNDOYb8+7CPrU4eaoUWM2CSF82mXXbk6Qgty8lnl7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517727;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2nzpzKWIlCpm/E7Ozby9VbEpFqKmFRy1NL9aBWutHek=;
+	b=uAKxN3diHXHATt3UbRtKcFNZ8W2HMqUxqYqLawq85RL4YGNc62jvh0xZQRjTj6EXNQdD
+	 JjPIz2hxo979C2UNifmTBgwCOsX0RnWNXnOov2+5FpwWWwaKye5dQAgR7XB3SLE0D59UG
+	 LPaHU7NpWdjK8vXm+jLviBRmo79spWU5KcfyaybLfMNXPtRZb2W+VEvzDAidYdnToBX8z
+	 RnznpdG+MIkl/C+MsTwyKUPfZEV1T2yxLhl45RSdBu15HABfhuHo5nHxGwEjo1SPescel
+	 OqoqZFvC/MQrwQiXzzysDUUUisw6itHqsIgtghyVxoqieAZF1wj7JyFA0kxyngPxjfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtBNVeeK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB14606A33F
-	for <dm-devel@lists.linux.dev>; Thu, 17 Dec 2026 08:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595AF606A31D;
+	Thu, 17 Dec 2026 14:28:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrAdF5j7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F6851F01565;
-	Thu, 17 Dec 2026 08:49:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtBNVeeK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797517727;
+	b=aWnlyqyaThyabJM7o6mnEio9Fah4D7fWJqdXZi30DZoXD/V94ufcd4HudKIq5AXLQwSo
+	 hDl6SMHgqt/Jgyd1CeZ50jz8cmsCFqU/moV2nrt9GOpPIAs02PfLYgiuXBFFGCz7BBYyq
+	 E+vk2Sj0W5KPuPOoNWsS/K2/k2O/z60e3F2Dw9zWCAQRDpPMwycbcpRct4xx6dQ8SYn1R
+	 dQqEq5o3WWgo8e7Rm9Hs34SvNS4lOWustFx2C5LS95tUmPyMBuv/7aprMJc5xJXlwl2+Z
+	 h1qwSTD6CZ4zbXdL/mMqS8jNdu+CLpORH/WigiOUFudfbyqxaIui/WgQAXy83+bpuLg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797517727;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2nzpzKWIlCpm/E7Ozby9VbEpFqKmFRy1NL9aBWutHek=;
+	b=SpvEb2PjeiUcZzgh3uEqL3xKpG6xFAW6yItxKR+TbxLM1tEmmyzhE29C99Uk6756o9lg
+	 mnzIX++fpIWURvngZBcxugLYV+f9kfnI9pwdvgKmtXf0Q33z2WqT/Onqmf34YYvHhxd26
+	 uLOx9T0Oq6ucAjHmWxexBOWj3ClH9MrS00+02vTt6lrh7JiHF8x2r3UDkhOXMSraxuZw5
+	 /k51A+W6wcKfARAoilcx3lA7aQ05CSSZguS44z2VwZk/ppAAbWU7NV9kLDu7vcr315cmR
+	 tfuFZXF8lfXE/XMUVCod5LFDPCGZRU8X2D/z2m8yh3HlaQ5fhzJpNgYt12/eiv8Dneg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7ADBE1F00936;
+	Thu, 17 Dec 2026 14:28:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497371;
-	bh=u4AYhau6vPzeKlirXmCEJVLhMrCwjp5n6AnUkeu1xSw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RrAdF5j7gZI8PqSHijGkZOB1hzqykt5emxfhkMa9C6HveOqgPN24HjPqydBI5TWwT
-	 5hThW62LrgBbSDt0xZ05PwQO8il8+pZYy7sLXJFusBIip8KqI9Mtx0PPGtSxW0zYpR
-	 s64Nkbb+Je2F4hCJ6l3Aa2aGDlnKdUijRTwskL/VaNnDQ6UqFND/ScIig49hH20pIK
-	 kCW4FPWC4ulktZs9GBQw4klfNmVaYItzsSqbwEf705MMdbMUm2laH1vipCdrnrdu/B
-	 9wXAQov38xWd7Se1/yaqzeG2JWBPq5DVBawSiMDN4SseXW1h4R4WisjXW21mr9YPRT
-	 dhm0aGe6kYzsA==
-Message-ID: <sashiko-outbox-274820@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] dm-integrity: validate recalc_sector alignment
- in superblock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Mike
- Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
- Marzinski" <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev
-In-Reply-To: <20261217082656.470-2-luob87709@gmail.com>
-References: <20261217082656.470-1-luob87709@gmail.com>
- <20261217082656.470-2-luob87709@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797517726;
+	bh=2nzpzKWIlCpm/E7Ozby9VbEpFqKmFRy1NL9aBWutHek=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZtBNVeeKYiHC9g0A7ix+mSiOBHXpvOVLFiXyjl6ymnet2cYifGgfz53bO1ABGHPmU
+	 SBA4HXm3u/S0Vxz/1LHiXN29xx/qNnqvTbIDvXPExsEA9LTLK8UfijBxsLo2q6ljp0
+	 phP2z2TQgww84BvZDrRmYkVDdC0MSZNeiRfYp/xOjImCgwoiS9z/rrdK4XeCybRi+E
+	 sCV5E3uiS0nX9/VMaQgMHQ7wzZ0cA8ZgesP0C/Pielh8i7nQQ0hvCsa22KN1bKlFLH
+	 HZOFRpIG1vpYELRHl5Ju2cEPwoJeBzAplDZ7nKQZQ7rTzLKuQnTVjnnZSDAS093Y//
+	 FMzT+LiZbv3nw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D1D9E54D39;
+	Thu, 17 Dec 2026 14:28:45 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 22:28:36 +0800
+Subject: [PATCH] dm vdo: fix blkg refcount leak in read_block()
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -63,106 +82,92 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:49:30 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-patch-fix-dm-vdo-read-block-blkg-leak-v1-1-738168453281@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQ6CQAxFr0K6tgkzEY1exbgY2gp1kCEzQEwId
+ 7fq5idv8d/boEhWKXCtNsiyatE0GrhDBdSHsRNUNgZf+5Pz7oxTmKnHh76RX7hywiyBsR0SRdv
+ Y4SAhYhDy1PDl6JoazDVlscuvc7v/uSztU2j+ymHfPwRg3Z2JAAAA
+X-Change-ID: 20261217-patch-fix-dm-vdo-read-block-blkg-leak-aec2c5d94150
+To: Matthew Sakai <msakai@redhat.com>, Alasdair Kergon <agk@redhat.com>, 
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797517725; l=2735;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=+7RCtEL/SM+yYL+SdQcYhGN5jmR1ZBlIEZLcFJvNtBY=;
+ b=BtIRsLXF1I8txS84ZazvJLVZwT+XcICsQQEozuHkRuKBfV/0X5fyja+sQFhuAIS/gwP7Ut08y
+ CNK669Ux9jvAEF7kanHN0ARfOYxL3Z2YTqWEheb0xo7rg1sGcuxSZeO
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dm-integrity: dm_integrity_ctr() misses dirty-bitmap
-  recalc_sector check
-- [Medium] dm-integrity: dm_integrity_resume() writes corrupted sb
-  before alignment check
---
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-commit 447fdb0a6c330e4dcec6072eeb506643640aaa35
-Author: Bin Luo <luob87709@gmail.com>
+Pooled data_vio objects preserve vio->bio->bi_bdev across reuse:
+send_bio_to_device() sets bi_bdev to the backing device via
+bio_set_dev(), bio_endio() clears bi_blkg without clearing bi_bdev, and
+launch_bio() only zeroes fields before vio.
 
-dm-integrity: validate recalc_sector alignment in superblock
+When a reused data_vio services a full-block uncompressed read in
+read_block(), bio_reset(vio->bio, vio->bio->bi_bdev, opf) sees the
+non-NULL bi_bdev and takes a blkcg_gq reference via bio_associate_blkg()
+under CONFIG_BLK_CGROUP. The following bio_init_clone() call invokes
+bio_init(), which overwrites bio->bi_blkg with NULL without calling
+blkg_put(), leaking a blkcg_gq reference on every reused full-block
+uncompressed read. Because blkg->refcnt never drops to zero,
+blkg_free_workfn() cannot run, pinning the blkcg_gq, its blkcg css, and
+the backing request_queue.
 
-This commit validates that sb->recalc_sector is aligned to
-ic->sectors_per_block in dm_integrity_ctr() and dm_integrity_resume() when
-SB_FLAG_RECALCULATING is set, and zeroes ic->sb->recalc_sector in
-dm_integrity_resume() when merging saved SB_FLAG_RECALCULATING onto an
-on-disk superblock that lacked it.
+Replace bio_reset() with bio_uninit() before bio_init_clone() so any
+prior bio state is released without taking a blkcg_gq reference that
+bio_init() would overwrite. Freshly allocated bios from vdo_create_bio()
+are zero-initialized, and subsequent non-clone reuse via vio_reset_bio()
+restores bi_io_vec and bi_max_vecs.
 
-> diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-> index 6968e38888db9..09e98e5d0e94e 100644
-> --- a/drivers/md/dm-integrity.c
-> +++ b/drivers/md/dm-integrity.c
-> @@ -3945,12 +3945,26 @@ static void dm_integrity_resume(struct dm_target =
-*ti)
->  		goto skip_writes;
-> =20
->  	if ((ic->sb->flags & flags) !=3D flags) {
-> +		if ((flags & cpu_to_le32(SB_FLAG_RECALCULATING)) &&
-> +		    !(ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)))
-> +			ic->sb->recalc_sector =3D cpu_to_le64(0);
->  		ic->sb->flags |=3D flags;
->  		r =3D sync_rw_sb(ic, REQ_OP_WRITE | REQ_FUA);
->  		if (unlikely(r))
->  			dm_integrity_io_error(ic, "writing superblock", r);
->  	}
-> =20
-> +	if (unlikely((ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)) &&
-> +		     (!ic->reset_recalculate_flag ||
-> +		      ((ic->sb->flags & cpu_to_le32(SB_FLAG_DIRTY_BITMAP)) &&
-> +		       ic->mode !=3D 'B' && dm_integrity_disable_recalculate(ic))) &&
-> +		     (le64_to_cpu(ic->sb->recalc_sector) & (ic->sectors_per_block - 1)=
-))) {
-> +		memcpy(ic->sb, ic->sb_copy, sizeof(struct superblock));
-> +		DMERR("Corrupted superblock, recalc_sector is not aligned to block_siz=
-e");
-> +		dm_integrity_io_error(ic, "superblock check", -EINVAL);
-> +		goto skip_writes;
-> +	}
+Fixes: 79535a7881c0 ("dm vdo: add data_vio, the request object which services incoming bios")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+---
+Note on tooling and verification:
+This bug was identified and the patch and commit message were drafted
+with assistance from an AI coding assistant, then verified by source
+inspection against the block layer and dm-vdo code.
 
-[Severity: Medium]
-Can this write a corrupted superblock to disk before the alignment check
-rejects it?
+Compile-tested on arm64 (Debian GCC 12.2.0) using defconfig with
+CONFIG_MD=y, CONFIG_BLK_DEV_DM=y, CONFIG_DM_VDO=m, and
+CONFIG_BLK_CGROUP=y; make W=1 drivers/md/dm-vdo/data-vio.o succeeded
+with 0 errors and 0 warnings. A full kernel/module link and dm-vdo
+runtime testing were not performed.
+---
+ drivers/md/dm-vdo/data-vio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-When ic->discard_keyed is enabled and the reloaded superblock lacks
-SB_FLAG_DISCARD_KEYED while already having SB_FLAG_RECALCULATING set with
-an unaligned recalc_sector, this block leaves recalc_sector untouched and
-calls sync_rw_sb(ic, REQ_OP_WRITE | REQ_FUA).
+diff --git a/drivers/md/dm-vdo/data-vio.c b/drivers/md/dm-vdo/data-vio.c
+index 370d4239ba31..122d7ec1a34e 100644
+--- a/drivers/md/dm-vdo/data-vio.c
++++ b/drivers/md/dm-vdo/data-vio.c
+@@ -1565,7 +1565,7 @@ static void read_block(struct vdo_completion *completion)
+ 					       data_vio->mapped.pbn);
+ 		} else {
+ 			/* A full 4k read. Use the incoming bio to avoid having to copy the data */
+-			bio_reset(vio->bio, vio->bio->bi_bdev, opf);
++			bio_uninit(vio->bio);
+ 			bio_init_clone(data_vio->user_bio->bi_bdev, vio->bio,
+ 				       data_vio->user_bio, GFP_KERNEL);
+ 
 
-That persists the irreversible SB_FLAG_DISCARD_KEYED flag (and re-signs
-the superblock via sb_mac() when fix_hmac and journal_mac are active)
-before the alignment check fails the device and jumps to skip_writes.
+---
+base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+change-id: 20261217-patch-fix-dm-vdo-read-block-blkg-leak-aec2c5d94150
 
-Moving the alignment check ahead of sync_rw_sb(), after handling the
-SB_FLAG_RECALCULATING transition, would avoid writing a rejected
-superblock.
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
-[ ... ]
 
-> @@ -5395,6 +5409,14 @@ static int dm_integrity_ctr(struct dm_target *ti, =
-unsigned int argc, char **argv
->  		ic->sb->recalc_sector =3D cpu_to_le64(0);
->  	}
-> =20
-> +	if (ic->mode !=3D 'R' && !ic->reset_recalculate_flag &&
-> +	    (ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)) &&
-> +	    (le64_to_cpu(ic->sb->recalc_sector) & (ic->sectors_per_block - 1)))=
- {
-> +		ti->error =3D "Corrupted superblock, recalc_sector is not aligned to b=
-lock_size";
-> +		r =3D -EINVAL;
-> +		goto bad;
-> +	}
-
-[Severity: Medium]
-Should this check match the SB_FLAG_DIRTY_BITMAP condition used in
-dm_integrity_resume()?
-
-When loading a mode 'J' or 'D' target with reset_recalculate and
-dm_integrity_disable_recalculate(ic) true, an on-disk superblock with
-SB_FLAG_RECALCULATING, SB_FLAG_DIRTY_BITMAP, and an unaligned
-recalc_sector >=3D ic->provided_data_sectors bypasses this check.
-
-It also skips the later dm_integrity_disable_recalculate() check, so
-dm_integrity_ctr() accepts the table and snapshots the unaligned
-superblock into ic->sb_copy.  dm_integrity_resume() then fails the live
-device and restores the unaligned ic->sb_copy instead of rejecting it here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217082656.470-=
-1-luob87709@gmail.com?part=3D1
