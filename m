@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797479735;
-	b=LtY53JqWLXuru0+V0yQDyW+WHScWzEU1KStKl+5ZbZ9fu2gribzdohidYVKfD0YMVel3
-	 Byq4Yjti8+W1sWl6qANnId7k/Q6+k4PNPdWTv9Tkcimhgs3aTgpeP7uDjD89mAm4KMKjy
-	 kDJv9/pz6oj4tvnHfTFx0J73UPuTyJtbgQ4aVo/leJjdonJ4jE/kOszwWvGp+yEdX646u
-	 Adac7X0hgCCXPFfjaIxwMxrJqfZL6UJE711z5l7kTeVztTSi8rdNZWnsyEKr2Fak18sjn
-	 cEnhm5Zk14Hc0OuA6Sr/aaAKTV6OMpf+cUiJ7eN0CkiBrshZ3L2erLcuUN+bs3jwblA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479735;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=02Ui+RgL0czVumbg/8alzZMeW2RcP5KBmw7fm+hYp8U=;
-	b=v7ec0IFsrfFY+f/Mjggvhbvai/XWPP7cJERYt4YhFPFocKJTNiMt7vkzIMXy+ZZC/JpU
-	 8vY3kyLfhqL6VpKSmJvNMh1Z/tDh/92rH8wEtjPvDeLkNVExHPgIKXpd1ZFJlTwSMK6MU
-	 ikFrFYnzbSH3hx/VQh1ZnjjFOqbwCS1JcLluPmx/7KnZ5yJwfvrT1gAuezKYAuAybTPeT
-	 a4zZ1nFJNpY1GpyXwbhx6j53icET242Vr4eNMnoNn1AHhZscHhtLdbE8G4p/GmRdGmCTw
-	 54aRKlIHdzm+W78vkrTbY5Wys3LmRVAPo0UJkwB3fdBrizYffEoiaxPFQoyVkzZCElQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNKZUPwu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797480585;
+	b=zNk+hUlCFinDhT8xvGO7ZLpnd7oEftIJc3vY08wjVAPwa7yMha1kcLhmQDIpjKW9SAN1
+	 ThtyHmNdNCMNmIh3Ll7RN8M6+QYvrZ1haZQmITfnkfnZfEplH2UxoGQpWkQEbCSnhjfHp
+	 O+m+NdcxwZUKIgyyYA26op1R5KX5YkNUNTipOoLjm7avtnRpGGHXk2MoxDSsQoZzzyvi0
+	 zl6CsVatHrk4aMbPGKMxIlwR1+ry3pgZJgBYbVluc8Zi9SP8iVpkwy6VbK8XD7cToraX7
+	 eR4Zfigc1MhBZWryqesEHlvvXMqZTYnG6GoHWrw5hmDvEUsXULvpWepZCZPLP4hD7wg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480585;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LITbnZDw8bFUk+eatVo7y3QfDykpHn2VrBiOXNERag8=;
+	b=jvMAnzFdnaKYnCx4MPnfYdEAvpf7BAxwNI00aQbs7naLo8lU5735yURkQ4Vk64ZeDrgC
+	 oE2AYOsnTvG2Y9lwFaMhpCO/Xyc2DBGOnA4+wYarupaGKiqoqcZOF7IbBQGJG7pgPXSKO
+	 Q/zjQf17/NgqaCZ+Rq1FL8aTQBai9mOf1yv5gQEoB6JD56KisQtL/u9NEtDePoNF1MzWG
+	 sOn4+YxRjau9Hoy44iRcV1sUzc7I2lV5HsFagWs2iBKpmT/49MyUM5wegT9WPmL+eDhDM
+	 WiORI4/y/u/eou607qQsfSSbzPXlZN0195L7NlF9ECC7Ra+jSqD4Q7TQq7BXiaDHJog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XMbE/nYT";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF434606A31D;
-	Thu, 17 Dec 2026 03:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1393606A31D
+	for <dm-devel@lists.linux.dev>; Thu, 17 Dec 2026 04:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNKZUPwu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797479735;
-	b=FDhLdJigParF84H4Y+KkmCfvHTOr9U3xaBNRoAB+5cWLDSIH2XwbiwGxen+5XJDQHU9z
-	 4kxIUKVrXaZdKJgllRZgiP84JD7j5EQll9YEdXsh48sfWU+nA12S0hY/UKIPU/PMVnwij
-	 I0G7lLt52g44O3wKncIg3cjtfo7bLBQvbUjhSw5Qm8+4om3XXoWAnsjSwScVxlJvXWXVs
-	 zpPKIihhHw90XvFnXMErUeaUDd+KoUdmzB+yWfyGYjeL2A24Wkkm+VCm3PfWmCgNYod4T
-	 80NRRWNaeNvmQOWPypgW/RaS4EZro/XFWk3ivyeNyh89PwabDM6jNQ7/SgdnP+KeZrA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797479735;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=02Ui+RgL0czVumbg/8alzZMeW2RcP5KBmw7fm+hYp8U=;
-	b=rQgp0BfQIDC9O2Yknp7GztXmXWX+2ZnKlOzrUwVuDYHEzTw+iDi97vNQpWx+FR6r4joO
-	 F2dp/X4EcCuYv8UmVdPSh+kxdWVHfSjHwM9dJqQfX5oUaDh9Sk51KddoxfPzT4Cas0bQ9
-	 pKe0MLQWyuOhvjTy9W3vbMqhrSMTfbCl7YdGdcglP4OtVknE870SIa09X/zE6qZigON3K
-	 YFwP6wmk5+WI6vxv9hFmCHDDMyVNf82vXdw12ADTYKwMPUuxhMCwX7eWauo2DaMpmBFxx
-	 rfejiCP+Jg165xRgCBYdst7XF3hMjgzA5HK0lp6LOpFy53AiM9QRNZ5GZs/4RPE5FjA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BB4C71F01564;
-	Thu, 17 Dec 2026 03:55:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMbE/nYT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F49A1F00936;
+	Thu, 17 Dec 2026 04:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797479735;
-	bh=02Ui+RgL0czVumbg/8alzZMeW2RcP5KBmw7fm+hYp8U=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=mNKZUPwuJM5QyrcniG/LWHIUNgHrjpnPXQzoV6jDIRaOcEeJOSRtO5tiXAKp1VkVz
-	 qc5HI8cpbSMLlOyg+frhak/pu9vyopCG0Fhetlvq3AAKkT+HP9ySSXLpJt2NiNS/13
-	 /bZZLddvhsg2YuVHesKS59pgvFaWNn+cQWYTxvmxcJfz6DmXOktaOt26ICnwcpDtsS
-	 YpnaXVSWzqhK9NJ6zuWA7PseFkqlipWI+qqGLJ3F4LXgWPA0FHlGPQKFWI7fEUcITN
-	 SKNoOYZZeshnjWqsNJ9lLJCwDoD5yr/0zCi40WedquYkYYkM5x1uzOREBdn8DQ6dpc
-	 R98phHuPPu9mg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1C43654A0C;
-	Thu, 17 Dec 2026 03:55:34 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] dm-crypt: serialize key manipulation, table status, and
+	s=k20260515; t=1797480584;
+	bh=LITbnZDw8bFUk+eatVo7y3QfDykpHn2VrBiOXNERag8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XMbE/nYTCqa4Eshmo9yzVm57m1AvF6/wtiDGhol9IkTCM+wdUBiiYlYXfo+VAu/V/
+	 b/7egN1/tKZRwhn3XCzU+BL2P9H9X5VGhg5dka6RpAcJ71aBIQ93qwJ+duOlaCwpGm
+	 lG13k2tdirHM/9nCPH7mOiIufOIedRhtPfAi+6ka1GdMGfg452kWfkEpFRN0PE43z5
+	 4GbTWtPksW4FB9f5pvAjL7wk9LtuUsC2di47OmEuHXVXbNSP/voL8R0TfyH1fJw/4+
+	 QRJ5Kp2YH6vMANZOD4G3Dp1+2wOC9tWNK686058alN8wFmV3vCfixfy/WIIiQkFXE8
+	 alSWmC2MVh++A==
+Message-ID: <sashiko-outbox-274451@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dm-crypt: serialize key manipulation, table status, and
  suspend/resume
-Date: Thu, 17 Dec 2026 11:55:32 +0800
-Message-ID: <20261217035532.382-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bin Luo" <luob87709@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Mike
+ Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
+ Marzinski" <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev
+In-Reply-To: <20261217035532.382-1-luob87709@gmail.com>
+References: <20261217035532.382-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -91,191 +62,160 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797479732; l=5665;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=Sd5s9AEFRC1x9r0uKjmDHnEw4cAdhF7HCL5WuFt5quk=;
- b=ShN/8ERAvfqr/Dh1L9Bt2liJiVGCBLmyv9WRgjMdMdH8TXbOwPcbQSYqvBPbkwBhC5VxpUaQT
- TAuF4WuVv5qA1pK+bhc5M4VYsvRjSr2IUIlrLmPxa95Pqp68LlpJb16
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Date: Thu, 17 Dec 2026 04:09:43 +0000
 
-From: Bin Luo <luob87709@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dm-crypt: TOCTOU race between crypt_preresume() and
+  crypt_resume()
+- [Medium] dm-crypt: deadlock holding key_lock across GFP_KERNEL alloc
+  and request_key()
+--
 
-Device-mapper delivers DM_TARGET_MSG (target_message()) and
-DM_TABLE_STATUS (table_status()) under the live table's SRCU read lock
-without mutual exclusion.  In dm-crypt, crypt_message() invokes
-crypt_set_key() and crypt_wipe_key() without synchronization, which
-free and replace cc->key_string via kfree_sensitive(), overwrite cc->key
-and cipher tfm keys, and toggle DM_CRYPT_KEY_VALID.  Meanwhile,
-crypt_status(STATUSTYPE_TABLE) reads cc->key_string and cc->key locklessly,
-and crypt_postsuspend()/crypt_preresume()/crypt_resume() inspect or toggle
-DM_CRYPT_SUSPENDED and DM_CRYPT_KEY_VALID without serialization.
+commit 0337ac4354f933fb2ac56b21b0869d387bd23fe8
+Author: Bin Luo <luob87709@gmail.com>
 
-Concurrent DM_TARGET_MSG ("key set" / "key wipe") and DM_TABLE_STATUS
-ioctls on a suspended dm-crypt target therefore race on cc->key_string
-and cc->key, triggering a slab-use-after-free / double-free:
+dm-crypt: serialize key manipulation, table status, and suspend/resume
 
-  BUG: KASAN: slab-use-after-free in kfree_sensitive+0xe/0x50
-  Read of size 1 at addr ffff88800d936380 by task dmcrypt_key_rac/100
-  Call Trace:
-   ksize+0x1c/0x130
-   kfree_sensitive+0xe/0x50
-   crypt_message+0x1e0/0x520
-   target_message+0x4fc/0x6a0
-   ctl_ioctl+0x362/0xa10
-  Allocated by task 98:
-   kstrdup+0x35/0x90
-   crypt_set_key+0x2ba/0x640
-   crypt_message+0x30e/0x520
-  Freed by task 99:
-   kfree+0x303/0x530
-   crypt_message+0x1e0/0x520
-
-Add a per-target mutex (cc->key_lock), initialized before the first error
-path in crypt_ctr() and destroyed in crypt_dtr(), to serialize key
-manipulation in crypt_message(), key/key_string formatting in
-crypt_status(STATUSTYPE_TABLE), and state transitions in
+This commit adds a per-target mutex (cc->key_lock) to serialize key
+manipulation in crypt_message(), key formatting in
+crypt_status(STATUSTYPE_TABLE), and suspend/resume flag updates in
 crypt_postsuspend(), crypt_preresume(), and crypt_resume().
 
-Fixes: c538f6ec9f56 ("dm crypt: add ability to use keys from the kernel key retention service")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/md/dm-crypt.c | 33 ++++++++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+> diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+> index 010a720208031..35b814250e7d6 100644
+> --- a/drivers/md/dm-crypt.c
+> +++ b/drivers/md/dm-crypt.c
 
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 02038a9..237c9e3 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -232,6 +232,7 @@ struct crypt_config {
- 
- 	struct bio_set bs;
- 	struct mutex bio_alloc_lock;
-+	struct mutex key_lock; /* serializes key ops, status, suspend/resume */
- 
- 	u8 *authenc_key; /* space for keys in authenc() format (if used) */
- 	u8 key[] __counted_by(key_size);
-@@ -2755,6 +2756,7 @@ static void crypt_dtr(struct dm_target *ti)
- 	kfree_sensitive(cc->authenc_key);
- 
- 	mutex_destroy(&cc->bio_alloc_lock);
-+	mutex_destroy(&cc->key_lock);
- 
- 	/* Must zero key material before freeing */
- 	kfree_sensitive(cc);
-@@ -3241,6 +3243,8 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
- 		return ret;
- 	}
- 
-+	mutex_init(&cc->key_lock);
-+
- 	cc->key_size = key_size;
- 	cc->sector_size = (1 << SECTOR_SHIFT);
- 	cc->sector_shift = 0;
-@@ -3548,6 +3552,7 @@ static void crypt_status(struct dm_target *ti, status_type_t type,
- 	case STATUSTYPE_TABLE:
- 		DMEMIT("%s ", cc->cipher_string);
- 
-+		mutex_lock(&cc->key_lock);
- 		if (cc->key_size > 0) {
- 			if (cc->key_string)
- 				DMEMIT(":%u:%s", cc->key_size, cc->key_string);
-@@ -3559,6 +3564,7 @@ static void crypt_status(struct dm_target *ti, status_type_t type,
- 			}
- 		} else
- 			DMEMIT("-");
-+		mutex_unlock(&cc->key_lock);
- 
- 		DMEMIT(" %llu %s %llu", (unsigned long long)cc->iv_offset,
- 				cc->dev->name, (unsigned long long)cc->start);
-@@ -3633,26 +3639,33 @@ static void crypt_postsuspend(struct dm_target *ti)
- {
- 	struct crypt_config *cc = ti->private;
- 
-+	mutex_lock(&cc->key_lock);
- 	set_bit(DM_CRYPT_SUSPENDED, &cc->flags);
-+	mutex_unlock(&cc->key_lock);
- }
- 
- static int crypt_preresume(struct dm_target *ti)
- {
- 	struct crypt_config *cc = ti->private;
-+	int ret = 0;
- 
-+	mutex_lock(&cc->key_lock);
- 	if (!test_bit(DM_CRYPT_KEY_VALID, &cc->flags)) {
- 		DMERR("aborting resume - crypt key is not set.");
--		return -EAGAIN;
-+		ret = -EAGAIN;
- 	}
-+	mutex_unlock(&cc->key_lock);
- 
--	return 0;
-+	return ret;
- }
- 
- static void crypt_resume(struct dm_target *ti)
- {
- 	struct crypt_config *cc = ti->private;
- 
-+	mutex_lock(&cc->key_lock);
- 	clear_bit(DM_CRYPT_SUSPENDED, &cc->flags);
-+	mutex_unlock(&cc->key_lock);
- }
- 
- /* Message interface
-@@ -3669,7 +3682,9 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
- 		goto error;
- 
- 	if (!strcasecmp(argv[0], "key")) {
-+		mutex_lock(&cc->key_lock);
- 		if (!test_bit(DM_CRYPT_SUSPENDED, &cc->flags)) {
-+			mutex_unlock(&cc->key_lock);
- 			DMWARN("not suspended during key manipulation.");
- 			return -EINVAL;
- 		}
-@@ -3677,22 +3692,30 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
- 			/* The key size may not be changed. */
- 			key_size = get_key_size(&argv[2]);
- 			if (key_size < 0 || cc->key_size != key_size) {
-+				mutex_unlock(&cc->key_lock);
- 				memzero_explicit(argv[2], strlen(argv[2]));
- 				return -EINVAL;
- 			}
- 
- 			ret = crypt_set_key(cc, argv[2]);
--			if (ret)
-+			if (ret) {
-+				mutex_unlock(&cc->key_lock);
- 				return ret;
-+			}
- 			if (cc->iv_gen_ops && cc->iv_gen_ops->init)
- 				ret = cc->iv_gen_ops->init(cc);
- 			/* wipe the kernel key payload copy */
- 			if (cc->key_string)
- 				memzero_explicit(cc->key, cc->key_size);
-+			mutex_unlock(&cc->key_lock);
-+			return ret;
-+		}
-+		if (argc == 2 && !strcasecmp(argv[1], "wipe")) {
-+			ret = crypt_wipe_key(cc);
-+			mutex_unlock(&cc->key_lock);
- 			return ret;
- 		}
--		if (argc == 2 && !strcasecmp(argv[1], "wipe"))
--			return crypt_wipe_key(cc);
-+		mutex_unlock(&cc->key_lock);
- 	}
- 
- error:
--- 
-2.43.0
+[ ... ]
 
+> @@ -3637,26 +3643,33 @@ static void crypt_postsuspend(struct dm_target *t=
+i)
+>  {
+>  	struct crypt_config *cc =3D ti->private;
+> =20
+> +	mutex_lock(&cc->key_lock);
+>  	set_bit(DM_CRYPT_SUSPENDED, &cc->flags);
+> +	mutex_unlock(&cc->key_lock);
+>  }
+> =20
+>  static int crypt_preresume(struct dm_target *ti)
+>  {
+>  	struct crypt_config *cc =3D ti->private;
+> +	int ret =3D 0;
+> =20
+> +	mutex_lock(&cc->key_lock);
+>  	if (!test_bit(DM_CRYPT_KEY_VALID, &cc->flags)) {
+>  		DMERR("aborting resume - crypt key is not set.");
+> -		return -EAGAIN;
+> +		ret =3D -EAGAIN;
+>  	}
+> +	mutex_unlock(&cc->key_lock);
+> =20
+> -	return 0;
+> +	return ret;
+>  }
+> =20
+>  static void crypt_resume(struct dm_target *ti)
+>  {
+>  	struct crypt_config *cc =3D ti->private;
+> =20
+> +	mutex_lock(&cc->key_lock);
+>  	clear_bit(DM_CRYPT_SUSPENDED, &cc->flags);
+> +	mutex_unlock(&cc->key_lock);
+>  }
 
+[Severity: Medium]
+Can a concurrent key wipe still race between crypt_preresume() and
+crypt_resume()?
 
+dm_table_resume_targets() calls preresume() for every target in one loop
+before calling resume() in a second loop, and target_message() runs under
+only the live table SRCU read lock without md->suspend_lock.  Because
+crypt_preresume() releases cc->key_lock while DM_CRYPT_SUSPENDED remains
+set, crypt_message() can wipe the key in the gap:
+
+CPU0 (dm_resume)                  CPU1 (target_message)
+crypt_preresume()
+  mutex_lock(&cc->key_lock)
+  test_bit(DM_CRYPT_KEY_VALID)
+  mutex_unlock(&cc->key_lock)
+                                  crypt_message("key", "wipe")
+                                    mutex_lock(&cc->key_lock)
+                                    test_bit(DM_CRYPT_SUSPENDED) -> true
+                                    crypt_wipe_key()
+                                      clear_bit(DM_CRYPT_KEY_VALID)
+                                      ...
+                                    mutex_unlock(&cc->key_lock)
+crypt_resume()
+  mutex_lock(&cc->key_lock)
+  clear_bit(DM_CRYPT_SUSPENDED)   <-- resumes with wiped key
+  mutex_unlock(&cc->key_lock)
+
+Because crypt_resume() returns void and unconditionally clears
+DM_CRYPT_SUSPENDED, it cannot re-check DM_CRYPT_KEY_VALID or abort the
+resume.  __dm_resume() then restarts live I/O with random wiped key bytes
+in the cipher tfms, silently corrupting writes and returning corrupt data
+on reads.
+
+[ ... ]
+
+> @@ -3673,7 +3686,9 @@ static int crypt_message(struct dm_target *ti, unsi=
+gned int argc, char **argv,
+>  		goto error;
+> =20
+>  	if (!strcasecmp(argv[0], "key")) {
+> +		mutex_lock(&cc->key_lock);
+>  		if (!test_bit(DM_CRYPT_SUSPENDED, &cc->flags)) {
+> +			mutex_unlock(&cc->key_lock);
+>  			DMWARN("not suspended during key manipulation.");
+>  			return -EINVAL;
+>  		}
+> @@ -3681,22 +3696,30 @@ static int crypt_message(struct dm_target *ti, un=
+signed int argc, char **argv,
+>  			/* The key size may not be changed. */
+>  			key_size =3D get_key_size(&argv[2]);
+>  			if (key_size < 0 || cc->key_size !=3D key_size) {
+> +				mutex_unlock(&cc->key_lock);
+>  				memzero_explicit(argv[2], strlen(argv[2]));
+>  				return -EINVAL;
+>  			}
+> =20
+>  			ret =3D crypt_set_key(cc, argv[2]);
+
+[Severity: Medium]
+Can holding cc->key_lock across crypt_set_key() deadlock with dm_resume()
+and crypt_status()?
+
+When setting a keyring-backed key on a suspended dm-crypt device,
+crypt_set_keyring_key() allocates with kstrdup(..., GFP_KERNEL) without
+memalloc_noio_save().  Under memory pressure, direct reclaim can submit
+I/O to the suspended dm-crypt device (such as encrypted swap or writeback),
+which queues on md->deferred until dm_resume() calls dm_queue_flush():
+
+CPU0 (target_message)             CPU1 (dm_resume)
+crypt_message("key", "set", ...)
+  mutex_lock(&cc->key_lock)
+  crypt_set_key()
+    crypt_set_keyring_key()
+      kstrdup(..., GFP_KERNEL)
+        direct reclaim -> I/O to
+        suspended dm-crypt dev
+        (queued on md->deferred)
+                                  dm_resume()
+                                    crypt_preresume()
+                                      mutex_lock(&cc->key_lock)
+                                      <-- deadlock (blocks dm_queue_flush)
+
+crypt_set_keyring_key() also calls request_key() under cc->key_lock, which
+can match an under-construction key and block uninterruptibly in
+wait_for_key_construction(); if the userspace key helper queries
+DM_TABLE_STATUS, crypt_status() deadlocks on cc->key_lock.
+
+Performing the GFP_NOIO string copy and request_key() lookup before
+acquiring cc->key_lock (and wrapping the locked section with
+memalloc_noio_save() / memalloc_noio_restore()) would avoid both deadlocks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217035532.382-=
+1-luob87709@gmail.com?part=3D1
