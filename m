@@ -1,77 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574434;
-	b=wWQtuPKTFkMwfc32ZZMmb3xl/j5MeCJy1fCNNYq/ITiIz0sH7dQwWhrVG4Vhje+QNY0j
-	 90jROIzS5/Gu+v9nwZXoXSIwXY183+S5wcPRMzCJDIE3PgyYvDxFbuEmG4U0AT9Bq/alB
-	 lPG7qX/m7c8maR+7HZs+K/VufhNqKLcRYkHrwJXO296e9C7sUvt4wQVNXV7OFqoNM/sQ9
-	 0+biKMQO6d6jr+sCgz1GLIBu66Mo6chkNDs2yOfSofQZngx03PQxT0Sqp6+uSdecDk+zD
-	 G3YNywiKDmg/d1cBqqmY358v2IrGUoV8f5m8S5/L9MLnmsJx6m22eWvLhkbiW1JVuWg==
+	t=1797577070;
+	b=t/3fXOYzOsTH58jZ+zgVbTcYp2v0lHCHpSjUeOypdCvRqMF+u0aQFUajfodaFQmu087t
+	 VC6FurzTXvKTdPTn1ZwiqJZ2ucSodNua508wLLePPt760+TCSnAqdggBfzqLVteN7wTv7
+	 p6ZUcmNAC1R3hDHrpQo43IkR4P6Fqek0rd50jR0SQggQ6BmqbtAptZ4j5FHK304C/EzvA
+	 Xj4slhEE+zDgOHqvLIFDwGh9x9IJLlj4lkkUbD2+KlZtSDgDp/+tqh0RIxgb1mfZ2Jd8X
+	 fQYKOvuFO8jxRAZnaueSx1iitzgh63rNN1E8XeyZB54qYGn1zVlUFAPJ4kiztunI6LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574434;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=W79mEIGXZti5k9eUuSR9Rt8JGlwucldh8phYpMWlrzo=;
-	b=yl45eikRiTGmwAVDACVZyvXz6LgwvBo9YMDyprs4ab+TznNHbxAJ8KFXB4qu5JAloT2r
-	 Bk7X9Sv3Nb449SG9CIOf6eNy0XR0h/GCj9u58pynNF4p0DPH+mbcn01AkXfTqaW0+nk4E
-	 D8Ak7T3e/lUfbQ882KHv/cAGOU/jSPfrVofNWspA8JPpfa6Pd04lGB+MhbShy8Cs6HurJ
-	 uP44G3zZmpukmevKtpQmYKTN/6G/wFFdJfwIVcfKV9a0mSlxykXviB7mHGaGm4j8VeGLa
-	 +wn2f6aJnVxLMD3D45beebuXPxwguEeLCztDPPQgnbsUfTE4qUIEPMvKwIUJ30nTCUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577070;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=s58aykPA7u0GiVJTZ3vLYtnSOTSr/FCKkUTq7AfqhLI=;
+	b=YiGxTKYWfGulajwKEDkjLnbJxxWi5DgDNO5LwBcOcys931Bek72ZjfyJTC7ie7mppdHf
+	 KpuI9gHzP+7tV81w0yO+DTihikjaCYAzMA2IAj/RXDBBQbuMuEaH7l6fmgbG+Z37eCaoY
+	 6ZYAXoswstaCQHyrZJUhrvZfaZDb22cErzdi61VtVOX/b2EoecmQ5dEdDOiPBpJTxBWgY
+	 oF9QEXWDglEAAviZ0mz/h4A++Mp5OpxcrTJapBgHtbRTCyEseuP7Cx5OF27Wh/fiFtTqg
+	 4yknJVtGwn/GqGlxQcvN7DpJ/akES1x8QfRfFElCXgZz+xSGi4RxjYflMj1tCJwdAMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Pu6Pddod;
-	arc=none smtp.remote-ip=203.205.221.205
-Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="Xd/h9woz";
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C17606A31D
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 06:13:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C17606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E22B606A687
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 06:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E22B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Pu6Pddod
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797574430; bh=W79mEIGXZti5k9eUuSR9Rt8JGlwucldh8phYpMWlrzo=;
-	h=From:To:Cc:Subject:Date;
-	b=Pu6PddodjjeEQow6+5Uo4QeNEm2SaeEBQF/GhiMwkrZMiLmeBZjZZJ12lRT+xRGe1
-	 WgY7yWZ5oE15CPTTJxx6aK5pRvHQYVHUdRZzsf5tHEryNTKMz3396lauJhZ2/PYaGo
-	 nzpMtC2bCUamAz69j9ZzYWL5TEMDsFmrGUShAeZ0=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 3701C85B; Fri, 18 Dec 2026 14:13:48 +0800
-X-QQ-mid: xmsmtpt1797574428tn5y8d63i
-Message-ID: <tencent_32E392898D4D60B8774997B0C8C90F369D0A@qq.com>
-X-QQ-XMAILINFO: N2zgDHximsrqzXesPuvcJek4V/retEwWt/LmyN9L0uI1Eo51CTSFhjyud4nWYl
-	 AqBLXRAov54UDXCw1lzZof1bAdVCAP6cwTVoi2ik1TAS41tLUc8QmaT9xVPQYuZ8rsGZPhiFcBBC
-	 UG8CvPHF5KyY+SahMmWHN1g2mNXdc8Bdo4TJOcrWq8iVH/eOcakd6ohtyfETT/M4att1gJWfBX2l
-	 iNAinw0+ELAtB63nSszHa5uI0neVYdzLiAb1kqirrlYkiolgFilhhmXQW99RCUQUEcmR45E2AxJk
-	 mfmoMkfLPxT091fkOvM1UR2TkIEUrY2lQsit7KBKLIoTJO5WNx+YggfJ/RdBPWwql4OsRcnL2xDf
-	 kXZVGmbze3YQPAEYvKTbzXotHrA3ryeN4MMcnk33xdJmxmn4MGDQ5dG7b0bwcJDxxZWYyhNPxox6
-	 ImT2LrLoPj5cM14wZQtXNIseuhRCaKq4UPVdeW1oE40GAy83/VoxIDAVWwGO/HWOfpfOjh/g/o4G
-	 WeeBjyugZfKAlJiqfiJs1uSAOOm0Yua8ytLH45oHHX+iDn19lqZGM7p7uKpGL0kgRHpopTooc2Gm
-	 zFwl89Jj7TnmnoByMIN1MLoaKIRaEZ0qOXDPmTa9YORL85WUuKZ6cVj/3ypOizVUnyfMfs8cGMyC
-	 3suzdCj02kvOoBxu5D/53AwkiIQU7IobtcPY/doCrxTtdW/3g80lhG+0fbaFtFI6++pKRCZOauRb
-	 DyVRq3Duh2uCftYCqPqrPZbNRNfgfzpeWBYtKqbRZ/hcmZ2jGHb9UszxCmuu1Q+N8acKHl9o00xE
-	 pGLmmdd7xKnqnOnuyidjpBa3zhJZ5pX2BIbysj1UusY3bJXshKqBhcxKOGhs0LWYDUVM4p3RVxrV
-	 BT8FatvkbJxOd4qqJD7kBDia7+y3HYrS4ECB5qRALNlT4LVuk7P5hHLEo3IFfh6mVwP4227xrKtk
-	 LVoVdiapT/nCVQ50dT+LtgMnXJA1t4wRPesESdj+6QJHxGJ6/zGexlWwQ/xTfeeBKdBo1D2HZma4
-	 h6jc6mz1BZyFudWo828fi72A8EFoMjuNVHsU4CXPEnNvolnPkaAlk5pd6uvtDgBQ8k0AD13c3cGO
-	 Lja7wn
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Shuai Liu <847807867@qq.com>
-To: dm-devel@lists.linux.dev
-Cc: agk@redhat.com,
-	snitzer@kernel.org,
-	mpatocka@redhat.com,
-	bmarzins@redhat.com,
-	syzbot+a3ccc404fc43622ae50d@syzkaller.appspotmail.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH] dm-snapshot: fix double vfree on alloc_area() failure
-Date: Fri, 18 Dec 2026 14:13:47 +0800
-X-OQ-MSGID: <20261218061347.60826-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Xd/h9woz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=s58aykPA7u0GiVJTZ3vLYtnSOTSr/FCKkUTq7AfqhLI=;
+	b=Xd/h9woz3PqJ2LuN8KfGAkQD6Ed5JZxQ/BQ6zgcEessQBdD8LETgSJFx7KmY16
+	dvtFa183jcosgUY0MnEVCkSKeZuWPwHtMHUj9pKZKpJ0pr3WKD7rEEsQyE75iMFl
+	Jf6GZF0v8sAwUiZdGzwezEdNJ+tqyjoPgN3YcHdUT7gVg=
+From: Bilal Hashim <AeeSec@126.com>
+To: Dongsheng Yang <dongsheng.yang@linux.dev>, Zheng Gu <cengku@gmail.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] dm-pcache: drain inflight writeback requests before freeing cache
+Date: Fri, 18 Dec 2026 14:57:27 +0800
+Message-ID: <179757704782.21560.11911078243335420161@126.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -81,113 +57,112 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSkvCgB3P+pP2SRrHZ7GEg--.23105S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1rZw1rAw1UGr4fJFy3XFb_yoWrZF1kp3
+	y3A34rJ3y8Zr1xJF98JFyxGF4rt3yDJa47Gay8ta1S9r1fuFyjgFyxKF1jvr1UJrZ3C3y3
+	ur4qyry8ur1Igr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jw-BNUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrRlwC2sk2VkrCwAA3g
 
-alloc_area() stores each newly vmalloc'ed buffer directly into
-ps->area / ps->zero_area / ps->header_area before attempting the next
-allocation. If the second or third allocation fails, the error path
-vfrees the earlier buffers but leaves the struct pstore fields pointing
-at freed memory instead of clearing them.
+During teardown, dm_pcache_dtr() waits for upper DM requests
+(pcache->inflight_reqs) to finish and then calls pcache_cache_stop()
+before backing_dev_stop(). However, background writeback bios submitted
+by cache_writeback_fn() are tracked only by backing_dev->inflight_reqs,
+not pcache->inflight_reqs.
 
-When a snapshot is created with a large chunk size recorded in the
-on-disk metadata, read_header() frees the initially allocated areas,
-re-runs alloc_area() with the large size and the second allocation
-fails. The table load then fails in snapshot_ctr() and
-dm_exception_store_destroy() -> persistent_dtr() -> free_area() vfrees
-the dangling pointers a second time:
+In pcache_cache_stop(), cache_writeback_exit() calls
+cancel_delayed_work_sync(&cache->writeback_work) without waiting for
+already-submitted writeback bios to complete, and cache_exit() then
+frees cache->segments via kvfree(). When backing_dev_stop() subsequently
+waits for backing_dev->inflight_reqs to drain, the completing writeback
+bio invokes req_complete_fn() -> backing_dev_req_end() ->
+writeback_end_req() -> writeback_ctx_end(), which dereferences the freed
+cache->segments in cache_pos_advance() and cache_pos_encode() and
+re-queues cache->writeback_work after it was cancelled.
 
-  Trying to vfree() nonexistent vm area (ffffc90002442000)
-  WARNING: CPU: 1 PID: 6117 at mm/vmalloc.c:3547 vfree+0x15d/0x850
-    snapshot_ctr+0xa38/0x2010
-    dm_table_add_target+0x58b/0xee0
-    table_load+0x3b9/0x7b0
-    ctl_ioctl+0x4d2/0xcc0
+Extract backing_dev_drain_reqs() from backing_dev_stop() and call it in
+cache_writeback_exit() right after cancelling writeback_work, so all
+in-flight writeback requests and their completion callbacks finish
+before cache_exit() frees cache->segments. Also avoid re-queueing
+cache->writeback_work in writeback_ctx_end() once pcache is stopping.
 
-Fix it by reusing free_area() on the error path, which vfrees the
-buffers and clears the struct pstore fields, making the later
-persistent_dtr() teardown safe. free_area() is moved above alloc_area()
-so it can be called from there.
+Tested in QEMU (x86_64, KASAN) using a 512 MiB pmem cache device and a
+dm-delay backing device: removing the pcache target while a writeback
+bio is in flight reproduces KASAN use-after-free reports in
+cache_pos_advance() and cache_pos_encode() before this patch, and drains
+cleanly with no KASAN or lockdep warnings after applying it.
 
-Link: https://lore.kernel.org/all/80328a0d-0729-4d41-820d-d696549783fb@mail.kernel.org/T/#u
-
-Verified locally with the syzbot C reproducer under QEMU (x86_64_defconfig
-with DM_SNAPSHOT and fault injection, no KASAN): the unpatched kernel
-reports two "Trying to vfree() nonexistent vm area" warnings per run from
-persistent_dtr() during the reproducer's fail-nth sweep, while the patched
-kernel runs the full sweep cleanly. Two runs of each state.
-Fixes: 7c9e6c17325f ("dm exception store: refactor zero_area")
-Reported-by: syzbot+a3ccc404fc43622ae50d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a3ccc404fc43622ae50d
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
- drivers/md/dm-snap-persistent.c | 35 ++++++++++++++-------------------
- 1 file changed, 15 insertions(+), 20 deletions(-)
+ drivers/md/dm-pcache/backing_dev.c     | 10 +++++++---
+ drivers/md/dm-pcache/backing_dev.h     |  1 +
+ drivers/md/dm-pcache/cache_writeback.c |  4 +++-
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/md/dm-snap-persistent.c b/drivers/md/dm-snap-persistent.c
-index b587ee733056..74fc5c67674b 100644
---- a/drivers/md/dm-snap-persistent.c
-+++ b/drivers/md/dm-snap-persistent.c
-@@ -167,6 +167,16 @@ struct pstore {
- 	struct workqueue_struct *metadata_wq;
- };
- 
-+static void free_area(struct pstore *ps)
-+{
-+	vfree(ps->area);
-+	ps->area = NULL;
-+	vfree(ps->zero_area);
-+	ps->zero_area = NULL;
-+	vfree(ps->header_area);
-+	ps->header_area = NULL;
-+}
-+
- static int alloc_area(struct pstore *ps)
- {
- 	int r = -ENOMEM;
-@@ -180,38 +190,23 @@ static int alloc_area(struct pstore *ps)
- 	 */
- 	ps->area = vmalloc(len);
- 	if (!ps->area)
--		goto err_area;
-+		goto err;
- 
- 	ps->zero_area = vzalloc(len);
- 	if (!ps->zero_area)
--		goto err_zero_area;
-+		goto err;
- 
- 	ps->header_area = vmalloc(len);
- 	if (!ps->header_area)
--		goto err_header_area;
-+		goto err;
- 
+diff --git a/drivers/md/dm-pcache/backing_dev.c b/drivers/md/dm-pcache/backing_dev.c
+index 84b4e76..5c8421b 100644
+--- a/drivers/md/dm-pcache/backing_dev.c
++++ b/drivers/md/dm-pcache/backing_dev.c
+@@ -63,10 +63,8 @@ int backing_dev_start(struct dm_pcache *pcache)
  	return 0;
- 
--err_header_area:
--	vfree(ps->zero_area);
--
--err_zero_area:
--	vfree(ps->area);
--
--err_area:
-+err:
-+	free_area(ps);
- 	return r;
  }
  
--static void free_area(struct pstore *ps)
--{
--	vfree(ps->area);
--	ps->area = NULL;
--	vfree(ps->zero_area);
--	ps->zero_area = NULL;
--	vfree(ps->header_area);
--	ps->header_area = NULL;
--}
+-void backing_dev_stop(struct dm_pcache *pcache)
++void backing_dev_drain_reqs(struct pcache_backing_dev *backing_dev)
+ {
+-	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
 -
- struct mdata_req {
- 	struct dm_io_region *where;
- 	struct dm_io_request *io_req;
+ 	/*
+ 	 * There should not be any new request coming, just wait
+ 	 * inflight requests done.
+@@ -76,7 +74,13 @@ void backing_dev_stop(struct dm_pcache *pcache)
+ 
+ 	flush_work(&backing_dev->req_submit_work);
+ 	flush_work(&backing_dev->req_complete_work);
++}
++
++void backing_dev_stop(struct dm_pcache *pcache)
++{
++	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
+ 
++	backing_dev_drain_reqs(backing_dev);
+ 	backing_dev_exit(backing_dev);
+ }
+ 
+diff --git a/drivers/md/dm-pcache/backing_dev.h b/drivers/md/dm-pcache/backing_dev.h
+index 8422e5e..7e054d7 100644
+--- a/drivers/md/dm-pcache/backing_dev.h
++++ b/drivers/md/dm-pcache/backing_dev.h
+@@ -62,6 +62,7 @@ struct pcache_backing_dev {
+ 
+ struct dm_pcache;
+ int backing_dev_start(struct dm_pcache *pcache);
++void backing_dev_drain_reqs(struct pcache_backing_dev *backing_dev);
+ void backing_dev_stop(struct dm_pcache *pcache);
+ 
+ struct pcache_backing_dev_req_opts {
+diff --git a/drivers/md/dm-pcache/cache_writeback.c b/drivers/md/dm-pcache/cache_writeback.c
+index e09560f..47ebc33 100644
+--- a/drivers/md/dm-pcache/cache_writeback.c
++++ b/drivers/md/dm-pcache/cache_writeback.c
+@@ -31,7 +31,8 @@ static void writeback_ctx_end(struct pcache_cache *cache, int ret)
+ 			mutex_unlock(&cache->dirty_tail_lock);
+ 		}
+ 	}
+-	queue_delayed_work(cache_get_wq(cache), &cache->writeback_work, 0);
++	if (!pcache_is_stopping(CACHE_TO_PCACHE(cache)))
++		queue_delayed_work(cache_get_wq(cache), &cache->writeback_work, 0);
+ }
+ 
+ static void writeback_end_req(struct pcache_backing_dev_req *backing_req, int ret)
+@@ -85,6 +86,7 @@ void cache_writeback_exit(struct pcache_cache *cache)
+ 	int ret;
+ 
+ 	cancel_delayed_work_sync(&cache->writeback_work);
++	backing_dev_drain_reqs(cache->backing_dev);
+ 
+ 	ret = backing_dev_flush(cache->backing_dev);
+ 	if (ret)
 -- 
-2.43.0
+2.47.0
 
