@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627533;
-	b=pmIdB29wdNL/igf2OuLzWSWUf7RYYjQHdByyLkS/Mi+Or+mKX5Sp7Vjr1tH9mFXX27GJ
-	 4GIdb7q2hcEjpFMm6lMklMxuVqCKC0VmToeN3zuUhae7AC2jC/SBa6AW8wa2nw13lxAMx
-	 IY2V46mp5JRKy74o7wN7dxDLTys4yOBQxzvm8gPGxXTCI666WV5QM3Sx3SuHp4aryV03Q
-	 2Krrgi3HtATUbfZnnDTV1838Jry9Z7r2oM7vxfrs/y9hLGuQUr/noWDxTQeDnMTWUCZHI
-	 HjkvwaP96EBvNli+qH0zIw7DWdd1Yof7nHC0gqcsgYP5TmN+dDiFV65cEe/NY45YgTQ==
+	t=1797633210;
+	b=d40KmYiN7+iq9ub3JZzou5bd+NyqvBGXIEHX8ITHJuejQao1M/dKpUo4mEPNuSLl/nOZ
+	 /GbAez44W9kgaxmkbS5nnZIWBVc8K95MfwT38h5ic4xXzRm8lp6ZVa4IijfLMAXC46V7x
+	 9ZWGs1P9oMYb0f37atm6QnkQx6hBJhjKXikvKQ4hnMuweVoa8+l355AmtuT8aqgLAWoL/
+	 qjejQ1kriaNh6QxFQD6zsh/0G1Y05sZG9U98mLeDSOvr1OpQ7+koO/Peyz24YdbnI6PUT
+	 U2a8kZCvQzeac8IEJQJTQmXh+VlFd3lFRjXGt57MGSzmAGmCVfdU8PP9r5DixP+22NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iWmwXKp1O/xMKnkCY4SaVL9JLOAjMMuydQc1YxZHxJc=;
-	b=lcp+MA4bvyBeF66NZnwSBCjJEE0ubWA31Qweazv0WUQVNhMJI/Og9fX3MreFstwlhA4I
-	 jnKWvf6luQe7dPp84xF4oOT/h+JHSDQtO3EpjRAPdgXrEDM2HsMdpFeJB5f61Mt8SUb3b
-	 W0tT0ZZVfKeoYYvaLMiMDPdZqRwutwzDWgqrrj6uBCa0YSlUG0seBhAm9GUjv5UYF1Wh8
-	 ykBqrOMv3ad2fjnXkVtviS6ORC46LrCzUsGJAFyd98v6ADns2YTzmVXZrD7nDMVJoQhCc
-	 Iaq2mMxaaaXgmbrMiYc2RYLaxHqX7OWvEGfvgsF1V8hYaGGgLfnlEqYJnyO20OFT/VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633210;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
+	 X-Scanned-By:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=64SesN7juc1Oo2WQBHt1PKRWpYR/8fmp2AyFGgybPwU=;
+	b=CwsENDRG/lvtzRAC0iUS8WVYyV8yyhjyxxuz1nHyOCDi0l5isy0mZthFWBRcGmQdvwVR
+	 BniBSfmRVwwUdI06zTPNLro4YwmdZ80a36TLpbwoRPJY5kmddh1tCDwqFBmDcCdrhY4tT
+	 8hyYe197z+8b/Q0yTNRqKmdNjW7kJTg37kX36SQ3jNKrBfYak2c9U/MgBXA+b9xyhwk/j
+	 lYHtbfDI5I6RwYeY8oxSxYMaYmTat931e1en1GRr5DZhWE0IEHH0kUkyLthOjPHveS3Qa
+	 W8EnMXkR27bFAe+bapXF69HCriCkfdt1+wMveSW7PgXQzJ//El+xepBRPgGE+9u1muw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beHL1ClT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="eKo3hYM/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE72E606A331;
-	Fri, 18 Dec 2026 20:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23173606A32D
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 22:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23173606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beHL1ClT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C501F000D9;
-	Fri, 18 Dec 2026 20:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627533;
-	bh=iWmwXKp1O/xMKnkCY4SaVL9JLOAjMMuydQc1YxZHxJc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=beHL1ClTRNA7tpuq32OC5CAVeKor48uykRjurFeG3yvmV3vXLqlBGMsgbEa3Ox7hV
-	 V0ayL3eCWOdczLOlGMk98ZQLJWyPji43AZwNq5Vd2HzUnMmIclN0h78zMUl0//js3j
-	 hqw/Zh164iS0iDhX1YqJ3DTH483EtdXZH4uQBmsQPW+zsegNqictgo7x/D4VqW0/uG
-	 7VXVBpeiMp3usc+x3nhTDis0NgM0QzcgAdFHdCydSGwyA5QnHLU5QeoCyT5AakELsZ
-	 jUuhRxZdfUqBFcy5hWEh28clN36Nu+oiJv0ed054yPwl3tvMut/49AkMbaqbUKn4rT
-	 4H+mW+wnL6V/w==
-Message-ID: <sashiko-outbox-278664@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] md: keep reporting FUA if a disk doesn't support it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josef Bacik" <josef@bacik.io>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Alasdair Kergon" <agk@redhat.com>, "Mike
- Snitzer" <snitzer@kernel.org>, "Mikulas Patocka" <mpatocka@redhat.com>, "Benjamin
- Marzinski" <bmarzins@redhat.com>, dm-devel@lists.linux.dev, "Song Liu" <song@kernel.org>, "Yu
- Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Ni Xiao" <nixiao@fygo.io>, linux-raid@vger.kernel.org
-In-Reply-To: <20261218-b4-block-fua-v1-2-32ee5a629b93@bacik.io>
-References: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
- <20261218-b4-block-fua-v1-2-32ee5a629b93@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eKo3hYM/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797633209;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=64SesN7juc1Oo2WQBHt1PKRWpYR/8fmp2AyFGgybPwU=;
+	b=eKo3hYM/y9dpt7xgJQ+87XM1rvTPt8+IuUQ7xLkgSMHHOFfgAVL/CnYl6d2avEKvKP5ejW
+	bANIWeB3It8f+3FljlqbbaC6gaycxHnzWOaTdKnOA6SBZLGfZDi5KgE2QqI/kgoXBQDiG+
+	UNgxkqzTqhFRtpecghRQV2rOZaTbYgM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-372--nfoAMkyOlme_D60Pr3M7Q-1; Fri,
+ 18 Dec 2026 22:33:23 +0000
+X-MC-Unique: -nfoAMkyOlme_D60Pr3M7Q-1
+X-Mimecast-MFC-AGG-ID: -nfoAMkyOlme_D60Pr3M7Q_1797633202
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DF2E919560A2;
+	Fri, 18 Dec 2026 22:33:21 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (bmarzins-01.fast.eng.rdu2.dc.redhat.com [10.6.23.12])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7DF9F180047A;
+	Fri, 18 Dec 2026 22:33:21 +0000 (UTC)
+Received: from bmarzins-01.fast.eng.rdu2.dc.redhat.com (localhost [127.0.0.1])
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.17.1) with ESMTPS id 6BIMXK964002462
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 17:33:20 -0500
+Received: (from bmarzins@localhost)
+	by bmarzins-01.fast.eng.rdu2.dc.redhat.com (8.18.1/8.18.1/Submit) id 6BIMXJVn4002461;
+	Fri, 18 Dec 2026 17:33:19 -0500
+Date: Fri, 18 Dec 2026 17:33:19 -0500
+From: Benjamin Marzinski <bmarzins@redhat.com>
+To: Ganesh Andhale <gandhale@redhat.com>
+Cc: christophe.varoqui@opensvc.com, dm-devel@lists.linux.dev, mwilck@suse.com
+Subject: Re: [PATCH v3 2/3] multipathd: add an interactive help command
+Message-ID: <ayW0r-R-V4U1lbI_@redhat.com>
+References: <20261216123437.19289-1-gandhale@redhat.com>
+ <20261216123437.19289-3-gandhale@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -63,75 +84,31 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:58:52 +0000
+In-Reply-To: <20261216123437.19289-3-gandhale@redhat.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: NGYxVb6aq-hXyB0QCKtGvHohEn24psPxuBv5Yi7uZDg_1797633202
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] dm-raid: forcing BLK_FEAT_FUA collapses O_DSYNC write merging
-  on non-FUA disks
-- [Medium] dm-raid: raid_io_hints() fails to preserve FUA in
-  multi-target DM tables
---
+On Wed, Dec 16, 2026 at 06:04:36PM +0530, Ganesh Andhale wrote:
+> Add help so users can list supported commands directly.
+> Reuse the generated command reference to keep the output in sync with the
+> registered commands. Allow non-root users to run help without taking the
+> map state lock.
+> 
+> Document help and test that the parser accepts help and rejects ?.
+> 
+> Suggested-by: Martin Wilck <mwilck@suse.com>
+> Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
+> Reviewed-by: Benjamin Marzinski <bmarzins@redhat.com>
+> ---
 
-commit a855d28d217cc63b764a70b259d770acd9b2c68e
-Author: Josef Bacik <josef@bacik.io>
+In general, when you resubmit a patch with changes, you should remove
+any Reviewed-by trailers. But this still looks fine to me. I personally
+wouldn't have added a test for not accepting "?", but we don't have a
+test that checks non-alphabetic characters, so it seems reasonable.
 
-md: keep reporting FUA if a disk doesn't support it
+Reviewed-by: Benjamin Marzinski <bmarzins@redhat.com>
 
-This commit adds mddev_stack_bdev() so md keeps BLK_FEAT_FUA set after
-stacking member device limits, and sets BLK_FEAT_FUA in dm-raid's
-raid_io_hints() to match.
-
-> diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-> index aad6c8d28c5f9..c81c49aaa70c9 100644
-> --- a/drivers/md/dm-raid.c
-> +++ b/drivers/md/dm-raid.c
-> @@ -3827,6 +3827,9 @@ static void raid_io_hints(struct dm_target *ti, str=
-uct queue_limits *limits)
->  		limits->io_min =3D chunk_size_bytes;
->  		limits->io_opt =3D chunk_size_bytes * mddev_data_stripes(rs);
->  	}
-> +
-> +	/* Always report FUA like md does, see mddev_stack_bdev(). */
-> +	limits->features |=3D BLK_FEAT_FUA;
->  }
-
-[Severity: High]
-Can unconditionally setting BLK_FEAT_FUA in raid_io_hints() cause a severe
-O_DSYNC write regression on dm-raid arrays over non-FUA disks?
-
-Previously dm-raid did not advertise BLK_FEAT_FUA when its member disks had
-a volatile write cache without native FUA, so synchronous O_DSYNC direct
-writes sent mergeable writes followed by one flush.  With BLK_FEAT_FUA set,
-blkdev_dio_fua() tags every write bio with REQ_FUA.
-
-On RAID4/5/6, ops_run_io() then submits an individual 4 KiB REQ_FUA bio per
-stripe_head on each written data and parity disk.  Since REQ_FUA is in
-REQ_NOMERGE_FLAGS, this disables write merging and turns a 256 KiB
-full-stripe write on 4+1 RAID5 (64 KiB chunks) into 80 unmergeable 4 KiB
-requests, each taking fq->mq_flush_lock in blk_insert_flush() and
-triggering extra post-flushes.
-
-With a writeback journal (R5C_JOURNAL_MODE_WRITE_BACK), r5l_log_stripe()
-also sets io->has_fua and io->has_flush, serializing journal io_units in
-r5l_submit_current_io().
-
-[Severity: Medium]
-Does setting BLK_FEAT_FUA in raid_io_hints() hold up in a multi-target DM
-table?
-
-raid_target does not set DM_TARGET_SINGLETON, so dm-raid can share a table
-with another target such as dm-linear.  In dm_calculate_queue_limits(),
-io_hints() only modifies the per-target ti_limits before blk_stack_limits()
-merges all targets into the table-wide limits.
-
-With commit "block: don't report FUA if a stacked disk doesn't support it",
-a sibling target backed by a volatile-write-cache disk without FUA clears
-BLK_FEAT_FUA from the table limits regardless of target order, and
-dm_table_set_restrictions() does not restore it because dm-raid does not
-set flush_supported.  O_DSYNC direct writes to the dm-raid segment would
-then fall back to md_end_flush() and still lose flush errors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-block-f=
-ua-v1-0-32ee5a629b93@bacik.io?part=3D2
