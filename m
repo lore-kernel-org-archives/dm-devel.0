@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577847;
-	b=BSmNpQcedWNudXjoZXJNx2tjQNaYxhXFB/vchSP2ZRrQ3eJMePDLqZEKhYU9A2UkeG0t
-	 17G9a6m7Hofz1tOC6AyiGDXF8crXqqy2ljw9HU0xjD3E1clF2Pna8sgRVY4LLOJA7rRhb
-	 pwSzSMU//74Pq9GW36zE4qfcRDChBjk78jSV4Vtdw1resTFK7OZ5RGmdG/54b5GpTIu7n
-	 t2x+fo1vAK5q7SOv4YlrB6zWebT5I385yqbeOlI4iHTzwlCy8KLSO+O4o7J56z8i9N7Q7
-	 R7GnQ9rp2HV5tjKeIGGftVopuYiz/cblq0C7pBGKnw+F2LW9nIn++QizVnLlJLXb0Ig==
+	t=1797577869;
+	b=vG4Y+qGWkdgtDos4RuZRxPe/HZHHYyaMeZvi8xpjR8sNEzDD9SP+bHtwyAtGi0fRdVZ+
+	 uYH9VkwxEVc4hgkLmvGQtb6DDEhFPHX87/1Q6XB5hLUxumNy2OvEFrQeg/2kkBwNygitg
+	 N+2kn9KqSTBuQXqYYCUM4scjX4W2dt/qesN6JMdwNKxe71zlFR5PMOErR3bdmDbYgt3xl
+	 r/idb+1de1sGZ0vmkN9SofqgI9Uf2qBe9DkHwzFSHBNhV8OGPMgX4tmQesr/wBVy5yZn/
+	 OLOeG2onAZD5/Xs0ZCzX6e9Wk0MrFvq9Sm1KqVdVFBHcc/wEoaGKzStAYh+iMKyefjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577869;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yGLA5GG04VTKbCmpK+ozTdToNjF2IKn9yUTZSSZi5KU=;
-	b=WyWpZnf5+yP9gVeEon/X+4nSZE/ouZ4FeX9O+FAQilK37gAeJN//WG3YleLExczZDvXw
-	 14t4RcXnLfr9GLoFxQSBre7lNybO1CTE05JK5QHWZKhmTvBpqucm5ARv5mWH5aYEqu1FT
-	 p3GhucWZGrDWTA0oeoCkmEbYVA59FFW+EiPONXbjyknjzcnrD15vU3n2/W7gyaOt4M/Sl
-	 pchsipua85BETLcins0/jVD7+CDBiIBAJmDsl0BszDQfL8TBVnMjhrFZnei8emtAVSnJv
-	 Wcki8DSCMgw8sIwYsf3p4Knj5wpMMFEgQGBOqTeke9PDhjO4+tRxhNDTvqXsMPH5LxQ==
+	bh=tjWsRh43grVbU2FY1BrQUHWSdW4RpmYENAoE5looXu0=;
+	b=CHGmEjP/zR6/4yjOOIZojwAkuoCvib9kLWWiP90I5pgQXo3iez5yIGHzbs+l0Cjy5moc
+	 Edo6yzcnqk5rTzCCAoQY9ON63hwtKALlBfT8bydjPSHAAw62W2cbK79HXHjzM2cq4WYWs
+	 3+3OMNFB30hVL8sKmimonVG4rk9PE9AHFXZ/NjE8n8I7aL0SqIKe1tyn8bK++vpnmsr+Q
+	 aBAfOq1U/gdZTGpzwy0ssf+1yWh5TrGLrNs0XA7Uz3Z4ILtMT5KOw+K5IRua2zKfGcCra
+	 z5dpU7EFOKsVtB1T1vMoBwGkuRAh4vRENS3VrVH3/eLSLBrizgZGpg2bnWjL/dN4giA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzktogOt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4W0dkR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FAF606A32D
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753B2606A32D
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzktogOt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53FE21F000D9;
-	Fri, 18 Dec 2026 07:10:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4W0dkR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E846B1F000D9;
+	Fri, 18 Dec 2026 07:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577847;
-	bh=yGLA5GG04VTKbCmpK+ozTdToNjF2IKn9yUTZSSZi5KU=;
+	s=k20260515; t=1797577869;
+	bh=tjWsRh43grVbU2FY1BrQUHWSdW4RpmYENAoE5looXu0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QzktogOtpR62RERc48aumnltV6rxgx7DlgtnSGp9fk0LgbF+c/WtadnCGpY8CKo5f
-	 qJqGE/mTNVsc9FKrTwTFyhWyKWc1OjkkWnnDNd4eSnljUpsN+tsKG02jTR+KELC+/n
-	 jJHDqfXNzC/vFAmGfH6Rp6Keig3GVVwRemjsc7wNeFky2wlzedEKGv4mDXB+BaHg6z
-	 y4Y+m7l42t/nrZwhHgQeUvaBlrssxENVsvGT2QQm8H5x/k5snOtHByGUv1i/uSg81O
-	 KLKj7f5ebbDB9smhQX3GXe7KPuPeR+nfzDAWoyMJoojvOCqeWoQwICa5c+0YODOH7Y
-	 ZaWdaec6oXuIA==
-Message-ID: <sashiko-outbox-276878@kernel.org>
+	b=ih4W0dkRjuJg9R/aLFeK7OHYcEMAxAAy1ZKdj5dJmWnXiLgr8cYeCkerKa7JGSKAH
+	 0RmHKa3sY0Ay/1t17y8RLTjejwszH9bLzC+JGL6g31f0evLqEvV+6PljWly9YcyWFS
+	 n3a7mwW9R1kdCatWm50m0UppQdBGRUhdLTufcxCGa5C8qWyFRBD+d6mqn7CSwt30fS
+	 BNcV2E+Ys4mPIyDe/sK5KB1HmVfVeXkuLdnliFOTYxTNwbXnbMMY/bDd0zt/kRNMxq
+	 /9miwpD0Z8PrdfIlJuO66sLLDAcu465aYwoWwIX7CHOJXZ5CvK1aYf9nVr32b72U4z
+	 j11BMrGPmk3Ag==
+Message-ID: <sashiko-outbox-276880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dm-pcache: validate target length and subtree count
+Subject: Re: [PATCH] dm-pcache: drain inflight writeback requests before
+ freeing cache
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bilal Hashim" <AeeSec@126.com>, "Dongsheng Yang" <dongsheng.yang@linux.dev>, "Zheng
  Gu" <cengku@gmail.com>
 Cc: dm-devel@lists.linux.dev
-In-Reply-To: <179757704480.21560.2185390706608628749@126.com>
-References: <179757704480.21560.2185390706608628749@126.com>
+In-Reply-To: <179757704782.21560.11911078243335420161@126.com>
+References: <179757704782.21560.11911078243335420161@126.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -60,55 +61,75 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:10:44 +0000
+Date: Fri, 18 Dec 2026 07:11:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dm-pcache: missing Fixes trailer for introducing commit
-  1d57628ff95b
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dm-pcache: commit message contradicts baseline commit
+  81ff7c16628f0
+- [Low] dm-pcache: missing Fixes trailer referencing commit 1d57628ff95b
 --
 
-commit 233021cf94d769a68cc2fd9019f564c0c20f1a8e
+commit b6a8e728e7a02bcd4beae53cf47261a0d2edacc0
 Author: Bilal Hashim <AeeSec@126.com>
 
-> dm-pcache: validate target length and subtree count
+> dm-pcache: drain inflight writeback requests before freeing cache
 >
-> In dm_pcache_ctr(), the DM target length ti->len is never validated
-> against the backing device size backing_dev->dev_size, while
-> cache->req_key_tree.subtrees[] is sized from backing_dev->dev_size in
-> cache_init_req_keys(). If a DM table is loaded with ti->len larger than
-> backing_dev->dev_size (and n_subtrees > 1), any bio targeting sectors
-> beyond backing_dev->dev_size indexes past the end of subtrees[] in
-> get_subtree(), causing a slab-out-of-bounds read/write when acquiring
-> cache_subtree->tree_lock and modifying the RB-tree.
+> During teardown, dm_pcache_dtr() waits for upper DM requests
+> (pcache->inflight_reqs) to finish and then calls pcache_cache_stop()
+> before backing_dev_stop(). However, background writeback bios submitted
+> by cache_writeback_fn() are tracked only by backing_dev->inflight_reqs,
+> not pcache->inflight_reqs.
 >
-> In addition, cache_init_req_keys() computes n_subtrees via
-> DIV_ROUND_UP(cache->dev_size << SECTOR_SHIFT, PCACHE_CACHE_SUBTREE_SIZE)
-> and stores the result in a u32, which can overflow the shift or truncate
-> n_subtrees to a small value (or zero) for very large backing devices.
+> In pcache_cache_stop(), cache_writeback_exit() calls
+> cancel_delayed_work_sync(&cache->writeback_work) without waiting for
+> already-submitted writeback bios to complete, and cache_exit() then
+> frees cache->segments via kvfree(). When backing_dev_stop() subsequently
+> waits for backing_dev->inflight_reqs to drain, the completing writeback
+> bio invokes req_complete_fn() -> backing_dev_req_end() ->
+> writeback_end_req() -> writeback_ctx_end(), which dereferences the freed
+> cache->segments in cache_pos_advance() and cache_pos_encode() and
+> re-queues cache->writeback_work after it was cancelled.
 >
-> Fix both issues by:
-> 1. Rejecting empty backing devices or tables with ti->len >
->    backing_dev->dev_size in backing_dev_start() before allocating
->    backing device mempools.
-> 2. Computing n_subtrees in sectors using DIV_ROUND_UP_ULL() in a u64
->    and returning -EINVAL if it is zero or exceeds U32_MAX.
+> Extract backing_dev_drain_reqs() from backing_dev_stop() and call it in
+> cache_writeback_exit() right after cancelling writeback_work, so all
+> in-flight writeback requests and their completion callbacks finish
+> before cache_exit() frees cache->segments. Also avoid re-queueing
+> cache->writeback_work in writeback_ctx_end() once pcache is stopping.
 >
-> Tested in QEMU (x86_64, KASAN) with a 512 MiB pmem cache device and an
-> 8 MiB ramdisk backing device: loading a 16 MiB pcache target and writing
-> at 12 MiB reproduces a KASAN slab-out-of-bounds write in
-> pcache_cache_handle_req() -> do_raw_spin_unlock() before this patch, and
-> DM_TABLE_LOAD is cleanly rejected with -EINVAL after applying it.
->
+> Tested in QEMU (x86_64, KASAN) using a 512 MiB pmem cache device and a
+> dm-delay backing device: removing the pcache target while a writeback
+> bio is in flight reproduces KASAN use-after-free reports in
+> cache_pos_advance() and cache_pos_encode() before this patch, and drains
+> cleanly with no KASAN or lockdep warnings after applying it.
+
+[Severity: Medium]
+Does this commit message match the current tree?  Commit 81ff7c16628f
+("dm-pcache: fix use-after-free of cache segments on teardown") already
+moved cache_exit() out of pcache_cache_stop() to dm_pcache_dtr() after
+backing_dev_stop().
+
+Because cache->segments is no longer freed before writeback bios drain,
+the KASAN use-after-free described here does not occur at baseline.
+
+Stacking this patch on top of that commit also leaves dm_pcache_dtr()
+calling backing_dev_drain_reqs() twice back-to-back (through
+cache_writeback_exit() and then backing_dev_stop()) while cache_exit()
+stays split out in dm_pcache_dtr().
+
+If draining earlier in cache_writeback_exit() and avoiding
+writeback_work re-queueing are still desired, the commit message and
+teardown flow should be reconciled with that commit.
+
 > Signed-off-by: Bilal Hashim <AeeSec@126.com>
 
 [Severity: Low]
-This fixes bugs in backing_dev_start() and cache_init_req_keys()
-introduced with dm-pcache.  Should this include:
+If this patch is retained as a fix for cache_writeback_exit() and
+writeback_ctx_end(), should it include:
 
   Fixes: 1d57628ff95b ("dm-pcache: add persistent cache target in device-ma=
 pper")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179757704480.21560.=
-2185390706608628749@126.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179757704782.21560.=
+11911078243335420161@126.com?part=3D1
