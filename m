@@ -1,56 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625582;
-	b=haRi9jDLLZhzd09vu+ncz4OhUc4AHYCfrNzfRqF7MGLI8y+AinA80bKmMf/xbpIZk0x7
-	 saJXF8mw9YDAMs7l7XYia8UTt5YLNRwDRP6wsFvFdPEaQjdmZUIU/DVfkhlvQ7jZCWWKU
-	 gNh5PEf6FrG4shYwQf23o1WRXUt7LxRJgfaUnPJMKJ6xS+oE4Q9mmwUWqqHwvPvXdKiBB
-	 ufPhlfNO+2GW9OsXsMRUn4DMCQf10Xn8+IP8GkepSUblk5cm0aKpIHnCRe7ltrdVzWjRS
-	 EcW0L9DNEkcveA7u43Kd/HdDL2XxwPIZjNhaOOMYvyAF8tW0OpY27Tgz/TtjK84tXsQ==
+	t=1797626701;
+	b=N0bRLi+/ql8QqyA6h6LN0KED+aAVL0+EEla+2BZRM2Y69EPi1scXQef/3PLoTPpxazMr
+	 rBhcmta+uX7JfAZ5dAObSGj9UrpBwJEfbaN3ENEjWlvoNDbrwpVcG/9jdbxf0XZ0hChrs
+	 WEkN08k65eFe0NSAZO/wPiBiLew2yhb1mh79uPNxUBbSWbjiIdBSVU88+4+H6IiYAt4/Y
+	 6rtrx9suuzKy3iCZCt41aYsAI4U2doz2KMp88p48IyqGo7wGODtW9ZpNfn1OUrCb5E3LP
+	 mWOOI36JdVmiaULhyXUS+3F7fMLIHlmf6PyZVMXm03sfcoq4YvWjEy3InvCti9yyabw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625582;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hXPZOKlSBUOezLK2ueXC66hxUZKFNasCnpVbuopzVhs=;
-	b=L7iK18+5C8X8ocqkOqvIy9r2e5ygZbueN50k+zqfbVFJwx0tDUE56U2Zroat0teT6Slx
-	 JrZLEKazwqr4Bftw/mDBvfuTVxSfWGEx+VNZGdZQeuqZ+9M7vWsY140sovEZOOxBZFYXR
-	 F/5IWQ8eTdwTZTlyKiVrnF5DEozwOCv39sDWCzsaq3/E5aIkla7C4abyJFx8k1vTyigkK
-	 Xpw/K7eZc2QmjpbDwJdz+slIapiL+sii7Wid/EbSuMc8M+CyH0hjq6mOYv6JZQ/0ssiD1
-	 anyx76Ve1wM+04iQX45KrtPnwSPptwZ9aNVDc3kFDcnxxV0j4r0UtjQt7dffbuuOYrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626701;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=edLx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=;
+	b=B0+8s2K2Wpv2RUB7XA3EFwdhhb0Zt9eDAzS/hzK4f5PORsAtyPV/k/KKbsOS2M5YL/FS
+	 mCnzbXdk301uAA8UL30bWdpZ3U8dtOjRhOftFLv9YmzoUMy/x1UhZ3BdVaYUimSjxsnJF
+	 b/GLSu5CjUlgVHIUhB4AsTqxe3e0+kVp7yQlx8NfMHv/YRm0z8No3liY4OmVcSkctQuJk
+	 hy+hPFxQe08CPdGkUr8kH8Pkm2oH7JGkLe1oV/gflVjffMuP8qslILWDwJPF8iceJtZXL
+	 D8CoNQzeJD5IwPv3auC2TefUhAeqjxCFbT5/Q353aXs6lJvsA5LZn2iWTD22JJlaHJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUCbBzXP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r;
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB00606A32D;
-	Fri, 18 Dec 2026 20:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2D2606A69B
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2D2606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUCbBzXP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5281F000D9;
-	Fri, 18 Dec 2026 20:26:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625581;
-	bh=hXPZOKlSBUOezLK2ueXC66hxUZKFNasCnpVbuopzVhs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fUCbBzXPmBMQ4BgwftIaYeTMSNr88SLwxE4rcx9PtiEA28fPraW6pUiFnhOAoE3Cf
-	 C/xQqm8A1QMuG0/Ifaf8uZIOdYNineXSko4TZw0+ZbOsiL4AOMxlVgf2+QMDwZp2D/
-	 3IrRknrT3CCP7gLEFhITkl2HuxSI2Eyqp0vgf2MBansvs//l96beCr4XVNh3Na8KUX
-	 w2ppFzpc0NX/PvGL0FsO5F+OiyZQPxMrF3XBFIKuABM/xtD9yYcEoLQJ/nt5DNDRNO
-	 JZKmLIimiI1NfNMLyfRZ1EyZ+A8ULeEe2HzYXz8fehsX3yCCaUhk6Ke7TPFR/wU13A
-	 VyD7B04I25aZw==
-Date: Fri, 18 Dec 2026 12:26:21 -0800
-From: Kees Cook <kees@kernel.org>
-To: luob87709@gmail.com
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] dm-integrity: reject dirty bitmap and skip
- journal replay in inline mode
-Message-ID: <1797521252.f008d4c141365338@kernel.org>
-References: <20261217082656.470-1-luob87709@gmail.com>
- <20261217082656.470-3-luob87709@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id 55DDB13808A1
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:44:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 15:44:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797626699; x=1797630299; bh=ed
+	Lx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=; b=ARigwOsBvjtfT36RR9
+	yeSqGJAcg70tdBmLhhqepypLX3LbvdQSVUUUCJeQfDw3ailn1UGwUuyH6y9V0Kgm
+	CKpXtl97LiSblxAgf/UmKxGsg+UORTo8Kx9lrOqJDGRilyLHTaceUpmsd/5aoe6g
+	Gu6uqeFzPC4ll5WrL9LTLWgbX0VNMeU04s+t1g4YFUz9mqM/WqAhsA6DT5Dgx2pf
+	ZkWxTG+zqWzaWX6qLjUGCVgRlpWAf2yqXlaPR9T5beLK4XL41rmC07Gz/gxeIf9G
+	xfGUUPFjzbMmux9Ne1Q2/gW82TIgwsryoFKh5dSx8mADJGC7xABKu9JiYhQccSaC
+	p+kg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797626699; x=1797630299; bh=edLx7lGGe14qpXVuK5PEdCHX4uLR
+	1UMG7uiWOf/YRqc=; b=CvaXOq+rf/4yO2hmULSSH0IN7XaACE3dDrSALpAiDkwU
+	A0q1nXw+RK6fnCyoZsyZwp+Fh3VORgLzVvsQXjCmiPUB+OUK6SO1AqPxAfyJEEww
+	dajy9Xmo+U6SNGIlphi/DgzBxv/4B4fBWVggyJ4GvrZPdy+7pvKA5YBeG1bqrOPR
+	p+G55TiOnx+6G2d0/YHp9Hy71GeGXLbdte3bno4vNSHIGubRB3CcsMtRs/O3dYkz
+	XF6JUC2hNdIdETUDrs3U8VXGEHEVbjind+zn8I4yqX9HwN3kXpAowuM30hmFDMPi
+	6EImCKaKp+ZSlwy4yaV1YLlSRP4iQ0J+eYCvo7sa1A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797626699; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGRtLWRldmVsQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm1:rsa-sha256:iUGTdOPb8fRUZ5PN3CsG4qbdi9IzgCDQnzqnLdWgx6i0Qjm
+	CsWeFxHbBZUeDV+m9GdGQ8q6jRh+Z/EgXyVswVIiu0HbQ2hVjeCe0aEHeAi6f6dC
+	TQSJCX0By/5Jf05ovOkfPR1M6mRmPrvEoUqOIcuL9Lfbo27yrqKL1OfsnaJjW8Ve
+	BaoE5K7HPP3R2s8k4y6gF3x3+323cpFoyZvrNwRVl2FtwQk3U/eijyxgUri3ohga
+	rasdCKqIfgMQzytcCOrLv0SXqIChkUz4Zb26iL44TweT+0xQM9tKK2uMdFDsreNc
+	wsgMCrqvaWAWTJ/GB5yGX+vob2d7X42eKEPTfaA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:XywpT55aVdp2rhl/CeC6+lDVkhde5RDKKwpy9KZz5sg=:T48FjPt7eq6sKQ71A9W7ssuLm4qLDDvNNnXJG5c/ZGM=;
+X-ME-Sender: <xms:Spsla6e-uAavOb7zrH02lB3Zc53BDnqN9WGXkZ--Hu3APT5_AjMnDA>
+    <xme:Spsla-4PjY71HAZ139wO0m409-P3nt8LfEKEuR8DB5Uc6dvtUdPltRlswCT1ZhXXT
+    AydeYBrgVXzdMZOleRKgk23VsoNz3oFTLxkjXfV89NKCrrVB8ajlyHO>
+X-ME-Received: <xmr:SpslayJPh467UMBtVQTo3t0KpkSw4vs32qyAtanVY9c7vl6j6qGkIL0ln2HabY_IgXy1gs2H>
+X-ME-Proxy-Cause: dmFkZTGPkjAYD8hjcO7VKh2CJnAtW2j2KTOCfmYwT0N9LCkzv+ZYwE/LY2TFsX32uZWSDh
+    OZ1tha+T6eDy1NOfHHIvVtZ49MWDd1+BWQXWhqSr2XwjzLtNxR5tM9pja2ozv7LC/p4HTe
+    rxjHJGaydGCztNlTMLH5+Qf4TiDpjJQH9fzyzzV1EJqBqBHlm4xrrGXMECf9Q8w9DSTUU2
+    6BCKXYm+Xc3/7TAXD8Vpv7jpqZy2LWlGZ6p+3JKavamr+ZX18bCahtr0jgzvIT4xf7Ta5A
+    Sb7RGinCsID7Y+fxxfhEpG8pZvUVO7L2bGUGhHYGlOMcoLXKq+ohj65KTkyCGFuHzxdflZ
+    PS8fIIYi20cKWSn4mRzHZTxJuDMiS2DdUs8WvY9IonRn0TfpxyI8e4xae4SI/jm+IcQ3LN
+    JqGrfXANYGhOyfag8qdXV++Dq88T4BF0HYJ6ijeuvPd8LeAsQAjJiDDK/2ahLTixmWxgRM
+    8uCjt8LGxyzHkRzAjri9XUzJtdmoxTCyggBsGbg8gxJhfYbLZUfxSoUoBoEHWNgdz40cxt
+    bZGclt20T9LkfPDQ6XwLY8VuYdNFVOoT7ZlpQJqJjHUMyRwP4TMxwa5VT4CsNZ9TJF/Fwg
+    vjx64XgytPsuImYsuI+tWh0RKmrTo1fxJJSGdWOO0nHac+CrUNI3WZOSNo5w
+X-ME-Proxy: <xmx:Spslay7ZNU1vDiurSuEhROq0wGPn25tYIyFv_6NfsmPF2dk6LjzOFw>
+    <xmx:SpslaxbsE6aRO63i9VIWIj7YfFjJoHEUD8wxpNfhYZ1hxFuOOrg7Yw>
+    <xmx:Spsla5zg-bY69RDDj_8wa_rSaawEIfFoVOIx_aiRpKPnrVquhOLgcQ>
+    <xmx:Spsla9OJt1vCDsbSKOX8ISrieoskIMccySIfLnRwOlpyYJGVTBx05A>
+    <xmx:S5sla30tLSu-U4QYfIBqhl0BOFPaeP7cp00xlUtziR2E2d9WfPA5L1WB>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 15:44:57 -0500 (EST)
+From: Josef Bacik <josef@bacik.io>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Christoph Hellwig <hch@lst.de>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org,
+ dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen" <mkp@kernel.org>, target-devel@vger.kernel.org,
+ linux-scsi@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+ Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org
+Subject: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't support it
+Date: Fri, 18 Dec 2026 15:44:57 -0500
+Message-ID: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
+X-Change-ID: 20261218-b4-block-fua-3fd02455a1ec
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -60,50 +130,53 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217082656.470-3-luob87709@gmail.com>
 
-On Thu, Dec 17, 2026 at 04:26:58PM +0800, Bin Luo wrote:
-> In addition, when SB_FLAG_DIRTY_BITMAP is clear, dm_integrity_resume()
-> calls replay_journal(), which only skips recovery mode ('R') and not
-> inline mode ('I').  If dm_integrity_failed(ic) is set (e.g. after a
-> superblock read error), replay_journal() jumps to clear_journal and calls
-> init_journal(ic, s, 1, erase_seq), which accesses ic->journal[0] (NULL).
+Hello,
 
-An LLM found the same two problems for me, too. It has tested your patch
-on linux-next under QEMU, with an NVMe disk that has 64 bytes of metadata
-per block, and it fixes both:
+If a dm device says that it supports FUA although one of its disks doesn't, the
+block layer flushes the cache of that disk after every FUA write.  The file
+system doesn't know about these flushes.  If one fails, the disk may have
+dropped everything in its cache, but only that one write gets the error, and the
+next flush from the file system succeeds.
 
-- A superblock with SB_FLAG_DIRTY_BITMAP crashes dm_integrity_resume()
-  without the patch, and is refused with it.
+I'm changing XFS so that it looks at the result of every flush before it writes
+to its log [1].  That only works if it sends all of the flushes itself, so it
+goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
+downside is that an O_DSYNC direct write on such a device now flushes all of its
+disks, and not only the ones that it wrote to.
 
-- If the disk fails writes, and the table has "recalculate", the first
-  resume crashes without the patch:
+The other two are for places where that would make things worse.  The iblock
+target drops the FUA bit if bdev_fua() is false.  That's a bug today too, on any
+disk with a volatile cache and no FUA, so you may want to take patch 1 by
+itself.  And md doesn't return an error if a flush fails, so patch 2 leaves it
+the way it is.
 
-    device-mapper: integrity: Error on writing superblock: -5
-    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-    RIP: 0010:init_journal.part.0+0x165/0x6c0
-     replay_journal+0x1f2/0x18a0
-     dm_integrity_resume+0xbd9/0x22e0
+bcache always says that it supports FUA as well.  It sends its own flushes with
+the journal, so I left that alone.
 
-  With it, only the error is reported.
+I checked dm-linear, dm-striped, dm-raid and md on disks with and without a
+cache and FUA, in all combinations.
 
-Data still reads back after a suspend and a reload of the table.
+This is against for-next.  Thanks,
 
-Could you change the example in the message, though? A read error of the
-superblock doesn't get there anymore, since commit fc79aeb86a2c
-("dm-integrity: validate the superblock on resume"): dm-io clears the
-buffer when a read fails, so superblock_changed() is true, and
-dm_integrity_resume() skips replay_journal(). A write error does, as
-above.
+Josef
 
-And then double-check the Sashiko findings. It does look like the
-journal_section_sectors length is right, e.g.
+[1] https://lore.kernel.org/all/20261218-b4-xfs-flush-v1-0-3456d4e0e42e@bacik.io/
 
-Thanks!
+---
+Josef Bacik (3):
+      scsi: target: iblock: always pass on the FUA bit
+      md: keep reporting FUA if a disk doesn't support it
+      block: don't report FUA if a stacked disk doesn't support it
 
--Kees
-
--- 
-Kees Cook
+ block/blk-settings.c                | 14 ++++++++++++++
+ drivers/md/dm-raid.c                |  3 +++
+ drivers/md/dm-table.c               |  4 +++-
+ drivers/md/md.c                     | 19 +++++++++++++++----
+ drivers/md/md.h                     |  2 ++
+ drivers/md/raid5.c                  |  4 ++--
+ drivers/target/target_core_iblock.c | 10 ++++------
+ 7 files changed, 43 insertions(+), 13 deletions(-)
+---
+base-commit: c94765da19fccd60a0c823f59de15c9582b643cb
+change-id: 20261218-b4-block-fua-3fd02455a1ec
