@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606835;
-	b=RKDk8WRgd6bDe9Sn6i85uw+M6boLi8RGeAFp6ITuywjjwhtgZRJnsn3mhk56Uj4e+mwN
-	 0ND9GehaX//4k4unDEa8wxdyosS9aiDhKPuzMpUPN7DRNGGZ9X2lFK06KOubCB2buK1+z
-	 C9E+Lq9fdcSOUEViXInuVo9x51HD2VxQirJZaxq/QGO7fK86RHWXKoRFiZGMXygts9hs8
-	 jPm7N7bbH/CidR5UawH6PMX9UNVchBCUi2yemQ9BeBBUbGlGNoJ+XKIiotjo3IC1VDdMT
-	 3NF/mG3oZbRzN3+szW3ebImculKYK719mla5TnN7xS6Gz+b87E+FkDexBjFYiLMgFoQ==
+	t=1797606837;
+	b=p6iTEOOnQlpEqRrFdez/gXU4T44r/jlPh1zTuEMbiVCyn5NjGA5xRu8I6Od0vI81afwW
+	 oNXM5Y/pDOQEc8ZPIPexJg2uYFWJxHGlg/Uf9nSiU8juWFb2vdzjderVISi8HY8LzdYd/
+	 JOM2V2yBe/TzLM/5fW+RG/KupZ5GT5puIAC1R8kpAV+pDQ+JSsrwzvzRzSzXywbguW0CD
+	 sH+Uuy+kkwJBjEXse2sekvZmD4JvVYpNyrAyHfN3CFoSL+SJOZAvF+Nk6Rxn1ywAve+Hp
+	 zd3rtL2VyfyIv/VxZ8FSnfgMOOANzTWxlR/kvAF7CUE7BBJzMOIt61M1rlErUg1R3vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:X-Patchwork-Bot:Content-Transfer-Encoding;
-	bh=6BKybppUoza9iMNOcO6cSjW4Lc1Sx+84Fy+MrXU6Ev8=;
-	b=SbyDzdFM4Htbg7mjKHM69UK7kNOqnKx54dkroBf7Q1V6neU4CGx4EhYwDgG9BilFAs+6
-	 JzBgmfqO8+5kVJjK9gcc3EjtHFaoIZGXxm5BiPbLQ9W/8ZcjoC/uPu72V3mPZWrrCIiwR
-	 HiDrM3oYDE4AZCl81XyN3+QAvZxeDLobMagn7raTQBWP2L8CFN+SNmz/CzCuX9ln5gOJX
-	 3RkLTTnEjoozwzjrrQqoCVbBUzsTL5q2v9pW5k2TcYRdy7alSYsGPpW5HY4tIGNIx/SBX
-	 s0nzbbL18c7/yqBGbyil//dZSTHBePYvrhXpj54IikCcTtgyNGp76bDngc9b5U5ZGWg==
+	bh=CVmSucTSubzoFFxi+eZ8ZTmNWX0vCKbEUSzDIVDHAmY=;
+	b=XLMDpXP1pncP4PUyDsXQpRTn1UkVB8y3yvDI+v1wAq4M0WuZfzS2lQdQQE8/HdsZglGk
+	 VBopl8qrJDEebK4IZSM8Q7Kiiu8g4xgW+rvdwpkxu+uo4ecOY4duGW1sSrIFxxp12ocrP
+	 /TkXKCdtflDAkpDpwRha6tSzaC+XcP90Cg2iGSK4RA2yclL/MkrkM94aB3vK0UHE93IND
+	 6Pxd0Ugyh1oje3NYWBk7PyyeccKJHWOUv2p1UJLU+uYoXFrEZgfMpmpQEkaUtfFwWid/t
+	 ASsBFxl2g0t6HlvcgfcVN4Cysh3zpjD0aksOhjW4EbHYNnscLgzT5Eq72/hMuCUf0aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w1O5Ofrg;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yhlcqosR;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83107607A937
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:13:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83107607A937
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D92C60A2613
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:13:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D92C60A2613
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w1O5Ofrg
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8323bf3fso2039785e9.2
-        for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:13:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yhlcqosR
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so420735e9.3
+        for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:13:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797606828; x=1798211628; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797606830; x=1798211630; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6BKybppUoza9iMNOcO6cSjW4Lc1Sx+84Fy+MrXU6Ev8=;
-        b=w1O5OfrgGzNjt33I6vs8YpHhrF4zPUKGfQ2GGEJ06hUA9h+ELwJ+JPQRzYiHUnoS+R
-         0TqDt9S7S9P9YguNrDtbOBejXD/F4zbTmlKmen2aidLnGVfMU8I2hgw59En/4b/Xwkvc
-         i7Vu+USxGgwzvGbJ4qF9ImiLHUj+NLDOfh9RfyS4LjjPKxSXl5zp0Re6ueE0Z3fL9Wf/
-         aqSpoYPju/9satoJB7i5gytse3/o9UIroz10nUDfO0XPtQj8E6c8lJ4Xuh3/AHM87dzY
-         wTNTBOSFqBAHd9zkg+KdskEJnQ3hJLT61OkhmmlyRewgPjH3U3xAVKIC2AfR5nBymYDf
-         EYUw==
+        bh=CVmSucTSubzoFFxi+eZ8ZTmNWX0vCKbEUSzDIVDHAmY=;
+        b=yhlcqosR3w7RF75eYHumm/n8zrsElhUnlhR2xTAYYUgsnk2zlH3mPdr6qq/l/Ec1Ux
+         0NdW3tK25l3POUkasMoZvSFfCWJSJAeGs069uJnX+4SAGJzF5R25t3Q6RY9+LX3FH+Uf
+         Z+V4d317widkRO4wAmNeew0ICl66SosKcKbT9S753Gv7a068XHUTgZQKD7Beyut5mPf9
+         6xgigXuHB1D4MneYsLRBTZnoLKNWLhPKJvmurn1VaFhjU5Y6ZEoX0/l7uxZplHXvJQrG
+         /BfQy8h/d1epH24xoyydsIlbfRSsalGf9RE5B7sWX+sEySTPvfcFu+2TCJuILBlM9d5I
+         KCSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606828; x=1798211628;
+        d=1e100.net; s=20260707; t=1797606830; x=1798211630;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6BKybppUoza9iMNOcO6cSjW4Lc1Sx+84Fy+MrXU6Ev8=;
-        b=Aip50YkwOzGa0Y3GLjU+I3Y8OXaZpCFCv3pz65Ggoa181Ix1bY9wJCT3LhLRbHFjV/
-         wPcRXpOkG2rhC9NYS+q81mJfWPWZW4k7jd9rpHLvwtYoJdHR5kLWw1PyLIVSOIwdiuMH
-         0EJ8v6iTZoniRKrnp9ve84AWvbFpHgjmqBNbyD8QkbcYxxaicjybMCDVagBbTKo8YZcv
-         EU0F0ZLc/ajaxnfiB+Wysm6mnNWB0dypwvGzQUEPp2oX6q66Xg49iBMYJmDl5T3syXQR
-         6NzOXwisj00Whp/ckhRuAwTmkNo5sLzCsXev8XI2SMGjJM4fkqV2EtF/6z3ZuqpSqskd
-         kSKQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7eSTtfiMLcpgYkTaATNCRScPcwD/tut0ND3/O3CjcPq0yAoFLWjskNDL0Antha93gK3AB2R1dow==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGP509gGm8y3ilG/1cm7HoLxtff5Opono+wLaJehAjH0SP38psI
-	pU3YmjWzi9yTr5jf4DgP2SEAHfNlJVeW1M1MD0jMPdYDOEXNkHnzaKA=
-X-Gm-Gg: AZFdTZfvLlfJvnMAOzORo0W6vYLOI0NRxelBslnhpdN1KhlubVMsQbV6spoxqmvd2ir
-	vnjgJcIBk6wXDtq9v0uZMJjZjDJwpK8ZHToA3kvzXurZa2nq2RPtWuKcA3UyR5NWHDyc50g6n6H
-	hMiwNVVfb/GDAmZpC6jDzXE6wBEAcuVKizWCxnIj+9tzbWjOSmca/F2TzOeBO5Va/xamcncsvp9
-	RM7LpLpDcL3PoKdxZoyqmtgKHlVjjVUPcQexJYTnr2iq42BNqakDiUKMdQsyWUa844bjZECLcCV
-	xrTK1Rm/oXEw8umd/jbJmVZ24PU73D49vxSVjopKFKIsKUPrBe6D+xG9sYGuRMmJ8igJyD615na
-	rqEBiagD/gf19qgGLBMKn8yfAK/a32CFFEyZHZnb7SrE1a2A3x8dTYFsVc8KHoUoGO0RbWU7xV8
-	e2RYVDdRg56jvo3ObZsvTW84DjdhwW6M6ruv0+5DV1+eDh/frbufQXRU3QdNZBIcoRuwB1S4Kan
-	5QIQXQ5dIVmrY/iwpvXx8Oe2vKcLKgQLFhxITOMdVqWuwuyJ0MPkAx8d42V4bGNmiMlUsnZ1BYv
-	i+iE23oWwbK4V+ZPbBMe3J6mFyCwqCEENxNeg+C8P+Y3SxF7Xt+VT6CbPSSEFfkGWUPhGqFlrrH
-	4dFH1nBjpclGCLKE=
-X-Received: by 2002:a05:600d:c:b0:4bd:9efd:c3a4 with SMTP id 5b1f17b1804b1-4bd9efdc4c2mr71598725e9.0.1797606827668;
-        Fri, 18 Dec 2026 07:13:47 -0800 (PST)
+        bh=CVmSucTSubzoFFxi+eZ8ZTmNWX0vCKbEUSzDIVDHAmY=;
+        b=q0RDaXmJeMd4KwoTXbwEGuuqyNtiphjAUnoUAVBq8UhSic8u1mPYGigYN1WM4oNZNO
+         gpbxXSMHvvE3SX+cLQvlDqkB/ByF9wdmZmKJ3Mi8aw8mGIukRn3qWUOw3bVd+EDxqlvB
+         2J7WixvLSmeDnZz2Wtp13ntMjL0ITebY9KjH3fZRVbT7FORuCYaqXno5Gyw/Uo0+QViP
+         N0nziwZLFj324WbzMLQaAmtVAvYML3CIQYcVsYt0EUhfXgdhmFUjwFCgNWTX6FOJCZ3D
+         kijmP59zsma4zZYhbpnnlOGURzua1ZUriFIbeuoLacKXQsOfCLPkoY3CGBkL3KrQJgau
+         Iy8g==
+X-Forwarded-Encrypted: i=1; AL+hErHFwT9DHA1tNwWxLQS5NbCu/S6ZRmgSKtkci1JAtMDjynsqrBhmIIieelUvL9TXAJdBU3heJ1bdJg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHLaaHQ4ZpCjhNjDzrIYunQsJqMafKQ+t64Vl+WMIhYrVm8IskW
+	t+jajpDChU+wdZFaqMa2Di9dXI4VP4z0Ov5Fa9tancvKGbKLsbSz44E=
+X-Gm-Gg: AZFdTZeUWk9ilZF4GOJ+hRtYKVAgldENnA8pEe+2WVILWZy4GCIRkqgiGT/sOJlg+Ou
+	/XJvqEXGHKGVa3OrkqOlW7SEJOd4ssYnvQk6mPxd4tDpN4DdjETrGgaGH+LM45VK2Euu7xjkRir
+	WqjspDCepNImd07r7Bk19ErMonKvsn7OfD9wvm1OFYCNRn9bpsJrEDqIYbatg+n/trD3QFP9jGb
+	P8SkIccYC2ZsyLJD8F1jZ9R4qwbKTN5InutH8FTduTDZSqzwJN/Vsbn/+gYbqM30/1HI+j7YSL6
+	T/vPSoHoToop19EzTWG7TBczW8QgPnaqJKEFpyGpmRS1D8jAi8UHL1WtxWI9QXkKKVH86BZujI9
+	3k6UUTnonBbhMu5/D7WbozLLSgakze3KM/iYr/pgSIlU9GZO6ovokGXZJd3nDZdIYevxgkInuhb
+	W2c6BBEX3YYQ4LX+++LnhI3VCt8IcGs3tnS38bpqxnyNQ9Gq/Tvzy5ORgYLv829sMOcngBx3s8Y
+	LXE+qZ7XXqfTo0xzz8w55G/oW0Z/V/hOI7bcXkiicpIktGHUA3PhWoQk4HS+5YYQ7g0pUVO3UQ9
+	ecDuKdL5Bvwsh9rCLuU39q5YUmRR0/pUd3LCMMaydpM7ebazpZB/Khhrr/q59oDSJTLkWV92thG
+	eQypSbGFp08aInVU=
+X-Received: by 2002:a05:600d:a:b0:4bc:3a46:f6fc with SMTP id 5b1f17b1804b1-4bd9e0ab2e8mr77793315e9.1.1797606829920;
+        Fri, 18 Dec 2026 07:13:49 -0800 (PST)
 Received: from localhost (25.red-80-39-155.dynamicip.rima-tde.net. [80.39.155.25])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eade3d8b76sm17540868f8f.2.2026.12.18.07.13.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36fcfd3sm52549745e9.1.2026.12.18.07.13.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:13:47 -0800 (PST)
+        Fri, 18 Dec 2026 07:13:49 -0800 (PST)
 From: Xose Vazquez Perez <xose.vazquez@gmail.com>
 To: 
 Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
@@ -86,9 +86,9 @@ Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
 	Benjamin Marzinski <bmarzins@redhat.com>,
 	Christophe Varoqui <christophe.varoqui@opensvc.com>,
 	DM_DEVEL-ML <dm-devel@lists.linux.dev>
-Subject: [PATCH 3/5] multipath-tools: multipath.conf.5.in: uppercase acronyms
-Date: Fri, 18 Dec 2026 16:13:31 +0100
-Message-ID: <20261218151340.13534-4-xose.vazquez@gmail.com>
+Subject: [PATCH 5/5] multipath-tools: hwtable: add Lenovo DSx200
+Date: Fri, 18 Dec 2026 16:13:33 +0100
+Message-ID: <20261218151340.13534-6-xose.vazquez@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218151340.13534-1-xose.vazquez@gmail.com>
 References: <20261218151340.13534-1-xose.vazquez@gmail.com>
@@ -104,7 +104,12 @@ MIME-Version: 1.0
 X-Patchwork-Bot: notify
 Content-Transfer-Encoding: 8bit
 
-Use consistent uppercase names for SCSI, DASD, and NVMe.
+Models, based on Dot Hill:
+DS2200
+DS4200
+DS6200
+S2200
+S3200
 
 Cc: Martin Wilck <mwilck@suse.com>
 Cc: Benjamin Marzinski <bmarzins@redhat.com>
@@ -112,46 +117,29 @@ Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
 Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
 Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
 ---
- multipath/multipath.conf.5.in | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ libmultipath/hwtable.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/multipath/multipath.conf.5.in b/multipath/multipath.conf.5.in
-index f00023e0..274b4cb6 100644
---- a/multipath/multipath.conf.5.in
-+++ b/multipath/multipath.conf.5.in
-@@ -662,7 +662,7 @@ The default is: \fBno\fR
- .TP
- .B checker_timeout
- Specify the timeout to use for path checkers and prioritizers, in seconds.
--Only prioritizers that issue scsi commands use checker_timeout. If a path
-+Only prioritizers that issue SCSI commands use checker_timeout. If a path
- does not respond to the checker command after \fIchecker_timeout\fR
- seconds have elapsed, it is considered down.
- .RS
-@@ -770,11 +770,11 @@ The default is: \fB<hardware dependent>\fR
- .TP
- .B eh_deadline
- Specify the maximum number of seconds the SCSI layer will spend doing error
--handling when scsi devices fail. After this timeout the scsi layer will perform
-+handling when SCSI devices fail. After this timeout the SCSI layer will perform
- a full HBA reset. Setting this may be necessary in cases where the rport is
- never lost, so \fIfast_io_fail_tmo\fR and \fIdev_loss_tmo\fR will never
--trigger, but (frequently due to load) scsi commands still hang. \fBNote:\fR when
--the scsi error handler performs the HBA reset, all target paths on that HBA
-+trigger, but (frequently due to load) SCSI commands still hang. \fBNote:\fR when
-+the SCSI error handler performs the HBA reset, all target paths on that HBA
- will be affected. eh_deadline should only be set in cases where all targets on
- the affected HBAs are multipathed.
- .RS
-@@ -1430,7 +1430,7 @@ Regular expression matching the device nodes to be excluded/included.
- .PP
- The default \fIblacklist\fR consists of the regular expression
- \fB"!^(sd[a-z]|dasd[a-z]|nvme[0-9])"\fR. This causes all device types other
--than scsi, dasd, and nvme to be excluded from multipath handling by default.
-+than SCSI, DASD, and NVMe to be excluded from multipath handling by default.
- .RE
- .TP
- .B wwid
+diff --git a/libmultipath/hwtable.c b/libmultipath/hwtable.c
+index e61e7ab7..9b6d6d9b 100644
+--- a/libmultipath/hwtable.c
++++ b/libmultipath/hwtable.c
+@@ -829,6 +829,15 @@ static struct hwentry default_hw[] = {
+ 		.pgfailback    = -FAILBACK_IMMEDIATE,
+ 		.no_path_retry = 30,
+ 	},
++	{
++		// (Dot Hill) DSx200 Series
++		.vendor        = "Lenovo|LENOVO",
++		.product       = "(DS[246]200|S[23]200)",
++		.pgpolicy      = GROUP_BY_PRIO,
++		.pgfailback    = -FAILBACK_IMMEDIATE,
++		.prio_name     = PRIO_ALUA,
++		.no_path_retry = 30,
++	},
+ 	/*
+ 	 * NetApp
+ 	 */
 -- 
 2.56.1
 
