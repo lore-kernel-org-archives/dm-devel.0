@@ -1,68 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598383;
-	b=Wivjle0nUmd6kD08NY0hPWZVk/xPscAC6kQR8Uz5amjmCVcEuD5f0+H65SE5I3BwJhMi
-	 xV8F5HsesBNVBZAlbr2naDK9krNUJMaFlVc0Gt98H8ntcv5vLoZCAFuQT2RKz4qctsKjL
-	 pt1q3tz+KehP1hB4mL73sT6s2yWYs7mGNGaTt23PloKAHXcY7Q04QY9m+0q1XTdkNLUZv
-	 JOs676JjQiuK1tAtvUolxreMlIXNRoAykN1cDsWaPB1wtXzfwuOmizHowZRiDIU7nbB81
-	 k63UpOFvRTefhAtjV95zCopddFOgG2gaDP9q/epjzLZGJB6bwhvV3xaNJKlykao9kNA==
+	t=1797606828;
+	b=eXjKO0LK2KAxV8TzrLOydZEcpuJvM6Ou5tCNAo9dWqDEnHT53QOA96AhjuqdCj0enHmv
+	 P0HxMs+e/1zyZnRUQLmEvVzEsaFw+zik5ideZxOTp2Mg+PBS+L099l9CLGg7IGg4scq2g
+	 9kCh/ZV9NUN46XGKJBrJBR3Zmj/rVAl9erWK7YqO63O+UN1AbtTFCCCGg/Q5wopbw6fpT
+	 eZhb62ZXFdnDjAZnKa/P0yNGnQxeJs49Ecfg9g4NUFoUkDGxr2hWp65OATsBRGydnijO8
+	 cx5hFp28FO8UoRLZe20yGk6TsC3r40MbWyEydVk2dknA0AmQHopx6xt9lu3Oo45JglQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598383;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cGXHzgERXqm3sxnHMl4IEUXCXm45x9Dd2EFepBVWg+4=;
-	b=e6fqhCp+nF77qDnE7ye5DwmZsmTTZrQXBbRNM2zf5cMSk4n4G39Q4LYKkUKXSxUXcGQi
-	 CbGQYwA82iPxt/0juZ05LR1y7sTMYXL2198rhRWV0tbUnl4TNCJrlmUTOdflIe5V5r76v
-	 ZV3QJopQYEMLgT/LNvX878R/N1ycgRxpNruGqjz0ioISgbPRzyO7E0KrrUaV9D0kxMz2d
-	 fGv7mXjr7QL1IYL74ew4YmpQqOT5zArSYZoHBAvmmYcwrQyZEnQiCfRXPtfyaaseDeRtl
-	 wD7HRd+qNv6LMhN+uQgXJSJEcjdfPQqYCtDw4hptkg3dtQaQVLYk9gFLH2cRBlvN01A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606828;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Patchwork-Bot:Content-Transfer-Encoding;
+	bh=HWPZiwLNuxY7i6rMiyVAMh8IhvKvxG8kusXphs7KU9E=;
+	b=5rotVPchTY3aDhiOn1ch5nYnbRCN3xE/tiAfPTW1Oe+LsxTVEh8dqNZR2Qgjy8g9AtVb
+	 VzL3aKV7vuogzmb4FZ8mwxL26vOymWWcyvVxhYVKCSf6V3zWk9G5Pl4k3DhMhOh2lvRyT
+	 l557I7qHoeA/dF6YcsiQNfI8R0rTzjUkVx6G5o59sLBdbOayD9pJLtmAy/dFsCx47GXMd
+	 vwecD5S/fhVzwR2ig/Nh+DOyX8/DdV7zdUs8xK7wDxjk5wA/zblxMADniSKGvI4h0zeo8
+	 bfGYqte3vU6KjM9xZhlFbbxi84uuKjS6/NsSLbqkjlqUrvpzDYVqkvRRCbAC34ij2MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPJTgVXl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2LJXYgp;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3811606A334;
-	Fri, 18 Dec 2026 12:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF35C607A921
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF35C607A921
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPJTgVXl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4751F000D9;
-	Fri, 18 Dec 2026 12:53:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598383;
-	bh=cGXHzgERXqm3sxnHMl4IEUXCXm45x9Dd2EFepBVWg+4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dPJTgVXlO3c2lB9h2C4o+3h6UR2j/Xi+7VAnKyEvQ9I3+7iuog37Nxa5s9MnJYO0C
-	 kTWk2dNEy7GW5ZQGGrbl4IzNZQ6reqJ3l7sFwvS3/NzTeGpNqCW/toa7yMKLmPF7+v
-	 XcvPxSu7WspU0Rt0J1M7B9EeZx2V4i/falwdrPhK1RF2N5ehVh8gDEKOPFJYG1hEF/
-	 oBhbbe5BXmv0CaeCDipvBt8yzMBt92inXlPqP3Yo2fr8lmgh6Sc1d9ouOQYKQ9VgYf
-	 PU/3dXMzTjOCCk+SkuPz0W2CEbgxahbFI72e1KEWC624VTiIYfK3RP5l5CiwyjpDJg
-	 +WiXMdEW2GRzg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	linux-raid@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2LJXYgp
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eb6c46faf8so82574f8f.3
+        for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:13:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797606824; x=1798211624; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HWPZiwLNuxY7i6rMiyVAMh8IhvKvxG8kusXphs7KU9E=;
+        b=U2LJXYgpaHTvDiJQxDl/zojpQrdiPTWgH5C9AXsgSb/K6ikSOebopErCHK5bWLNcLK
+         OCXxbRUFG37eL7c8RUeVzC5KtNBhGI0xaxqTVpEg7L8pxuqqClSjzmnOKspXHssU9cGN
+         t838HWazVHOCdVaapTbfw3nZAls1Jdc6TTWpB7rDDxsL8qRYFwyyZfPm76TV8CkV0MIM
+         9ol3UtoLL7XsA3n6fZZJw7C6XF4rMA3wj2NiluO5A98shvrpYpQmTkYas8LvQu0Dl4oB
+         46QpuoxTUakLAoihoZcKzGsmMraZJqwojINXBHgviHn4eC7At/8ni+4pDtvEf3GBZ7MA
+         NVYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797606824; x=1798211624;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HWPZiwLNuxY7i6rMiyVAMh8IhvKvxG8kusXphs7KU9E=;
+        b=c9mROuexmic2Z2tMuHaSYVd1LPrT3l6XzveZwaPmdJCEkSQYgNPPRXQVUfpdfcKJ4Z
+         A/PxRhKxBURkkStiP7ItDN10toNOlDIe4pJ3N+06ni7PK9WqDMzb0O/zplHxhyxATqJy
+         sCJA4+7DCfVZnwyV8ySStSWtijHEs8SaSnFTXOwwiWzyYnA0Ici8tasx9q4dAecA6CbJ
+         SpwsO8LGnSYNW/wdbPLUd2omkGSpPyQyMfRPJ1gyCSaBKS0HCC9Ib5x3xK603oxo/mNi
+         pSXO6Fq4OW675JU2u0+TWHbKvNGNeXi9LhotlmtYiJJQ0WUvufiq+QqiUoXWPOibTY8M
+         L7zA==
+X-Forwarded-Encrypted: i=1; AL+hErHewXFO3DDKaBrvg7Osw1Tzu9KyZE3FXZ6hKYY+AIc/OUaMgs9FfyvcUMteHNAjP+1R+oddbFDYlQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHUAAS8F66Tc4BbhNK8pRn8FQTteOjQmIiD5FLRUD2SAMY+1oz8
+	aevALzbjjnE/iK3iBqZui6sWu1ngUejctLLsBpv4ErhFyC/yDscdIRk=
+X-Gm-Gg: AZFdTZc56Xp690KV0nrO50yTqNuw0C+hzzCP7gFiDePEt4HKxwWDK1r/BfRBkONlnt8
+	cjaO+pdZcBFJfaRG4bvAHlU5HlznwIQ7p2K6NGHM3CcKnZLO9v6+8UrUsZSkBuOjWKBo/VsU+jb
+	rUDi7v+a1FpHFXg5u3hwHnf0PlOOtvfVqJkU3IWo5SJAK8yiV0LDwhSq9tZVEr0Ewyw5BIhStth
+	Tu+7KzFG6JbZl5raN5H2bylDd9xGJ5CI8XL7a3p3X/3hnk/oTms+x0uhzLs752sIQG5TgGlOIW5
+	xsk8j2c8t0NkBTjbwg/pF4Bn0/7jq0oxXwWpCQ1q+f93yug4ZIX2EGS29HB5z/Ox/uxEOsOR67I
+	LTqujs95jxMDxJSntbqgq/bDl86ZeQwitsLb8jZ59urztPVt9C9UmE/nY6WrN9eI/BeRhu8IV0d
+	rUo240a1cMI5fuWNWtBtkUYUhoIid/JU+1At0k+rfRsoAiq2T7B3IKklmHDKcObgAPxOeXSrnx2
+	yvASRFeuQpDTo/6IpSD9+vO5NS5XBDfuZBsAF6wwCu4KTyAYQdH3k0+0F1fu3bnV8hY0k63HupU
+	nwGRgoCqwkcoX1Cx1EszIoMX0WwxtT1z6+uAk/JpkflM9jWEYnkfRYmEFHf2UXSXf59BqhnWAdV
+	1O4FV4m8COuccxs0=
+X-Received: by 2002:a05:6000:4a17:b0:4eb:47b7:8f8c with SMTP id ffacd0b85a97d-4ec1e7ffbecmr9681130f8f.5.1797606823410;
+        Fri, 18 Dec 2026 07:13:43 -0800 (PST)
+Received: from localhost (25.red-80-39-155.dynamicip.rima-tde.net. [80.39.155.25])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm20949745f8f.35.2026.12.18.07.13.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:13:43 -0800 (PST)
+From: Xose Vazquez Perez <xose.vazquez@gmail.com>
+To: 
+Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
+	Martin Wilck <mwilck@suse.com>,
 	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Greg KH <gregkh@linuxfoundation.org>,
-	yunye.zhao@linux.alibaba.com,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Fri, 18 Dec 2026 07:52:19 -0500
-Message-ID: <2026-12-17-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+	Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Subject: [PATCH 0/5] multipath-tools: docs, hwtable and cleanup fixes
+Date: Fri, 18 Dec 2026 16:13:28 +0100
+Message-ID: <20261218151340.13534-1-xose.vazquez@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -72,43 +98,28 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-Patchwork-Bot: notify
 Content-Transfer-Encoding: 8bit
 
-> v2, addressing Sasha's review:
+Xose Vazquez Perez (5):
+  multipath-tools: collapse double spaces after periods in man pages
+  multipath-tools: remove duplicate header includes
+  multipath-tools: multipath.conf.5.in: uppercase acronyms
+  multipath-tools: hwtable: refine hardware entry comments
+  multipath-tools: hwtable: add Lenovo DSx200
 
-Thanks for the v2. It still can't go into 6.6 as is:
+ libmpathcmd/mpath_cmd.c       |  1 -
+ libmultipath/hwtable.c        | 17 +++++++++++++----
+ multipath/multipath.conf.5.in | 34 +++++++++++++++++-----------------
+ multipathd/multipathd.8.in    |  2 +-
+ tests/runner.c                |  1 -
+ 5 files changed, 31 insertions(+), 24 deletions(-)
 
-- 01/19 drops the raid456 suspend/reshape deadlock protection of
-  868bba54a3bc ("md/raid5: fix a deadlock in the case that reshape is
-  interrupted"). Upstream could drop it only because 4717c0287522 ("md:
-  remove old apis to suspend the array") removed every suspender that
-  holds reconfig_mutex. 6.6 doesn't have it and still has the legacy
-  mddev_suspend() callers (suspend_lo_store(), suspend_hi_store(),
-  level_store(), ...).
-
-- 06/19 makes md_start_sync() take reconfig_mutex, while 6.6's __md_stop()
-  still runs flush_workqueue(md_misc_wq) under reconfig_mutex on the
-  dm-raid raid_dtr() path: an AB-BA deadlock. Mainline fixed that with
-  db29d79b34d9 ("dm-raid: delay flushing event_work() after
-  reconfig_mutex is released"), which is neither on 6.6 nor in the series.
-
-- 14/19 makes raid5_make_request() return false (STRIPE_WAIT_RESHAPE) for
-  native md as well. On 6.6, md_submit_flush_data() calls make_request
-  directly and answers false with WARN_ON_ONCE() and bio_io_error(), so a
-  PREFLUSH write that crosses the reshape window gets EIO. Mainline
-  removed that path in b75197e86e6d ("md: Remove flush handling"), which
-  6.6 lacks.
-
-- 18/19 only narrows the md_write_start() false return that goes back to
-  dm during a flushing dm suspend; it doesn't remove it.
-
-- As asked on v1: an md or dm maintainer's ack on the 6.6 adaptations
-  (Yu Kuai, Xiao Ni or Benjamin Marzinski), and the 19/19 bi_status fix
-  in 6.18.y and 6.12.y before 6.6. I've asked for an md ack on your
-  6.18.y/6.12.y postings of it.
-
-Could you send a v3?
-
+Cc: Martin Wilck <mwilck@suse.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
+Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
 -- 
-Thanks,
-Sasha
+2.56.1
+
