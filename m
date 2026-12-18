@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577869;
-	b=vG4Y+qGWkdgtDos4RuZRxPe/HZHHYyaMeZvi8xpjR8sNEzDD9SP+bHtwyAtGi0fRdVZ+
-	 uYH9VkwxEVc4hgkLmvGQtb6DDEhFPHX87/1Q6XB5hLUxumNy2OvEFrQeg/2kkBwNygitg
-	 N+2kn9KqSTBuQXqYYCUM4scjX4W2dt/qesN6JMdwNKxe71zlFR5PMOErR3bdmDbYgt3xl
-	 r/idb+1de1sGZ0vmkN9SofqgI9Uf2qBe9DkHwzFSHBNhV8OGPMgX4tmQesr/wBVy5yZn/
-	 OLOeG2onAZD5/Xs0ZCzX6e9Wk0MrFvq9Sm1KqVdVFBHcc/wEoaGKzStAYh+iMKyefjg==
+	t=1797598383;
+	b=Wivjle0nUmd6kD08NY0hPWZVk/xPscAC6kQR8Uz5amjmCVcEuD5f0+H65SE5I3BwJhMi
+	 xV8F5HsesBNVBZAlbr2naDK9krNUJMaFlVc0Gt98H8ntcv5vLoZCAFuQT2RKz4qctsKjL
+	 pt1q3tz+KehP1hB4mL73sT6s2yWYs7mGNGaTt23PloKAHXcY7Q04QY9m+0q1XTdkNLUZv
+	 JOs676JjQiuK1tAtvUolxreMlIXNRoAykN1cDsWaPB1wtXzfwuOmizHowZRiDIU7nbB81
+	 k63UpOFvRTefhAtjV95zCopddFOgG2gaDP9q/epjzLZGJB6bwhvV3xaNJKlykao9kNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577869;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tjWsRh43grVbU2FY1BrQUHWSdW4RpmYENAoE5looXu0=;
-	b=CHGmEjP/zR6/4yjOOIZojwAkuoCvib9kLWWiP90I5pgQXo3iez5yIGHzbs+l0Cjy5moc
-	 Edo6yzcnqk5rTzCCAoQY9ON63hwtKALlBfT8bydjPSHAAw62W2cbK79HXHjzM2cq4WYWs
-	 3+3OMNFB30hVL8sKmimonVG4rk9PE9AHFXZ/NjE8n8I7aL0SqIKe1tyn8bK++vpnmsr+Q
-	 aBAfOq1U/gdZTGpzwy0ssf+1yWh5TrGLrNs0XA7Uz3Z4ILtMT5KOw+K5IRua2zKfGcCra
-	 z5dpU7EFOKsVtB1T1vMoBwGkuRAh4vRENS3VrVH3/eLSLBrizgZGpg2bnWjL/dN4giA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598383;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=cGXHzgERXqm3sxnHMl4IEUXCXm45x9Dd2EFepBVWg+4=;
+	b=e6fqhCp+nF77qDnE7ye5DwmZsmTTZrQXBbRNM2zf5cMSk4n4G39Q4LYKkUKXSxUXcGQi
+	 CbGQYwA82iPxt/0juZ05LR1y7sTMYXL2198rhRWV0tbUnl4TNCJrlmUTOdflIe5V5r76v
+	 ZV3QJopQYEMLgT/LNvX878R/N1ycgRxpNruGqjz0ioISgbPRzyO7E0KrrUaV9D0kxMz2d
+	 fGv7mXjr7QL1IYL74ew4YmpQqOT5zArSYZoHBAvmmYcwrQyZEnQiCfRXPtfyaaseDeRtl
+	 wD7HRd+qNv6LMhN+uQgXJSJEcjdfPQqYCtDw4hptkg3dtQaQVLYk9gFLH2cRBlvN01A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4W0dkR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPJTgVXl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753B2606A32D
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 07:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3811606A334;
+	Fri, 18 Dec 2026 12:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4W0dkR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E846B1F000D9;
-	Fri, 18 Dec 2026 07:11:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPJTgVXl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4751F000D9;
+	Fri, 18 Dec 2026 12:53:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577869;
-	bh=tjWsRh43grVbU2FY1BrQUHWSdW4RpmYENAoE5looXu0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ih4W0dkRjuJg9R/aLFeK7OHYcEMAxAAy1ZKdj5dJmWnXiLgr8cYeCkerKa7JGSKAH
-	 0RmHKa3sY0Ay/1t17y8RLTjejwszH9bLzC+JGL6g31f0evLqEvV+6PljWly9YcyWFS
-	 n3a7mwW9R1kdCatWm50m0UppQdBGRUhdLTufcxCGa5C8qWyFRBD+d6mqn7CSwt30fS
-	 BNcV2E+Ys4mPIyDe/sK5KB1HmVfVeXkuLdnliFOTYxTNwbXnbMMY/bDd0zt/kRNMxq
-	 /9miwpD0Z8PrdfIlJuO66sLLDAcu465aYwoWwIX7CHOJXZ5CvK1aYf9nVr32b72U4z
-	 j11BMrGPmk3Ag==
-Message-ID: <sashiko-outbox-276880@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dm-pcache: drain inflight writeback requests before
- freeing cache
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bilal Hashim" <AeeSec@126.com>, "Dongsheng Yang" <dongsheng.yang@linux.dev>, "Zheng
- Gu" <cengku@gmail.com>
-Cc: dm-devel@lists.linux.dev
-In-Reply-To: <179757704782.21560.11911078243335420161@126.com>
-References: <179757704782.21560.11911078243335420161@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797598383;
+	bh=cGXHzgERXqm3sxnHMl4IEUXCXm45x9Dd2EFepBVWg+4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dPJTgVXlO3c2lB9h2C4o+3h6UR2j/Xi+7VAnKyEvQ9I3+7iuog37Nxa5s9MnJYO0C
+	 kTWk2dNEy7GW5ZQGGrbl4IzNZQ6reqJ3l7sFwvS3/NzTeGpNqCW/toa7yMKLmPF7+v
+	 XcvPxSu7WspU0Rt0J1M7B9EeZx2V4i/falwdrPhK1RF2N5ehVh8gDEKOPFJYG1hEF/
+	 oBhbbe5BXmv0CaeCDipvBt8yzMBt92inXlPqP3Yo2fr8lmgh6Sc1d9ouOQYKQ9VgYf
+	 PU/3dXMzTjOCCk+SkuPz0W2CEbgxahbFI72e1KEWC624VTiIYfK3RP5l5CiwyjpDJg
+	 +WiXMdEW2GRzg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org,
+	linux-raid@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Yu Kuai <yukuai@fnnas.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	Greg KH <gregkh@linuxfoundation.org>,
+	yunye.zhao@linux.alibaba.com,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
+Date: Fri, 18 Dec 2026 07:52:19 -0500
+Message-ID: <2026-12-17-1-daily-reply-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -61,75 +72,43 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:11:08 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dm-pcache: commit message contradicts baseline commit
-  81ff7c16628f0
-- [Low] dm-pcache: missing Fixes trailer referencing commit 1d57628ff95b
---
+> v2, addressing Sasha's review:
 
-commit b6a8e728e7a02bcd4beae53cf47261a0d2edacc0
-Author: Bilal Hashim <AeeSec@126.com>
+Thanks for the v2. It still can't go into 6.6 as is:
 
-> dm-pcache: drain inflight writeback requests before freeing cache
->
-> During teardown, dm_pcache_dtr() waits for upper DM requests
-> (pcache->inflight_reqs) to finish and then calls pcache_cache_stop()
-> before backing_dev_stop(). However, background writeback bios submitted
-> by cache_writeback_fn() are tracked only by backing_dev->inflight_reqs,
-> not pcache->inflight_reqs.
->
-> In pcache_cache_stop(), cache_writeback_exit() calls
-> cancel_delayed_work_sync(&cache->writeback_work) without waiting for
-> already-submitted writeback bios to complete, and cache_exit() then
-> frees cache->segments via kvfree(). When backing_dev_stop() subsequently
-> waits for backing_dev->inflight_reqs to drain, the completing writeback
-> bio invokes req_complete_fn() -> backing_dev_req_end() ->
-> writeback_end_req() -> writeback_ctx_end(), which dereferences the freed
-> cache->segments in cache_pos_advance() and cache_pos_encode() and
-> re-queues cache->writeback_work after it was cancelled.
->
-> Extract backing_dev_drain_reqs() from backing_dev_stop() and call it in
-> cache_writeback_exit() right after cancelling writeback_work, so all
-> in-flight writeback requests and their completion callbacks finish
-> before cache_exit() frees cache->segments. Also avoid re-queueing
-> cache->writeback_work in writeback_ctx_end() once pcache is stopping.
->
-> Tested in QEMU (x86_64, KASAN) using a 512 MiB pmem cache device and a
-> dm-delay backing device: removing the pcache target while a writeback
-> bio is in flight reproduces KASAN use-after-free reports in
-> cache_pos_advance() and cache_pos_encode() before this patch, and drains
-> cleanly with no KASAN or lockdep warnings after applying it.
+- 01/19 drops the raid456 suspend/reshape deadlock protection of
+  868bba54a3bc ("md/raid5: fix a deadlock in the case that reshape is
+  interrupted"). Upstream could drop it only because 4717c0287522 ("md:
+  remove old apis to suspend the array") removed every suspender that
+  holds reconfig_mutex. 6.6 doesn't have it and still has the legacy
+  mddev_suspend() callers (suspend_lo_store(), suspend_hi_store(),
+  level_store(), ...).
 
-[Severity: Medium]
-Does this commit message match the current tree?  Commit 81ff7c16628f
-("dm-pcache: fix use-after-free of cache segments on teardown") already
-moved cache_exit() out of pcache_cache_stop() to dm_pcache_dtr() after
-backing_dev_stop().
+- 06/19 makes md_start_sync() take reconfig_mutex, while 6.6's __md_stop()
+  still runs flush_workqueue(md_misc_wq) under reconfig_mutex on the
+  dm-raid raid_dtr() path: an AB-BA deadlock. Mainline fixed that with
+  db29d79b34d9 ("dm-raid: delay flushing event_work() after
+  reconfig_mutex is released"), which is neither on 6.6 nor in the series.
 
-Because cache->segments is no longer freed before writeback bios drain,
-the KASAN use-after-free described here does not occur at baseline.
+- 14/19 makes raid5_make_request() return false (STRIPE_WAIT_RESHAPE) for
+  native md as well. On 6.6, md_submit_flush_data() calls make_request
+  directly and answers false with WARN_ON_ONCE() and bio_io_error(), so a
+  PREFLUSH write that crosses the reshape window gets EIO. Mainline
+  removed that path in b75197e86e6d ("md: Remove flush handling"), which
+  6.6 lacks.
 
-Stacking this patch on top of that commit also leaves dm_pcache_dtr()
-calling backing_dev_drain_reqs() twice back-to-back (through
-cache_writeback_exit() and then backing_dev_stop()) while cache_exit()
-stays split out in dm_pcache_dtr().
+- 18/19 only narrows the md_write_start() false return that goes back to
+  dm during a flushing dm suspend; it doesn't remove it.
 
-If draining earlier in cache_writeback_exit() and avoiding
-writeback_work re-queueing are still desired, the commit message and
-teardown flow should be reconciled with that commit.
+- As asked on v1: an md or dm maintainer's ack on the 6.6 adaptations
+  (Yu Kuai, Xiao Ni or Benjamin Marzinski), and the 19/19 bi_status fix
+  in 6.18.y and 6.12.y before 6.6. I've asked for an md ack on your
+  6.18.y/6.12.y postings of it.
 
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Could you send a v3?
 
-[Severity: Low]
-If this patch is retained as a fix for cache_writeback_exit() and
-writeback_ctx_end(), should it include:
-
-  Fixes: 1d57628ff95b ("dm-pcache: add persistent cache target in device-ma=
-pper")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179757704782.21560.=
-11911078243335420161@126.com?part=3D1
+-- 
+Thanks,
+Sasha
