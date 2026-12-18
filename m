@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637541;
-	b=mrSHExM0Y4YmTr5jAjOYAKcki49sOa7FxGzPyy1SsFRuJB3gJwq5aGMvPDHxvwFluoEv
-	 NOpXaC+FKO12WSyVmtyJv0+YXttYj/k7JyF1AfIF5F+0G2xkN20NLUS0yPsvNVePjeo0O
-	 jSBfrPgOeZzRGWddRuC2YkACEJCrg6Y4ZG0XI64gbMaB/tChCotDlpa19mMYprietBVCl
-	 V/iL8krNUoev404o/adqqt68/yEuJo9AWdg/mk9BZBRcgHrjqlvDnsM5XScBqnMYEDLw4
-	 BqDHlUVfwEwPERIZiIAbQkMszUajwqcFuXYosFqGcpzrqgD+0lIuXciivAVNUAelzSA==
+	t=1797637669;
+	b=zNqCDvYtLc5a+jbXRaEJWx+rQ8FioAzyB/4SdoXBws8lUcGQnRX/pRN61m7LrOH0czWl
+	 K0pN8LDK8RqGm7TutpMHK9YsvswNhVz/Y2Jtb8aM3LVqZ1Sw9C7fCe5hAx9FotfO6UtjI
+	 tpSto1VrvjjD6JOErAJgDLwLCVMwJ6PPB9fjcHtzuUuwYOyucucXAEy2xQ1QMjVZJlecP
+	 5NzvFELgVS0uOn2JLoOWW22tLYjdlJR01pD2KOAOKsk+XWGMDkBdq0SDvEFVPLFK9yok6
+	 2opXSGgyfTuG+0c7HQqHlSTWAZEhPCkIVlsDfhQ241kEOUhBViImeMmXFXJOMNKgFuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637541;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
-	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=h1NBTo0ObBmVUMxH3DmNwkN3UQNQtt+11KIYf/rsW8c=;
-	b=IaPFjapopZLHypoBQXqpEk2bODqQU39PGzAqf4BMI+WV85xjmJQAC2Bwk7dNqV79WyYA
-	 OEgojnymTrRRGDCRkROcnhuencHaGqf+5B/ONgi4afuvV7wk/13VI+49OyaSAmGEx6k7w
-	 oSKFW1Qaj0eN5q4kI9FN2Rr9aZto75HZImtHUbWhF/uBcazBEzZ7YwNrHYlITUAr/1HFC
-	 98Txq42O+b5Wg2vFnX+Lfxkzu/E2EW4FqY4ZhajIOrUHSwn1AxYbSi5yzc8xuQCEsSPXs
-	 merr8pHaghjct5pA4DVr0/skaSyAqpU8M7gGSYpUgiGHbeFNLBX/iIynOR105TXtgig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637669;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:To:Cc:In-Reply-To:References:Date:
+	 Message-Id:X-Mailer;
+	bh=N/1Jx2QjwrWcjHHE1z8SZPjXGyez9dTP8z35+ADLlSo=;
+	b=pFEeF25f7v45muNOEvrwVHxtfgDlFYLfzeZiYv8S+L76RpfCF5sK66/Ubf9Fs0FOHdzK
+	 jQ6E021KtGWNqjiHeNwGSmy4C/5NyJEDCHKk0/rC5vnFMMWvmBmXQSPx/FTaPh5KxSJso
+	 sn+54IT9FTYJWmnuOfy4NRJ0jUCygMPZB2xwbSPsLNfGTG/EwVYhZQQVS3XPGMiuFXuqB
+	 6IiehOt4J2+VmCquZ14dld/4jjyMKcgfELKiK5owIP5mrnEEaYkbUJz8vngv5ltq2q1ld
+	 E1qJmhME0gsT80ppOc3AKO9xIq7AjQOfltGki4odJDcxr+RbOcxQljJ4K+HGjdKleTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="Sa1yP/6v";
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="Sa1yP/6v";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dStAEdpU;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C900E606A32E
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 23:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C900E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D3E606A32D
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 23:47:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66D3E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Sa1yP/6v;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Sa1yP/6v
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 8037821C57;
-	Fri, 18 Dec 2026 23:44:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797637496; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=h1NBTo0ObBmVUMxH3DmNwkN3UQNQtt+11KIYf/rsW8c=;
-	b=Sa1yP/6vx4XnfxqTjbhdDu7qtbBWEtOkWgZb2rIV4wPm+Vg07cMyMDdhGGnuo2L3xqXhA8
-	BOVBfTsLdcS2vBElbF9z+yX6jopz3JRnZ9teH4aOrKOdxTC0dpPM3on3CydS9rIjj08boq
-	7odBM6aM3cI7rxTb4Y6pQmRbWDBz9lI=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b="Sa1yP/6v"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797637496; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=h1NBTo0ObBmVUMxH3DmNwkN3UQNQtt+11KIYf/rsW8c=;
-	b=Sa1yP/6vx4XnfxqTjbhdDu7qtbBWEtOkWgZb2rIV4wPm+Vg07cMyMDdhGGnuo2L3xqXhA8
-	BOVBfTsLdcS2vBElbF9z+yX6jopz3JRnZ9teH4aOrKOdxTC0dpPM3on3CydS9rIjj08boq
-	7odBM6aM3cI7rxTb4Y6pQmRbWDBz9lI=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 974041348F;
-	Fri, 18 Dec 2026 23:44:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id gh5SIHfFJWudCwAAD6G6ig
-	(envelope-from <mwilck@suse.com>); Fri, 18 Dec 2026 23:44:55 +0000
-Message-ID: <7fc31814f320b3046efdc8468312217ac3f8a6d1.camel@suse.com>
-Subject: Re: [PATCH v3 1/3] multipathd: add a flushing reload command
-From: Martin Wilck <mwilck@suse.com>
-To: Ganesh Andhale <gandhale@redhat.com>, christophe.varoqui@opensvc.com
-Cc: dm-devel@lists.linux.dev, bmarzins@redhat.com
-Date: Sat, 19 Dec 2026 00:44:55 +0100
-In-Reply-To: <20261216123437.19289-2-gandhale@redhat.com>
-References: <20261216123437.19289-1-gandhale@redhat.com>
-	 <20261216123437.19289-2-gandhale@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dStAEdpU
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso236555e9.1
+        for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:47:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797637668; x=1798242468; darn=lists.linux.dev;
+        h=message-id:date:references:in-reply-to:cc:to:subject
+         :content-transfer-encoding:content-type:mime-version:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=N/1Jx2QjwrWcjHHE1z8SZPjXGyez9dTP8z35+ADLlSo=;
+        b=dStAEdpUD5xKKunEGe3F5sxUZr2CUQgDbqqCnVtct+xyIe1bnENMWwFz2sFLEFjRse
+         61cGdsCKci1S6DXMGnjJTzEYhFH1g+OtHYUAyZGusjkyYkOumikrXiSr+cwrJbHpzZah
+         FZuNZtt5aBhOGFkey0TrrF8dme8erL0tQWQbDI5H1m5aUVCX8nAD4D+DWzGB/GUgF2k4
+         3Ho+b7u5QtEy2ukLxJqzE74TfzUQgfCynS4qJlL16lC76Md0P1k+3AUPhN0UCycvZcFX
+         vZ7QSIQOy4djPPMcMoETKNgAq1cdv2gdw3Nub3AkiYw81latOKtwF+M2ImYr6A4ETMXh
+         z6/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797637668; x=1798242468;
+        h=message-id:date:references:in-reply-to:cc:to:subject
+         :content-transfer-encoding:content-type:mime-version:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N/1Jx2QjwrWcjHHE1z8SZPjXGyez9dTP8z35+ADLlSo=;
+        b=poc+O9kkHjV9SqoYyBgBFNCoF3bOkA+24aK7QhKeb5PlmKKbP52cO8Xeog38Ovz1aw
+         WSgS5A6C+wNkLXrHUr3u6dL0o8dGA2lm3v/RjJxvuVVQIHC/654U4rRXGjg08a4ABBM/
+         kNZT0BYYLkNOgY1MV0G0TEOFxn8gxTzu2jsutpCrc4zHm0P3GQCXLwhpPMqSQMRxwhYZ
+         C1QDRIORKVuAWtnAPboQuBL0Eebj+I03nQAFYM7GEzNSuDNzEm0k+FE/ik3o82fsVKoQ
+         bE4x5ErmLzu/pEo4znLa37RgGMuVAAWeMli6+0UJqaItETmjau6ICsHoiq/x2RBeekLR
+         5eLg==
+X-Forwarded-Encrypted: i=1; AL+hErF8ucMgnOLab5XvSPPLXaVd+zGXJA1trccv6S94mqaih1VXJUNihysBpOL382kkwJzb2Oq7lWdMGw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEVOFr4SnhJ3qnkCxVRdo8KVELKB/t27ip6yBrqNHUciFWRpz2W
+	G1UpOuxNytLjtoF5WizDU28wQ/tqBELyqzSrLB08tiNPrQpNscll8OJPl0kHpDTCm5I=
+X-Gm-Gg: AZFdTZderqUdo4HvTs+QtSPFZGY651GIBNKGyEPufAxDYU7Nw/u9YwIPn3fICg5r5+s
+	U6Yyf7thIL2zMrv1sEOqUeBE8nKdj9x6pPFkQFWHxhJMJv9pqFw1hmyN1lYC60LsGSglbOE3a2f
+	RXWnDqIOH5mRWPIx0md32EGq/Hz/BFUhRb6zMFLNDhlMmsIVtmcclnarl2M/hUvNZ/D01OaPp+F
+	GqY/F/B5igbolZlZ24m2LCrz6LZ7g3v25qev6/6ato8Pf1jis1G0nWBA2Pmq5cAbd53HxTQExIU
+	pw8ITI0ZIxI78N3M57efu+22JoNWPR9UOJlMy/ARPDx8ylSsfE9iOVzYLI9e3gdX7t7cUY++67M
+	hqBIRr5qMY/fOEOXlS4Tpzd6HJVcmTI8CYLI9ov3Uvc55doBh93M5ZfnFZAjFq8YE18dgfM3qP6
+	vq1CK7laLhEodEUmq1TUvC4xlOIaucjFZKpoZn43VYCxatFFQAAYoG9rXfqo2Xi5K1+0g7+Zuk2
+	HPdbDJTgsS+AxuPfMPwvTqcLDo6R7xzlfD5i0WeioxjW5kvKdAXbIQ795xAxN3AXP9JWQFLbeDF
+	agJpeA2KQ6a1UaNydQZI+xrEgCc6ObeAFfcFnNepFsBd3Mu7I2wZyc/MBmKthEPBMnTYgMkyql0
+	tRTXvTQgTOdXSaCOtkKPwcE0Ls9JGBRE4m+9w0Q==
+X-Received: by 2002:a05:600c:4e16:b0:4bc:28aa:96bf with SMTP id 5b1f17b1804b1-4bd9e116a79mr175853245e9.23.1797637667660;
+        Fri, 18 Dec 2026 15:47:47 -0800 (PST)
+Received: from localhost (p200300de37172700e7f885d729fa4be7.dip0.t-ipconnect.de. [2003:de:3717:2700:e7f8:85d7:29fa:4be7])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bdb104a8f0sm3562905e9.12.2026.12.18.15.47.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 15:47:47 -0800 (PST)
+From: Martin Wilck <martin.wilck@suse.com>
+X-Google-Original-From: Martin Wilck <mwilck@suse.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -94,59 +92,33 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Spamd-Result: default: False [-13.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.com:dkim];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DKIM_TRACE(0.00)[suse.com:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 8037821C57
-X-Spam-Flag: NO
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 0/5] multipath-tools: docs, hwtable and cleanup fixes
+To: Xose Vazquez Perez <xose.vazquez@gmail.com>
+Cc: Martin Wilck <mwilck@suse.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>, 
+ Christophe Varoqui <christophe.varoqui@opensvc.com>, 
+ DM_DEVEL-ML <dm-devel@lists.linux.dev>
+In-Reply-To: <20261218151340.13534-1-xose.vazquez@gmail.com>
+References: <20261218151340.13534-1-xose.vazquez@gmail.com>
+Date: Sat, 19 Dec 2026 00:47:45 +0100
+Message-Id: <179763766538.588906.10963511994157683173.b4-review@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, 2026-12-16 at 18:04 +0530, Ganesh Andhale wrote:
-> Multipath maps keep their existing queue limits on a noflush reload,
-> even if a user changes a queue limit on an underlying path device.
-> A resize uses a flushing reload, but there is no command to request
-> one when the map size stays the same. Users must remove and recreate
-> the map to pick up the new limits in that case.
->=20
-> Add "reload map <map> flushio" to let users refresh queue limits on
-> an existing map. Reuse the flushing reload path used by resize and
-> preserve the behavior of plain reload. Document the risk of failing
-> queued I/O and add a CLI parser test.
->=20
-> Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
+On Fri, 18 Dec 2026 16:13:28 +0100, Xose Vazquez Perez <xose.vazquez@gmail.com> wrote:
+> multipath-tools: docs, hwtable and cleanup fixes
+> 
+> Xose Vazquez Perez (5):
+>   multipath-tools: collapse double spaces after periods in man pages
+>   multipath-tools: remove duplicate header includes
+>   multipath-tools: multipath.conf.5.in: uppercase acronyms
+>   multipath-tools: hwtable: refine hardware entry comments
+>   multipath-tools: hwtable: add Lenovo DSx200
+> 
+> [...]
 
-You have ignored all remarks I made about your v2 1/1 from Dec 15th.
+Reviewed-by: Martin Wilck <mwilck@suse.com>
 
-Martin
-
---=20
-Dr. Martin Wilck <mwilck@suse.com>
-SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnberg,
-Germany
-Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-36809,AG N=C3=BCrnberg)
+-- 
+Martin Wilck <mwilck@suse.com>
