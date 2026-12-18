@@ -1,110 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626701;
-	b=N0bRLi+/ql8QqyA6h6LN0KED+aAVL0+EEla+2BZRM2Y69EPi1scXQef/3PLoTPpxazMr
-	 rBhcmta+uX7JfAZ5dAObSGj9UrpBwJEfbaN3ENEjWlvoNDbrwpVcG/9jdbxf0XZ0hChrs
-	 WEkN08k65eFe0NSAZO/wPiBiLew2yhb1mh79uPNxUBbSWbjiIdBSVU88+4+H6IiYAt4/Y
-	 6rtrx9suuzKy3iCZCt41aYsAI4U2doz2KMp88p48IyqGo7wGODtW9ZpNfn1OUrCb5E3LP
-	 mWOOI36JdVmiaULhyXUS+3F7fMLIHlmf6PyZVMXm03sfcoq4YvWjEy3InvCti9yyabw==
+	t=1797626702;
+	b=yJZhbXdVVuGpwZfbx9mPUJdnfb30IVNr2jmGiwoovhj/2y3gk5z7CFEHNbfDZM7And1U
+	 lEzQHZ1aVFkEsYvQaLe44Tg28Swka3jkEDx9MKodnQQ2d+qjb7PStGX1MbuizTOm0rx/x
+	 xe+6wloYsUODMkvJbUQTLb5PiuDX+Gqkj2BMNJQiL1Oz85p1ROgDRJp0NEmpq+/wGkb9x
+	 5Y3yRLpCP6RQGoRGwn4XjSmGMHs0B/mbNt0Y5XFSUv0lqa2aBCtu/q2GlVm3v1e1wIeAk
+	 eDS4CXBun62WZBrls95kkfsWl+bSDzWWIOcKlHSwJ6MWlQyat7FToRkaphn8j1W2gvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626702;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=edLx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=;
-	b=B0+8s2K2Wpv2RUB7XA3EFwdhhb0Zt9eDAzS/hzK4f5PORsAtyPV/k/KKbsOS2M5YL/FS
-	 mCnzbXdk301uAA8UL30bWdpZ3U8dtOjRhOftFLv9YmzoUMy/x1UhZ3BdVaYUimSjxsnJF
-	 b/GLSu5CjUlgVHIUhB4AsTqxe3e0+kVp7yQlx8NfMHv/YRm0z8No3liY4OmVcSkctQuJk
-	 hy+hPFxQe08CPdGkUr8kH8Pkm2oH7JGkLe1oV/gflVjffMuP8qslILWDwJPF8iceJtZXL
-	 D8CoNQzeJD5IwPv3auC2TefUhAeqjxCFbT5/Q353aXs6lJvsA5LZn2iWTD22JJlaHJQ==
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=ydr+mKOWdnId9Xp3iUpiSWvywJGsDaVq/sAjyRH/nXA=;
+	b=b+fgZp1StZ2d8Z1E6hWXimq2uRWBpyYIDNG2vJ2DyKjVCss05VztD+5Ut+thTehVw2uE
+	 sDSxliLbPOiPKehATI9xq9gYUW6Cf2oa5cZ/6TjT8EETWFUVAtx1iTR4kUFJWoQP4pHJA
+	 ZhA/WKbxrOd3oIjf5Tz6FJRIt9UzZ8rjPETo9nOv9PHK22xXUjCDccuheHcMjpEhjRXMl
+	 zIcpt9A+h2ZFvlpGq+XAegp/t3i58XR5pHW7WkSDtJWd2DuWiun5xsPGbkJ2m8wa1TSML
+	 f6HzurfLtHKsa6koeiRZ1ee0SCR6YsrCvs+pPVpybzVX3Jk36PfPpYnKzCr5kQcHjmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZGf89lkV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P2xP717o;
 	arc=none smtp.remote-ip=103.168.172.141
 Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2D2606A69B
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2D2606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910ED606A6A7
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 20:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910ED606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZGf89lkV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P2xP717o
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 55DDB13808A1
-	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:44:59 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id E16AD13808C9
+	for <dm-devel@lists.linux.dev>; Fri, 18 Dec 2026 15:45:00 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 15:44:59 -0500
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 15:45:00 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797626699; x=1797630299; bh=ed
-	Lx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=; b=ARigwOsBvjtfT36RR9
-	yeSqGJAcg70tdBmLhhqepypLX3LbvdQSVUUUCJeQfDw3ailn1UGwUuyH6y9V0Kgm
-	CKpXtl97LiSblxAgf/UmKxGsg+UORTo8Kx9lrOqJDGRilyLHTaceUpmsd/5aoe6g
-	Gu6uqeFzPC4ll5WrL9LTLWgbX0VNMeU04s+t1g4YFUz9mqM/WqAhsA6DT5Dgx2pf
-	ZkWxTG+zqWzaWX6qLjUGCVgRlpWAf2yqXlaPR9T5beLK4XL41rmC07Gz/gxeIf9G
-	xfGUUPFjzbMmux9Ne1Q2/gW82TIgwsryoFKh5dSx8mADJGC7xABKu9JiYhQccSaC
-	p+kg==
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797626700;
+	 x=1797630300; bh=ydr+mKOWdnId9Xp3iUpiSWvywJGsDaVq/sAjyRH/nXA=; b=
+	ZGf89lkVU+V+et0cM8k1hx2tp4VVbRunbXOXumiHFO0FR249pMeJSoioNDoQPHUq
+	FD4qg0Bnb/J+HlCU5MiY+eZgTppezPYggdsybkTpkNWoHAn76JTRHHE/1QTiCO9j
+	lyczuAcm4VWZo5OqKMGMbHwCasQvSPrTuik0vE1NkPdqK4/o7nssUJbie8QWa9Xr
+	+A5GLkX3byiYInc/gLU7WqF0LqTFWS7BhRyjNdqDJddSrtHDYMVjmEEZOv0LISM6
+	1exUnCiDlS36+YD/4ctFj3eTK5ACJZX4iISiudNUrhN6SaVwnqhDADlRkMdB1aWe
+	1czWh7WnCeMM/YoXUXpRKQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797626699; x=1797630299; bh=edLx7lGGe14qpXVuK5PEdCHX4uLR
-	1UMG7uiWOf/YRqc=; b=CvaXOq+rf/4yO2hmULSSH0IN7XaACE3dDrSALpAiDkwU
-	A0q1nXw+RK6fnCyoZsyZwp+Fh3VORgLzVvsQXjCmiPUB+OUK6SO1AqPxAfyJEEww
-	dajy9Xmo+U6SNGIlphi/DgzBxv/4B4fBWVggyJ4GvrZPdy+7pvKA5YBeG1bqrOPR
-	p+G55TiOnx+6G2d0/YHp9Hy71GeGXLbdte3bno4vNSHIGubRB3CcsMtRs/O3dYkz
-	XF6JUC2hNdIdETUDrs3U8VXGEHEVbjind+zn8I4yqX9HwN3kXpAowuM30hmFDMPi
-	6EImCKaKp+ZSlwy4yaV1YLlSRP4iQ0J+eYCvo7sa1A==
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797626700; x=
+	1797630300; bh=ydr+mKOWdnId9Xp3iUpiSWvywJGsDaVq/sAjyRH/nXA=; b=P
+	2xP717o5ONJmamx+7flKN0ZEUN4UMeiZ7oTWEL/3SEu/+Ig1fE6hP3Q6vjw0vi/t
+	kc/NUhCdycpnN1fuInH+sW2at7ezymDeknX2NBPj0TK9W5jfRdFGN6/O7qEeKsdw
+	kAQSJbjQ/uxsUn9x3EhgrsshvwpPRepx/zhfMsixCeTtkK7TZtuJkuIGt3FM4jcW
+	4SVYhiy3hrqZD5/6MbM1dD6fVswfhEZAtN+nXxoQe492J+vabxcjidDxbhzs1FAW
+	Lf2h5lGRQggUy0An301g1tkskQuz+TqbWJ4FR862jjaPWi0sNkTmd+MQpDXI2O5K
+	QWweXKdBKMmR0vXy4S46A==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797626699; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797626700; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGRtLWRldmVsQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:iUGTdOPb8fRUZ5PN3CsG4qbdi9IzgCDQnzqnLdWgx6i0Qjm
-	CsWeFxHbBZUeDV+m9GdGQ8q6jRh+Z/EgXyVswVIiu0HbQ2hVjeCe0aEHeAi6f6dC
-	TQSJCX0By/5Jf05ovOkfPR1M6mRmPrvEoUqOIcuL9Lfbo27yrqKL1OfsnaJjW8Ve
-	BaoE5K7HPP3R2s8k4y6gF3x3+323cpFoyZvrNwRVl2FtwQk3U/eijyxgUri3ohga
-	rasdCKqIfgMQzytcCOrLv0SXqIChkUz4Zb26iL44TweT+0xQM9tKK2uMdFDsreNc
-	wsgMCrqvaWAWTJ/GB5yGX+vob2d7X42eKEPTfaA==;
+	s=fm1:rsa-sha256:IuBObu1jZPxGKRmIj2bb3gmnemsbHEk8RW3h6ttECsFf/N5
+	6UC6x82rGXGjD6DLaqZyZ7qFjTQm5xD59XyLk4pfghmjHEkXYbagBglu4GPpLXos
+	u8LEnaspcmnKSbXFDsZgxze2NcwjYq/6AP2xiOwBp1d5kpvNbzTB+JNpbNxba/kx
+	/6ueoRpLs8CPil2ahSjExuNjkmuLPD2mROF7p6qFYSqvSBSPQdPiUAnrOGNVq51k
+	ML8+EItehFkwTUsFilqEx0kKa9l9ClGC0oelR1JrIftR5WgCq65OmjgkMk/xpJ5z
+	G+6VtdQ6DaM/pcNG5ZOIcZ3ZHjLjpDyxaJpjIFg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:XywpT55aVdp2rhl/CeC6+lDVkhde5RDKKwpy9KZz5sg=:T48FjPt7eq6sKQ71A9W7ssuLm4qLDDvNNnXJG5c/ZGM=;
-X-ME-Sender: <xms:Spsla6e-uAavOb7zrH02lB3Zc53BDnqN9WGXkZ--Hu3APT5_AjMnDA>
-    <xme:Spsla-4PjY71HAZ139wO0m409-P3nt8LfEKEuR8DB5Uc6dvtUdPltRlswCT1ZhXXT
-    AydeYBrgVXzdMZOleRKgk23VsoNz3oFTLxkjXfV89NKCrrVB8ajlyHO>
-X-ME-Received: <xmr:SpslayJPh467UMBtVQTo3t0KpkSw4vs32qyAtanVY9c7vl6j6qGkIL0ln2HabY_IgXy1gs2H>
-X-ME-Proxy-Cause: dmFkZTGPkjAYD8hjcO7VKh2CJnAtW2j2KTOCfmYwT0N9LCkzv+ZYwE/LY2TFsX32uZWSDh
-    OZ1tha+T6eDy1NOfHHIvVtZ49MWDd1+BWQXWhqSr2XwjzLtNxR5tM9pja2ozv7LC/p4HTe
-    rxjHJGaydGCztNlTMLH5+Qf4TiDpjJQH9fzyzzV1EJqBqBHlm4xrrGXMECf9Q8w9DSTUU2
-    6BCKXYm+Xc3/7TAXD8Vpv7jpqZy2LWlGZ6p+3JKavamr+ZX18bCahtr0jgzvIT4xf7Ta5A
-    Sb7RGinCsID7Y+fxxfhEpG8pZvUVO7L2bGUGhHYGlOMcoLXKq+ohj65KTkyCGFuHzxdflZ
-    PS8fIIYi20cKWSn4mRzHZTxJuDMiS2DdUs8WvY9IonRn0TfpxyI8e4xae4SI/jm+IcQ3LN
-    JqGrfXANYGhOyfag8qdXV++Dq88T4BF0HYJ6ijeuvPd8LeAsQAjJiDDK/2ahLTixmWxgRM
-    8uCjt8LGxyzHkRzAjri9XUzJtdmoxTCyggBsGbg8gxJhfYbLZUfxSoUoBoEHWNgdz40cxt
-    bZGclt20T9LkfPDQ6XwLY8VuYdNFVOoT7ZlpQJqJjHUMyRwP4TMxwa5VT4CsNZ9TJF/Fwg
-    vjx64XgytPsuImYsuI+tWh0RKmrTo1fxJJSGdWOO0nHac+CrUNI3WZOSNo5w
-X-ME-Proxy: <xmx:Spslay7ZNU1vDiurSuEhROq0wGPn25tYIyFv_6NfsmPF2dk6LjzOFw>
-    <xmx:SpslaxbsE6aRO63i9VIWIj7YfFjJoHEUD8wxpNfhYZ1hxFuOOrg7Yw>
-    <xmx:Spsla5zg-bY69RDDj_8wa_rSaawEIfFoVOIx_aiRpKPnrVquhOLgcQ>
-    <xmx:Spsla9OJt1vCDsbSKOX8ISrieoskIMccySIfLnRwOlpyYJGVTBx05A>
-    <xmx:S5sla30tLSu-U4QYfIBqhl0BOFPaeP7cp00xlUtziR2E2d9WfPA5L1WB>
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:dPh+KpamXBDNEX9zYGHIoReoanhLAKSKcyvXPTL24tQ=:eXDWjCa/cNlkHSU82Rv/SKK9SSE+fUW/ItQme3cuU4c=;
+X-ME-Sender: <xms:TJsla-DtaTjtjOqdMaTsanD3UbVD035sY_cY6lRF36rhPF7i3J1Pcw>
+    <xme:TJsla_AnvyD7VGfxMD5joPue4GGgf4Fz_pr9W5kWKCs4OZwydgwf4keXpmCQ821qq
+    Mnfm5zT7ZIjP6L8hoCX7IcfcOEIhW_sN2WJX0YYT-8u101AMuErzItD>
+X-ME-Received: <xmr:TJsla_mrbzlR85Stm5pdE5LMMcbcmvPv-1n8YqgCZk9-CCa4Bp8g301udWWQzsMBYcgC5zVa>
+X-ME-Proxy-Cause: dmFkZTEP9oUb5LfO70oF3FjSHfH07yHioJP+GlVqqnJxivVumiJZA2VMPn/9b0M71daHCq
+    /rG0MnRBrlHUIymn9qs2O0gfcHdMlbH5QFacwHlwSE9ZkRLGzZA0HfboFYfsKHxZ+LHoMj
+    AM/Qbj5j4yBm237ygNdcSwpHQSogC8J89KStHD6UrxM3z8U5PExblC7YEbdVg7rd0B9ozp
+    SjvVrtgOGeh0S0NfufGn4aSOBmktBD6FnJocgTArbPIkh0EViBAf40m3J8qNljdjrQE6ny
+    6icTxIugZrUgbyHF4BKuy1H1E+uyGQ4rxztf0yG7k3lql7OiorpaJK7a51mkg24uS72QYx
+    26gZ9WsfX0VIfnfkj5aY3Y5l10wiUDO2La1U3ui/evXbwUtqHIEYN0GGprL8HxZ52jODzC
+    mdkhlPHiSc6SJY6CJa61zCuLVIxAOkaBS4n9vVFZ/ezwfrsdBT+nE49WSkbM1BzR+fQPG5
+    LhjZQIz5YDtGZSSD6Syr43gZsXc/4oc17p/l4Rqq4LmrBq7LfoKK0mreXOrBO4DIn1RmWD
+    6FVjVVgVYEPYHOb1VOs/EelCBzs5oACyRHDJM/Di/eXHmZ4ZZDHXpZJwEW3foz56Jh/m5Y
+    1V3QKPHsVD5FE5USw/LzXEJrB4rHNcFNRTJ4qJb+diKXa/UqUaA+Tok//Ptw
+X-ME-Proxy: <xmx:TJsla_g6RE6muQEvmeLWHXfXFKKb21JTAZGMRRR8h4U8zB5ImdhS9Q>
+    <xmx:TJsla5jOlYYPCJJNGH4Nlmm-8p6ovrZmf5nXYFNO5JhBa-Soh2pXbQ>
+    <xmx:TJslaxt6S8euaeQZN79jR05HyCNuIwKgiLJNoWG16mUyAQKXQ7IoWQ>
+    <xmx:TJslaxuNMm0JTfzNXBC_-F440e7szitbnF22m0Yk8VC295QC78rnxw>
+    <xmx:TJsla75dfK2oi0Q2DWjvHxkDkZONHQGMvhcpDwBdu4yR8Vkow5-DNHWz>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 15:44:57 -0500 (EST)
+ 18 Dec 2026 15:44:59 -0500 (EST)
 From: Josef Bacik <josef@bacik.io>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: Christoph Hellwig <hch@lst.de>, Alasdair Kergon <agk@redhat.com>,
@@ -112,13 +113,12 @@ Cc: Christoph Hellwig <hch@lst.de>, Alasdair Kergon <agk@redhat.com>,
  Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org,
  dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
  "Martin K. Petersen" <mkp@kernel.org>, target-devel@vger.kernel.org,
- linux-scsi@vger.kernel.org, Song Liu <song@kernel.org>,
- Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
- Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org
-Subject: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't support it
-Date: Fri, 18 Dec 2026 15:44:57 -0500
-Message-ID: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
-X-Change-ID: 20261218-b4-block-fua-3fd02455a1ec
+ linux-scsi@vger.kernel.org
+Subject: [PATCH 1/3] scsi: target: iblock: always pass on the FUA bit
+Date: Fri, 18 Dec 2026 15:44:58 -0500
+Message-ID: <20261218-b4-block-fua-v1-1-32ee5a629b93@bacik.io>
+In-Reply-To: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
+References: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -131,52 +131,45 @@ List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Hello,
+If the disk behind a LUN has a volatile write cache but doesn't support
+FUA, a power failure can lose writes that the initiator sent with FUA, even
+after the target has completed them.
 
-If a dm device says that it supports FUA although one of its disks doesn't, the
-block layer flushes the cache of that disk after every FUA write.  The file
-system doesn't know about these flushes.  If one fails, the disk may have
-dropped everything in its cache, but only that one write gets the error, and the
-next flush from the file system succeeds.
+The target says that it supports FUA for every disk with a volatile cache.
+But iblock_execute_rw() only sets REQ_FUA if bdev_fua() is true, and it
+doesn't send a flush otherwise.
 
-I'm changing XFS so that it looks at the result of every flush before it writes
-to its log [1].  That only works if it sends all of the flushes itself, so it
-goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
-downside is that an O_DSYNC direct write on such a device now flushes all of its
-disks, and not only the ones that it wrote to.
+Always set REQ_FUA if the initiator asked for FUA.  If the disk doesn't
+support it the block layer adds a flush.
 
-The other two are for places where that would make things worse.  The iblock
-target drops the FUA bit if bdev_fua() is false.  That's a bug today too, on any
-disk with a volatile cache and no FUA, so you may want to take patch 1 by
-itself.  And md doesn't return an error if a flush fails, so patch 2 leaves it
-the way it is.
+With tcm_loop on a virtio disk, about 1000 O_DSYNC direct writes didn't
+send a single flush before, and now there's one for each of them.
 
-bcache always says that it supports FUA as well.  It sends its own flushes with
-the journal, so I left that alone.
-
-I checked dm-linear, dm-striped, dm-raid and md on disks with and without a
-cache and FUA, in all combinations.
-
-This is against for-next.  Thanks,
-
-Josef
-
-[1] https://lore.kernel.org/all/20261218-b4-xfs-flush-v1-0-3456d4e0e42e@bacik.io/
-
+Fixes: d0c8b259f897 ("target/iblock: Use backend REQ_FLUSH hint for WriteCacheEnabled status")
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
-Josef Bacik (3):
-      scsi: target: iblock: always pass on the FUA bit
-      md: keep reporting FUA if a disk doesn't support it
-      block: don't report FUA if a stacked disk doesn't support it
-
- block/blk-settings.c                | 14 ++++++++++++++
- drivers/md/dm-raid.c                |  3 +++
- drivers/md/dm-table.c               |  4 +++-
- drivers/md/md.c                     | 19 +++++++++++++++----
- drivers/md/md.h                     |  2 ++
- drivers/md/raid5.c                  |  4 ++--
  drivers/target/target_core_iblock.c | 10 ++++------
- 7 files changed, 43 insertions(+), 13 deletions(-)
----
-base-commit: c94765da19fccd60a0c823f59de15c9582b643cb
-change-id: 20261218-b4-block-fua-3fd02455a1ec
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/target/target_core_iblock.c b/drivers/target/target_core_iblock.c
+index ea65d39fef884..a91eb58599daa 100644
+--- a/drivers/target/target_core_iblock.c
++++ b/drivers/target/target_core_iblock.c
+@@ -768,12 +768,10 @@ iblock_execute_rw(struct se_cmd *cmd, struct scatterlist *sgl, u32 sgl_nents,
+ 		 * is not enabled, or if initiator set the Force Unit Access bit.
+ 		 */
+ 		miter_dir = SG_MITER_TO_SG;
+-		if (bdev_fua(ib_dev->ibd_bd)) {
+-			if (cmd->se_cmd_flags & SCF_FUA)
+-				opf |= REQ_FUA;
+-			else if (!bdev_write_cache(ib_dev->ibd_bd))
+-				opf |= REQ_FUA;
+-		}
++		if ((cmd->se_cmd_flags & SCF_FUA) ||
++		    (bdev_fua(ib_dev->ibd_bd) &&
++		     !bdev_write_cache(ib_dev->ibd_bd)))
++			opf |= REQ_FUA;
+ 
+ 		if (cmd->se_cmd_flags & SCF_ATOMIC)
+ 			opf |= REQ_ATOMIC;
+
