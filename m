@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797657069;
-	b=hTavdCO8xoefuIyuOSpQi+OwLE7BCZufFvIVwlo76XylItmmV3d3P0eURIxxRvZmXRbe
-	 s4yDEoT2ZVNPhrB5+oE/aLVVpwrx/scWsHKJ4DdpFQmskpPVzQ54cccab8Alq4Rz/shel
-	 gblw4VcfQqZEworFVWw4cUMmFmt/EtjVs3hdF1aIhPAtyTCVgyhsQwSSOHaZY7A69M5W1
-	 KBwhDy4cd7D8fCE12RysiLdJQsYecK4+xPqrYlHhizcdjBwaIzBKsZDnkU41UxyAnr+cg
-	 643E1g8Z3kUELj+vweVbdV9pu4k792WVEwL6a7bKOyeinocThpAhOhlOJwRy8olG/nw==
+	b=FHWhkfYZ2DMS6dGQVqPqOQLnPAW50SWm4CFdNJRCWRggvfL8qK1edf+IaHIlNKIPWSkI
+	 0wimlmVwkN3/JmmHCkwfFQlexDWaxHVSQg25sSC+vVvCNR4XznEP1ea3bfM+QiYCm36CI
+	 8/89qYU/3f71fXFmJ1QvHdJtWr85ArQH5Oe9wF6/kLrwd2WYomHNQFq0hu81GvPQfDYEZ
+	 7AgDOpeNwQyepESBYPt+XWU9p6U2EzRQPpzDg23KXKmC6Xs73BektO3FoHcRUCoeK8UV+
+	 YSKGxsAImA7OIQaF3JVmKfgnMI1tMQJSrQzrPOtLrqA9zo/p1h0CWmMyvK/58hbFuMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797657069;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Bn26GdMWeNpUuE+S10R54NJ9mm3McJ9NtKx1ApUEogw=;
-	b=3Yz7FDBMIiSRHgS6TuLBrGrSk7pVfZ9MNoWyKR+8w+JDpdbFXYOgbNuUQ9TB1mtYOrZL
-	 /bYUyxJ6pVaI/73NizUBgy+9o2l4Ld58wkh3hgQTpLKNLn/W92iU9Z3g8qvZ0PCLBnKWR
-	 jgHNS71ACljihDLQSgoU73JKmn7ZH5HXq44F49HWprbzvWpfKqyFmihLIv1ULMfbtYIUV
-	 JUGNGjVXcJy0H1AWqRVeAGn2z9j7ZbJt1tMP7xiiMT3JNKguvzm2XgbIFwc4XeNZFjn2p
-	 t9BPvgdLadM8Cbh2I/gW2aWfXVd34CcgCezygOQH6WYs+AWN5hwgMsOvooJcIGljHMA==
+	bh=GHG01uRvXMj6vG7Xom/rsZMETxg2r9be4WPfP70Fmes=;
+	b=OZ5mVc/hKw4xNzGfDbZAHegtdfkBpEttu1X5EX8/xuPDZ0GC5Dm5mzcIuVF2v4l/z1gS
+	 ukiu5MfzT7N+WH7GmKBJ2M1BdSqCQwQcdUmfn9hksYHgY0LqUQQjpxjJJyBvpq84TEPR7
+	 7CN5L+dfSzNkYMuewHdwQl5VvU/IQzEwVEsGTXqJ5SpFSym+ne9bd0lIXizjtobPkKiCw
+	 MLgZfXvGvQphk65ftxovcAQEXQ9rM4zCy45yZvdr7fkb8BmTwx/1wVtM1WNR55q1E1z5A
+	 YLpapuqLVyBM5ZbarGNSpEOXzLOLMM3qkoCn/ViK/4fDiE7PAKmUEySmmujG9o/7nCA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1EZmGBQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BptZN3JN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0884A606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7A1606A338;
 	Sat, 19 Dec 2026 05:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1EZmGBQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BptZN3JN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797657068;
-	b=0mz0dBbhdiEEYGBgUpcnJFRGO6PNdgEGPH2mSpADBIe5nDVhQPuVm1I7fpG4z50tMX+p
-	 /Untg+yNBY5O+k/Y+NhKTf+Qo3kY21o6TkqupLAYp+RzAG+YL0i5Ge4f0gipoidD5HpXC
-	 GYjlrYsDC3cvEV2z2Rg3zUCjRHz0y3WY+KlxVNbv2nqR9JeOTkPd3C+x8+ZGdAe9QNF1C
-	 gPN3ysWdbILNa+U2J8INaz+QsPGtQEKCOzaDg0kc0eV9MYeFhj0WoilSTtQ2n2fodf3bg
-	 /6IRoEOyJa5PW5esCj2boOtRwMyu5aG/ffli1gPHwFBClC9Bya2T2vPfHQebcTVcOcw==
+	t=1797657069;
+	b=psk61o2eBSHA7GFAEwHEJSIjMnO6V0ibxIFc7+FPqJSaDibgYBam/QTAM5yjNjKikVHE
+	 zCghnWANuBrEBthav7bxd5c1RhVXd9lcVtxl6ogRkzRiBizhexp1dGmzW/F01mV59G6Nn
+	 K9ClIX7uxAy8kBL7Wq0a7cDnt3059ce0eZVKqZ+n5VQAi31eic5Jr3V5ya5TRTsyqeVdw
+	 M42LWZhGY+HVBJzRu6NulUCnJJ5Iusj5Yf/dTFtoSVwMf5Pckhuun47EDgEOrtRM16ZeT
+	 rx9cCrilifF/KEW7kVcAUSMHzcgPHEYWKIeGFcdIYaJio9IDqqJIMKjOBtH4KFIPVhg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797657068;
+	c=relaxed/relaxed; t=1797657069;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Bn26GdMWeNpUuE+S10R54NJ9mm3McJ9NtKx1ApUEogw=;
-	b=I9DoPqFmSO0uDSeeB1ay7DSTVf6753lnkzhYZYRGBebJgaQBSAIZEwd3ZQz938wavjxU
-	 XZviR+KU4yYuBdCM6Tq436znfwTS2tRmhbp196fSjWr/4MhoQqpwzb/Ec6v1Aj6SfytFC
-	 qw+7FDk9kBoIQNkQIqEhT+FKHOPVL6zoiMN1DQqMQMwTKrQuiz6mLCPcpxmmDkbh1/KmR
-	 jYvH88soBiyYTvgKFctDxK2bPRLhYTbq8Hyt/ntzPt2ckapUImLfArBj8JQJJd4rHMq3Q
-	 DJczi4r1sfqLtRbQoI3ENLbh6yn8Qymfu+lujap1RDuJdAi4Q2w4XMU8zvR1hQS3u3A==
+	bh=GHG01uRvXMj6vG7Xom/rsZMETxg2r9be4WPfP70Fmes=;
+	b=O0GRLwcyKGXGUe+sAaPDsizKlyJ8W3nYK3plb+//7dxHhvAe3s5LtbPBzH1MeowQ0y5Q
+	 sbJ9BxStJ/JqTNyDbGb/0i21rhZmnEcJBUogHP6DLTdxURyBemhS2W6IM7Qi/5ePXFFX7
+	 wga/ACTWfGOuyIqzyt0KYe7GujRBRqxjRkq1N3MjY6b5wEW0ldDpq1znDppmL8mcopr3D
+	 iDut9eh1bB1KV5y4t6IuwqcpAM0Uze6O9oYgZXz8wsF06cpLjGHUnTm2No1GnF35F1Ge0
+	 I9N7gKukj2WiR44mTq5zT5IpFHx1Z1mwLiMnysRqZlqYsp1ZYSJBW4HabSOR3qllNSQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3179D1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 666711F000DB;
 	Sat, 19 Dec 2026 05:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797657068;
-	bh=Bn26GdMWeNpUuE+S10R54NJ9mm3McJ9NtKx1ApUEogw=;
+	s=k20260515; t=1797657069;
+	bh=GHG01uRvXMj6vG7Xom/rsZMETxg2r9be4WPfP70Fmes=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=c1EZmGBQb4vBQFfhp2MlLLCtfVUkPMxkYHFUcb8FZu5pvMNQSW5PGBnLDAX5fgg8K
-	 33kzRGj7iY3WlVibvdTV5qa3PbICGTHWklyDG8O3YxizdQuDTad+Efs+dDREjrCBeY
-	 KQL4lZ0Y/VXVX6pfX4Gja4PemNwLKk54TKslSJD6XIzy+QxlTwloHlTn2VQjPBxnO9
-	 FwViREiB/qC8VxmoeywvyNaaAdIE1p0vCGWdOYd04fqBN1gpRTaxFiFMe6ePteV67G
-	 F3jlFp18yYyakyFjoK2PTeiqvHx4eI2fkI/h1KGy6RJLeAP+5cxW3fhmoXgGMrjY4d
-	 d8ZbqyHTstFyA==
+	b=BptZN3JNXRv6eKh+ZNf+1NEc3kIiNx+UkPUAcISqArcQb8OcM4YdtSxEHJafeWDYL
+	 yuOEtnLuJ7/don++FpmOQbn6jkuM3NSr4Z2O5AzmoqNkQ/zBBGjrvMyv6LaRfGnqIg
+	 FH6eRlxMy0TGlG63ytuciXEebpb/jyVOElRBwqrfb6Uj2ODUfEndJFzReAxJQzzcoD
+	 CPmKjkdUYGmCHnlud65vlAk2s6rMwRPFD62TqFNZu1Gr5Wf223E5RE+LJro3BXyLRV
+	 WWd8K/lwtFngAdSj1iW84EgPuNV6Ju6tuXyZvXiZmQXIHRhw3NNM+De5yPAmh1s1Zd
+	 RbL4I3vbV3buQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B3302556D2;
+	by lkml.kernel.org (Postfix) with ESMTP id E82E7556DF;
 	Sat, 19 Dec 2026 05:11:07 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
@@ -76,10 +76,10 @@ To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
  Benjamin Marzinski <bmarzins@redhat.com>
 Cc: Kees Cook <kees@kernel.org>, dm-devel@lists.linux.dev, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v4 1/2] dm-integrity: validate recalc_sector alignment in
- superblock
-Date: Sat, 19 Dec 2026 13:11:03 +0800
-Message-ID: <20261219051102.505-2-luob87709@gmail.com>
+Subject: [PATCH v4 2/2] dm-integrity: reject dirty bitmap and skip journal
+ replay in inline mode
+Date: Sat, 19 Dec 2026 13:11:04 +0800
+Message-ID: <20261219051102.505-3-luob87709@gmail.com>
 In-Reply-To: <20261219051102.505-1-luob87709@gmail.com>
 References: <20261219051102.505-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -94,11 +94,11 @@ List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797657062; l=5405;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797657062; l=3926;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=OMfuiPlpR6PVRAVIEIN1lekHTz3E+xFQlBREPh7mc+Q=;
- b=9/O65tpE8GaGpWMKMtHVLv8OzddA/bh71G8Ce0+KWJph1fscDQW125qZ+yQVRjPnLlEoL34vZ
- JEnLcSIfaIJCKgFgTp1zDJFjy18UYYgrdlh3wH/xguQreQDDtzXEBhV
+ bh=pnCVm9/68RVIDQLjSOCLXYjC49SzPGW3RKNAJP9d01Y=;
+ b=1fojyVV6VDupdVcLpyiLtoFqzNnAlhZPHLAh/cIxZiSf7tK6mmEZTu28bGeAoXhSjKftR3KTE
+ 5CxOsi+cmD8Dfxo0Tb3hiELanxQJUWAIXMyCrWPRy35k3UpPTKaIpr3
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -108,133 +108,100 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-When SB_FLAG_RECALCULATING is set in the on-disk superblock, dm-integrity
-assumes sb->recalc_sector is aligned to ic->sectors_per_block.  With
-block_size > 512 (ic->sectors_per_block > 1), neither dm_integrity_ctr()
-nor dm_integrity_resume() checks this alignment.
+In inline mode ('I'), dm_integrity_ctr() skips create_journal() and leaves
+ic->journal as NULL with ic->journal_sections == 0 and
+ic->journal_entries == 0, while ic->n_bitmap_blocks and
+ic->journal_section_sectors remain non-zero.
 
-If a crafted or corrupted superblock has SB_FLAG_RECALCULATING set with an
-unaligned recalc_sector (either on initial load or after the superblock is
-modified while the device is suspended), or has SB_FLAG_RECALCULATING clear
-with an unaligned inactive recalc_sector when opened with the "recalculate"
-option (so dm_integrity_resume() merges saved SB_FLAG_RECALCULATING into
-ic->sb->flags after reloading the on-disk superblock without zeroing
-recalc_sector), dm_integrity_resume() triggers immediate kernel BUG()
-crashes:
+However, neither dm_integrity_ctr() nor superblock_changed() rejects
+SB_FLAG_DIRTY_BITMAP in inline mode.  If a superblock has
+SB_FLAG_DIRTY_BITMAP set (either at constructor time or modified while the
+device is suspended), dm_integrity_resume() calls rw_journal_sectors() to
+read the bitmap into ic->journal (NULL), causing an immediate NULL pointer
+dereference:
 
-- In journal, direct, or inline mode, integrity_recalc() and
-  integrity_recalc_inline() pass the unaligned recalc_sector to
-  add_new_range_and_wait() -> add_new_range():
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:list_get_page+0x74/0x1a0
+  Call Trace:
+   rw_journal_sectors+0x249/0x580
+   dm_integrity_resume+0x60a/0x2040
 
-    kernel BUG at drivers/md/dm-integrity.c:1226!
-    RIP: 0010:add_new_range+0x2c0/0x490
-    Call Trace:
-     integrity_recalc+0x36c/0x1650
+In addition, when SB_FLAG_DIRTY_BITMAP is clear, dm_integrity_resume()
+calls replay_journal(), which only skips recovery mode ('R') and not
+inline mode ('I').  If dm_integrity_failed(ic) is set (for example, after
+a superblock write error in dm_integrity_resume(), such as when persisting
+SB_FLAG_RECALCULATING on a write-failing disk), replay_journal() jumps to
+clear_journal and calls init_journal(ic, s, 1, erase_seq), which accesses
+ic->journal[0] (NULL):
 
-- In bitmap mode without SB_FLAG_DIRTY_BITMAP, dm_integrity_resume()
-  passes the unaligned recalc_sector directly to block_bitmap_op():
+  device-mapper: integrity: Error on writing superblock: -5
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:init_journal.part.0+0x165/0x6c0
+  Call Trace:
+   replay_journal+0x1f2/0x18a0
+   dm_integrity_resume+0xbd9/0x22e0
 
-    device-mapper: integrity: invalid bitmap access (1,7def,3,12,2)
-    kernel BUG at drivers/md/dm-integrity.c:604!
-    RIP: 0010:block_bitmap_op+0x501/0x610
-    Call Trace:
-     dm_integrity_resume+0x1804/0x2040
+Reject SB_FLAG_DIRTY_BITMAP in dm_integrity_ctr() for inline mode, treat
+SB_FLAG_DIRTY_BITMAP as immutable in superblock_changed() for inline mode,
+and return early from replay_journal() when ic->mode == 'I'.
 
-Add a shared helper dm_integrity_recalc_sector_unaligned() and use it in
-both dm_integrity_ctr() and dm_integrity_resume():
-
-- In dm_integrity_ctr(), reject an unaligned recalc_sector when
-  SB_FLAG_RECALCULATING is set and will not be reset by reset_recalculate
-  (including the case where SB_FLAG_DIRTY_BITMAP prevents reset_recalculate
-  in non-bitmap modes when HMAC recalculation is disabled), while skipping
-  recovery mode ('R') and running after ic->recalculate_flag zeroes an
-  inactive recalc_sector.
-- In dm_integrity_resume(), validate alignment before persisting any saved
-  flags via sync_rw_sb() (so a rejected superblock is never written back to
-  disk with SB_FLAG_DISCARD_KEYED), restoring ic->sb_copy and failing the
-  device on mismatch, and zero ic->sb->recalc_sector when merging saved
-  SB_FLAG_RECALCULATING onto an on-disk superblock that lacked it.
-
-Fixes: a3fcf7253139 ("dm integrity: recalculate checksums on creation")
+Fixes: fb0987682c62 ("dm-integrity: introduce the Inline mode")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v4:
-- Rebased onto linux-next.
-- Extract dm_integrity_recalc_sector_unaligned() so dm_integrity_ctr()
-  also rejects SB_FLAG_DIRTY_BITMAP + reset_recalculate with disabled
-  HMAC recalculation when recalc_sector >= provided_data_sectors.
-- Move the alignment check in dm_integrity_resume() before sync_rw_sb()
-  so a corrupted superblock is never persisted with SB_FLAG_DISCARD_KEYED.
+- Update commit message trigger example from superblock read error to
+  superblock write error (thank you Kees Cook for testing and catching
+  this).
+- Fix inaccurate ic->journal_section_sectors description in commit
+  message.  No code changes.
 
-Changes in v3:
-- Skip recalc_sector alignment rejection in recovery mode ('R') and
-  when reset_recalculate resets recalc_sector to 0; zero recalc_sector
-  when merging saved SB_FLAG_RECALCULATING onto an on-disk superblock.
-
-Changes in v2:
-- Guard against saved SB_FLAG_RECALCULATING flags in dm_integrity_resume().
-
- drivers/md/dm-integrity.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ drivers/md/dm-integrity.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index b83bdde..23fdcb1 100644
+index 23fdcb1..cbb67de 100644
 --- a/drivers/md/dm-integrity.c
 +++ b/drivers/md/dm-integrity.c
-@@ -3913,6 +3913,21 @@ static bool dm_integrity_may_recalc_dirty_bitmap(struct dm_integrity_c *ic)
- 	return true;
- }
+@@ -3636,7 +3636,7 @@ static void replay_journal(struct dm_integrity_c *ic)
+ 	bool journal_empty;
+ 	unsigned char unused, last_used, want_commit_seq;
  
-+static bool dm_integrity_recalc_sector_unaligned(struct dm_integrity_c *ic)
-+{
-+	if (!(ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)))
-+		return false;
-+
-+	if (ic->reset_recalculate_flag &&
-+	    !((ic->sb->flags & cpu_to_le32(SB_FLAG_DIRTY_BITMAP)) &&
-+	      ic->mode != 'B' &&
-+	      (!ic->internal_hash || dm_integrity_disable_recalculate(ic))))
-+		return false;
-+
-+	return (le64_to_cpu(ic->sb->recalc_sector) &
-+		(ic->sectors_per_block - 1)) != 0;
-+}
-+
- static void dm_integrity_resume(struct dm_target *ti)
+-	if (ic->mode == 'R')
++	if (ic->mode == 'R' || ic->mode == 'I')
+ 		return;
+ 
+ 	if (ic->journal_uptodate)
+@@ -3881,10 +3881,13 @@ static void dm_integrity_postsuspend(struct dm_target *ti)
+  */
+ static bool superblock_changed(struct dm_integrity_c *ic)
  {
- 	struct dm_integrity_c *ic = ti->private;
-@@ -3954,7 +3969,17 @@ static void dm_integrity_resume(struct dm_target *ti)
- 		goto skip_writes;
- 	}
- 
-+	if (unlikely(dm_integrity_recalc_sector_unaligned(ic))) {
-+		memcpy(ic->sb, ic->sb_copy, sizeof(struct superblock));
-+		DMERR("Corrupted superblock, recalc_sector is not aligned to block_size");
-+		dm_integrity_io_error(ic, "superblock check", -EINVAL);
-+		goto skip_writes;
-+	}
+-	const __le32 immutable_flags = cpu_to_le32(SB_FLAG_HAVE_JOURNAL_MAC |
+-						   SB_FLAG_FIXED_PADDING |
+-						   SB_FLAG_FIXED_HMAC |
+-						   SB_FLAG_INLINE);
++	__le32 immutable_flags = cpu_to_le32(SB_FLAG_HAVE_JOURNAL_MAC |
++					     SB_FLAG_FIXED_PADDING |
++					     SB_FLAG_FIXED_HMAC |
++					     SB_FLAG_INLINE);
 +
- 	if ((ic->sb->flags & flags) != flags) {
-+		if ((flags & cpu_to_le32(SB_FLAG_RECALCULATING)) &&
-+		    !(ic->sb->flags & cpu_to_le32(SB_FLAG_RECALCULATING)))
-+			ic->sb->recalc_sector = cpu_to_le64(0);
- 		ic->sb->flags |= flags;
- 		r = sync_rw_sb(ic, REQ_OP_WRITE | REQ_FUA);
- 		if (unlikely(r))
-@@ -5430,6 +5455,12 @@ try_smaller_buffer:
- 		goto bad;
- 	}
++	if (ic->mode == 'I')
++		immutable_flags |= cpu_to_le32(SB_FLAG_DIRTY_BITMAP);
  
-+	if (ic->mode != 'R' && dm_integrity_recalc_sector_unaligned(ic)) {
-+		ti->error = "Corrupted superblock, recalc_sector is not aligned to block_size";
-+		r = -EINVAL;
-+		goto bad;
-+	}
-+
- 	ic->bufio = dm_bufio_client_create(ic->meta_dev ? ic->meta_dev->bdev : ic->dev->bdev,
- 			1U << (SECTOR_SHIFT + ic->log2_buffer_sectors), 1, 0, NULL, NULL, 0);
- 	if (IS_ERR(ic->bufio)) {
+ 	return memcmp(ic->sb->magic, ic->sb_copy->magic, sizeof(ic->sb->magic)) != 0 ||
+ 	       ic->sb->log2_interleave_sectors != ic->sb_copy->log2_interleave_sectors ||
+@@ -5312,6 +5315,11 @@ static int dm_integrity_ctr(struct dm_target *ti, unsigned int argc, char **argv
+ 			ti->error = "Corrupted superblock, journal_sections is not 0";
+ 			goto bad;
+ 		}
++		if (ic->sb->flags & cpu_to_le32(SB_FLAG_DIRTY_BITMAP)) {
++			r = -EINVAL;
++			ti->error = "Corrupted superblock, dirty bitmap not allowed in inline mode";
++			goto bad;
++		}
+ 	}
+ 	/* make sure that ti->max_io_len doesn't overflow */
+ 	if (!ic->meta_dev) {
 -- 
 2.43.0
 
