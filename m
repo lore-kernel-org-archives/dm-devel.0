@@ -1,86 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797740249;
-	b=HTSiTFjPN/Z+MG6giPeOsxzz/rymjgahwD2fvSwUeeuA4uT9lnYOvtmivc9OzSwgXKAq
-	 vyB2T1MT1tYQ3Zf/9jseq3uNAaTWAh7LedJ/an4W8ZYMerOCaYC1AFoo8zyCl6VWYSQnF
-	 Dl/PaHOLLdltbIPfmVltd+WNAzgLu4E3FDUfRn7eTbznVpmBZCjOyrmHHgxxaCxmNzNOj
-	 PoGiNTNhHUXlBb3KkUlbXnu4hExeuzcv4+TynkCurEXpbC5dRCXtPmLfjC8NAeQ0NZqY+
-	 bSMfWn7NNBDZbaIN7UJQqjz2Tt/yKxE3Bj6S3G448L6KFyY7SNJCS7dAQdPO7r7DhLw==
+	t=1797788878;
+	b=YOwJVLEim0/Xg9QccUDaHIQigOkSmPBjqcjEZaiRhM6QsU5d4H/DhAwK2+k+NGci5mHZ
+	 1TbuWiFpP0shGU9sAzj2VK3h/Uzfym0v/8NmJbMp4jVGgBqYwQkc5SLx3TP2YIqnhFZDg
+	 qrG34svUEUTTNP/Hy9oavCb4YuL7n+qL2C9+iejr5YVO6PFi51k/NZtyf6r6g9eCi7K/U
+	 IEW56dqypk4dcBO/3dEzrIqvpwvyQITVUprwAZw42jbK5Hca1FfsrmFbv2sK8W8I/DHIj
+	 Xxx+0yqHCy58kH/CmlBtiOOFErA3q5a6WbbCiZN4Q4PjHA/hOcgcz0TJJvWyjbneBEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797740249;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=D6hjGhBLT/9VDqv++aoh1RzuHAAWUDMW6QcYglkdnOk=;
-	b=WZbseP2N3CIfKnxIGym9zeeMehAzP1ifwBNIifMea96k56t4cNW6wtQ6lZ1LXvIInubX
-	 6tHCL1QdpwkjDi+0a9y0y3j6kHYyhKnuakzC0hRAa8odkwH23aUaXSc0b05itY/vnh6Gu
-	 WADXTM2/0OVrIGN1b6LNk3xszZOus9uChiMt4m1u7mu0BOjkj3ywRNMViK4QLzX5m+smS
-	 lsDjLoTuqAYGC1Vr3/eGr1di/RoLoP7sMYu4tL2EQLFZ5w9eGVKkl4T19p7VZ6QSLK5xa
-	 PG1LpQN2/7bd6DLoTV4P+KnhG5U9zuAQRoM+W3EkTWSLuEbeecpb7k7YBetGNM9H1qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788878;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=92DlcrpyScWIhgro/VHegwv6HwojLRRyAcxDSa+xLIE=;
+	b=wzwCR6ZuHyfC3w/XDs7jWWLlYBpK6bavLES+R04mMxVp7CCklR7Ch07f0o+AdXQVWdWG
+	 D8InEjzl0AZUFTh1HYdWs4R8Sx9nSkxhOLr+aJLnW3ChghiDU8d6iMhR/vws9a7lhe9CH
+	 5za2evMvfSbL0wioMqgts2z7KmMX6Kc5Fq7Jx6b6YzsgyjPhXuFo0JiDTKHQVNbWtN7T9
+	 JEa/LWXwB0MXPWH/as/K/t52DPh0S1MiL80VcCwHZIRHh9ipyrQ4Xu+z38zLDaVjea78+
+	 E8gr0ZJcQ0SfKtkFBNbg5m3uB//TMuNgNj4kH/zLFmhLahs4XyHGly+erInwziDL5Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I541jsYt;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=VW9kq9FK;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF9C606A31A
-	for <dm-devel@lists.linux.dev>; Sun, 20 Dec 2026 04:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF9C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFCD606A339
+	for <dm-devel@lists.linux.dev>; Sun, 20 Dec 2026 17:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFCD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I541jsYt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797740247;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=D6hjGhBLT/9VDqv++aoh1RzuHAAWUDMW6QcYglkdnOk=;
-	b=I541jsYtirYPk9FsiznA+VanVqYPN75KyG6HUGD+GFtMOUq++hNUL+UFjg5BNuVGuWKKD8
-	vK6D5LlIEKY94FKSbo2cJsDEeU85az5TieQ/ORvyiYrs879KMQy2lnzwzh7YOqDHx0ZOId
-	gRGxabR58fIdhu8src9RMSEavvrI9Ss=
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com
- [209.85.167.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-438-WlMfPVq-N7mc1kTkA0iTtg-1; Sun, 20 Dec 2026 04:17:25 +0000
-X-MC-Unique: WlMfPVq-N7mc1kTkA0iTtg-1
-X-Mimecast-MFC-AGG-ID: WlMfPVq-N7mc1kTkA0iTtg_1797740245
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4dab94dc3e7so4312155b6e.0
-        for <dm-devel@lists.linux.dev>; Sat, 19 Dec 2026 20:17:25 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797740245; x=1798345045;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D6hjGhBLT/9VDqv++aoh1RzuHAAWUDMW6QcYglkdnOk=;
-        b=aAyw0pa964E1LMXMJG81mPdmbYaWFe4F6lX2IWy/D3+hbroCLuMlLbTskJpJWLuHIn
-         tSG0nwAVdZchnh/MTpmuug5CzbrGfIRsIciBTAgZXtpgLJeRWwCEZDmG3+luoSK4W19f
-         SDZeP3K2Hzhec06AbyiNfKO/f2j+QU3jDBNw2vFpjpXef4XEGUc6xhpjvRu765b0wOoe
-         90z/rZx6ZZ1RvKMpgZbV8vSbPC4nbfwgSJzhImyR1ck9JonWKKRWF04EeRvJLArrGryC
-         DcAJnndBiAdt2mx0w/gQCQVBhQGMQF1Z/3AJFHOciOA5WfdE7ZeB4zbbHJ2k6byflAFb
-         XMvg==
-X-Forwarded-Encrypted: i=1; AL+hErFdNyFbU4a0NfBvjQTVtMqePOhaWUH7887xxBBuqtUU8g6HU4cCQMc6lYq39+/yC1MY/VIGwtESyg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEQw+ZwCmfEsmxGv/4v4/N1BwWPkQ64PFRV8Uu+qhhHi7u2qyd2
-	1l68frWG0BGj08WUawj9mI5bJBTYA7BRkdRpQtf7FZHdP+5fRDZ7y48mDmetDys4GYmQEj5AWcV
-	WuGb6PSoZF/p9jSQQS0MJJj85WLHwZLy6p62C9b3AvHSWLR8pVAWrlc+AEdEbMB78p92Lq5xZB9
-	D7biu4w1WnI8W3XePIto9WFZJaGGMHhYjdXbA=
-X-Gm-Gg: AZFdTZdCv5aE5tJCntCXjcj5GoaJy/IYhJw5lTaVnxeOviROP+G0dKHBs+LKzNz5HIQ
-	DzwG0CNAwqQGfd6buk3jZIBKtOChF1u/GWYi4C+//KRxIenbQt9sgBDteiiO03DzVJIFXjUvg6z
-	YNBCJ3SRheZDTvN/f0A930U23/kVapjd3E6hMbSm00h+TcUt9y4ubjtioO15PYk652jLMT
-X-Received: by 2002:a05:6808:50a1:b0:57e:6f22:6430 with SMTP id 5614622812f47-5853e772205mr2726915b6e.3.1797740244923;
-        Sat, 19 Dec 2026 20:17:24 -0800 (PST)
-X-Received: by 2002:a05:6808:50a1:b0:57e:6f22:6430 with SMTP id
- 5614622812f47-5853e772205mr2726905b6e.3.1797740244531; Sat, 19 Dec 2026
- 20:17:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=VW9kq9FK
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jspkn5D15z5B1J4;
+	Mon, 21 Dec 2026 01:47:45 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797788865;
+	bh=KanUSkU8b0Y8FK2CL0eRBrQ5aFGwAZAYvEX1X+lvlDk=;
+	h=Date:From:To:Cc:Subject;
+	b=VW9kq9FK9/2j9wFd24tmu9DPBPY4z1w5498BC7fm7BWQqKY4tKKmUFl5QJTGrCrOb
+	 KS3Pg27sDwpxN/u80dORkhx5I+V4NM8ZDB965eIobzJ5q+KJLFB+RZIHkqnl2gIB+B
+	 NzgSSdF8cRrRw1YgZDbxKnRiVPzipstHsV1+2xkgQMkTbEq+aNuzwhY49QvoxzzJ4c
+	 8Nzml6V+5Sl0JT5MNNYTzsQHaGvvy+Hdi9/1YtZGQyiG9PDQ4AG3nIqngt32oYJTIL
+	 SXcXLRUlC5EdnGnWD2g7G1FdXyqSFQK6n2KS/v53CS1bzFn22WEazOWUu2GN3o2jqy
+	 2CppAuVezHUAQ==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl2.zte.com.cn with SMTP id 6BKHlewi059783;
+	Mon, 21 Dec 2026 01:47:40 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 21 Dec 2026 01:47:44 +0800 (CST)
+X-Zmail-TransId: 2afa6b2814c0f2a-c04ce
+X-Mailer: Zmail v1.0
+Message-ID: <20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn>
+Date: Mon, 21 Dec 2026 01:47:44 +0800 (CST)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -89,69 +69,105 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261216123437.19289-1-gandhale@redhat.com> <20261216123437.19289-2-gandhale@redhat.com>
- <7fc31814f320b3046efdc8468312217ac3f8a6d1.camel@suse.com>
-In-Reply-To: <7fc31814f320b3046efdc8468312217ac3f8a6d1.camel@suse.com>
-From: Ganesh Andhale <gandhale@redhat.com>
-Date: Sun, 20 Dec 2026 09:47:13 +0530
-X-Gm-Features: Aa3M54rZH0908P1V7YfCik2qL6yFTjKxcLOlxEMvLpLB8S_XHU6EVmeaJbyqqoU
-Message-ID: <CADDVwmBCoHgNOhn_dj5H-ZoG5dT4N9O_RuKR_u7zQs6gi6r+nQ@mail.gmail.com>
-Subject: Re: [PATCH v3 1/3] multipathd: add a flushing reload command
-To: Martin Wilck <mwilck@suse.com>
-Cc: christophe.varoqui@opensvc.com, dm-devel@lists.linux.dev, 
-	bmarzins@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 0iDQWVaBokzJH4QzzCPN4lG46nPYlFBHTpItxiNaPOc_1797740245
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
+        <mpatocka@redhat.com>, <bmarzins@redhat.com>
+Cc: <sarthakkukreti@google.com>, <ebiggers@kernel.org>, <bgeffon@google.com>,
+        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyXSBkbS12ZXJpdHk6IGRvY3VtZW50IHRoZSBzY29wZSBvZiBtYXhfYWN0aXZl?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BKHlewi059783
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Mon, 21 Dec 2026 01:47:45 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2814C1.000/4jspkn5D15z5B1J4
 
-Hi Martin,
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Apologies for the oversight. I missed your December 15th review
-comments when I resent the v2 patch.
+Administrators can tune max_active through sysfs, but the mapped
+device's disk name does not appear in the workqueue name. Show how
+to find the current limit using the device's major and minor numbers.
 
-I have now addressed your feedback in v3, including renaming flushio
-to flush, rejecting flushing reloads when no
-active paths are available, standardizing the logging, and updating
-the documentation and parser tests.
+Explain which work shares this per-CPU limit and when verification
+can bypass it. Clarify the try_verify_in_tasklet description so that
+it also covers inline verification and fallback on a cache miss.
 
-As you suggested, I have also combined the flushing reload, help, and
-show version patches into a single v3 series.
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Changes in v2:
+- Show how to look up the workqueue by major:minor and account for
+  changing IDs across table reloads.
+- Describe the per-CPU limit on active work items, including data
+  block verification and hash tree prefetch.
+- Clarify when try_verify_in_tasklet can bypass the limit and when
+  verification falls back to the target's workqueue.
 
-I will send the updated series shortly.
+v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
 
-Best Regards,
--Ganesh
+Tested on next-20261204 in QEMU with and without try_verify_in_tasklet.
+Checked the sysfs lookup across a table reload, changed max_active and
+restored it, and read from the mapped device before and after the switch.
+Rendered verity.rst with rst2html --halt=warning.
 
+OpenAI Codex helped check the review comments against the source,
+revise the documentation and commit message, and run the tests.
 
-On Sat, Dec 19, 2026 at 5:16=E2=80=AFAM Martin Wilck <mwilck@suse.com> wrot=
-e:
->
-> On Wed, 2026-12-16 at 18:04 +0530, Ganesh Andhale wrote:
-> > Multipath maps keep their existing queue limits on a noflush reload,
-> > even if a user changes a queue limit on an underlying path device.
-> > A resize uses a flushing reload, but there is no command to request
-> > one when the map size stays the same. Users must remove and recreate
-> > the map to pick up the new limits in that case.
-> >
-> > Add "reload map <map> flushio" to let users refresh queue limits on
-> > an existing map. Reuse the flushing reload path used by resize and
-> > preserve the behavior of plain reload. Document the risk of failing
-> > queued I/O and add a CLI parser test.
-> >
-> > Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
->
-> You have ignored all remarks I made about your v2 1/1 from Dec 15th.
->
-> Martin
->
-> --
-> Dr. Martin Wilck <mwilck@suse.com>
-> SUSE Software Solutions Germany GmbH, Frankenstr. 146, 90461 N=C3=BCrnber=
-g,
-> Germany
-> Gesch=C3=A4ftsf=C3=BChrer: Stefan Gaiser, Jochen Jaser, Abhinav Puri (HRB
-> 36809,AG N=C3=BCrnberg)
->
+ .../admin-guide/device-mapper/verity.rst      | 29 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+index 9e9d4b8157c0..8669d8671795 100644
+--- a/Documentation/admin-guide/device-mapper/verity.rst
++++ b/Documentation/admin-guide/device-mapper/verity.rst
+@@ -169,9 +169,12 @@ root_hash_sig_key_desc <key_description>
+     can no longer be turned off.
+
+ try_verify_in_tasklet
+-    If verity hashes are in cache and the IO size does not exceed the limit,
+-    verify data blocks in bottom half instead of workqueue. This option can
+-    reduce IO latency. The size limits can be configured via
++    For I/O within the size limit, dm-verity may verify data blocks
++    inline at I/O completion or in softirq context. This can reduce latency
++    when the required hash blocks are cached. On a cache miss, verification
++    falls back to the target's workqueue.
++
++    The size limits can be configured via
+     /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
+     correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
+     IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
+@@ -321,6 +324,26 @@ is available at the cryptsetup project's wiki page
+
+   https://gitlab.com/cryptsetup/cryptsetup/wikis/DMVerity
+
++Workqueue tuning
++================
++
++For each dm-verity target, ``max_active`` limits how many work items can
++be active per CPU on its workqueue. Data block verification and hash
++tree prefetch queued there share this limit. Verification that completes
++inline or in softirq context with ``try_verify_in_tasklet`` is outside
++this limit.
++
++With sysfs enabled, use the mapped device's major and minor numbers to
++find its workqueues. For example, to check the limits for ``dm-0``::
++
++  # dev=$(cat /sys/block/dm-0/dev)
++  # grep -H . /sys/bus/workqueue/devices/kverityd-"$dev"-*/max_active
++
++The numeric suffix can change when the target is recreated. During a
++table reload, both old and new workqueues may appear. Check the paths
++again after switching tables. To adjust the limit, write a positive
++integer to the selected ``max_active`` file.
++
+ Status
+ ======
+ 1. V (for Valid) is returned if every check performed so far was valid.
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.43.0
