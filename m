@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832681;
-	b=Y5XsxKJLfyZqQOnVCGz66L9qiiTv9TG827hRJhQS9pMYX935S2+jt3de7PdYJEnPQBeh
-	 SVq6TFtb/27aypHDvbRDgWoiCQcBNHYCAa7Sqe7OBagysvmzibzamPh50g6fwPHuHhvJR
-	 VBf+hYIzeVZHH1kiVVeXQjPPcUgZSooYauXdhbPPUkILWmURnmg+EoBTpMygiPQehQ0Zt
-	 eqnXrGFhxYs8anVADyAH5TzsbmPWuiUyfJ2UsbN9Rj35VUZORO/kU2poIK8+AUuZYetOo
-	 /RuXxipKjFPVdgjtYZmmrgXIvjcigcKw6RqHEm83woeMm9fWkr+acuWi/xEdPIDHd7A==
+	t=1797838200;
+	b=brPx3adLvKYitL4/qEkTYC2xLkARQyahFOTKRxn2UQn4AyrkpF672vBWcu1Igr13EQ3E
+	 yIOBTBRSU/pDdGXd/OSGRYTayWBu6sz8fNxFxoh/kPtZ2BJc3/xvgF87yf2E3kZc3R0Ch
+	 i35EEqnOUjp9gwzH9wYxJTWYibPGsl+7lDwGTnjvPq/isjJALLnsHPDLwIB4A46UQn9CM
+	 xoXvNhfmudrf1IngjvdnRixB3fPvENMAHhzthC5nojTd0CtLWVkMFjFncsTaDhMZ+Zr/z
+	 evmr838LJNBhaOKygAgDCKi4KHNzVdqYcIiQ3yq2RoDsyJ014BhDy0gktgJHPV2wtYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832681;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=mPbhzeRWeio6jcZMh0EF/7EfjXp6dBaetIZBySqcQEQ=;
-	b=x84fo+QhxPvB2bYrSvERG5aT67rGTTKnKVEA7QaHM3k6KaWka1W3XDioOUwA4hCEXkXC
-	 nw2wMLZlaD3NTyAFWuZajq3rKBYLdv/CZldAsCAyuXGwDgBrqpgzUplu9Hhnoya0lVQOs
-	 YwcP4hrI05yJ9OtOCeCaZtLtpzG8gOeZFbO7P+TcnwzaILcNzZ5btNuj7CG7ixEJDTPAO
-	 T95Qi5gh5+S0IQNOHWSaWFYJKkWpb5+6WjPOtlDK82bN+w4Zjr1dT9LqBiixBc51A8fto
-	 7+iw/w8WjqC0IjBTKTBoLI3tdTc0jVjC8d0x0vBgeCK1RslEV6FH8/N5InC70pkFmfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838200;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=AnXhriAXJUpJ5EzMr1zmPlgEHlClFap+kNZmysPEJyc=;
+	b=fPDBNtfYrlJrPBo7wxMMqrNfwiXMdCENxUYFPxita9bimVXYfRF+cOX6qAy32RhEvmDG
+	 KskjbpTV4edOJELQkGUvZM9Ivy9zh2V+TwpNoonm+MvRAPwSfVxyyMqSjcH5n4GV/U+mp
+	 r2bAQKbE1B4YHM0Z5e/gHyJGu5fj5z8PMtSFoONVAEJAs7VFKA8sv6ZNvwjDLGlvuJDW5
+	 Crc1+MSsrr1CQIuR/otcovANejzhzY90e0jJoFSY7C61DX5CRnDaQwPMWHaw1Xz+FPnPY
+	 fHLDSyS+bW+YS3mtB7B7rjtc2G8Oip7E7pI6CYlNFNd523znlVqAMARxxWD3C1ByTpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUMJ2h4G;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bnCYT6eF;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4805606A31A;
-	Mon, 21 Dec 2026 05:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4805606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93146606A333
+	for <dm-devel@lists.linux.dev>; Mon, 21 Dec 2026 07:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93146606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUMJ2h4G
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=mPbhzeRWeio6jcZMh0EF/7EfjXp6dBaetIZBySqcQEQ=; b=aUMJ2h4GEdtQTtL4f+gGRwzJRK
-	G0keyqFeV0q/uvcf32SJrBpi5hdM+SGNa56XLRUUM4F1ktZh3XUbUXt3xFjPtJgCwJcBtni1jFkFD
-	dMmuiuciMCNnCAWjCXKgksimcUkZbCACZl4sukAtAYTal/JB1kUxNw9iGMIwh3JeE1FrVp0ArG2Wh
-	6RKfDDdE5A/DDXlJGjs9kYOmYVp7PLBHOEcJHniuNRhrfBtKeZ0omiRQHfaSO5LnoEsbnj/C298BC
-	n9uNHjJtmWZcw04udkSr9Gk/cg+hVanQiv9UqKsB1Mv2IyaIdNmLkZUuL+6FDAd6xQ5Xu8UTRP+cj
-	5n7TQatQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWPH-00000007Ef5-1Otc;
-	Mon, 21 Dec 2026 05:57:59 +0000
-Date: Sun, 20 Dec 2026 21:57:59 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>,
-	target-devel@vger.kernel.org, linux-scsi@vger.kernel.org,
-	Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
-	linux-raid@vger.kernel.org
-Subject: Re: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't
- support it
-Message-ID: <ayi_52iIFeCK4CkT@infradead.org>
-References: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bnCYT6eF
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jt8zN27Snz5B1Jy;
+	Mon, 21 Dec 2026 15:29:52 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797838192;
+	bh=AnXhriAXJUpJ5EzMr1zmPlgEHlClFap+kNZmysPEJyc=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=bnCYT6eFGh0SfAB6TWbHCtjykjrxL9qlno0T1n4bFhLs7wK5bPYX8NhRXxt1JIWEI
+	 2EHEH/RDyrRKqlJ8ROQGAyLhSxe8jKrxTLrvvB1x7jqVTCNP+A2Q7i87KSPu79KVHW
+	 wp0j58M+peJcncybP4syQWiTH3y6VrKZvXCuRdIaS6sPEzWBf0Lh/Qk46bJPUcsS+1
+	 ArbLxFQ7Zhra1R6BzGzHBGGKiNkkmr41F5oa9Mxs7HYll6q01P0Xrota7zIw028V+5
+	 Ux7TDc08JDyIkFhw5BYmTmeo86t/V3+aV0ZRnCVVqHvJo+F01lW1GuDHzhdA4761Wg
+	 bSPd24vr2pJJA==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6BL7Tjh9087795;
+	Mon, 21 Dec 2026 15:29:46 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 21 Dec 2026 15:29:48 +0800 (CST)
+X-Zmail-TransId: 2af96b28d56cf22-62029
+X-Mailer: Zmail v1.0
+Message-ID: <20261221152948037OSngdU2JzhOueMoeZFufm@zte.com.cn>
+In-Reply-To: <CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com>
+References: 20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn,CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com
+Date: Mon, 21 Dec 2026 15:29:48 +0800 (CST)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -71,39 +72,46 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <sarthakkukreti@google.com>
+Cc: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
+        <mpatocka@redhat.com>, <bmarzins@redhat.com>, <ebiggers@kernel.org>,
+        <bgeffon@google.com>, <stevensd@chromium.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2Ml0gZG0tdmVyaXR5OiBkb2N1bWVudCB0aGUgc2NvcGUgb2YgbWF4X2FjdGl2ZQ==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BL7Tjh9087795
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Mon, 21 Dec 2026 15:29:52 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B28D570.000/4jt8zN27Snz5B1Jy
 
-On Fri, Dec 18, 2026 at 03:44:57PM -0500, Josef Bacik wrote:
-> Hello,
-> 
-> If a dm device says that it supports FUA although one of its disks doesn't, the
-> block layer flushes the cache of that disk after every FUA write.  The file
-> system doesn't know about these flushes.  If one fails, the disk may have
-> dropped everything in its cache, but only that one write gets the error, and the
-> next flush from the file system succeeds.
+Hi Sarthak,
 
-That's exactly the same situation as a non-stacked device not supporting
-fua, right?
+> Thanks for the documentation fix. Slight correction here: verification
+> also falls back to verify_wq when it cannot complete without sleeping
+> (e.g., error handling/FEC), not only on a hash cache miss.
 
-> I'm changing XFS so that it looks at the result of every flush before it writes
-> to its log [1].  That only works if it sends all of the flushes itself, so it
-> goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
-> downside is that an O_DSYNC direct write on such a device now flushes all of its
-> disks, and not only the ones that it wrote to.
+Agreed. I'll update the option description to say that verification
+falls back to the target's workqueue when it cannot complete in that
+context, such as on a hash cache miss or when error handling (including
+FEC) is needed.
 
-I'm not sure that is a good idea.  If a FUA write fails your devices is
-almost certainly toast no matter if it is emulated or not.
+> I agree with Eric: the workqueue tuning specifics should already be
+> covered in the workqueue documentation and internal workqueue
+> naming/lookup details should not be in the verity documentation
+> either. Adding it here just adds more scope for drift if/when
+> dm-verity's workqueue usage or WQ_SYSFS tunables change. The same is
+> true for dm-verity using dm-bufio and dm-crypt also using WQ_SYSFS.
+> Please drop this section and keep just the try_verify_in_tasklet
+> update.
 
-For the log buffers, which are the most common use for FUA writes in XFS
-we'll already shut down.  For direct I/O pure data overwrites we
-currently don't, but we probably should.  And if someone wants to argue
-against that, I think a BLK_FEAT_FUA_EMULATED might be a better way to
-expose this, and we'd have to set it at least for all stacked devices in
-addition to those not exposing a FUA feature because stacking devices
-might have to clear the fua bit when a new device is added, which would
-be racy for the file system.
+Agreed. I'll drop the Workqueue tuning section and send v3 with only
+the try_verify_in_tasklet update.
 
+Thanks,
+Shao
