@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872167;
-	b=GmGheTjvPndq76b2NT7pBfxgBvbjyhGEggQEIBj94IDG96Zal2ffuJ7cBIcH0lNBD9Bh
-	 OXZm/xYjazxXM5nrI4MlG/HYwOiUXvrRAdK+V1j95tjRdlo1/DFxajtXfN5xxGifTziVJ
-	 GN7CrPnpJsMFwfFD4jv9WOczYCN8vPWnMYjd5o3x5l+8pXFrO7HcGo6AjDN/u/S+hmvWg
-	 BXNpgelzvd5nECbB3WkL1fmyX70uvdJz2Sg4liDCs+OWsX+PSLjX5n14afiznLNsI7LC0
-	 Bov6CsLfTehy9BKaHXmFio5HeZDZ8x8t5SjY0rYW4Lzl5onentpUvskqVO5QqibF7oQ==
+	t=1797878646;
+	b=yQR8AIDl7ScftjpRHDQVLQUdglSDKLRcJlzrfEdrNet3DqBnJhII5go6HaPfV8DD+Nmn
+	 JPX3RrvEaGX8qmYUwqE9s7jR1keUKskfdQeh82235iBLNkVti4TpLmFmkHi5kE87LWdCB
+	 vnDwX0UZbw4OInyCfTFyPmtqrPMeeZtZ99PHgvVF1qaZNIPk4OgWHb6sjogkfPOFCWHVx
+	 siZMujPCT1A92c9VGE03PedmsEL7aVJ2c4DV/uG/Sl0X5LDeB+QQWYdQhXMP55BAVZ82O
+	 +XknuHGsbHEDYvUZt2gRBft3/o1LpJyOt2A+2eNOrKjtbgZ7cSOoAP9sQGpnfHCfSWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872167;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=ybmsVNgIGVRgH+jJRM0pVl5WszadVEkmNb5Qa1qOQ9o=;
-	b=ygI9FE8UXCNNTYyGNwwLox9hAx6LGh8ltdVWcRiqu9AvXqYPedjFAP3PK/r2PzOKWeAo
-	 xE2zuFEabK6+SdY8JVr+uY9cg3KHCzuttR/cYOseg4aszNSSntK6wwvZYB5jyE+CHjHm6
-	 g2vKQAGmsc/iEQdxYbWVhSFj17Xgr1R/fo24rQ4BOrI0TwgDIA8prHKEpbWtviYD9mbrk
-	 mmCFysdNwjIdrNwLmDu9qcHSIHAyUs4eJiUn9jJuD7MUzW8nk4zC1Fx7rBXxm+F6YyCzW
-	 5UTv9JFG9tJ6ZB6uHCHl+xy4x/y0jsW2eAb+SjHEIOcuYj5GatsmfmFPB5P2zsunIOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878646;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=khC3gluJ2Y+DPSM7bt68KBxYPlmBkCpRF/WmpXXIjAo=;
+	b=xUg0tqktqeLfu7GmTD0fDOwpbivWKXwvmbA4afslhcW2F3gDNtQ+QVQ3/aAfgIAo1+tg
+	 FkumBSB513uyomRrK3yjhiBMkCWXTdoRLIeL7VqUPBzfd2cT6foZwsN9TVkBhyNwXHH8F
+	 Lz8kxVmJLwgZ0U5rdRwr5zwHTEzDjNH9W6eV6nPtgMSm4fsUUrcbpoI4a/Gvi1ck/W5lJ
+	 hf4qS+EX4wYVX55lQv03NyM+ZfGO9p6rbFr0lpU3y7L+jZraGNLEhjXWxia3Av7Gd8Lw+
+	 j4FXBLGAXrheFwuFArnwKpNHPnbQESlnMfnxUcH2xuZoE+nq4AhKf4nF31tzjVTaRdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iMEaVABL;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGFOXHbz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1AB606A330
-	for <dm-devel@lists.linux.dev>; Mon, 21 Dec 2026 16:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1AB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDEE56073B43;
+	Mon, 21 Dec 2026 18:44:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iMEaVABL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797872165;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ybmsVNgIGVRgH+jJRM0pVl5WszadVEkmNb5Qa1qOQ9o=;
-	b=iMEaVABLDAy5GzAP/0GGaMR4/W/3WySypeSbBRsmOUG9MaPYxBiJYoJoouQHPxOtRSRYDn
-	+PqUaoZWHhrJARH1F1A0MAaGKS5zU41vIJ/dww4lELwGYmIvmF1ASilCsF5WyxEDsdOIIA
-	spVHkaf47IQqocqGo/tu4WodGR7PS+o=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-663-6aHKKMRlOc-0R9upFlY8wA-1; Mon,
- 21 Dec 2026 16:56:02 +0000
-X-MC-Unique: 6aHKKMRlOc-0R9upFlY8wA-1
-X-Mimecast-MFC-AGG-ID: 6aHKKMRlOc-0R9upFlY8wA_1797872162
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C1C081956057;
-	Mon, 21 Dec 2026 16:56:01 +0000 (UTC)
-Received: from gandhale-mac.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 892031800BFC;
-	Mon, 21 Dec 2026 16:55:59 +0000 (UTC)
-From: Ganesh Andhale <gandhale@redhat.com>
-To: martin.wilck@suse.com
-Cc: bmarzins@redhat.com,
-	dm-devel@lists.linux.dev,
-	mwilck@suse.com
-Subject: [PATCH v3 3/3] multipathd: add an interactive show version command
-Date: Mon, 21 Dec 2026 22:25:47 +0530
-Message-ID: <20261221165547.39982-4-gandhale@redhat.com>
-In-Reply-To: <20261221165547.39982-1-gandhale@redhat.com>
-References: <20261221165547.39982-1-gandhale@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGFOXHbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B4F31F000DA;
+	Mon, 21 Dec 2026 18:44:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878646;
+	bh=khC3gluJ2Y+DPSM7bt68KBxYPlmBkCpRF/WmpXXIjAo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BGFOXHbz5yaq66tlG8TFfP1LPilbWrCaYgUEKeAzu6FslRjuGWHUYvGnDcKjv7OOy
+	 4f5FaKgmjWwi8jNtAaPAm4CadzECahsZoaiIHfpRzryDvvtwDCowh+v9F8sGnJ/tag
+	 18oAJ/dbifDMAYGLqJNq1C2JKbV5vKU+o/B6meTp0i1y8q44mNNjyRz63R1G8E3isQ
+	 x+Bjm/AXgpOrudB6MY4Ksqn9ZVtnwbQfO8Hv01ZoOQHtB5g50li4BcVJnQjDycSmCl
+	 YLWV72BcT/1yhCO6BvS5E6zLnJLFbY3y0TZHUjFhR5tgypJubFKuVD0vRwAZz/VUXl
+	 rlV8ba+wbHLYA==
+Date: Mon, 21 Dec 2026 18:44:04 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Sarthak Kukreti <sarthakkukreti@google.com>
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Brian Geffon <bgeffon@google.com>,
+	David Stevens <stevensd@chromium.org>, dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-verity: export verify_wq to sysfs
+Message-ID: <20261221184404.GA16085@google.com>
+References: <20261116223301.1706170-1-sarthakkukreti@google.com>
+ <20261216201143.GF2008@quark>
+ <CADR0QSKk7zwpDhe9XoWPQyYivBmh8Diofgj8_d0DD4Z+sUu37Q@mail.gmail.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -80,169 +62,67 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: hIMRW2UGH_6UDoqSJaAQ2MjZg5ZotEv5Xd1qYNsLDr4_1797872162
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CADR0QSKk7zwpDhe9XoWPQyYivBmh8Diofgj8_d0DD4Z+sUu37Q@mail.gmail.com>
 
-Collect the multipath-tools, libdevmapper, kernel device-mapper, and
-dm-multipath target versions in one reply for troubleshooting. Reuse
-libmp_get_version() and print unknown for any unavailable component.
+On Sun, Dec 20, 2026 at 07:38:08PM -0800, Sarthak Kukreti wrote:
+> On Wed, Dec 16, 2026 at 12:11 PM Eric Biggers <ebiggers@kernel.org> wrote:
+> >
+> > On Mon, Nov 16, 2026 at 02:33:01PM -0800, Sarthak Kukreti wrote:
+> > > Under heavy concurrent read bursts, dm-verity workers blocking on
+> > > dm-bufio reads or locks can cause workqueue concurrency management to
+> > > spawn hundreds of per-CPU kverityd threads across the system.
+> > >
+> > > Export verify_wq to sysfs via WQ_SYSFS so userspace can inspect and
+> > > configure workqueue attributes (such as max_active) per dm-verity
+> > > device under /sys/bus/workqueue/devices/kverityd-<dev>-<id>/.
+> > >
+> > > Co-developed-by: Brian Geffon <bgeffon@google.com>
+> > > Signed-off-by: Brian Geffon <bgeffon@google.com>
+> > > Co-developed-by: David Stevens <stevensd@chromium.org>
+> > > Signed-off-by: David Stevens <stevensd@chromium.org>
+> > > Signed-off-by: Sarthak Kukreti <sarthakkukreti@google.com>
+> >
+> > How is this planned to be used?
+> >
+> 
+> The intent is to let ChromiumOS cap max_active on heavy-read devices
+> and evaluate tighter concurrency bounds across lower-end platforms.
+> 
+> On an 8-core system, we hit 400+ per-CPU highpri kworker threads
+> serving verify_wq during heavy concurrent read bursts after commit
+> c25da5b7baf1 ("dm verity: stop using WQ_UNBOUND for verify_wq")
+> switched max_active from num_online_cpus() to 0.
+> 
+> > I wish people would focus on having the kernel set good defaults.  These
+> > tunable knobs keep appearing, and they tend to be tied to implementation
+> > details that change later (try_verify_in_tasklet, use_bh_bytes, etc.).
+> > Also, many users of dm-verity do not touch the knobs and do not get the
+> > benefit.
+> >
+> 
+> That's fair. I had tested out several variants of this:
+> - Switching back to WQ_UNBOUND regressed tail latency for devices.
+> - Switching the default max_active back to num_online_cpus() was close
+> to the current default in our tests, with minor latency differences.
+> 
+> The current max_active is still a good default for most systems;
+> standard WQ_SYSFS just lets users fine-tune it on lower-end platforms
+> without adding a custom dm-verity knob, similar to dm-crypt.
 
-Register the command without the map state lock. Both show version and
-list version are available to non-root users. Document the command and
-test both spellings and their supported abbreviations.
+Was try_verify_in_tasklet enabled during these tests?  It should be
+enabled, as it greatly reduces overhead for small reads.
 
-Suggested-by: Martin Wilck <mwilck@suse.com>
-Signed-off-by: Ganesh Andhale <gandhale@redhat.com>
----
- multipathd/callbacks.c     |  2 ++
- multipathd/cli.c           |  1 +
- multipathd/cli.h           |  2 ++
- multipathd/cli_handlers.c  | 38 ++++++++++++++++++++++++++++++++++++++
- multipathd/multipathd.8.in |  6 ++++++
- tests/cli.c                |  8 ++++++++
- 6 files changed, 57 insertions(+)
+There's also the pending optimization
+https://lore.kernel.org/dm-devel/20261207052524.8555-1-ebiggers@kernel.org/
 
-diff --git a/multipathd/callbacks.c b/multipathd/callbacks.c
-index 5ebf9d87..e664800d 100644
---- a/multipathd/callbacks.c
-+++ b/multipathd/callbacks.c
-@@ -9,6 +9,8 @@ void init_handler_callbacks(void)
- 	set_handler_callback(VRB_LIST | Q1_MAPS, HANDLER(cli_list_maps));
- 	set_handler_callback(VRB_LIST | Q1_STATUS, HANDLER(cli_list_status));
- 	set_unlocked_handler_callback(VRB_LIST | Q1_DAEMON, HANDLER(cli_list_daemon));
-+	set_unlocked_handler_callback(VRB_LIST | Q1_VERSION,
-+				      HANDLER(cli_list_version));
- 	set_handler_callback(VRB_LIST | Q1_MAPS | Q2_STATUS,
- 			     HANDLER(cli_list_maps_status));
- 	set_handler_callback(VRB_LIST | Q1_MAPS | Q2_STATS,
-diff --git a/multipathd/cli.c b/multipathd/cli.c
-index 5918daba..cbb60f1f 100644
---- a/multipathd/cli.c
-+++ b/multipathd/cli.c
-@@ -201,6 +201,7 @@ load_keys (void)
- 	r += add_key(keys, "group", KEY_GROUP, 1);
- 	r += add_key(keys, "reconfigure", VRB_RECONFIGURE, 0);
- 	r += add_key(keys, "daemon", KEY_DAEMON, 0);
-+	r += add_key(keys, "version", KEY_VERSION, 0);
- 	r += add_key(keys, "status", KEY_STATUS, 0);
- 	r += add_key(keys, "stats", KEY_STATS, 0);
- 	r += add_key(keys, "topology", KEY_TOPOLOGY, 0);
-diff --git a/multipathd/cli.h b/multipathd/cli.h
-index f1bb5851..4a9c4e67 100644
---- a/multipathd/cli.h
-+++ b/multipathd/cli.h
-@@ -65,6 +65,7 @@ enum {
- 	KEY_KEY			= 83,
- 	KEY_PATHLIST		= 84,
- 	KEY_FLUSH		= 85,
-+	KEY_VERSION		= 86,
- };
- 
- /*
-@@ -86,6 +87,7 @@ enum {
- 	Q1_ALL			= KEY_ALL << 8,
- 	Q1_DAEMON		= KEY_DAEMON << 8,
- 	Q1_STATUS		= KEY_STATUS << 8,
-+	Q1_VERSION		= KEY_VERSION << 8,
- 
- 	/* byte 2: qualifier 2 */
- 	Q2_FMT			= KEY_FMT << 16,
-diff --git a/multipathd/cli_handlers.c b/multipathd/cli_handlers.c
-index 85f454e8..2ce702de 100644
---- a/multipathd/cli_handlers.c
-+++ b/multipathd/cli_handlers.c
-@@ -44,6 +44,44 @@ static int cli_help(void *v, struct strbuf *reply, void *data)
- 	return 0;
- }
- 
-+static int cli_list_version(void *v, struct strbuf *reply, void *data)
-+{
-+	static const struct {
-+		int source;
-+		const char *name;
-+	} components[] = {
-+		{ MULTIPATH_VERSION, "multipath-tools" },
-+		{ DM_LIBRARY_VERSION, "libdevmapper" },
-+		{ DM_KERNEL_VERSION, "kernel device-mapper" },
-+		{ DM_MPATH_TARGET_VERSION, "kernel dm-multipath target" },
-+	};
-+	unsigned int version[3];
-+
-+	condlog(3, "list version (operator)");
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(components); i++) {
-+		int ret;
-+
-+		if (libmp_get_version(components[i].source, version))
-+			ret = print_strbuf(reply, "%s: unknown\n",
-+					   components[i].name);
-+		else if (components[i].source == DM_LIBRARY_VERSION)
-+			ret = print_strbuf(reply, "%s: %u.%.2u.%.2u\n",
-+					   components[i].name, version[0],
-+					   version[1], version[2]);
-+		else
-+			ret = print_strbuf(reply, "%s: %u.%u.%u\n",
-+					   components[i].name, version[0],
-+					   version[1], version[2]);
-+		if (ret < 0) {
-+			truncate_strbuf(reply, 0);
-+			return 1;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static struct path *
- find_path_by_str(const struct vector_s *pathvec, const char *str,
- 		  const char *action_str)
-diff --git a/multipathd/multipathd.8.in b/multipathd/multipathd.8.in
-index e9324e8c..13cb3b41 100644
---- a/multipathd/multipathd.8.in
-+++ b/multipathd/multipathd.8.in
-@@ -235,6 +235,12 @@ paths, and whether multipathd is currently handling a uevent.
- Show the current state of the multipathd daemon.
- .
- .TP
-+.B list|show version
-+Show the versions of multipath-tools, libdevmapper, kernel device-mapper, and
-+the kernel dm-multipath target. Unavailable versions are shown as
-+.BR unknown .
-+.
-+.TP
- .B reset maps|multipaths stats
- Reset the statistics of all multipath devices.
- .
-diff --git a/tests/cli.c b/tests/cli.c
-index ad38a1d1..86dea6a0 100644
---- a/tests/cli.c
-+++ b/tests/cli.c
-@@ -121,6 +121,10 @@ client_test(s, "s", ESRCH, 0, false);
- /* partial match works if it's unique */
- client_test(sh, "sh", ESRCH, 0, false);
- client_test(sho, "sho", 0, VRB_LIST, false);
-+client_test(show_version, "show version", 0, VRB_LIST | Q1_VERSION, true);
-+client_test(list_version, "list version", 0, VRB_LIST | Q1_VERSION, true);
-+client_test(show_ver, "show ver", 0, VRB_LIST | Q1_VERSION, true);
-+client_test(sho_version, "sho version", 0, VRB_LIST | Q1_VERSION, true);
- client_test(add, "add", 0, VRB_ADD, false);
- client_test(resume, "resume", 0, VRB_RESUME, false);
- client_test(disablequeueing, "disablequeueing", 0, VRB_DISABLEQ, false);
-@@ -190,6 +194,10 @@ static int client_tests(void)
- 		cmocka_unit_test(client_test_s),
- 		cmocka_unit_test(client_test_sh),
- 		cmocka_unit_test(client_test_sho),
-+		cmocka_unit_test(client_test_show_version),
-+		cmocka_unit_test(client_test_list_version),
-+		cmocka_unit_test(client_test_show_ver),
-+		cmocka_unit_test(client_test_sho_version),
- 		cmocka_unit_test(client_test_add),
- 		cmocka_unit_test(client_test_resume),
- 		cmocka_unit_test(client_test_disablequeueing),
--- 
-2.56.0
+Together they greatly reduce the number of work items that are
+scheduled.
 
+Also, did you notice the work piling up on one CPU?  Configuring the
+disk's queue to use rq_affinity=2 can help with that.
+
+I'm just wondering if tuning max_active is targeting the wrong thing.
+
+- Eric
