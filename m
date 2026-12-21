@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844776;
-	b=xS8xOGDfWlX8n+dYEyNFig+rRbD58JKgTgh4oqoKxTnsfa1BYSyRJvtjwplwlKB8/7X2
-	 /NGSquC4eEosfRxEmDvU2nG3CmJ3VgQNBnI+6IVaCsS66fupAS0QIwBUD6Pd0U3i26Zzl
-	 z8RSm3NMx+Vxk5TinQrIJl8p7myCsqG0ZdVVN2bJkxxRwGz8ZCt/W5rj3OuZOn0hNugWJ
-	 5RqhecQM6RxhcHEYEh9nGTXYnDXuK3pYJZeeQ2Jzk9Fjo/cp/J2Z1FqNuNuJERr5ARjM6
-	 LMHq01uSFiTiMVn7htCWYJW0gUqm1cGxSUUoIU09F8PCugMVUjbfrNd+33klvqUf3+w==
+	t=1797847612;
+	b=UafvyC7v7nbGPJGZPHOY6md/eow8nQMDGFQ8WnlJ4nEPCN7xhOyggO8TMDeDDBDiUsuW
+	 g0ofLgLrfK7jvmj37ojrapUIABAeNi+LpaumXZTjP5VZSc/3zZm305qen/ni6l2MeFYnk
+	 SCd6HRewKZiPNz5SSA0k4q8YMMsTj1L3sLyAQDfRYgq6/RMH4tCOrRgymR1cONzpNNC+c
+	 Rxtp4UNt9f6wcagoqmTqpsGhRQL45U9zwSbM2i4xTO6R8PrIw74WMEX/bnojarGDTC3dM
+	 4K4q6ETr6PGuzsULbD339mel47JQwaACH3HOBXSzW0A3LRYlA+q/sZ4sXE8X7T2XmzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844776;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CBjavzBg8RknYbF6VjSoFknIgMzZWu0Ts2M9uWK/Mso=;
-	b=I4XgGQWBeMjukLmN5+kunzbgVD0bNFF+EjV5M12Upqo5kmcp4JwoyyjynN0vXgi1Q2zO
-	 mRgspF7RlV06nCs1FvlhY1IyAhmul8jImXpvdcqNRX3quyYPLUyW5BPeQeMj9c2Cmu720
-	 OYDFacZE0smab1DL4xWfoZUCiytoQFfMvnHWoXKTm0uhxM7P5tbwivch+vpukCJAkvJQA
-	 p7PX0umXcguQa85o1m0nCbOGj8bjSzXi+sWe4q10jnoEHnQ7j123ljvNH14deoguOaoFU
-	 PaZOmFkhELg2DOjSZ88Fv+PqWXZn9BAvD0FcC4S+IDsFN0gpmiFi0ubQHCjQe/cxy0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=MAr+3buuHKb7vaV+AHNvvFeVJV763xrEbDDctLshpIE=;
+	b=FIZ2yR7v3iPQBkvNBykgkokZ+gVhTHRqKMLU8KpQP9D+qMF9dRJmsqo2BLJRuVyG12kJ
+	 nO40wIidDD25VKlP/UYq9rLpNJC37m8Iabvc993MOepAJnoEnkIOpMng494D5VGaECL+L
+	 uGnj+Z55AJLNQfOuFw+a93w50ZkUnwrPVA5GIF2gXVIDeC4Qmrp0TUMAg3OIAHoxaE2E9
+	 ruP7jJ8wEQJWcEbinZvVw+osSxPTKdo6+XyTG4SCWWyi8jXugqQ097qi7wOmJbA0o+k8c
+	 kcMz1h9HVqME+yl/vTE/M6d1ky+4KbWrB2nYFTIel/vP2LZKZ0i6NcsCLM0eWg+VyKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=izz6Y3wv;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fkdC21La;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0108C606A31A
-	for <dm-devel@lists.linux.dev>; Mon, 21 Dec 2026 09:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0108C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ABD606A31A
+	for <dm-devel@lists.linux.dev>; Mon, 21 Dec 2026 10:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69ABD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=izz6Y3wv
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797844772; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
-	bh=CBjavzBg8RknYbF6VjSoFknIgMzZWu0Ts2M9uWK/Mso=;
-	b=izz6Y3wvmVc459+OZz9006lDc/OulAMVz+azWxeYF9vaoOcjKsoJyZl3pdJ06atw2cDrVU9jL+GUWts/jSfhsYzkbCDl7cdXuUC5tdrJ4NRvWkhy3hVwSmg6tbDEAHniJ6Sey39FCl1Eig9SyHuE1V0+g/RvgeSNni2rXtLcjp8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XHqBg8R_1797844771;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHqBg8R_1797844771 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 17:19:31 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	stable@vger.kernel.org,
-	linux-raid@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Greg KH <gregkh@linuxfoundation.org>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Mon, 21 Dec 2026 17:19:31 +0800
-Message-Id: <20261221091931.56135-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <2026-12-17-1-daily-reply-0001@kernel.org>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com> <2026-12-17-1-daily-reply-0001@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fkdC21La
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5804fb82ddeso5248160b6e.2
+        for <dm-devel@lists.linux.dev>; Mon, 21 Dec 2026 02:06:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797847611; x=1798452411; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MAr+3buuHKb7vaV+AHNvvFeVJV763xrEbDDctLshpIE=;
+        b=fkdC21Lap2GNaTpruMfKLHVh8uasRrvdmspiOAn4OwNIc2J/NxD8CuRNLJm+znKf2j
+         pzMwa1kcmn3m43gZuRrzueVNoRSapUWPft+8r6tNCUqnxpRP9ZLc3WZQb540R3LlXiG5
+         BXD9Wdpmqs+J3HBF8bYwbZEabG7Hj3IdxfIU2Zus7+d80qeUrTKLoRG8ZIGuCsVm4FaE
+         ZH4lVXseqA3uVN0RnDePs7PGHu6tfzvE/ylAPeuPdQN6R3kiTk+2/SzeigJYow+BQI+h
+         kYDOphebs+8Wf1vxBFwlINTB3RBcKLttU5wGlyDlKQ07Lfr6xNxuLVOOv1qt9e49yS/J
+         Rf2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797847611; x=1798452411;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MAr+3buuHKb7vaV+AHNvvFeVJV763xrEbDDctLshpIE=;
+        b=0SDVcPnDTLMHf7Gc82rKoEhIpg4m536D5ngaR6lB1RIEtaU4LQAkz3uhPuxHcAuq3H
+         GBlBVUNKkFx1oeAjnbP3AfZvnOmM8OOhV2rO/WJorU+x/EbZkGNMRFKuMmUf9pp6zy7e
+         iNHe2nrQCqf0Nm2oe1/OfNYjwpaS6HOnbSmdr2q+yhh6XVvVMiZRyZyGe+oaZGK5XWy9
+         dldsux0Fz9QHh2OhGb6Z9nM9cXQPkpobs3cWiuCF3xT2ettGBbtEQra0NWbK1a/ZCZuP
+         +S9zoeoqLNxtbM1eZAnwpUgeXupY1TXs/7pl6a49c0aBVHT9HTsAlIAyrCtttszl1uxl
+         o/9g==
+X-Gm-Message-State: AB4q+uFV0y1gj0AYpcyhwPppToAMHuGzVopGmvbZ4CK/LbjbWIDvYXp/
+	OEkzJbN8aUnkWesGwjEhi9Wf2ZzRRXgj547Jp5Jot6wSWOB96XaRJqInjkt3qwRFd9x6j031HeX
+	gBFkQ5pbRlrBJvIfkpfWdVbhJhtnjYEEKEFChSLiMiFPXHamc/x1akYd7MpUUGWkYzrPJp9izbQ
+	co7mradqYZqWuOVSEtdIrTWHUrbwI9fPi2umBFV9BbXt/UyYMxxkDjNFQfKnMN82lVjnnWdvo=
+X-Received: from iliy20.prod.google.com ([2002:a05:6e02:1194:b0:54f:e642:a697])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:4feb:b0:580:34f2:7f65 with SMTP id 5614622812f47-58542b0faa8mr5844803b6e.51.1797847611014;
+ Mon, 21 Dec 2026 02:06:51 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:06:50 +0000
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -73,71 +75,58 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221100650.2132400-1-zhenwenliang@google.com>
+Subject: [PATCH] dm-writecache: wake up writeback waiters after an I/O error
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: dm-devel@lists.linux.dev
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Sasha,
+After a writeback I/O error, the endio paths skip writecache_free_entry(),
+which is the only per-entry wake_up(&wc->freelist_wait). Completions that
+arrive after the error then drop writeback_size to zero without waking
+anyone, so writecache_wait_for_writeback() (flush message, suspend,
+writeback_all) sleeps in D state for ever. Wake the waiters after each
+endio batch when an error is set.
 
-Thanks for the review. Replies below; the only point that needs a
-decision is 01/19.
+Reproduced on next-20261218 in an x86_64 VM: writecache over loop devices,
+origin dm-error for block 0 and dm-delay for the rest, two dirty blocks,
+then "dmsetup message wc 0 flush" hung (hung-task warnings at 20/40/61 s).
+With this patch it returns -EIO after 11 s.
 
-> - 01/19 drops the raid456 suspend/reshape deadlock protection of
->   868bba54a3bc ... Upstream could drop it only because 4717c0287522
->   ("md: remove old apis to suspend the array") removed every suspender
->   that holds reconfig_mutex. 6.6 doesn't have it and still has the
->   legacy mddev_suspend() callers ...
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Right, I missed that dependency -- the RUNNING-before-sync_thread window
-deadlocks against those lock-holding suspenders. Two ways to close it:
+Fixes: 48debafe4f2f ("dm: add writecache target")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+ drivers/md/dm-writecache.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-A) Backport the suspend conversion through 4717c0287522 so suspend no
-   longer holds reconfig_mutex, like upstream. That pulls in the whole
-   "use new apis to suspend array" conversion (~18 commits) v2 lacked;
-   with the fixes below and their follow-ups, 54 patches -- 52 faithful
-   backports (33 clean cherry-picks, 19 small context adaptations) and 2
-   stable-only partial backports (bi_status from 661102bb87e4,
-   resize_chunks() noio from bace2010dd7a).
+diff --git a/drivers/md/dm-writecache.c b/drivers/md/dm-writecache.c
+index 6f977fb8c939..88d6c95f9b38 100644
+--- a/drivers/md/dm-writecache.c
++++ b/drivers/md/dm-writecache.c
+@@ -1808,6 +1808,14 @@ pop_from_list:
+ 
+ 		writecache_commit_flushed(wc, false);
+ 
++		/*
++		 * After an error writecache_free_entry() is skipped, so nothing
++		 * else wakes the tasks waiting for writeback_size to drop
++		 * (suspend, the flush message, writeback_all).
++		 */
++		if (unlikely(writecache_has_error(wc)))
++			wake_up(&wc->freelist_wait);
++
+ 		wc_unlock(wc);
+ 	}
+ 
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-B) Keep the 6.6 locking and add a 6.6-only reshape_interrupted() check:
-   while sync_thread isn't registered yet the bio drops active_io and
-   retries, so suspend can finish. 26 patches, but it adds a stable-only
-   patch with no upstream equivalent, and the void md_write_start()
-   relies on MD_ALLOW_SB_UPDATE clearing MD_SB_CHANGE_PENDING without
-   the lock.
-
-> - 06/19 makes md_start_sync() take reconfig_mutex, while 6.6's
->   __md_stop() still runs flush_workqueue(md_misc_wq) under
->   reconfig_mutex ... an AB-BA deadlock. Mainline fixed that with
->   db29d79b34d9 ...
-
-I'll add db29d79b34d9, plus 46af2c975958 ("dm-raid: fix use-after-free
-in raid_dtr()") for the UAF it introduces.
-
-> - 14/19 makes raid5_make_request() return false ... so a PREFLUSH write
->   that crosses the reshape window gets EIO. Mainline removed that path
->   in b75197e86e6d ("md: Remove flush handling") ...
-
-I'll take b75197e86e6d + 62ce0782bbac so the reshape retry no longer
-goes through md_submit_flush_data().
-
-> - 18/19 only narrows the md_write_start() false return that goes back
->   to dm during a flushing dm suspend; it doesn't remove it.
-
-I'll make md_write_start() void (03e792eaf18e) instead of narrowing it.
-
-> - As asked on v1: an md or dm maintainer's ack on the 6.6 adaptations
->   (Yu Kuai, Xiao Ni or Benjamin Marzinski), and the 19/19 bi_status fix
->   in 6.18.y and 6.12.y before 6.6 ...
-
-The bi_status fix is already posted for 6.12/6.18; I'll wait for it to
-land there before 6.6, and ask Yu Kuai / Xiao Ni / Benjamin for an ack
-on the adaptations.
-
-> Could you send a v3?
-
-For 01/19, would you take A (closer to upstream, but 50+ patches) or B
-(adds one stable-only patch)? I'll send v3 once we pick.
-
-Thanks,
-Yunye
