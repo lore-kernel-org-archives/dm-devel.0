@@ -1,75 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933045;
-	b=V6EyacynT6/Oo5Pbwei/NK3I0voRROyndS9yhAdeVi8GASQ+6RJmBG2Z+EPM7QPdqus1
-	 QpK0FPvVRScUpQNJMS6UKCjrgZQlR6/usW3X/Iyco81SEST+M3WBthcUOjGAS3e5JPdLL
-	 Ct0txPBR6Yb1rzF9I/3pHn13/ev7JxGOOfJ7i2GWDpuEXIy5ovwcLU40cIxf2cqlNzrbn
-	 fCEia8O5YzKEVLl9v2UQ6Sr14r21a5XVPkBNsM7D/yUJvU1L4CDIiSZsFYs/gAhS+3j4k
-	 UJQpP5S1mJCG/TThDowqN93FxrdYG281oX/8zt8IWI0wzrRMBL1I0p05woXCG0ZZRLw==
+	t=1797943159;
+	b=R0ZOUrF1rH9h6f38wCDYPnUG61onqVO6QQR0eCgKiZR7LbsYbT78Rehk2ZcRpARCnhGk
+	 AT6g8B/kISFVTjMTFqxhIgcQH6Lgv/8OFLkJB03P+1aEjrXdLss7lKFUW0X98817WjDhc
+	 gdQNl0AsLqNgALpPkrB8s0fZuJRes298YvlcC1Hyf++hOpAuwcj0FxQc1roceFQTAH0Rz
+	 aCaJ8cHPCzphFuy/fseCGIFE37r3cmiUvjhbMYf1CcDjJcaiImiisU2KCE4nvsSzsBM8a
+	 ARfbst2sJ1Oy4vo4PZ2LvjpRlmv7ZjVeJdGX9S4Eq5iabpdGZwFIirKAkN0flnodbnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933045;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=N4HsyKko5Jg9kqBAuxR9TJBmnY2qlfi1wvOHpalpdDM=;
-	b=O9R0fcOGT/3U/lGUdKBrM0L4aj8QW2uL0Kcpr5B8JCqi+qUbiWfAYSN1QW8saFTVWt/m
-	 GCO+Q9lnsy9ytmczejppHt7+GENj7kXRZj4Ek8aNyPBE3P/63pZxqDc3ggguK+OFONC1j
-	 Gfb5L8EL3Sp6VTelmRSISI/NzqX1lx3vq5QbrqGzfNpDIPWjRc37PRmtmJM9ofVVV1X0G
-	 9W2nD+kR6PoA8lsS0p9IeCzgy5oErBgHgpWDFDZDy+rTCpV09ACHpRCfPenOd2rtEZpSE
-	 Xdk23ZOpmqH5q2q33Vo654HwuGcy90G45vaj3BMc8LnhMYjynRFB5ktO6gDnzgADo6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943159;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=VX677n7E6dThul1CXT69NKbvwvlrjoqzO7MemSXv+5o=;
+	b=fD7C9xeVQZSpF2a94h3lnvn4tr9ozEonDbFzDP3rHJgMl+QZR6r1SyVBt+LUsgyJcInu
+	 goprAgSj7AAy1doKIkzkVU29jyaDEiv1Cj1I5JnNeBi3gErZQtMsayYw933DkXDqpQogj
+	 LlaVhaY0P5MqYcbyT2AikC/0k38jq+f1WalRVFm52JBF7X/UmKWcYIWKD/e61jTyFV2bH
+	 OLHc1JAiYJM5b/ieMWnpqwnYBTujqKmikf12ZooLE/58bPSnmMP0yagoHf+LjDWs24Gu1
+	 jxXgHiCuEvvoSyyI6Xhf9sl23+Ng7GAT+Arho9OPcOJZYbtDzhziU5lnI5DLscVubww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RUKwvORy;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eo9FfFLh;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE10606A31A;
-	Tue, 22 Dec 2026 09:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE10606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BEC606A31A
+	for <dm-devel@lists.linux.dev>; Tue, 22 Dec 2026 12:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5BEC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RUKwvORy
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jtr2n34Nmz668q;
-	Tue, 22 Dec 2026 10:50:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797933009;
-	bh=RXmHuRhqOxev0qyGzm+m7Bd20H2O3em76SSqiIuUmGk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=RUKwvORyumP8HWpJ1Om8G9arajth+9pDizIJUo20iptoVuS1/6m1UixCXnn+9RuYj
-	 HBlHAbF3M7PRvfii84y49F37y2G0Gg6HhwkbMGKuU1gtSgZ6DdCjrEGi/K3L8x55hL
-	 JxbKWio+83K1xFlje4Ynt9i/KKGAEyOG0vqa/+okLEiXzM8GNZoCP8mT/kiLnHEb2D
-	 N2zonNCqPtb61EE4cZbS87YJokOMFxV9T16AN3+5g+SBpNTn+k4CxK+YMJPgdVepj1
-	 1qt+HdT09WD4C5oioQwyuQOrX6ZYGc3l6FA87ASclsRDhgiBSjJ8FzC95IZiGjqmbP
-	 CWs54/xyBzTbA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jtr2n20lxz4xfY;
-	Tue, 22 Dec 2026 10:50:09 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eo9FfFLh
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jtr2m0Zlxz8vMD;
-	Tue, 22 Dec 2026 10:50:08 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id DFB555FA4D;
-	Tue, 22 Dec 2026 10:50:02 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <6e302242-2e29-4dcf-8a87-871ac45c8138@leemhuis.info>
-Date: Tue, 22 Dec 2026 10:50:02 +0100
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtvnv48QMz8Xrrf;
+	Tue, 22 Dec 2026 20:39:15 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797943155;
+	bh=i7lPmRSmB9Sf10vrXIwclyIXM/uMNWfdOwhDtNKZAwk=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=eo9FfFLhbkWZiPiMMjT+27PUnJkXIhpM3C58aHWK8ai3gSGDSMIvYJVyg6FPlSb9U
+	 ZbDeqQ2hysNeCFcqWUaPuBEM1eITFPutqH2gIkDLpbW2YRFCFN+oHumYrXEtvJ1U3a
+	 MU/qTLN5uv1D+luBjJT2KBPAuK/D+ey3XCyncp5wA5HlTbEgn3GLYgJHA6oRTJg3/Q
+	 pPtchETrlxJ3DZo+2AxrYuovpJ8hb8oLOY7HQMxl49LSB7/4HQXwxth0+I1/Wr9zRk
+	 GGxU2srAQdIAwTD2tO9FkjtUfbo5bc5KIYl3IVyl6nARLf0iLI0a8kgpGJbsFvB0lq
+	 wBu3LwAwi3Evw==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl2.zte.com.cn with SMTP id 6BMCd7hr000478;
+	Tue, 22 Dec 2026 20:39:08 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 22 Dec 2026 20:39:10 +0800 (CST)
+X-Zmail-TransId: 2afa6b2a6f6e8e9-c0f9a
+X-Mailer: Zmail v1.0
+Message-ID: <20261222203910808SvB3CF6hoYilIrsJhun76@zte.com.cn>
+In-Reply-To: <20261221192101.GB16085@google.com>
+References: 202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn,20261221192101.GB16085@google.com
+Date: Tue, 22 Dec 2026 20:39:10 +0800 (CST)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -78,69 +72,72 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] blk_update_request: NULL integrity complete_fn on loop via
- dm-crypt integrity:none
-To: Yu Junzhe <junzheyu1@gmail.com>, Jens Axboe <axboe@kernel.dk>,
- Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
- Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- regressions@lists.linux.dev
-References: <785ea6f1-e016-4bb8-95f6-acd7961f0769@leemhuis.info>
- <20261208042624.439-1-junzheyu1@gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261208042624.439-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179793300355.2412394.3828723530002655554@mxe9fb.netcup.net>
-X-Rspamd-Queue-Id: DFB555FA4D
-X-Rspamd-Server: rspamd-worker-8403
-X-Rspamd-Action: no action
-X-NC-CID: Dwe3/2We5sDGkrE9e6cY7PkoHNeBkopQkSs5i4FFdvfL5jyjxwI=
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <ebiggers@kernel.org>
+Cc: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
+        <mpatocka@redhat.com>, <bmarzins@redhat.com>,
+        <sarthakkukreti@google.com>, <bgeffon@google.com>,
+        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2M10gZG0tdmVyaXR5OiBjbGFyaWZ5IHRyeV92ZXJpZnlfaW5fdGFza2xldCBkZXNjcmlwdGlvbg==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BMCd7hr000478
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 22 Dec 2026 20:39:15 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2A6F73.000/4jtvnv48QMz8Xrrf
 
-On 08.12.26 05:26, Yu Junzhe wrote:
-> 
-> This is not a regression introduced during 6.6.y, so a bisect inside
-> that branch would not find an introducing commit. The same reproducer
-> also crashes 6.1.193, 5.15.226, and 5.10.275. I agree the 5.x branches
-> are EOL.
-> 
-> The faulting source is already in the v6.6 tag. block/blk-mq.c calls
-> req->q->integrity.profile->complete_fn() for a successful REQ_INTEGRITY
-> read and does not test the profile pointer. drivers/md/dm-crypt.c
-> sets on_disk_tag_size from integrity:<bytes>:none and
-> dm_crypt_integrity_io_alloc() calls bio_integrity_alloc() whenever that
-> field is non-zero. crypt_integrity_ctr(), which requires an underlying
-> integrity profile, runs only for AEAD or an integrity IV, so "none" on
-> a loop device never takes it. Loop does not register a profile.
-> 
-> What makes 6.12 and later not crash is mainline, not a 6.6 stable
-> commit:
+Hi Eric,
 
-Given the silence here it seems nobody that has seen this really cares
-enough about that problem in the old series. So you likely need to send
-backports yourself to get this fixed there (and then need to handle
-problems in case those backports cause some for other people). But it's
-likely better to update to a more recent series.
+Thank you for the detailed review. I have prepared the next version of
+the patch.
 
-Ciao, Thorsten
+> Maybe "on a kworker" instead of "on the target's workqueue".  The latter
+> conflates the concept of workqueues (which includes the BH workqueue)
+> with the kworker execution context, and it commits to a one-to-one
+> mapping between targets and workqueues (which could change in the
+> future).
 
-> 6a6c56130aaa ("dm-crypt: support for per-sector NVMe metadata", v6.11)
-> attaches the integrity payload only when tuple_size is non-zero.
-> integrity:N:none stores the size in used_tag_size and leaves tuple_size
-> at 0 unless crypt_integrity_ctr() copies it from an underlying profile.
-> A loop queue has none, so the read is no longer tagged REQ_INTEGRITY.
-> 
-> e9f5f44ad372 ("block: remove the blk_integrity_profile structure",
-> v6.11) removes the complete_fn pointer this oops dereferences.
-> 
-> 6.6 and 6.1 still have the original NULL dereference. I did not bisect
-> 6.6.y because that call and the integrity:none path are present at v6.6.
-> 
-> Thanks,
-> Yu Junzhe
+Agreed. I'll use "on a kworker" instead of "on the target's workqueue".
 
+> The new wording also isn't clear whether the described behavior is with
+> the option or without the option.  The first sentence should either
+> continue to use the imperative tense ("For I/O within the size limit for
+> its priority class, try to verify ..."), or it should have the option as
+> the subject of the sentence ("For I/O within the size limit for its
+> priority class, this option causes dm-verity to try to verify ...").
+
+Agreed. I'll make the option the subject of the first sentence and say
+that this option causes dm-verity to try to verify the data blocks inline
+at I/O completion or in softirq context.
+
+> Note that inline verification is also intentionally conditional
+> !need_resched(), i.e. it isn't done if the scheduler wants to switch
+> away from current.  The proposal still misleadingly implies that "If
+> verification cannot complete without sleeping" is the only condition.
+
+Agreed. I'll replace that condition with a general fallback statement
+and keep the examples without implying that they are the only
+conditions.
+
+> There are likely to be some other conditions in the future too, as we
+> work to find the optimal conditions for it.
+> https://lore.kernel.org/linux-block/20261214022608.72385-5-ebiggers@kernel.org/
+> for example adds inline verification for blk-crypto-fallback decryption
+> with slightly different conditions.  The conditions it uses are likely a
+> bit better than what dm-verity uses and should be adopted there too.
+>
+> So please try to avoid over-documenting implementation details, as they
+> can and will change in the future.
+
+Agreed. I'll keep the option description high-level and avoid listing
+the conditions or other implementation details. Changing the conditions
+would be a separate change, so I'll leave that out of this documentation
+patch.
+
+Thanks,
+Shao
