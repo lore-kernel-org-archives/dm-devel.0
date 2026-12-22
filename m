@@ -1,67 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962410;
-	b=Z6PLkw8edOza/UeH2zHHGRuqs5HszlPiMf48wSQSU0J7HjpcTuWHw6z06CVPr8BLVkeo
-	 Y8a5pkXu5z/em19ai2SM/2nzxeQKRb6OYY3RXr7C2eUN9d56aIy93hdDACrN70RLwzHOs
-	 tboJhCHqULSYZ/Hv0xieapmpfdbtx+q7CmwIQKPX42jSV3PTQRBvDn/tSbeUAW+7TKpzC
-	 8RRToQ6BkYKnGmYH4d9HmSXNXG2xb/HlLk605rE1JuCp+wDA5fdFCrjBfo19TwJM6ALs1
-	 c+ElXhb2PG2NMGYLvqfHDLRlTjQ3+MXGeosQ+WNGD1mkerkMUQB4YvbxyqE2nzW8DcQ==
+	t=1797963842;
+	b=zb6E3QbyZkz8DfZejrColahhCjInK2Qc4JyxgVu5KjuahZzQPo6DhxmauuhdFSNJZOvp
+	 qRG1/4JOseqEYFWxX97P5x91/qsJuAkxRHMOIPVuEnTfyL6PPUUx1CYmULC0nwAmYQOPU
+	 Xk+nxyfCAhdP4YYO+QLffbmaljG1PUjnrZ5oWMNQnPpQ5opGIRc8aZm3iNmQ8u4eUTC/w
+	 VB2IV+nYufwJqcWhUp5cSa9snkt0My9j+eqLya7H1suhhsrNepYJGza82IJlA0Vs/Fmu2
+	 Neu6j5+eb3Eo2JNLKYEwEBKK4uLHfbU7qOznwzuwe+mChSgp4PWACwcIl+hATlmAwaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962410;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Uu4l1c6ZqPbFJPvNnOdExTsSASDN75+YB4s3pIqasz8=;
-	b=toQNETPd1VGcnmE7+lJbNIi6FPaxRJqsToNmqtjVgGcgQsytY8EgtNmYU9o7lNKatVJd
-	 VplH4wtx5i0Y0oRwENHbM8dBJx9y8ty4YPiv1KJrMpoIIGKdG+gA41uHCXg9gbHmwNt3i
-	 TWefHLxQ/um571FsXQUlAu6DoinTOJSDUSIAdRw98R00mN8QGzwZb1htEawlSO/Dr+q2s
-	 ZgCGXf7yCESbvMTJBfdvmZAwkN7wFC7sh7T7OpC0jmgxFLAq957bdfReDqaakGcCe0f1f
-	 XNiJybYkgnV9SlLsX5BJ1YP3YgiUn1dHE6CAnDWxKiEFIIxhGMbEA+/B2gzFsysp/GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963842;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
+	b=e/5vjRqLYinc1tmgrP5ceaJ4KrFuDT/8VRKE8TQ6vCRx3p6yPmIWwNm3RnOSuI/oXBR3
+	 LKRJItspKs05X+0UBpkv8ouG6eJ+8vjbv7kdobveYXarMjNOEVJep9/yFlOf3CSpUh05u
+	 0yj+/6uW6WpezRzN57Us8ovt39kEacw3RZyajXmkbzHTlO0RhNrPYmAGZfogWPJ9Mus1z
+	 5fALVjx1GfOaH8rUmHbFGEwVeWtQRnfLnzzWGqKUcCQvxSfwh9ZeySikeKimkSp6BknOA
+	 wiGjcH+MFOg2ma+PwSnTVe2Dv6as5Nm95+Hh/eS9CdAeMSn+lcwXm3R/Ppn9b32BSfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2MDXRaw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2A2606A68C;
-	Tue, 22 Dec 2026 18:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74ECD606A31A;
+	Tue, 22 Dec 2026 18:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2MDXRaw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D7A1F000E4;
-	Tue, 22 Dec 2026 18:00:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEF51F000D9;
+	Tue, 22 Dec 2026 18:24:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962410;
-	bh=Uu4l1c6ZqPbFJPvNnOdExTsSASDN75+YB4s3pIqasz8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2MDXRawKbOOAM1RnQG1sFKr9APpzTRTHfrczs0nH4GTv7FXoav8610jV59DQ0fG/
-	 O1hMJKRL4xBcsl+fOD0LxrGW1XNrGLHIfLe34Ikm0R/HnygHC8ltnvrAVubaIkbbmY
-	 mzAE/vf09fLh4SpS0prE6rfhD4OZ3LUN4l/etMZk5f3Xws4DTc3edufLJa/zTlE2eF
-	 Fpt2CBtn2jrwuy1zwaAZDyn57zGoiAl7hc6SKI6pObnX0wrnWAdl//AKanAKnTsDTW
-	 GQRriuQNsycZhlG+7YRD7xwCxCNxq1i+hmx6BL66zSh+4hbGCr5llocWZ4VnNl8Ncb
-	 4wQ0bogtMR9FQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	linux-raid@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Greg KH <gregkh@linuxfoundation.org>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
-Date: Tue, 22 Dec 2026 12:59:51 -0500
-Message-ID: <2026-12-22-1-daily-reply-0014@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221091931.56135-1-yunye.zhao@linux.alibaba.com>
-References: <20261221091931.56135-1-yunye.zhao@linux.alibaba.com>
+	s=k20260515; t=1797963842;
+	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E3p2smmzJzx2Sge3yZJZKCQT1Yf1ZzeV0is7wZTafF/kB0zZsOeAQOyFey4AcoKLs
+	 DeX9D5hphhtpQTp/ZfLNM2A4wL4JgIwyu30LWQW+i7DJIjbZTS1zDz8dR9mu7U4Gnn
+	 ap6jv1ztE+Nj+qzYqB87F6ZgYQj2d8Ey6GPvyDiEvavv5OZZEiUZVtpmtPk8+vBo1i
+	 aQ29Livbi6KOTb8rbgN+gFmSYTa4YvxOvkwI3ulsPuU2q3JoSIBbnITLk9O+D9lxua
+	 FiNkB99OUWGzfxTUSfZzVzXxVgywAACGIxzMF2DQUsEwOdzU9BmSzcX2SnGkReBz7f
+	 g6mjY7Xr8yhHg==
+Date: Tue, 22 Dec 2026 18:24:00 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
+	bgeffon@google.com, stevensd@chromium.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4] dm-verity: clarify try_verify_in_tasklet description
+Message-ID: <20261222182400.GD817903@google.com>
+References: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -71,17 +58,78 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
 
-On Mon, Dec 21, 2026 at 09:19:31AM +0000, Yunye Zhao wrote:
-> For 01/19, would you take A (closer to upstream, but 50+ patches) or B
-> (adds one stable-only patch)? I'll send v3 once we pick.
+On Tue, Dec 22, 2026 at 08:39:20PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
+> 
+> The description of try_verify_in_tasklet implies that small reads with
+> cached hashes are always verified in a bottom half. It also does not
+> make clear how the option relates to the path taken when verification
+> is deferred.
+> 
+> Update the description so the option is the subject of the sentence and
+> dm-verity only tries to verify data blocks inline at I/O completion or
+> in softirq context. Otherwise, the data blocks are verified on a
+> kworker, for example when an uncached hash block or a hash mismatch
+> requires sleeping. Avoid implying that needing to sleep is the only
+> condition for deferring verification or over-documenting implementation
+> details that may change.
+> 
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> ---
+> Changes in v4:
+> - Refer to the kworker execution context instead of the target's
+>   workqueue.
+> - Make the option the subject of the first sentence and say that
+>   dm-verity tries inline or softirq verification.
+> - Replace the sleep-only fallback condition with a general fallback
+>   statement and keep the examples without documenting implementation
+>   details.
+> 
+> v3: https://lore.kernel.org/all/202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn/
+> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
+> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
+> 
+> Documentation only. Checked the described paths in
+> drivers/md/dm-verity-target.c on next-20261221 and rendered verity.rst
+> with rst2html --halt=warning.
+> 
+> OpenAI Codex helped check the review comments against the source,
+> revise the documentation and commit message, and run the checks.
+> 
+>  Documentation/admin-guide/device-mapper/verity.rst | 13 ++++++++++---
+>  1 file changed, 10 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+> index 9e9d4b8157c0..37a193d7b8c0 100644
+> --- a/Documentation/admin-guide/device-mapper/verity.rst
+> +++ b/Documentation/admin-guide/device-mapper/verity.rst
+> @@ -169,9 +169,16 @@ root_hash_sig_key_desc <key_description>
+>      can no longer be turned off.
+>  
+>  try_verify_in_tasklet
+> -    If verity hashes are in cache and the IO size does not exceed the limit,
+> -    verify data blocks in bottom half instead of workqueue. This option can
+> -    reduce IO latency. The size limits can be configured via
+> +    For I/O within the size limit for its priority class, this option
+> +    causes dm-verity to try to verify data blocks inline at I/O completion
+> +    or in softirq context. This can reduce latency when the required
+> +    hash blocks are cached.
+> +
+> +    Otherwise, dm-verity verifies the data blocks on a kworker. For
+> +    example, it may need to read an uncached hash block or handle a
+> +    hash mismatch, possibly using FEC.
+> +
+> +    The size limits can be configured via
+>      /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
+>      correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
+>      IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
+> 
+> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 
-I don't have a preference between the two. Either way the 6.6 series
-needs an ack from an md maintainer (Yu Kuai or Xiao Ni), so the approach
-they are willing to ack is the one to take. Could you get their view
-before you build v3?
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
--- 
-Thanks,
-Sasha
+- Eric
