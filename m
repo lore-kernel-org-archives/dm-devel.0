@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798058615;
-	b=jeZNMfZNrXDCAAkMu0m2L8AaCdIoK9ft9POFXDHZcBZLywKZuh5WNEdcDoQSAizXCl0E
-	 srnKF1qIkJVmhLmE7RJ2/+Qx+hCd2RI1M+xsxuSWJMEjBQ7GAB9Y/sMBM1+5YQ/QcJ3Jk
-	 6i6tQwcossiQttEysabxAYfPIjEqYCXbMjK7qZLtik3g7LOCT2WzpZxZX9o0RkhImuJYM
-	 t7WGvyXTXQO0PYsti2Kr9N2Ah4Xj8r5vp7gLyrAsVGtwsbmOpHFoVw16ybG8OsjXrcu6i
-	 J8NBEiBudGTDXo306boTt6nOB66yqxM8wFNLiVAO6OGVCxWaWSwsOIifwpRHc+W8a0w==
+	t=1798059171;
+	b=yCHOGQPllSWtv5LTcm8S2+1IKmDaiR8B143Sb+51xyg7gHr2rZGFt/ljnUni7qh+Fxe/
+	 21c92ZRFwnxUNxbc/plNZa08u6JdakkSoV3rKp/dJypKCumovWwA8wluBzLlqNEwxanj6
+	 CuGaHZsiSaXhdhTfHm4yASf9k1zkWGHyVled8q+c/6ABBM/NTyrBV4vpcwntJv7uYsxI3
+	 ysap5kCAJw5v3xadFDj3r8co0acvcG2NLgMXHDtn5z02yFPrCUSfxpuCH9kLXeb0TsZ/C
+	 q1zZjG2A5TGy/Yaf/MvklkEeECnQ9Eyoh4LRDdOg7Si6mbZGktXVrkj9LkAyOAPUFRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798058615;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=wIifDM78e0RvJb5mur1MNnYYwSRdzHDxhaky3OGn3aE=;
-	b=llSwEk2wgXOAU8rCplDpfAHT5pnNvbzqXnU2mfCdy92CoRp73uGJENqD+mAAEsjA0wRf
-	 sXnq7FVQFQ3EONP5KvMH6KKSY/jDtLFFp1VqwWnvDLZ0d64ggiqVFHKh3JV3y4SxczlLi
-	 ZaRzM1nXYw75jNIbdx0FMlv5cQbFwc4ManmQlV4Fkbug+6MnNf41xIvnmmxC8nj/Xw0tW
-	 hA9Ay/p/TFTj0QThS3bHmFiJqwc1RBGUI/eBC96Yk1Q900y3t3A/CgNqBlafQqG2mUV7N
-	 KZHqYedwpp/45bUoqIj/EVhguJ8UbmMANVhDDs0KW6aD67aig5EBOrZuS/AJGp0DB1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798059171;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4wWi+MzIoAPUJdy/+qxWciu9y38dw/Bd/bglHksI8KQ=;
+	b=MLzMjyiJs07tdAgpenTb1QWQgTQawjmHbUeaeU/P5CMO9jOaUpdIUq5CM0ADzKLQ0lP/
+	 ua1QH7tabE72FinNrQ72rkbiwICNaQGfv02QNpL1519b92YtQrXcJr2aBWEJoYHEmiakm
+	 mlbz0FejzMyFe/GbLKztyaLQ9UMqZMf1SpW1HxidnWi7N94Dr2zy8BAYnXzVrZ8J8/oF2
+	 yUh474vRV9/xTfvGbqU8bR4hzjhnaEobJJ9roL8U5GqHN1vAbzm3vlw9kkHhviFe++95J
+	 vtnoIGsP7HrBuK0bmt+UKsY20tjonxtH1uECpu8qcAmlL1q0jyFtgl809mysQMHsd6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fakm5u/8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjmwpnCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EC8606A31A
-	for <dm-devel@lists.linux.dev>; Wed, 23 Dec 2026 20:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420D9606A31F;
+	Wed, 23 Dec 2026 20:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fakm5u/8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45FDC1F000D9;
-	Wed, 23 Dec 2026 20:43:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjmwpnCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ECF21F000DA;
+	Wed, 23 Dec 2026 20:52:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798058615;
-	bh=wIifDM78e0RvJb5mur1MNnYYwSRdzHDxhaky3OGn3aE=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=Fakm5u/8bRCxEznGvQlU5DX3At58lerXybr5yOqNqelFD+MDVyFqwnalm+Z7RvBIY
-	 kVwhfVTt6ZV2Go+Qgz/+VqinEroZyjl7G43uxtp2JLW9rfS9PhZ67x0pWv81vlwkPU
-	 69/LUxpjFFjJddJP9wdUgNj3Kii0r2Fu6M3N/hA8hmBasMSASXoD5tSHzyfKRugV6Z
-	 6N+T4K1/b8Jxyc2M8mpQgW+Onw3hA/qIwPIIZvSd6PwY9vSSstpvWMULPORaKv80I8
-	 MlVfnK8DcCL9fGg4Udgo3ulxKM5/fu+dlODzX4pndDcqNJii9Z39XCEEw5CyURv3ow
-	 CoN4OJGAwBFnQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 20DDA3808236;
-	Wed, 23 Dec 2026 20:43:35 +0000 (UTC)
-Subject: Re: [git pull] device mapper changes for 7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <8f13d2f5-6725-7a50-a4b2-0b2e38ce9801@redhat.com>
-References: <8f13d2f5-6725-7a50-a4b2-0b2e38ce9801@redhat.com>
-X-PR-Tracked-List-Id: <dm-devel.lists.linux.dev>
-X-PR-Tracked-Message-Id: <8f13d2f5-6725-7a50-a4b2-0b2e38ce9801@redhat.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm.git tags/for-7.5/dm-changes
-X-PR-Tracked-Commit-Id: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: d57ff99adca9850c2675bd5606d874c04f51608d
-Message-Id: <179805861371.1966832.16628148817372677044.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 20:43:33 +0000
-To: Mikulas Patocka <mpatocka@redhat.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Alasdair Kergon <agk@redhat.com>, Alexander Ivanov <alexander.ivanov@virtuozzo.com>, Anvik Loitongbam <permissiontogallop@gmail.com>, Baek Kyu Kim <pocj8ur4in@gmail.com>, Ben Cressey <ben@cressey.dev>, Benjamin Marzinski <bmarzins@redhat.com>, Daejun Park <daejun7.park@samsung.com>, "Denis V. Lunev" <den@openvz.org>, Genjian Zhang <zhanggenjian@kylinos.cn>, Hristos Nenkov <nenkov2004@gmail.com>, Chris Wiseman <chriswiseman@google.com>, Jake Joyner <jake@jakejoyner.com>, Kyrylo Biryuk <illofspeed@gmail.com>, Louis Thiery <thiery.louis@gmail.com>, Mike Snitzer <snitzer@kernel.org>, Ming-Hung Tsai <mtsai@redhat.com>, Qiliang Yuan <qiliang.yuan@linux.dev>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, Ruiqiang Hao <haoruiqiang@kaihong.com>, Sarthak Kukreti <sarthakkukreti@google.com>, Shuai Liu <847807867@qq.com>, tongzhiwei <tongzhiwei@cmss.chinamobile.com>, Vasiliy Kovalev <kovalev@altlinux.org>, Wesley Atwell <atwellwea@gmail.com>, Yan
- g Luohan <ylh440104@gmail.com>, Yingjie Wang <x-professor@outlook.com>, dm-devel@lists.linux.dev
+	s=k20260515; t=1798059170;
+	bh=4wWi+MzIoAPUJdy/+qxWciu9y38dw/Bd/bglHksI8KQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TjmwpnCdqjy1fSvE8txAMAMbsXwhopo3PKY+NNvR55j1yMZ+K3e+Rsd/YFLB6pTbL
+	 9RffroZHXtYdq7FJ6Qf4vnFV34g7mDUPUCozsM4exqtD3RS0XvcUD31ZzK4a99ImUZ
+	 mvRVq9IbcaVSmsmIP0wHSw39+5saITQisWUqwCG2OnNLG6gp5oaEmu+2rX9tRYBUSP
+	 NltLWCVmNmiNIP9OpQnjclr3bLV9CLIza69jMGZM4VjcmQCShNt23I5sOYDpMwVQGF
+	 PgereEkCdzeziPAWR+A8OXFXnEJZFH9Kik2mdDeubm1UTmUQIs+Kb1MrVRZy7T4rf8
+	 JhmFXqwOTdkQA==
+Date: Wed, 23 Dec 2026 12:52:49 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Milan Broz <gmazyland@gmail.com>, dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
+Message-ID: <20261223205249.GH6642@quark>
+References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -68,16 +58,65 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1798010647.git.laveeshb@laveeshbansal.com>
 
-The pull request you sent on Tue, 22 Dec 2026 18:58:58 +0100 (CET):
+On Wed, Dec 23, 2026 at 09:28:33AM -0800, Laveesh Bansal wrote:
+> The block ciphers under CRYPTO_USER_API_ENABLE_OBSOLETE have no user in
+> the kernel. This patch series removes Anubis, Khazad, SEED, TEA, XTEA
+> and XETA. As there will be no obsolete ciphers left, the last patch in
+> this series removes the option itself.
+> 
+> I found no program that uses them. dm-crypt accepts any cipher the kernel
+> has so volumes using them are possible.
+> 
+> I found one report from 2023 of an Anubis volume. Details are in the
+> notes of patch 1.
+> 
+> Debian, Ubuntu, Fedora, RHEL, SUSE, Arch, Alpine, CachyOS, Chimera and
+> Gentoo's distribution kernel turn the option off. Azure Linux, Photon
+> and Manjaro do not build the ciphers.
+> 
+> Oracle's UEK, NixOS, Void, Deepin and Armbian do build them.
+> 
+> I built each patch with allmodconfig on arm64 and x86_64. I booted both
+> architectures before and after the series with KASAN, lockdep and the
+> crypto self-tests. I did not see any reports. Afterwards AF_ALG (with
+> af_alg_restrict=0) and dm-crypt no longer find the removed ciphers.
+> 
+> I used an LLM for research, the initial code, tests and reviews.
+> 
+> Laveesh Bansal (5):
+>   crypto: anubis - Remove the Anubis cipher
+>   crypto: khazad - Remove the Khazad cipher
+>   crypto: seed - Remove the SEED cipher
+>   crypto: tea - Remove the TEA, XTEA and XETA ciphers
+>   crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm.git tags/for-7.5/dm-changes
+Thanks.  This seems to have been sent out against cryptodev/master.  We
+are in the merge window now, so it will need to be rebased against
+mainline and resent.  No hurry, since it cannot be applied until after
+v7.5-rc1 anyway.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/d57ff99adca9850c2675bd5606d874c04f51608d
+Commit 1 mentions that the cipher was marked as obsolete since September
+2020, but the other commits don't mention that even though it applies to
+them too.  I think it would be worth mentioning in all of them.
 
-Thank you!
+Some of these ciphers also have an insufficient block size and/or key
+size, which might be worth mentioning too (though, sufficient sizes are
+not by themselves a sufficient reason to keep a cipher).
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Anyway, besides those nits this looks good unless the dm-crypt or
+cryptsetup folks have concerns.
+
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+
+Interestingly, I found an use of XTEA in fs/fuse/file.c, but it uses a
+local implementation so it is unaffected by this series.  (No surprise
+there -- there are many examples of people avoiding the crypto API due
+to it being unreliable and difficult to use.)  That code is outdated of
+course, and it probably should be replaced with SipHash.
+
+- Eric
