@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798001644;
-	b=k7hgofrSHFokiJAch9Pxu7grpRApJbTVpLKfSqQzx9H1mHlivkpM+406WP9MWRdXcY4g
-	 AcgoYCGDcKa1GOw7Gox/EX2L8t+YDKR1ixhKJ/AST1eZBkohrNAqyCQtDVXspmYSOVEOA
-	 Go6sEBesS3XctVxAbHHjDobX3ycr92iko59Lyw1g7Wgc6I6bb3Uo1xupx3GBCzmPBDBX2
-	 ercNKiNoEwvyw+Xa4bU+ML3/kSRl+3LYwVhjo71rHvOFMIlD+DBJnQ4NbEENvq5z/HgiN
-	 HP5831+uK3Gg8FocT2rCNVdMcFeoU3296meMZwmVzuqqo9s/21swvcbFBDc9DvTX74g==
+	t=1798046933;
+	b=IXFaJKvlm+HqYufFnwduIqnG4ALJyKo76VC9OHCwPzXLWUGcrcvjN7zSY6okzMBQaL2L
+	 Y0Q5ea0FxwCi7AhNYXawHrp5hWu14RMpuWbMumZKvkiRXkXud+UOi2iGAscAikwS7+CNT
+	 4l0tn6Cg+5qFwJe5+Jc9erfjfYs2zPhuctObQtZBrZOdg/6j3yMCHXIngqCEBcoDaoWjA
+	 Tpkf/W8H3Uu+zCS9x5F8qzYwV2bRhevDpsje8mp0t0wyBczKe17gqBmt8UKA8UuD7dUgT
+	 1quhpk5sTm7D0O65uVtKftMIGL0isKCY5eC4r5nn4utONt8DOpkSMTWL1/YLmGm8jNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=53Hpk8/mMBFggicLRrIRS9+s1Uh8q27fvb70LqAZSuQ=;
-	b=ZAUHmHmTert3pNj6BBmVWjmjT6IK+Sy6nZnfKobjm72yRYhzlwM3HnqDFqfEXjksF40B
-	 WkPKnu9uVo4pkk91fUXVVR7OwLcIo4P6o/48lH7IkulY9hKYRfXw3p3ywnZAsEayp0QEa
-	 8xmqt11SPC3kkC6SV7iEAPdTkgqIhMEKO9jmbvbMiD5IzjLDqbM6hTlx7fhu7YPGBPPo+
-	 QBkNYgcStxJiE2Hkwx4K3otr8K10aPGgHLk2DgFcJrk/0e7lJXPjWY+4G2MWvcmeD9hsc
-	 Kg9mBnWNDD6lS2VvyVRzirDvxVaNg6QM1n/9Bmm8R6dk1LY4KHZLjWs40MwdTskVEww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046933;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=cGuRg82yZm0BYwkVZsoIBZtnSUfdfvGVfwsdjGGOkKc=;
+	b=UP+1g76oRKbIqKo8SPHc20Nd5u9NVcOaAzezNQ1ZxNSp1UrFpRln7PidMgYVtZVLCkGn
+	 MeGU+FMxa+11Z+7KQd97ydLRDHmjSsTG7owoVStWcRHkw1oWmpJmELjWINMjAKgv4ysI/
+	 Yp5xKdqoC/yLQ9MXChM7BEZ1I4S0PE4QuvPXbXY9DYUFjvWdGxSY1LTp/UgHXhIFy4NxI
+	 6CuNo8flTVgZnDLc4Ld78if8th8jq463STMxEq2eUvCuJTQQuY1ienrzN9ENwAxfISyaI
+	 HMgHigsyGr4bZAGxAKPabfkP7EJuTS0xvxrdB8vM7y3Ku1A77+nygft7x6EXh8SidCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njGNvcgQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=Ar7abKnc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98805606A31A
-	for <dm-devel@lists.linux.dev>; Wed, 23 Dec 2026 04:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98805606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F6FE606A338
+	for <dm-devel@lists.linux.dev>; Wed, 23 Dec 2026 17:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F6FE606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njGNvcgQ
-Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b91d722c53so1870797b3.0
-        for <dm-devel@lists.linux.dev>; Tue, 22 Dec 2026 20:54:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798001642; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZylWLbt1l6FzZDrj/9BpdcHcupDuHcR2MTj99KnBeZ8QKZoQu0qHNkYzDsi7rp02FN
-         BxCX7DUHLyLFlEqc+CTd5ieMIrZyQ+6h74yThkvd8ykzsVNdhU55LyyXUDAX+/3bySCz
-         Q/CNdP8vdzn8QTidkHhdRX+vT2Snu//QpTsggPgbHgbqboJANb3pN2olx6p/J+aVP3DX
-         IQnaY4yH+GWmN2v7S+UZ3r0ngeZsI9y1qKBtCHnup1ThxPpl0ciLTYbpzV9UfBCxGc5d
-         weLS0Oq+PQxAT59HTDshOKj4qJQbkKiwmLRCxqd45XewdF+l9OmuXhnMket01q3RROOA
-         4bHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=53Hpk8/mMBFggicLRrIRS9+s1Uh8q27fvb70LqAZSuQ=;
-        fh=gkYHrf7r3bJXxV3vDXzbT41iQR9hHX/6vVbhiGtPpTY=;
-        b=aisXmDJF5CB4iUVGSCPs6YLJWdZqr7bSTOzAzfvRaFEAUE/IiwBHWMvc/H6gsPUaXW
-         7wPVhzyWo8nOGGh38tdLqGroOlTTjL/GS3Ssi16vsSFOKKYgrv/l1KNtGcSkirSEHTta
-         nI0366oABo8KU5Q3BHcm9rxMZm0U1Fy6SDnlTCpQ1RTvdycwbnrxz/DudnmmT+/s9zGT
-         vurUgNxyKo6RezJPlbI5Y6ydg2gDhiz8C5/cyBcdTlLt4QDbmyMKiDVauYhxZSzQtlSR
-         Nx+tQWhRDqKLFO8lQ+/PFuFFTkxLltiMr5BsAxtwQQ3iMW2oDR/vfDbjIZaO8ILy7kg3
-         yQMw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001642; x=1798606442; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=53Hpk8/mMBFggicLRrIRS9+s1Uh8q27fvb70LqAZSuQ=;
-        b=njGNvcgQf/lXfPrG69XpNXNKbA6+TKpEIsbARxcswCRA4girlnGtbTHWu0LNCvhBnj
-         Kr6HQD3C/GG9COegSocraNYXxxlbdfSXpNy3YJ5NANUXf9XsOuPUbjY7t225jeCCfXG0
-         noU4b8EVESfVN90/KaNY7Bx79UX87QLlErGjUwsJE9AvzSgeL91hqjv50OUyEw2yG154
-         sJFqT5UvVwl3lxZtlukgnDg8F/8uI1Y0Vw58jFoa1A4KDk329Nwi+xCOd+Y3NalrMgdM
-         FlZXQASx1N2oudPSE80kSerXgmZrDxGG9xfss1JRw7cyq5X1JgQFvv/n3sIn4E3dGJ9C
-         T5DA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001642; x=1798606442;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=53Hpk8/mMBFggicLRrIRS9+s1Uh8q27fvb70LqAZSuQ=;
-        b=DbW13gH+7WJgZOkBNORKFQNJ76IpXL8d8ysWUyWeftQBbUCQ3llvEvNvIyLlbwa8VZ
-         oj2EZxGV0sleVuh1LP/9HrSFGsiHZppsTyiw2aWy8b/TCvwp8CmxRG+VrfStqfUeOoxo
-         Dwl/o4BeCbi2dN8a24sjh/JYptqw8tT6LzONQ82wAISq9IHxyrCELEojxa9084zTSUDJ
-         w9m7uaLRn0d9I1e/abGq92tTX19bZop3ddT/1AVGZ8GNOH6XvTYMmniJPrJ0K5Ejzm0Z
-         zwLldXEax7IbEuJS/N8I1+OBNdqMj4+3CtG1sYClmfbtd4BPPXOvkRpI/PtyO21+vFT5
-         9Yiw==
-X-Forwarded-Encrypted: i=1; AL+hErFpfWXTwsmOQY5V5tkfjg9vWe6wa3aCSX5CLu6sA0NTaTGHtZyFEtw7gjSPU2F9UVmmQWza7Npadg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF1wOzEWjuMZ5ue9GK8RDcWukdM2iRgJkc7dkqo6gcDuioK8dKC
-	NqIY7xBCcd1c25Zmu6gjgq49uBp6taGNhNXT5EjiEG6DBKG5OvxsuK2W7QrtIskRxJ34IZGjY6b
-	JcRQCO/nsYGsTTuoTbCgsYaP8LVHKpak=
-X-Gm-Gg: AZFdTZcwEQ6jYHzAJfzgD+2iUYt+cN6KjDhBO7e94HXJm7VTY5/d0EY6ajfD/6p5u1I
-	M2XozT/WOhmkndLBDOTEbJmxWRvdjtNoWtbGSm+E0xOySrpYDgS6FBijLhj8JDa9mZjHtFQX1ap
-	o2BVuZOQLgeNdMNQTEcvbaGtj3wDhYlgyQC+iHhp94AR+AEj2+qilpABImwvEi1SivB7omgvPMo
-	wShVILV+4Q6jc/qSI1RFZKdzPpn/jPtYbzt5ZNgaDK686NyfvnlNBH0X7avOLU1fIsRzqJEd8An
-	7vcisbiMspQ41pAf74+srPQcFcLLkw/GTp2m+yZ5plZUfuMHAdmPWdiBmPODYswcEPhzYkVWqav
-	elEMxXNIku7zwgxaJu/e71DN0cciSgwrGUopQRYKcx8DAKjWSxoLEy6vYEQ==
-X-Received: by 2002:a05:690c:c10e:b0:8b7:eedc:cab6 with SMTP id
- 00721157ae682-8b91930b80fmr10905047b3.29.1798001642361; Tue, 22 Dec 2026
- 20:54:02 -0800 (PST)
-Received: from 501727144966 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 22:54:01 -0600
-From: Zhucheng Zhong <249707737z@gmail.com>
-In-Reply-To: <ayqwQxouZ4EpeUM1@kernel.org>
-References: <CAFme0OQa+t4z6GwaKbtg1x+xT3uFY20RH567K_axTS83px3Ygg@mail.gmail.com>
- <2026122125-playlist-hacksaw-dc09@gregkh> <CAFme0OQhEYfFfgpKp0vWqSe=x=VkNu1=a27i48+k_T=Snxw=yA@mail.gmail.com>
- <2026122259-fable-autopilot-84a4@gregkh> <aypHoj6oaTQ4Va56@hovoldconsulting.com>
- <aypMiWMWAEACeNXE@hovoldconsulting.com> <CAFme0OTKghZpECAZFfXv0RFYU8xSZdj96XStyTvHEQVaeba3Hg@mail.gmail.com>
- <ayqQaBqH0du9DZ44@hovoldconsulting.com> <CAFme0ORgJtRMPqJeV4w28hLkeqXirZ_okdH6X7-uUF29oppXng@mail.gmail.com>
- <ayqwQxouZ4EpeUM1@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=Ar7abKnc
+ARC-Seal: i=1; a=rsa-sha256; t=1798046926; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UOSIlbVzMvY0+oU03ofI8VJaRhS7bVJnh8vkM0qirDywr9tRwffHZxWDnOiRUYWh1potuto+SZlbep8NWNTqouCNAXB5iItPMkfaCEIj7920pgP0+eF8UC21t+F3+VyXowgHUHeiMQJAhhiNLDx7Tc7HAh97dO4bPxgROtwBCVk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798046926; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=cGuRg82yZm0BYwkVZsoIBZtnSUfdfvGVfwsdjGGOkKc=; 
+	b=m0TG209AepTQf8M25Yl0k0duIqXhhZQ1UPo5UxfpyI8dv8tcQRtfqv60V5sZtCuEofZFhr5PDOTtDFvOkPRoEqvWTD7RfZN08pm5Et1ngiGmi5M5YeAqRWAHHLmYonPQ9Ut8anlcNxhNFhscWz1PmOP7VAAfzYVzPb55XCX+j3Q=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=Ar7abKncTzgEyLjWMs/RLdrbfwO5eSxIBigWQF4QP+n/5urBHAj0rrfiPLdUf7E7vbvaDOEjgPUVPRka8Cy/kyLI/0nRFUOsdOuUSfZisx+XItllvVATX9LJ4jf5o2vk2z/vcVZuP0Mpejs9jb42cIasR98igNzvvtARKPirrM4=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=cGuRg82yZm0BYwkVZsoIBZtnSUfdfvGVfwsdjGGOkKc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179804692395144.64101641601633;
+	Wed, 23 Dec 2026 09:28:43 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Milan Broz <gmazyland@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/5] crypto: Remove the obsolete block ciphers
+Date: Wed, 23 Dec 2026 09:28:33 -0800
+Message-ID: <cover.1798010647.git.laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -113,24 +69,102 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 22:54:01 -0600
-X-Gm-Features: Aa3M54pQElNWUZ-N8Wl3QQiIexiuVmdNlgzmEgUSFxWE4LRFvvS1w_gegndS1ls
-Message-ID: <CAFme0OSUTZynEfNNsg1wJWdyfy-6cbyf6sGWVR1r-h8hE0hjpQ@mail.gmail.com>
-Subject: Re: [PATCH v3] dm mpath: set per_io_data_size to full per-bio-data size
-To: Mike Snitzer <snitzer@kernel.org>
-Cc: Greg KH <gregkh@linuxfoundation.org>, dm-devel@lists.linux.dev, 
-	Alasdair Kergon <agk@redhat.com>, Mikulas Patocka <mpatocka@redhat.com>, Johan Hovold <johan@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Agreed - dropping this.
+The block ciphers under CRYPTO_USER_API_ENABLE_OBSOLETE have no user in
+the kernel. This patch series removes Anubis, Khazad, SEED, TEA, XTEA
+and XETA. As there will be no obsolete ciphers left, the last patch in
+this series removes the option itself.
 
-The conditional is there for the valid request-based case; my reproducer
-only gets there because dm_table_determine_type() inherits the live
-table's type.
+I found no program that uses them. dm-crypt accepts any cipher the kernel
+has so volumes using them are possible.
 
-The real fix is 414d5e62cc15 ("dm table: don't inherit live table's type
-for request-based tables") - it is in linux-next but neither v7.4 nor
-master has it yet.  I'll leave it to that.
+I found one report from 2023 of an Anubis volume. Details are in the
+notes of patch 1.
 
-Sorry for the noise,
-Zhucheng Zhong
+Debian, Ubuntu, Fedora, RHEL, SUSE, Arch, Alpine, CachyOS, Chimera and
+Gentoo's distribution kernel turn the option off. Azure Linux, Photon
+and Manjaro do not build the ciphers.
+
+Oracle's UEK, NixOS, Void, Deepin and Armbian do build them.
+
+I built each patch with allmodconfig on arm64 and x86_64. I booted both
+architectures before and after the series with KASAN, lockdep and the
+crypto self-tests. I did not see any reports. Afterwards AF_ALG (with
+af_alg_restrict=0) and dm-crypt no longer find the removed ciphers.
+
+I used an LLM for research, the initial code, tests and reviews.
+
+Laveesh Bansal (5):
+  crypto: anubis - Remove the Anubis cipher
+  crypto: khazad - Remove the Khazad cipher
+  crypto: seed - Remove the SEED cipher
+  crypto: tea - Remove the TEA, XTEA and XETA ciphers
+  crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
+
+ arch/arm/configs/dove_defconfig             |   1 -
+ arch/arm/configs/pxa_defconfig              |   4 -
+ arch/arm/configs/spitz_defconfig            |   3 -
+ arch/loongarch/configs/loongson32_defconfig |   4 -
+ arch/loongarch/configs/loongson64_defconfig |   4 -
+ arch/m68k/configs/amiga_defconfig           |   4 -
+ arch/m68k/configs/apollo_defconfig          |   4 -
+ arch/m68k/configs/atari_defconfig           |   4 -
+ arch/m68k/configs/bvme6000_defconfig        |   4 -
+ arch/m68k/configs/hp300_defconfig           |   4 -
+ arch/m68k/configs/mac_defconfig             |   4 -
+ arch/m68k/configs/multi_defconfig           |   4 -
+ arch/m68k/configs/mvme147_defconfig         |   4 -
+ arch/m68k/configs/mvme16x_defconfig         |   4 -
+ arch/m68k/configs/q40_defconfig             |   4 -
+ arch/m68k/configs/sun3_defconfig            |   4 -
+ arch/m68k/configs/sun3x_defconfig           |   4 -
+ arch/mips/configs/bigsur_defconfig          |   4 -
+ arch/mips/configs/decstation_defconfig      |   4 -
+ arch/mips/configs/decstation_r4k_defconfig  |   4 -
+ arch/mips/configs/fuloong2e_defconfig       |   1 -
+ arch/mips/configs/gpr_defconfig             |   3 -
+ arch/mips/configs/ip22_defconfig            |   4 -
+ arch/mips/configs/ip27_defconfig            |   4 -
+ arch/mips/configs/ip32_defconfig            |   3 -
+ arch/mips/configs/malta_defconfig           |   3 -
+ arch/mips/configs/malta_kvm_defconfig       |   3 -
+ arch/mips/configs/malta_qemu_32r6_defconfig |   3 -
+ arch/mips/configs/maltaaprp_defconfig       |   3 -
+ arch/mips/configs/maltasmvp_defconfig       |   3 -
+ arch/mips/configs/maltasmvp_eva_defconfig   |   3 -
+ arch/mips/configs/maltaup_defconfig         |   3 -
+ arch/mips/configs/maltaup_xpa_defconfig     |   3 -
+ arch/mips/configs/mtx1_defconfig            |   3 -
+ arch/mips/configs/rm200_defconfig           |   3 -
+ arch/powerpc/configs/g5_defconfig           |   3 -
+ arch/powerpc/configs/pmac32_defconfig       |   3 -
+ arch/powerpc/configs/powernv_defconfig      |   3 -
+ arch/powerpc/configs/ppc64e_defconfig       |   3 -
+ arch/powerpc/configs/ppc6xx_defconfig       |   4 -
+ arch/s390/configs/debug_defconfig           |   4 -
+ arch/s390/configs/defconfig                 |   4 -
+ arch/sh/configs/sh2007_defconfig            |   4 -
+ arch/sh/configs/titan_defconfig             |   3 -
+ arch/sparc/configs/sparc64_defconfig        |   4 -
+ crypto/Kconfig                              |  70 --
+ crypto/Makefile                             |   4 -
+ crypto/anubis.c                             | 699 ----------------
+ crypto/khazad.c                             | 876 --------------------
+ crypto/seed.c                               | 469 -----------
+ crypto/tcrypt.c                             |  25 -
+ crypto/tea.c                                | 262 ------
+ crypto/testmgr.c                            |  42 -
+ crypto/testmgr.h                            | 310 -------
+ 54 files changed, 2913 deletions(-)
+ delete mode 100644 crypto/anubis.c
+ delete mode 100644 crypto/khazad.c
+ delete mode 100644 crypto/seed.c
+ delete mode 100644 crypto/tea.c
+
+
+base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
+-- 
+2.43.0
+
