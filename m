@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798046981;
-	b=UtywFGCnlyfz7ECRYvnQesJr7Rp0RmA6XyGdF9jxzkKhXB80YoVNHcewBdNqR9NufCz3
-	 19eSHPKUDlP4ogWwn+1XLe6uyf2IeTIktS9WO1LYAHRveYtA/2fuC4kI/5d+LSYjAjyNl
-	 tmmLMd4Mo+Yq7efFHJpTLgx/tnQxnBGFIa6uu+M9u7aNMFV2/mvHGfYCJNmylEeOCS7jb
-	 cMB3glXMGyFn5hCDksI56iohHvROE96cQQeDBYZgoFPL4QKz7ta9oyFuoD5TQpngDLzic
-	 oydv5AeuikeeR8u6LuS7WTLx7FmK33dqqlRqWIJmrIo7ruGLIkbCAhx8LWnAKv/HXYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046981;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=r+/8b0sDlusNF2hj8R4RixQHVtiBx3gnC9qDqaju9Y4=;
-	b=sJ00TzyeUt9UK1WVZPHGVMzCsatCDixRS6Tz0FwYvEMXdhrDUo+b7oEw+4l2YBYQVDtf
-	 tbsGt24cyKKshQGBX5Kb8ln+OQl//gXDCZ//cNF5tyLqaOLnF6OMnKpIKuNs0zmUZcqWf
-	 XryO3qJM4yPLmPnSpgognKi1f4SQz3Rr8Zvw7jmRKMAfZQtRT1VNuKL5eHdRCY5HSb2un
-	 BDplMeatoVIbXpgcONsHrVHtg42sOR9WwMJtr3eEpT66K3vjA+8JeVy6Xa9yQoh6MbuXw
-	 uJHOub+5Ei9X5K3FLEr+aF1txT7yes0F1roJSXyaqEXsC7q9376amgM6zpSehcFC4tg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b="E/yps9Yf";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798058615;
+	b=jeZNMfZNrXDCAAkMu0m2L8AaCdIoK9ft9POFXDHZcBZLywKZuh5WNEdcDoQSAizXCl0E
+	 srnKF1qIkJVmhLmE7RJ2/+Qx+hCd2RI1M+xsxuSWJMEjBQ7GAB9Y/sMBM1+5YQ/QcJ3Jk
+	 6i6tQwcossiQttEysabxAYfPIjEqYCXbMjK7qZLtik3g7LOCT2WzpZxZX9o0RkhImuJYM
+	 t7WGvyXTXQO0PYsti2Kr9N2Ah4Xj8r5vp7gLyrAsVGtwsbmOpHFoVw16ybG8OsjXrcu6i
+	 J8NBEiBudGTDXo306boTt6nOB66yqxM8wFNLiVAO6OGVCxWaWSwsOIifwpRHc+W8a0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798058615;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=wIifDM78e0RvJb5mur1MNnYYwSRdzHDxhaky3OGn3aE=;
+	b=llSwEk2wgXOAU8rCplDpfAHT5pnNvbzqXnU2mfCdy92CoRp73uGJENqD+mAAEsjA0wRf
+	 sXnq7FVQFQ3EONP5KvMH6KKSY/jDtLFFp1VqwWnvDLZ0d64ggiqVFHKh3JV3y4SxczlLi
+	 ZaRzM1nXYw75jNIbdx0FMlv5cQbFwc4ManmQlV4Fkbug+6MnNf41xIvnmmxC8nj/Xw0tW
+	 hA9Ay/p/TFTj0QThS3bHmFiJqwc1RBGUI/eBC96Yk1Q900y3t3A/CgNqBlafQqG2mUV7N
+	 KZHqYedwpp/45bUoqIj/EVhguJ8UbmMANVhDDs0KW6aD67aig5EBOrZuS/AJGp0DB1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fakm5u/8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321F5606A31F
-	for <dm-devel@lists.linux.dev>; Wed, 23 Dec 2026 17:29:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 321F5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EC8606A31A
+	for <dm-devel@lists.linux.dev>; Wed, 23 Dec 2026 20:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=E/yps9Yf
-ARC-Seal: i=1; a=rsa-sha256; t=1798046936; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=DHpGWRPzJVP6YLEtCpqn74x8DtBuGchs96rCXnjDnZQbsrAeVfIiri9il1IL4yYfcwRrG5BaFX0Z9tWgghLQhrLze9H6xEsjmWxGb1VQf7B1NV3Bv2v9AdpCazcXfWwPgbGEG7HBfPHEVg2F4L88dUYpBVGfIIEfpn5iNFbplAk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798046936; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=r+/8b0sDlusNF2hj8R4RixQHVtiBx3gnC9qDqaju9Y4=; 
-	b=al0LZtCWyvQVriIh0lLCCMXpCqSufGd4X3FyxBSMZWaS+auKeISnmd2u4muRC5cxzh/CsXqdjaiV/goN3u2OC+3cuSLZk2dqbJQYBrFyzgAOkPux1CiIkMOp8fn9PXXk+NW2Q7eDDft6ypQLb7J4U/6ZGBaHd9f5/ibczhMZGvk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=E/yps9YfiKDvwIZYHJFGQyft0Coilb3bPFR/dqIOyN/Db/3j/OMyhfmt18GX2Y46WNSCSnPEGg1m4Lz6lafmGklcqPJjQPnflYlm2yvkldug1AybF2Q+bAd962ftKWsigC9YDUCt6sC/1MR59QEilklbA5pHf2SeotrFgfo51sM=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=r+/8b0sDlusNF2hj8R4RixQHVtiBx3gnC9qDqaju9Y4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798046927997999.6267752614445;
-	Wed, 23 Dec 2026 09:28:47 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Milan Broz <gmazyland@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/5] crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
-Date: Wed, 23 Dec 2026 09:28:38 -0800
-Message-ID: <a0c11912836f924bd8b47d885f52c8e74af29ce7.1798010647.git.laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1798010647.git.laveeshb@laveeshbansal.com>
-References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fakm5u/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45FDC1F000D9;
+	Wed, 23 Dec 2026 20:43:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798058615;
+	bh=wIifDM78e0RvJb5mur1MNnYYwSRdzHDxhaky3OGn3aE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=Fakm5u/8bRCxEznGvQlU5DX3At58lerXybr5yOqNqelFD+MDVyFqwnalm+Z7RvBIY
+	 kVwhfVTt6ZV2Go+Qgz/+VqinEroZyjl7G43uxtp2JLW9rfS9PhZ67x0pWv81vlwkPU
+	 69/LUxpjFFjJddJP9wdUgNj3Kii0r2Fu6M3N/hA8hmBasMSASXoD5tSHzyfKRugV6Z
+	 6N+T4K1/b8Jxyc2M8mpQgW+Onw3hA/qIwPIIZvSd6PwY9vSSstpvWMULPORaKv80I8
+	 MlVfnK8DcCL9fGg4Udgo3ulxKM5/fu+dlODzX4pndDcqNJii9Z39XCEEw5CyURv3ow
+	 CoN4OJGAwBFnQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 20DDA3808236;
+	Wed, 23 Dec 2026 20:43:35 +0000 (UTC)
+Subject: Re: [git pull] device mapper changes for 7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <8f13d2f5-6725-7a50-a4b2-0b2e38ce9801@redhat.com>
+References: <8f13d2f5-6725-7a50-a4b2-0b2e38ce9801@redhat.com>
+X-PR-Tracked-List-Id: <dm-devel.lists.linux.dev>
+X-PR-Tracked-Message-Id: <8f13d2f5-6725-7a50-a4b2-0b2e38ce9801@redhat.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm.git tags/for-7.5/dm-changes
+X-PR-Tracked-Commit-Id: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: d57ff99adca9850c2675bd5606d874c04f51608d
+Message-Id: <179805861371.1966832.16628148817372677044.pr-tracker-bot@kernel.org>
+Date: Wed, 23 Dec 2026 20:43:33 +0000
+To: Mikulas Patocka <mpatocka@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Alasdair Kergon <agk@redhat.com>, Alexander Ivanov <alexander.ivanov@virtuozzo.com>, Anvik Loitongbam <permissiontogallop@gmail.com>, Baek Kyu Kim <pocj8ur4in@gmail.com>, Ben Cressey <ben@cressey.dev>, Benjamin Marzinski <bmarzins@redhat.com>, Daejun Park <daejun7.park@samsung.com>, "Denis V. Lunev" <den@openvz.org>, Genjian Zhang <zhanggenjian@kylinos.cn>, Hristos Nenkov <nenkov2004@gmail.com>, Chris Wiseman <chriswiseman@google.com>, Jake Joyner <jake@jakejoyner.com>, Kyrylo Biryuk <illofspeed@gmail.com>, Louis Thiery <thiery.louis@gmail.com>, Mike Snitzer <snitzer@kernel.org>, Ming-Hung Tsai <mtsai@redhat.com>, Qiliang Yuan <qiliang.yuan@linux.dev>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, Ruiqiang Hao <haoruiqiang@kaihong.com>, Sarthak Kukreti <sarthakkukreti@google.com>, Shuai Liu <847807867@qq.com>, tongzhiwei <tongzhiwei@cmss.chinamobile.com>, Vasiliy Kovalev <kovalev@altlinux.org>, Wesley Atwell <atwellwea@gmail.com>, Yan
+ g Luohan <ylh440104@gmail.com>, Yingjie Wang <x-professor@outlook.com>, dm-devel@lists.linux.dev
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -70,38 +68,16 @@ List-Subscribe: <mailto:dm-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Nothing depends on CRYPTO_USER_API_ENABLE_OBSOLETE any more. Remove it.
+The pull request you sent on Tue, 22 Dec 2026 18:58:58 +0100 (CET):
 
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
- crypto/Kconfig | 9 ---------
- 1 file changed, 9 deletions(-)
+> git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm.git tags/for-7.5/dm-changes
 
-diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 9874c503f2539..699e643554719 100644
---- a/crypto/Kconfig
-+++ b/crypto/Kconfig
-@@ -1250,15 +1250,6 @@ config CRYPTO_USER_API_AEAD
- 
- 	  See also Documentation/crypto/userspace-if.rst
- 
--config CRYPTO_USER_API_ENABLE_OBSOLETE
--	bool "Obsolete cryptographic algorithms"
--	depends on CRYPTO_USER_API
--	default y
--	help
--	  Allow obsolete cryptographic algorithms to be selected that have
--	  already been phased out from internal use by the kernel, and are
--	  only useful for userspace clients that still rely on them.
--
- endmenu
- 
- if !KMSAN # avoid false positives from assembly
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/d57ff99adca9850c2675bd5606d874c04f51608d
+
+Thank you!
+
 -- 
-2.43.0
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
