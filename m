@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963842;
-	b=zb6E3QbyZkz8DfZejrColahhCjInK2Qc4JyxgVu5KjuahZzQPo6DhxmauuhdFSNJZOvp
-	 qRG1/4JOseqEYFWxX97P5x91/qsJuAkxRHMOIPVuEnTfyL6PPUUx1CYmULC0nwAmYQOPU
-	 Xk+nxyfCAhdP4YYO+QLffbmaljG1PUjnrZ5oWMNQnPpQ5opGIRc8aZm3iNmQ8u4eUTC/w
-	 VB2IV+nYufwJqcWhUp5cSa9snkt0My9j+eqLya7H1suhhsrNepYJGza82IJlA0Vs/Fmu2
-	 Neu6j5+eb3Eo2JNLKYEwEBKK4uLHfbU7qOznwzuwe+mChSgp4PWACwcIl+hATlmAwaw==
+	t=1797996227;
+	b=My/ko4X4fIFJ3h26Eto2ZDDabOHTKWe12iJKqebvWX047CORkZF/dXuqTQYxANBl/K6f
+	 gLlaWyTj9ZnWqctBO6yAqzg48H6xgxYjAJVUwPMc3rt7tu4SIm8xYEygfhcOi06PoB+k+
+	 DuKkDpzbHmfdRDrIREyBBOPU1UzaXxTgfIqrrBWo/Rtt8FSrk3AviXnC9aiTHe3I8+u34
+	 Nd85ArdcvkMfhcvGZjlIbK3kDahxeqjS8Wtn2+wUQY9AvQDIvRRC/e86Vw6f/xMWe/+KG
+	 464Us/0O5Vezkz6M1rMsyy5nPelZuIs99BrFXd0sCydom7jIHFuHA1PziCqsGOhnenQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963842;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
-	b=e/5vjRqLYinc1tmgrP5ceaJ4KrFuDT/8VRKE8TQ6vCRx3p6yPmIWwNm3RnOSuI/oXBR3
-	 LKRJItspKs05X+0UBpkv8ouG6eJ+8vjbv7kdobveYXarMjNOEVJep9/yFlOf3CSpUh05u
-	 0yj+/6uW6WpezRzN57Us8ovt39kEacw3RZyajXmkbzHTlO0RhNrPYmAGZfogWPJ9Mus1z
-	 5fALVjx1GfOaH8rUmHbFGEwVeWtQRnfLnzzWGqKUcCQvxSfwh9ZeySikeKimkSp6BknOA
-	 wiGjcH+MFOg2ma+PwSnTVe2Dv6as5Nm95+Hh/eS9CdAeMSn+lcwXm3R/Ppn9b32BSfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996227;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=m0GPUQk8Ha/6A8vOATQ5ObvG3dDPlNMb6j+MOdsAyu0=;
+	b=vANvXUofshM1neQMnNFvgSHvokUVnpf6RZh4Zzy/ClLuxavfMbShWGxPxiH8A0XtDMyA
+	 ICV4nxgAgJ2plgVxnXnY4MMymrPdegUKJBeZcf2fqlKr/pMk2DyshouMqp2Xdui9TG4Hy
+	 JDwr0xDgMSiIDirR4F3d5JueCwf2CPFDFXmznqevFYhfYMrW0aCrV20kE+W7gtEYyUXvb
+	 yRc4dDUJTKs+IELHxSxjLuSoDWHziXjaiaIhCnQ9ek81FEJiCZ52nR1vRe9NztVm1b9rK
+	 A84kdGZvxzp4TqX9FdKcYd0devB1dQjVvPIYlmDupSUchpbp2kvtstPu1mXDKjeg3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="jFxvM/t6";
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74ECD606A31A;
-	Tue, 22 Dec 2026 18:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76D6606A31A
+	for <dm-devel@lists.linux.dev>; Wed, 23 Dec 2026 03:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEF51F000D9;
-	Tue, 22 Dec 2026 18:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797963842;
-	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E3p2smmzJzx2Sge3yZJZKCQT1Yf1ZzeV0is7wZTafF/kB0zZsOeAQOyFey4AcoKLs
-	 DeX9D5hphhtpQTp/ZfLNM2A4wL4JgIwyu30LWQW+i7DJIjbZTS1zDz8dR9mu7U4Gnn
-	 ap6jv1ztE+Nj+qzYqB87F6ZgYQj2d8Ey6GPvyDiEvavv5OZZEiUZVtpmtPk8+vBo1i
-	 aQ29Livbi6KOTb8rbgN+gFmSYTa4YvxOvkwI3ulsPuU2q3JoSIBbnITLk9O+D9lxua
-	 FiNkB99OUWGzfxTUSfZzVzXxVgywAACGIxzMF2DQUsEwOdzU9BmSzcX2SnGkReBz7f
-	 g6mjY7Xr8yhHg==
-Date: Tue, 22 Dec 2026 18:24:00 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: shao.mingyin@zte.com.cn
-Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
-	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
-	bgeffon@google.com, stevensd@chromium.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v4] dm-verity: clarify try_verify_in_tasklet description
-Message-ID: <20261222182400.GD817903@google.com>
-References: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jFxvM/t6
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797996219; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
+	bh=m0GPUQk8Ha/6A8vOATQ5ObvG3dDPlNMb6j+MOdsAyu0=;
+	b=jFxvM/t6BEFX+3K4xj+TX0CRtCsVUyOh4Aa3hw6aRA2s34a/LPbSLk7zEJ6DruKx8ve+LartZbZgIVpJ9N1R9nb2a+N7FU9N7xQaF0h2D4bCBHiWNw9TCCb9MD/+v+bWCIAp62xSZsjNUSR9+PRq+F50iPiPcryOUn3NdpMGcHg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XICNm5Q_1797996217;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XICNm5Q_1797996217 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 11:23:38 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: Yu Kuai <yukuai@fygo.io>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
+	Song Liu <song@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
+	linux-raid@vger.kernel.org,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	Greg KH <gregkh@linuxfoundation.org>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
+Date: Wed, 23 Dec 2026 11:23:37 +0800
+Message-Id: <20261223032337.51506-1-yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
+In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -58,78 +74,43 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 08:39:20PM +0800, shao.mingyin@zte.com.cn wrote:
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
-> 
-> The description of try_verify_in_tasklet implies that small reads with
-> cached hashes are always verified in a bottom half. It also does not
-> make clear how the option relates to the path taken when verification
-> is deferred.
-> 
-> Update the description so the option is the subject of the sentence and
-> dm-verity only tries to verify data blocks inline at I/O completion or
-> in softirq context. Otherwise, the data blocks are verified on a
-> kworker, for example when an uncached hash block or a hash mismatch
-> requires sleeping. Avoid implying that needing to sleep is the only
-> condition for deferring verification or over-documenting implementation
-> details that may change.
-> 
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-> ---
-> Changes in v4:
-> - Refer to the kworker execution context instead of the target's
->   workqueue.
-> - Make the option the subject of the first sentence and say that
->   dm-verity tries inline or softirq verification.
-> - Replace the sleep-only fallback condition with a general fallback
->   statement and keep the examples without documenting implementation
->   details.
-> 
-> v3: https://lore.kernel.org/all/202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn/
-> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
-> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
-> 
-> Documentation only. Checked the described paths in
-> drivers/md/dm-verity-target.c on next-20261221 and rendered verity.rst
-> with rst2html --halt=warning.
-> 
-> OpenAI Codex helped check the review comments against the source,
-> revise the documentation and commit message, and run the checks.
-> 
->  Documentation/admin-guide/device-mapper/verity.rst | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
-> index 9e9d4b8157c0..37a193d7b8c0 100644
-> --- a/Documentation/admin-guide/device-mapper/verity.rst
-> +++ b/Documentation/admin-guide/device-mapper/verity.rst
-> @@ -169,9 +169,16 @@ root_hash_sig_key_desc <key_description>
->      can no longer be turned off.
->  
->  try_verify_in_tasklet
-> -    If verity hashes are in cache and the IO size does not exceed the limit,
-> -    verify data blocks in bottom half instead of workqueue. This option can
-> -    reduce IO latency. The size limits can be configured via
-> +    For I/O within the size limit for its priority class, this option
-> +    causes dm-verity to try to verify data blocks inline at I/O completion
-> +    or in softirq context. This can reduce latency when the required
-> +    hash blocks are cached.
-> +
-> +    Otherwise, dm-verity verifies the data blocks on a kworker. For
-> +    example, it may need to read an uncached hash block or handle a
-> +    hash mismatch, possibly using FEC.
-> +
-> +    The size limits can be configured via
->      /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
->      correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
->      IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
-> 
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+Hi Kuai, Ni Xiao,
 
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Gentle ping on this series. v2 was tested on 6.6.165:
+shell/lvconvert-raid-reshape.sh hangs on the baseline and passes with the
+series.
 
-- Eric
+01/19 ("md: cleanup pers->prepare_suspend()") is the only point from
+Sasha's review still open; the other three have commits picked already.
+The patch drops the 868bba54a3bc suspend/reshape protection. Upstream
+could drop it only because 4717c0287522 had already moved every suspender
+off reconfig_mutex. 6.6 still has the legacy mddev_suspend() callers, so a
+suspender holding reconfig_mutex can deadlock in the window where
+MD_RECOVERY_RUNNING is set but sync_thread is not registered yet.
+
+Before I send v3, which direction do you prefer? Sasha needs an md ack on
+the 6.6 adaptations, and the 19/19 bi_status fix has to land in 6.18.y and
+6.12.y first.
+
+ A) also backport the suspend conversion through 4717c0287522: 54 patches
+    (52 faithful backports, 2 stable-only partial backports). Locking then
+    matches upstream; the cost is the ~18 extra commits v2 did not need.
+
+ B) keep the 6.6 locking and add a 6.6-only reshape_interrupted() check:
+    26 patches, much smaller, but one of them has no upstream equivalent
+    and the void md_write_start() then relies on MD_ALLOW_SB_UPDATE
+    clearing MD_SB_CHANGE_PENDING without reconfig_mutex.
+
+Happy to post the full A and B patch lists, or to run any test you would
+like to see first.
+
+01/19: https://lore.kernel.org/all/e2d3dbac7359878caf187380f47220c5e2cae947.1797408897.git.yunye.zhao@linux.alibaba.com/
+v2: https://lore.kernel.org/all/cover.1797408897.git.yunye.zhao@linux.alibaba.com/
+Sasha's review: https://lore.kernel.org/all/2026-12-17-1-daily-reply-0001@kernel.org/
+6.18.y: https://lore.kernel.org/all/20261216130454.61083-1-yunye.zhao@linux.alibaba.com/
+
+Thanks,
+Yunye
