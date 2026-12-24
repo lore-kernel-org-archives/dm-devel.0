@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111746;
-	b=Au8k9yTqFJu5041jZTyl1qUFQknmT408enSKRQxchrX36Dsg6e6lrbt4KNHLdqlry806
-	 TjgM9T4db3+chx485921HyWlIq5EiBn9sdVTyQKNKOYt9Ck+SvUQ3YVGPaG0OoTJQx8QT
-	 zHSYNUgHT2S9LzOCI8vNBDMJQBH5Knf5y3fQDF7BZo7SIID22F9CpUpoYu0YCPmYIZGVp
-	 K8lSk1bMTxgzfSuqMpC3Mj+ZJC1W/2yt++g04g0uVHXc9V4+H3OmrGTKddo6tVTXq6ewQ
-	 LK31Brtepvh63beE3dBx3Jsn5DGMX+PdbjsmgBPIQz1Yi1kdkCsca/uyaFSQqOwynQg==
+	t=1798129235;
+	b=a2mfxAMEMAHeZ8n2l0gLlmnkPaE+S5Q+0csSRoCZD9664oOa0zThDmeD7b/dam/3D5gI
+	 7h3Ss2mTrJugwg7UDz84mQWz+9GZhqmbMk9y21QWULddPLCNZmURx79Lc4PclS+dAxLAk
+	 jk+LJtMZBHXSjFcJv0FEZYzYPYUK8gYQ+nIxSrdVtfQsT35vH+LJYDbXEzpsllZU7oAsS
+	 UtnJQMyvq9UB6TLi/lmiK/3TLp3kWgTn2qnMNJGEI+621QY5kMTwNIxohl6IdCrYXoOdl
+	 MO/m1bzT2dZ27rXOD/ifhS6ZedgaK0QXPII3gpFhaEDi1cANmIMSrBLSbS43QrbiZ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
-	b=TKNwxaZDbn5CTpYysgfjDcL4I/T5ijXLZmMLRQU2zltsH7meWyk9K+/PXQWsD1LViHZ3
-	 pggz4TDdfEm3CwMWniq26hsHq8WR98fiDwPFYv6Da3GQRekf8Jcff/ZFea4qfPCsT4x3E
-	 eEjQVDiIPBggWQdxSDsoryLOirnGxW/0iCxIQUC53Dik4puacRCZ8zxB1FVZB8WZySDLX
-	 +whH5OEDrfN1KdTsUJF1yiZLyFGztk3jAgqZ/jTYCo9y8IDyRuA0BGYPmyW23b7WBkv/D
-	 +SWHH5dfVYs+13Z8+rtD5LGyDoRVPBCFYb45caikzz4dtJxB/yEPbQzynBCnawUZacA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798129235;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=j79qfI2jSDSRsmKHhE4fDaIyXA/Kd7BlTGpMPOgrBJg=;
+	b=KxIik8uWZ6WBd5VPSFBSGBlM6ibq/eadfSvRFoH4CrMsKcoQUiXNbnEjIxvY4iYl9re7
+	 6D75O+V3tQdqwXuxJcWf2ZGoPM5mpn22EI2tMZ1t+ZCkcDgz3g5YlS9gghpCIogiDtSn6
+	 Gw2WiygvZxgPk8MA0XkbG8ANKQWetcSuYwLg5Kx1XgxSEagRVJAQUisPQDxIuIMMRm6H/
+	 m7vUojXeVgDn8m+ILb5oVJJfXuL01FdLo+HsZx+bdWURGW0fWBz7ZPvFdhhgMOIf99qWX
+	 dPEqeM92PolB7h5YtyRHSbqm4McFNyy5JSE2BaX/R6TBe7y/o74yPg19BVwYP+n8qYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLMTVx3v;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD10C606A31F
-	for <dm-devel@lists.linux.dev>; Thu, 24 Dec 2026 11:29:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD10C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLMTVx3v
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so25660465e9.1
-        for <dm-devel@lists.linux.dev>; Thu, 24 Dec 2026 03:29:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798111744; x=1798716544; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
-        b=PLMTVx3vEVd4FuyhZ0diQW2yOGB7PGTCILoHkiJWgXGnTbdVqEVCnaFzdPQU95fmpF
-         Ga2xvMvwxkRmfYQsRfNEvPsSxIaow3iQXic0ir9dUGvcSUSfa1yUGx8/6PopmMvtXvUh
-         kMzYt2V6E+2sTyy6qnS4MJwnE5OnxoQ2ibgu9iC3BhW6g9NBoegYIT71Wix/aiylst0d
-         8MV8WD3p6Uwb+02DXGGptV7SLMtsfW84Pmn/M5aXfeSayjF4bFx/Bqxo73HdlkvPqvX7
-         ejmFQkhvqhTHiO8IxB/fEsnn840Td0vrHHn3XGxVT1uwEU6HulGuqhofc8C0XR6JT+cs
-         1Z7w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83971606A31F
+	for <dm-devel@lists.linux.dev>; Thu, 24 Dec 2026 16:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83971606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8667863cdddso2961238a34.1
+        for <dm-devel@lists.linux.dev>; Thu, 24 Dec 2026 08:20:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798111744; x=1798716544;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
-        b=GOFR9ffLzDw7k9hLJFF34UZ+lbNEf2yS1FmeY55ErZTfUvATJvyVqzRpzThSSeN3Fj
-         RWVjO2r9fYzT+E6CJhZ9zZj3KlBET1qvMlz6mfiL8Yt7Q+xv3mw9OoCuy05iDZm+2WHe
-         pJc8xGafO7ukcE3jsGTQ51LZ0GNXGuolGsjaex9l4DJoIz8cY2k/aHIw0I7z67hcEEdY
-         ORR3IJNI1XwlyJGlbms7ouQ/igsDXc8tFM9iejeOFJTi/v5ygZhe4Xq3mgKA6WX7x490
-         0H2/4h5/ssXItPd0EbEjhKoCwZ7Ift0FYy0lih5cX3hCxOAR8yPx7pnZD5zYsrqIZdt8
-         3Jlw==
-X-Forwarded-Encrypted: i=1; AL+hErH7UAiiyqdl3omAvm7XxYQ+aTzqHWS5aZ13VAb/PKm95eD2YH79SvUP2Sd+cJc+3ITQ39y/ffkBKg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uElYNB42wY7wsxJZfUvtmaMBBb3pml4HVteq1eAAiGNPsv2R3O9
-	icVBsNmsXElzR1XILf3PgJ/SKjRIswtkZsFBkxzf9dhfj75FHhKgJFn7qDih4cWUk8U=
-X-Gm-Gg: AZFdTZeGTxTOKW2aDCkDS9dN/8n5QGEVQHnNjRRcYUB1JikLKoxHRJ8IrG9xHDxF7IP
-	FmguTKIcJ7DC6ebcLFU1IW/VZGV/VJesBEdKyQdmUrQMoSqBUgIntm3RtsM9pLAgbR2Xj/3oad/
-	GpB31/MOI5l4RwWBulkIJpvngkpoZ6mgWR9IWqM5Tya+2JvLlvJN6+e3JZmaASLG1hLJs0nfdNU
-	/+Vk0qiymaVIOmWkzr8zsA3Rb/2EmsokRh1yy9mF/J+woaP5r4zAZUKgZklZmhkJWokmixqzu7S
-	M3Rf1j5Ej3KtE8JkN0CoOAA2jXK5Fc+fW+8HiSse0VqqKWxb1j41zSe89a/sBgweIYIx1PGVP9X
-	6BGcwq7vyt2c9tAWGa5CuzheZw3M2HidSZJsJsGMoqcHxBVmWT+LVlkaM1sdbUxF/0a3P23ImgN
-	z37+jtA5ztoeOz/KE32wOQx8/8NIH9RQUKwi1tAgTL4H291Q7K2CSxgGkdeQ/68jRtLjD2Q+eg3
-	0nMTQBKICjMpSSir/VGR/grOACzraik/SvoPq1vPdADZqhN+w1todI077hw/+aGpQLcoPJBXEqK
-	7MMmftTz3ZjdzNZ4dDY3Yog0v2FvzNQBzSvvg2+VrTAfhLvNgIhRrE9jthsqo9HgIoD/6Y+mMjE
-	=
-X-Received: by 2002:a05:600c:a46:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bdcf8bff3bmr146224185e9.33.1798111744168;
-        Thu, 24 Dec 2026 03:29:04 -0800 (PST)
-Received: from [192.168.2.14] (85-70-151-113.rcd.o2.cz. [85.70.151.113])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm29588170f8f.27.2026.12.24.03.29.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 03:29:03 -0800 (PST)
-Message-ID: <a81845a6-a0ab-404e-ba7c-e8c317edfcb8@gmail.com>
-Date: Thu, 24 Dec 2026 12:29:02 +0100
+        d=1e100.net; s=20260707; t=1798129234; x=1798734034;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=j79qfI2jSDSRsmKHhE4fDaIyXA/Kd7BlTGpMPOgrBJg=;
+        b=PR6rmwN3glsLyJQC5Y1TRe3RtGRH/lYED4fHfke1Di7+jI+3vRDFTEArOYiWRMMQpt
+         u80IwMr85H+oZt5r7BTEdoG4F8AW93IJB1eZIq/B+4iQ8cE+XI8TOCMXh5X/1a2RLHwF
+         j9xLCE1D3l32yd7ttBPmBBZb65SVA1fJScD8A6OzDaMoKzCgs9UExhle03tB6yxBfHmu
+         PtPxZm+IrHp3qAY4va8HJPnFAIlSgyBrcGdl82fr8/a1BbFy58Cj+np5ZRGTpdOv6gDk
+         7U0seuOAjviVGWarAgPtZIpMYdb/NprLB+QjjADk/UYOx2Lr8mREl+qW0MTQDp42IAFk
+         4ssg==
+X-Forwarded-Encrypted: i=1; AL+hErFyaplK+merleL4FvdQd/hckru3Oild4HAu5+nHpSbEmYw5+Zg9tw7q+BRqLejZzKIHx3o3j2B7eQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGKQPswREZ4KBOgSWVniYxO+jDmdhx7Kziw22QRfdQIpD016zSP
+	DDfGmz2ZOaSv2kzTjJhKgCUAZQubNvLPIe0CDZDdjEphW5ivhRE/3StmGSCtagZcl0OSHkseo2J
+	NKJGyNv6bEZQSa7ZKpEvmEuukFSFjP4VbxwlqQLQA5OBdVHhy72PnNhkA0Y8=
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -93,42 +58,112 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
-To: Eric Biggers <ebiggers@kernel.org>,
- Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
- Ard Biesheuvel <ardb@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
- <20261223205249.GH6642@quark>
-Content-Language: en-US
-From: Milan Broz <gmazyland@gmail.com>
-In-Reply-To: <20261223205249.GH6642@quark>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:150c:b0:568:d66f:6327 with SMTP id
+ 5614622812f47-589a3b9449fmr7962437b6e.51.1798129234518; Thu, 24 Dec 2026
+ 08:20:34 -0800 (PST)
+Date: Thu, 24 Dec 2026 08:20:34 -0800
+In-Reply-To: <6b2c84c2.2b5b5d80.356c7.0a21.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2d4652.c835f8c0.2fdb71.0014.GAE@google.com>
+Subject: Re: [syzbot] [dm?] KMSAN: uninit-value in _find_first_zero_bit
+From: syzbot <syzbot+3de65d76e09d6917dd63@syzkaller.appspotmail.com>
+To: agk@redhat.com, bmarzins@redhat.com, dm-devel@lists.linux.dev, 
+	iliastsi@arrikto.com, linux-kernel@vger.kernel.org, mpatocka@redhat.com, 
+	ntsironis@arrikto.com, snitzer@kernel.org, snitzer@redhat.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/23/26 9:52 PM, Eric Biggers wrote:
+syzbot has found a reproducer for the following issue on:
 
-...
->> Laveesh Bansal (5):
->>    crypto: anubis - Remove the Anubis cipher
->>    crypto: khazad - Remove the Khazad cipher
->>    crypto: seed - Remove the SEED cipher
->>    crypto: tea - Remove the TEA, XTEA and XETA ciphers
->>    crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=1072c365580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
+dashboard link: https://syzkaller.appspot.com/bug?extid=3de65d76e09d6917dd63
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=12173753580000
 
-...
+The issue was bisected by AI to:
 
-> Anyway, besides those nits this looks good unless the dm-crypt or
-> cryptsetup folks have concerns.
+commit 7431b7835f554f8608b415a02cf3c3f086309e02
+Author: Nikos Tsironis <ntsironis@arrikto.com>
+Date:   Wed Sep 11 14:36:40 2019 +0000
 
-For cryptsetup, I think these can be removed.
+    dm: add clone target
 
-It would be nice if we kept the possibility of compiling an out-of-tree
-cipher module (and I know it is possible today) if anyone needs it for some
-special applications (or experiments).
-But for mainline, remove it (if there is no other internal kernel user).
+reasoning:      https://syzkaller.appspot.com/ai_job?id=2b144054-6679-49ca-8bad-becc918291d3
 
-Milan
+AI-generated root cause summary:
+`dm_clone_metadata_open()` allocates `cmd->region_map` using `kvmalloc()`
+instead of `kvzalloc()` (`drivers/md/dm-clone-metadata.c:571`), leaving the
+bitmap uninitialized (unlike `dirty_words` and `dirty_regions` in
+`__dirty_map_init()`, which use `kvzalloc()`). `__load_bitset_in_core()`
+populates bits `0 .. cmd->nr_regions - 1` individually via `__assign_bit()`,
+which on x86 executes inline assembly `bts`/`btr` with an input-only `"m"`
+operand and no KMSAN unpoisoning (`instrument_write()` only invokes
+KASAN/KCSAN), so KMSAN continues to treat the buffer as uninitialized.
+Additionally, when `cmd->nr_regions` is not a multiple of `BITS_PER_LONG`, the
+trailing padding bits in the last `unsigned long` word are genuinely never
+written. When `dm_clone_metadata_open()` subsequently calls
+`bitmap_full(cmd->region_map, cmd->nr_regions)` (line 592),
+`_find_first_zero_bit()` reads full `unsigned long` words and branches on
+`~addr[idx]`, triggering the KMSAN uninit-value report.
 
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3de65d76e09d6917dd63
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+3de65d76e09d6917dd63@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 7431b7835f55 ("dm: add clone target")
+
+loop0: detected capacity change from 0 to 8192
+loop1: detected capacity change from 0 to 2048
+loop2: detected capacity change from 0 to 2048
+=====================================================
+BUG: KMSAN: uninit-value in _find_first_zero_bit+0x111/0x130 lib/find_bit.c:149
+ _find_first_zero_bit+0x111/0x130 lib/find_bit.c:149
+ find_first_zero_bit include/linux/find.h:391 [inline]
+ bitmap_full include/linux/bitmap.h:486 [inline]
+ dm_clone_metadata_open+0x9e9/0x1100 drivers/md/dm-clone-metadata.c:592
+ clone_ctr+0xd6f/0x1b50 drivers/md/dm-clone-target.c:1829
+ dm_table_add_target+0xb42/0x1810 drivers/md/dm-table.c:736
+ populate_table drivers/md/dm-ioctl.c:1602 [inline]
+ table_load+0x69b/0x17a0 drivers/md/dm-ioctl.c:1645
+ ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
+ dm_ctl_ioctl+0x1549/0x1c20 drivers/md/dm-ioctl.c:2234
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0x23c/0x400 fs/ioctl.c:590
+ __x64_sys_ioctl+0x97/0xf0 fs/ioctl.c:590
+ x64_sys_call+0x302f/0x3350 arch/x86/include/generated/asm/syscalls_64.h:17
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4785 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ __do_kmalloc_node mm/slub.c:5600 [inline]
+ __kvmalloc_node_noprof+0x7cb/0x1800 mm/slub.c:7207
+ dm_clone_metadata_open+0x26c/0x1100 drivers/md/dm-clone-metadata.c:571
+ clone_ctr+0xd6f/0x1b50 drivers/md/dm-clone-target.c:1829
+ dm_table_add_target+0xb42/0x1810 drivers/md/dm-table.c:736
+ populate_table drivers/md/dm-ioctl.c:1602 [inline]
+ table_load+0x69b/0x17a0 drivers/md/dm-ioctl.c:1645
+ ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
+ dm_ctl_ioctl+0x1549/0x1c20 drivers/md/dm-ioctl.c:2234
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0x23c/0x400 fs/ioctl.c:590
+ __x64_sys_ioctl+0x97/0xf0 fs/ioctl.c:590
+ x64_sys_call+0x302f/0x3350 arch/x86/include/generated/asm/syscalls_64.h:17
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+CPU: 1 UID: 0 PID: 6149 Comm: syz-executor223 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
