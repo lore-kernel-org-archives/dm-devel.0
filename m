@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131869;
-	b=pQaNZvvP3xs1gR6JoQavfO11kIwaB4jvoSvczKdBv5V9GzW7UoiVymKqYYWlfD4Mw7dU
-	 U+48QbiUFelHLaW/71rL4eihNL1LLE8EETJYFQAyqTblYUUt18njMcYTYH5WqscL0nbFa
-	 XzGfnDe81yx9y1+Pop5XSse+YrKE24qHcEk4x41LXQhG1SHRQYWO+Em4ELeMP7fRM6i7v
-	 6N93xDrWnSBmQugZmuavEnohUlPZzKwnmOAyVAN+KAl0CMrWysc+zllzkKkCYVYAvvWgr
-	 Adnd+0vZTMXKB4NdW8B9fS8SPrARs+ZVdoiRGjqE1wsRdra7pCTpYa4nwwhqlzLBkpg==
+	t=1798143717;
+	b=1JMK87H3SMdFKo0AASm8LCf5C9rLPrUHk++Hw4k41Yg29gtbLsHMMtqCPa7BOwksBNs3
+	 Wg5LS0HmIaZEAcu7G3sUQvBgTk9BuybIWfc/3QmNay0+CHRG+hWI6GWX1V7mD8Qf8sUyk
+	 7K1N/4WTu5cDS0mUaOXk+7DKYg0IEgQdYjtw8TMicmRy9ug8JbuZpXoLRqlq2kfDlPpGj
+	 NmKzcziUPiCnDRTn2ZRVV6mBvbQg0ysSLAuxlwK3F9cF7rujdPZmxZDGcUkgXD/j9bCRw
+	 ZFyUrkJ0BcjlSgX2a4lJUuoThkctRahcbbesEXLH4uXECCd7vUERQkk8cKTOqvajnig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131869;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=F0ReDASgFOeBtf83EpexD1DxrsorbcLG3hjGiPX4gdk=;
-	b=UwZlPehsD5ZYwlC2xf25cv6UwAhQ2XKv54BqALQ+d2cBSoySV0OAk9C3tgFXWTBX5oz5
-	 b4c3LeVYH7wK/WyGxqMJrQOwBP4rB3ISU8xEnwhdyRUhimY/LDXWWpNIV3QPCotDUwCQk
-	 RDyNvcK0pbMTXDsaZLKvmIhhlESA79MLhUrZEstX0HEkx/+XoLYaSoIOcidmNQGYu64gT
-	 SQfSvPAP6yzoNlTjX9m8arQ+7Kw2i5ToqpXtJ9/akPldKUFuqiMwftbfnzd5Mj1ZTsMhP
-	 Vz5oA+/rk2G0D7GGj6nCCUoRJoO63waaj4S+wpxbo2mJiUXZT8GN0lGEJEqLjx6XG5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798143717;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=fp+vrr0/yevBLbUNi6jzjONn7Y8IbTFSuAkoTNIedmo=;
+	b=WdOt5/Gm5In0tTd28hlUqPnalm4Ek3lHxz5FbwAHaosof0S1PF00sTzDX8riLjinPShL
+	 PMtCtZ+2rt/PGYMSWHhZUphWSMWvjC5mbkYnQk1hUOXCTN5MqHSF7Eoax5Jftx+tRFU/P
+	 +g274eTVEmWdM5kCbzQts4IuOxOdcaFyGyNCARju8Gtk6NzGveaVCR9LaZx3Go/23kQRk
+	 AEbC86U2Hp26V6wyjmLJsZI/6mi7FF8xSwRYlZEOwZni/peos3ZxaXH0Yr4MLEZzKu13B
+	 nEnzduIS0WEx/ExHdk/+GppEfRwKXbhaj1Gr60o6s4JlTB3/4WlvlhuNiukOB9DH+3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx7p3cCX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q1wA5NS3;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1B167606A31A;
-	Thu, 24 Dec 2026 17:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43646606A31A
+	for <dm-devel@lists.linux.dev>; Thu, 24 Dec 2026 20:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43646606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx7p3cCX
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8BC8A1F000D9;
-	Thu, 24 Dec 2026 17:04:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798131869;
-	bh=F0ReDASgFOeBtf83EpexD1DxrsorbcLG3hjGiPX4gdk=;
-	h=From:To:Cc:Subject:Date;
-	b=Tx7p3cCXJ+7Fo+qW+UCsfxorTsws9Cw/KhzKQqZaAs2Ibldavpt+HIH8QvuQWfmJ7
-	 muSrAwF0hfGWiaprt5E/bPP4vks2Fu0toMzD63hbNB2Agsa4F2VKm8vKnreQGSQljC
-	 vbJJBWd3Qevsq+LciGFmweiErVsjXQovS52rNUnD1QqYnaF31WmiNNM75kEAQKBYwq
-	 REq9QaPVKBW9HNJQZi7tk4ziZZsDMVS04FEUQb0gZtpGRXFazl4Udrj4WSqfXsKYtW
-	 gVfUzIUPvUlzjGyrw+DfpbOJ3tYDna9ztVx6YQpwq5FNyID3O9OFWCVvY72vkKHt7B
-	 bDCts3zNc66yQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Aleksandr Nogikh <nogikh@google.com>, "Alasdair Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, <dm-devel@lists.linux.dev>, "Mikulas Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mike Snitzer" <snitzer@redhat.com>
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH] dm-table: do not overwrite t->type for empty request-based tables
-Message-ID: <730c604d-693e-449d-a09a-d72927a05ae9@mail.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q1wA5NS3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798143715;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=fp+vrr0/yevBLbUNi6jzjONn7Y8IbTFSuAkoTNIedmo=;
+	b=Q1wA5NS3R9aVg0Xco0ipACHVS+rdcMFrjMxhU7ocXLBpydFMiWvuplQSul23IFQPm8TNUy
+	0OAelf442reoVMKCDarhyeNHu/vnSb8P/tDSMBu7YMRDtDyzKMcifL4UsTBFWpHKZ1J58T
+	Yq3wvNFygaHDEWPWbgrQJph8MJI61/M=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-589-1JSJ3_4vMsen8jD9nSRFgw-1; Thu,
+ 24 Dec 2026 20:21:50 +0000
+X-MC-Unique: 1JSJ3_4vMsen8jD9nSRFgw-1
+X-Mimecast-MFC-AGG-ID: 1JSJ3_4vMsen8jD9nSRFgw_1798143709
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4F3B6180048E;
+	Thu, 24 Dec 2026 20:21:49 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C642C1956088;
+	Thu, 24 Dec 2026 20:21:45 +0000 (UTC)
+From: Ming-Hung Tsai <mtsai@redhat.com>
+To: dm-devel@lists.linux.dev
+Cc: Mikulas Patocka <mpatocka@redhat.com>,
+	Ben Marzinski <bmarzins@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Nikos Tsironis <ntsironis@arrikto.com>,
+	Ming-Hung Tsai <mtsai@redhat.com>,
+	syzbot+3de65d76e09d6917dd63@syzkaller.appspotmail.com
+Subject: [PATCH] dm-clone: fix KMSAN uninit-value read of region_map
+Date: Fri, 25 Dec 2026 04:21:35 +0800
+Message-ID: <20261224202135.447395-1-mtsai@redhat.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -53,90 +80,44 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: giM1-dIoTjWXDx8rpMphtFp_QHKBTEaTq-dZbyLJ7JY_1798143709
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-Date: Thu, 24 Dec 2026 17:04:28 +0000 (UTC)
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-From: Aleksandr Nogikh <nogikh@google.com>
+dm_clone_metadata_open() allocates region_map with kvmalloc() and
+loads it with __assign_bit(). On x86 KMSAN does not track those
+inline-assembly bit operations; it therefore reports an uninit-value
+in _find_first_zero_bit() and _find_next_zero_bit(). The loading loop
+also leaves the trailing padding bits unwritten when nr_regions is not
+a multiple of BITS_PER_LONG.
 
-In dm_table_determine_type(), the verify_rq_based path unconditionally
-overwrites t->type with live_table->type when the table has no underlying
-devices. If an empty request-based table (such as a multipath target with 0
-priority groups and the default request-based queue_mode) is loaded onto a
-mapped_device whose live table is bio-based (DM_TYPE_BIO_BASED or
-DM_TYPE_DAX_BIO_BASED), t->type is silently changed to the bio-based type.
-This bypasses the is_valid_type() check in table_load() and allows a
-request-based target instance to be bound to a bio-based mapped_device
-whose md->queue was never initialized via dm_mq_init_request_queue(),
-leaving md->queue->requeue_work and its embedded timer_list
-zero-initialized.
+Fix by allocating region_map with kvzalloc(), as the dirty-map
+bitmaps already do.
 
-When such a mismatched multipath table is suspended with
-dm_noflush_suspending() returning false, multipath_presuspend() calls
-queue_if_no_path() and process_queued_io_list(), which sees m->queue_mode
-== DM_TYPE_REQUEST_BASED and invokes dm_mq_kick_requeue_list(). That
-reaches kblockd_mod_delayed_work_on() -> mod_delayed_work_on() ->
-__timer_delete() on the uninitialized timer_list, triggering an "ODEBUG:
-assert_init not available (active state 0)" warning. The same type mismatch
-also causes memory corruption: dm_table_alloc_md_mempools() sizes the
-bio-based bio_set front pad from sizeof(struct dm_mpath_io) (the
-request-based ti->per_io_data_size) instead of
-multipath_per_bio_data_size(), while multipath_map_bio() uses
-multipath_per_bio_data_size(), so every mapped bio writes sizeof(struct
-dm_bio_details) bytes before the bio allocation. It would also allow a pure
-request-based target without a .map callback to be loaded onto a bio-based
-device.
-
-Remove the dm_get_live_table() lookup and t->type = live_table->type
-assignment from the list_empty(devices) branch under verify_rq_based,
-leaving only the early return 0. That inheritance was added by commit
-6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table
-is loaded") to preserve all_blk_mq and distinguish legacy from blk-mq
-request-based types; DM now has only a single request-based mode
-(DM_TYPE_REQUEST_BASED), and every path reaching verify_rq_based already
-has t->type set to DM_TYPE_REQUEST_BASED. Preserving t->type lets
-table_load() reject bio-based to request-based transitions with -EINVAL via
-is_valid_type(), while keeping the early return preserves legitimate empty
-request-based tables using the non-immutable "error" target, which must
-skip the immutable target check (empty tables pass the iterate_devices
-check anyway). Dropping dm_get_live_table() and dm_put_live_table() also
-removes an unnecessary SRCU read-side critical section.
-
-Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+9cf2323736f7b184d7bd@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9cf2323736f7b184d7bd
-Link: https://syzkaller.appspot.com/ai_job?id=67f48265-4d8e-4dff-b64e-16a4d1432c7f
-Signed-off-by: Aleksandr Nogikh <nogikh@google.com>
-
+Fixes: 7431b7835f55 ("dm: add clone target")
+Reported-by: syzbot+3de65d76e09d6917dd63@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3de65d76e09d6917dd63
+Signed-off-by: Ming-Hung Tsai <mtsai@redhat.com>
 ---
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 48f25ab6b..a95a0ecc0 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
- 		return -EINVAL;
- 	}
- 
--	if (list_empty(devices)) {
--		int srcu_idx;
--		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
--
--		/* inherit live table's type */
--		if (live_table)
--			t->type = live_table->type;
--		dm_put_live_table(t->md, srcu_idx);
-+	if (list_empty(devices))
- 		return 0;
--	}
- 
- 	ti = dm_table_get_immutable_target(t);
- 	if (!ti) {
+ drivers/md/dm-clone-metadata.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/drivers/md/dm-clone-metadata.c b/drivers/md/dm-clone-metadata.c
+index 75ea39d18c12..011b9c4cc960 100644
+--- a/drivers/md/dm-clone-metadata.c
++++ b/drivers/md/dm-clone-metadata.c
+@@ -568,7 +568,7 @@ struct dm_clone_metadata *dm_clone_metadata_open(struct block_device *bdev,
+ 	cmd->fail_io = false;
+ 	cmd->hydration_done = false;
+ 
+-	cmd->region_map = kvmalloc(bitmap_size(cmd->nr_regions), GFP_KERNEL);
++	cmd->region_map = kvzalloc(bitmap_size(cmd->nr_regions), GFP_KERNEL);
+ 	if (!cmd->region_map) {
+ 		DMERR("Failed to allocate memory for region bitmap");
+ 		r = -ENOMEM;
 -- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+2.49.0
+
