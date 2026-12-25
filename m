@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798224384;
-	b=PlB5WKGXg2gGd6KKYW7Fp/aVL8GKa0GHUcbPRyzFs3xvo+5o1Hdu2Z7Ap4y9wZrKk3cr
-	 jmM0QqlmtHLWBKSrvpgoZTx+S/F7lqPMUwTxBNUu5FgilrJbOR5N99TdtL8JqqKulVZz8
-	 zbul0DrUjG4bKpN/y6K3+N9QyOaOFBXQ82x+jsvdmkixohGeDkC2aJpQDy7dXcAM8xKmE
-	 e693vAEgzdOw5owC/19gc6wc0zIQbXe8M0+90BXVHot0+LFz2iovDTXtsfil0FaXl9qSp
-	 k6B7Alcil7tmDRqRkCJAdKmOTtvpzWNwGmMrRmrzLHAmN2DKM/4rAJd6M07uGA3BWAg==
+	t=1798224390;
+	b=ZHmcv4Lt9Y/95hwq+NSZNtxuCi6HKV7jRt1vqAK2lSOHU2xIFOB2a4uo22+fV+lqaEdx
+	 BBvBpoiOONQhjFEVkx6koAdumzCpuTQ/kv7HJQvE9r0wyllorACU/4hLb5haIzyJnDVAk
+	 P4AzRgNZhOaLFS2BFf9GmYT3iTzUO9nLx3v34M/Hgr0rmdhWYci9otPAdJefHyL8olkm6
+	 cnPAbrRrwHtt10GuXEsmCGTLnNkqriq5XInKLsR84RqDoNTNjHUpsOceWeQc7GAUsnVos
+	 wzct7kI2fDafRqLBQYEpxiIP69Eh5Dd5PwhskhhYctrakfHqZ7ihCUo/5r4E6PxKCRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798224384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224390;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=245qgno82OLruIWGPDwBlXFNJXey2E8AilUa38hZUrU=;
-	b=uKz1BctUd0Taj9yIryQQFiDt6g5ccN//bsCFBTL1M7+pyMcrFbUSOr5+kDUCRTgP5d9Z
-	 JCiYVOdNd/r1lATu2BLoL1/DITUCM8/+ic1U2wSxSJe8JfJTh7ObO86LewW7afDBpFfIs
-	 s21LGAtWKzNqFsDdbHf9US55qTqau6JShVOdMueN0ecHpBNTYUPFDa1SmW+b/qHkpMvip
-	 6WZom6Sq3LDmlTbqQ5CMMnN6Q0hsleY5pM8El38/28q40Ca2puKcy2/gpk1Ptq7OLEQW2
-	 KYC6awU08pEBZIB5HSsyiYdIFys3c0EF+pfwVdMOSnt+9XUUy9JQL6vI/u/N5rhUfZA==
+	bh=YyYI9pMTk9trsfbqzNWcwp5uxoIx8W3gj4oA0jqaDhU=;
+	b=yvgawxAirNQrzWHDTm32XI58VSs5CuG73mG9IhEzuX92u1Xml0kKMIqxY9IO51lQ0hVU
+	 WiFA9hntpj6BRKMyFfoCIRbS+bcPYtI1WyW0y5Z5zmx6L+FQR3eu7CUzSPvC5Ts22uIgF
+	 WU21VZpg516wBtQUqYW3P4Wn90SjXkg4GpCnePzbiFXeAa1IpARQHwoHcTXy3MSQyh9FA
+	 mMRRGS+4iO4WB/bAxz5yXpVv+Kd1pnCQccnQXXkcDx5P4rSdNHVQweMrz+mgAEwKSAKcx
+	 v4Pr13zg4C4GZeCBcs7yRcy4JAdQG1t4CZdmNPsUh8LvUXgvb2HqMIU2UlF1sI2N/oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Xp+1QZFw;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="GBLFoIw/";
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8543C606A31F
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8543C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C4D606A31A
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49C4D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Xp+1QZFw
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso22935485e9.3
-        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 10:46:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=GBLFoIw/
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f151f8c807so1178552f8f.3
+        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 10:46:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798224383; x=1798829183; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1798224389; x=1798829189; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=245qgno82OLruIWGPDwBlXFNJXey2E8AilUa38hZUrU=;
-        b=Xp+1QZFwCBw95QZfOktmFaNb0d/XCL88y33A4DgmPPUs1DHh5GLW0e0CpIJF+S7wDK
-         QwZ/FKpPOktkBfIS+fNDR9SMe0TCGAl+bugPXjTEdWjvRporRfjKTXhDi3HC9PolbOtd
-         bclUaPzoRZjGM6mEVa5iujcu/bjQWBMCe2ZQOUpcBp5jLg3laKtqyQ7pMmcvn9lEsIko
-         2P05VBxNeTPcFFtdPona8VQ73uEpu9jfk1CIi3T5z89E0KCLQgP/m5I2wJKWdPnNvuM5
-         K245cGjPGbvjgVDInaxFfWK8zDeZ0G1Ndr1s0B1CH4UA3KQpoRwyJ/gShusZH/TdOJxb
-         WLPw==
+        bh=YyYI9pMTk9trsfbqzNWcwp5uxoIx8W3gj4oA0jqaDhU=;
+        b=GBLFoIw/Yb8Mg6y8QE77diAyrXRxheY3PrCmoIg14nej52ipn8/2ePSD5ejj9MUBvP
+         qcbSR9IfOlCkGkhLLlNhhBH/ItEKauH3hg/Z5w+cZT7996xCvi5N+eqIDNqDrcODFqpO
+         wdgG+rQdlM+ohcY+YuVkriSUmgoEBFct1MOY4+NCE6KF81sbfSTS8spXlYnRhAYlqvct
+         RvpRxu8HcE6iNuXWf2gqhPbAHje0rPDRBOk88Ilb1sJoKmLrOkFj/zvUQc8SJLXHbPqp
+         opd2uGOktziIPe2eoI9MUvdHqvpBoiNjaB1YUqxNT665xE/KagFlXZCfFeQFS14eUmBY
+         eKjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798224383; x=1798829183;
+        d=1e100.net; s=20260707; t=1798224389; x=1798829189;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=245qgno82OLruIWGPDwBlXFNJXey2E8AilUa38hZUrU=;
-        b=npEdFILMakcGT3TDuMsOGa80L7rKUdhC2wxQyBS9+UVaFN02BhFCDa6bK51BArdYrY
-         tfAOKUK9Yp7pkBjL7FG6riSRPicSm7XADf5kpRW5Qr46ZWVuu76p4GJjMiabtKPOzVH2
-         but9APJPPHx431XsX3omDGn8VplLzzNqqEq7ckOHahN440Z/Kh6g5GJSEwaNbJ7R8OIE
-         Jq0JlWGtr3Lq8QW1w2eLziRMWrWagTaC0oeb3gPcIBl4Bpao/KL3PR06EbKJGelZx/ui
-         MMylpT+dzbaMU6QrOp7L19XcqCD5th0HsEqQy0CxQwSzNZDtLr5sYKdkfRxW/fFh/jFE
-         Z0Zw==
-X-Gm-Message-State: AB4q+uEf1lcvv/VJQJFeZZmfy2BMU8nfEK6LkD+m8jfsIX+SihaOsDHZ
-	yi9oAsG87Ln6YlWgOlO1xEvzIvA4xUzFlgVyxhzDbrZ3PNHp4RpF7PUnGm01M0fJBPFLK4wg0tW
-	+dUvuMs94D7B6
-X-Gm-Gg: AZFdTZeLAqWjnnozpCypM8Mu7Aj3HyM91UdLNIX396F6MJE6eLieRxJ6VdQE62F3DJv
-	riLZoGtn7OM4+z1lUpwddyr13kXdnsNa3aBLGuZnBXC8fs4AIaGUdAmeowtEinuvYXdQ+iTlf3h
-	puoUNAIFR6/vXZeP/ZXTLu0r3rI9IS4e6MvKUSo/SOFviimBLh7FtvXfshG4z9IuWuo6oUjKCFC
-	TdriLUBij7tuNBJIWvtxyzqteXQ4w0vjWG8eN9P44FoC7Jjla0Hto9d8ClKVJdAou9K701ew098
-	y+vw2+zgI8qsc0XOy+cuOLHJUImle6dCju1Rjb92d7yTJ4MbaugLnzAqFtTzuxEdZR/Mta5vyMG
-	VGpci9jebm3ABgdGm1jS7DaeLFKYCY0KSmz1+WVRZCctVNaN/V5t2HZpTNTrM/+umJ/0uJueELZ
-	zsr9cK+OA2XGiFCDz1d0qTh07L+zo2/CsTh0U3XFcEH4e23JbNjdZ2ugo7DJ88NVdP1UNraDNGT
-	ECb5ELXzj7WsjBRYN56RxC8F4dmFOvRSn4POIaYwprbdchbSH96fl4Pijww9f4b2Vi94WVECt0k
-	EUwMvIppqzqrBwJ/qfcUS48cOD8wO2GUt7Zda2a8J+ZvaAjo1C5fKEphJcg2UQaEiMohqWkUnut
-	9XSSGBzaEDq8Dvjn2xFsFWw==
-X-Received: by 2002:a05:600c:4ecd:b0:4bd:c862:b807 with SMTP id 5b1f17b1804b1-4bdcf8ba12emr197997175e9.8.1798224382936;
-        Fri, 25 Dec 2026 10:46:22 -0800 (PST)
+        bh=YyYI9pMTk9trsfbqzNWcwp5uxoIx8W3gj4oA0jqaDhU=;
+        b=Hun7wNoRSLxQ75UDJClNPdkHrJ1WeHxsuKhhiSzsg1hPZV0A1MAYzTcz3sL5IGI0qi
+         MPp04D8ttaeTfoNBDoP+zOBesTXqkQE2HSKDWJHNkvSzBGROZ9wgFZaTaqsYjP+i8nHn
+         PT31DWOUMHkhvc+oJUM80J3fWvPxqOqdp9dkpmwIRS1zUIuuEyVGachp0mUzvHfM9LUM
+         lIoMie7N0Ml1KXiIFej1qZgBD3PuuKmRxwfPqQ3zqZIy3r15aNGxvrF72NR6BIWQuQuv
+         s/pdpILa4ChIqVh30cf1k06UP/o5MLe/s7KpCjHBRYVuol1NtPWW+ras/HiSaGSydma5
+         4nBw==
+X-Gm-Message-State: AB4q+uGtl5mQVWJ8BWHzQUuKWeKWCcKO9sjbKOLxjg1RDOVXsQSzKzk1
+	VXZMP8BFgkEirooOrNWruW6oB6ALf2kv+1rkb+FHBOMe6sY9yD3TGqduDInJhfVnmYk=
+X-Gm-Gg: AZFdTZf4eNgWDvTkbsUIChXWBgfn2t3Devy9kK0aUjPnsO1luUSYrLE44K/CV58b2IA
+	ASxhuzEgHxf1iu3fZ9rHeXlIbanPfqFXgNDFo+OMDdkHg+bbfUJuJoTjScF/gtBQBaVloUtWRTm
+	dnNtoglKNBO0W6jIi1gPkTehCAlQ7GxP3RGWPYqZP304nGA6DKsR5DzJG7rCbTkbBW87LgebOQ6
+	YnNl8SPiPJIYUP+KfVZkWrDBlq/YlbEIpYmPpIscgYm2v9eyiYZ/n86ICdJJLiOS50lWwMNyV4H
+	SfP6RibUi17GVpwcqk1U2rzX6n+2Urkz/2xy2MMGV7npollJpBEslbV61NGZ01d1Xrvyc8xwDME
+	v4nQghIOb56bAvg0vfQzwWfE31lgrQMgfH8OLQfktiFv6+IK7cj5efiYxBHIEzU2IysnOrJUCOQ
+	0e9V+MQHtNxnXgQaI1HA7bqTls/E/9lIZQDgCJdQc1T1pIM9B6lcRokvSVXOBPEXpQHfXI2wfN6
+	nWB2pshvtXDRWZx9g34ETEPbFxXpOBoqwZ/K4iKWAgYDVLcMzlXnpHZRyWva8OiERYFAmrG1dDQ
+	Zrlde98nxtbOEwmiccASR1IqreV2jGxy9JiQIr5zZKYfPqNKHJKfUFzt0Fk1/9SfRJTzJGcqavD
+	9/b1Da1l81xYqkVSUk59mvA==
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr191366135e9.23.1798224388765;
+        Fri, 25 Dec 2026 10:46:28 -0800 (PST)
 Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635dbsm19139192f8f.22.2026.12.25.10.46.22
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm45426674f8f.56.2026.12.25.10.46.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:46:22 -0800 (PST)
-Date: Fri, 25 Dec 2026 19:46:21 +0100
+        Fri, 25 Dec 2026 10:46:28 -0800 (PST)
+Date: Fri, 25 Dec 2026 19:46:27 +0100
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 To: linux-block@vger.kernel.org,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 Cc: dm-devel@lists.linux.dev
-Subject: [RFC PATCH blktests 2/4] dm/004: test SEEK_DATA and SEEK_HOLE on
- device-mapper devices
-Message-ID: <0482a12db29c7f70b6532d3b5e83367289573dbc.1798222590.git.lars.ellenberg@linbit.com>
+Subject: [RFC PATCH blktests 3/4] dm/005: test SEEK_DATA and SEEK_HOLE on
+ dm-thin devices
+Message-ID: <05cc6b2dfdd67971f395c2ac2ca3ff6a276a782d.1798222590.git.lars.ellenberg@linbit.com>
 Mail-Followup-To: linux-block@vger.kernel.org,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	dm-devel@lists.linux.dev
@@ -105,52 +104,45 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1798222590.git.lars.ellenberg@linbit.com>
 
-Linear targets over sparse loop devices, with an error target in
-between, check the target walk of the dm core: a hole across a target
-boundary, SEEK_HOLE past a target without holes, buffered writes,
-discard, a stacked dm device, a table reload, a linear target over a
-device without hole support (null_blk), zero targets as holes, and a
-table without a hole-aware target, which does not support the query.
+A thin device over loop devices on tmpfs: an empty device, partial block
+writes, a mapped range across several btree leaves, buffered writes,
+discard, a snapshot, and an external origin whose holes show through
+unmapped blocks.
 
 Assisted-by: LLM
 Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 ---
- tests/dm/004     | 128 +++++++++++++++++++++++++++++++++++++++++++++++
- tests/dm/004.out |  59 ++++++++++++++++++++++
- 2 files changed, 187 insertions(+)
- create mode 100755 tests/dm/004
- create mode 100644 tests/dm/004.out
+ tests/dm/005     | 104 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/dm/005.out |  49 ++++++++++++++++++++++
+ 2 files changed, 153 insertions(+)
+ create mode 100755 tests/dm/005
+ create mode 100644 tests/dm/005.out
 
-diff --git a/tests/dm/004 b/tests/dm/004
+diff --git a/tests/dm/005 b/tests/dm/005
 new file mode 100755
-index 0000000..27c5880
+index 0000000..77dd1dd
 --- /dev/null
-+++ b/tests/dm/004
-@@ -0,0 +1,128 @@
++++ b/tests/dm/005
+@@ -0,0 +1,104 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-3.0+
 +# Copyright (C) 2026 Lars Ellenberg
 +#
-+# Test lseek(SEEK_DATA) and lseek(SEEK_HOLE) on device-mapper devices. A table
-+# of linear targets over sparse loop devices, with an error target in between,
-+# reports the holes of the loop devices. A hole continues across a target
-+# boundary, a target without hole support is data, and SEEK_HOLE continues
-+# into the next target when a target has no hole. The answer follows buffered
-+# writes, discards, a stacked dm device and a table reload. A linear target
-+# over a device without hole support is data. A zero target is a hole. A
-+# table in which no target reports holes does not support the query.
++# Test lseek(SEEK_DATA) and lseek(SEEK_HOLE) on dm-thin devices. Unmapped
++# thin blocks are holes, mapped blocks are data. The test covers partial
++# block writes, a mapped range that spans several btree leaves, buffered
++# writes, discard, a snapshot, and an external origin whose holes show
++# through unmapped blocks.
 +
 +. tests/dm/rc
-+. common/null_blk
 +
-+DESCRIPTION="check SEEK_DATA and SEEK_HOLE on device-mapper devices"
++DESCRIPTION="check SEEK_DATA and SEEK_HOLE on dm-thin devices"
 +QUICK=1
 +
 +requires() {
 +	_have_program xfs_io
-+	_have_null_blk
++	_have_driver dm-thin-pool
 +	_have_driver loop
-+	_have_driver dm-zero
 +}
 +
 +seek_map() {
@@ -162,163 +154,134 @@ index 0000000..27c5880
 +}
 +
 +test() {
-+	local img_a img_b loop_a loop_b dev=/dev/mapper/blktests-seek
-+	local top=/dev/mapper/blktests-seek-top MiB=$((1 << 20))
++	local dir="$TMPDIR/tmpfs" meta data origin pool=/dev/mapper/blktests-pool
++	local thin=/dev/mapper/blktests-thin MiB=$((1 << 20))
 +
 +	echo "Running ${TEST_NAME}"
 +
-+	if ! _init_null_blk nr_devices=1 gb=1; then
-+		return 1
-+	fi
++	mkdir "$dir"
++	mount --types tmpfs testfs "$dir"
++	truncate -s 4M "$dir/meta"
++	truncate -s 128M "$dir/data"
++	truncate -s 8M "$dir/origin"
++	xfs_io -c "pwrite -q 0 1M" "$dir/origin"
++	meta="$(losetup -f --show "$dir/meta")"
++	data="$(losetup -f --show "$dir/data")"
++	origin="$(losetup -f --show "$dir/origin")"
 +
-+	mkdir "$TMPDIR/tmpfs"
-+	mount --types tmpfs testfs "$TMPDIR/tmpfs"
-+	img_a="$TMPDIR/tmpfs/a"
-+	img_b="$TMPDIR/tmpfs/b"
-+	truncate -s 16M "$img_a" "$img_b"
-+	xfs_io -c "pwrite -q 0 1M" -c "pwrite -q 4M 1M" "$img_a"
-+	xfs_io -c "pwrite -q 6M 1M" "$img_b"
-+	loop_a="$(losetup -f --show "$img_a")"
-+	loop_b="$(losetup -f --show "$img_b")"
-+
-+	# 0-8M: a[0-8M], 8-16M: b[4-12M], 16-17M: error, 17-21M: a[8-12M]
-+	dmsetup create blktests-seek <<-EOT
-+		0 16384 linear $loop_a 0
-+		16384 16384 linear $loop_b 8192
-+		32768 2048 error
-+		34816 8192 linear $loop_a 16384
-+	EOT
++	# 64 KiB thin blocks
++	dmsetup create blktests-pool \
++		--table "0 262144 thin-pool $meta $data 128 0"
++	dmsetup message "$pool" 0 "create_thin 0"
++	dmsetup create blktests-thin0 --table "0 131072 thin $pool 0"
 +	udevadm settle
 +
-+	if xfs_io -r -c "seek -d 0" "$dev" 2>&1 | grep -Eq "Invalid argument|Operation not supported"; then
-+		SKIP_REASONS+=("kernel does not support SEEK_DATA on dm devices")
++	if xfs_io -r -c "seek -d 0" "${thin}0" 2>&1 |
++			grep -Eq "Invalid argument|Operation not supported"; then
++		SKIP_REASONS+=("kernel does not support SEEK_DATA on dm-thin")
 +	else
-+		echo "linear targets over loop devices"
-+		seek_map "$dev"
-+		seek_one "$dev" -d $((5 * MiB + 1))
-+		seek_one "$dev" -h $((16 * MiB + 512))
++		echo "empty thin device"
++		seek_map "${thin}0"
 +
-+		echo "buffered write at 12M, not written back"
-+		xfs_io -c "pwrite -q $((12 * MiB)) 4k" "$dev"
-+		seek_map "$dev"
-+		sync "$dev"
++		echo "direct writes at 1M, 3M+100K, and 32M at 16M"
++		xfs_io -d -c "pwrite -q $MiB 4k" \
++			-c "pwrite -q $((3 * MiB + 100 * 1024)) 8k" \
++			-c "pwrite -q -b 1M $((16 * MiB)) 32M" "${thin}0"
++		seek_map "${thin}0"
++		seek_one "${thin}0" -h $((16 * MiB + 12345))
++		seek_one "${thin}0" -d $((MiB + 64 * 1024 + 1))
 +
-+		echo "discard at 12M"
-+		blkdiscard -o $((12 * MiB)) -l "$MiB" "$dev"
-+		seek_map "$dev"
++		echo "buffered write at 56M, not written back"
++		xfs_io -c "pwrite -q $((56 * MiB)) 4k" "${thin}0"
++		seek_map "${thin}0"
++		sync "${thin}0"
 +
-+		echo "linear over the dm device, offset 4M, length 16M"
-+		dmsetup create blktests-seek-top \
-+			--table "0 32768 linear $dev 8192"
++		echo "discard of the block at 1M"
++		blkdiscard -o "$MiB" -l 64K "${thin}0"
++		seek_map "${thin}0"
++
++		echo "snapshot"
++		dmsetup suspend blktests-thin0
++		dmsetup message "$pool" 0 "create_snap 1 0"
++		dmsetup resume blktests-thin0
++		dmsetup create blktests-thin1 --table "0 131072 thin $pool 1"
++		seek_map "${thin}1"
 +		udevadm settle
-+		seek_map "$top"
-+		dmsetup remove blktests-seek-top
++		dmsetup remove blktests-thin1
 +
-+		echo "table reload, 8-16M: b[0-8M]"
-+		dmsetup reload blktests-seek <<-EOT
-+			0 16384 linear $loop_a 0
-+			16384 16384 linear $loop_b 0
-+			32768 2048 error
-+			34816 8192 linear $loop_a 16384
-+		EOT
-+		dmsetup resume blktests-seek
-+		seek_map "$dev"
-+
-+		echo "linear over null_blk without hole support"
-+		dmsetup reload blktests-seek <<-EOT
-+			0 2048 linear $loop_a 2048
-+			2048 2048 linear /dev/nullb0 0
-+		EOT
-+		dmsetup resume blktests-seek
-+		seek_map "$dev"
-+
-+		echo "zero targets, 0-1M: a[3-4M], 2-3M: a[4-5M]"
-+		dmsetup reload blktests-seek <<-EOT
-+			0 2048 linear $loop_a 6144
-+			2048 2048 zero
-+			4096 2048 linear $loop_a 8192
-+			6144 2048 zero
-+		EOT
-+		dmsetup resume blktests-seek
-+		seek_map "$dev"
-+
-+		echo "table without a hole-aware target"
-+		dmsetup reload blktests-seek --table "0 2048 error"
-+		dmsetup resume blktests-seek
++		echo "external origin, data at 0-1M, size 8M; writes at 4M, 12M"
++		dmsetup message "$pool" 0 "create_thin 2"
++		dmsetup create blktests-thin2 \
++			--table "0 32768 thin $pool 2 $origin"
++		seek_map "${thin}2"
++		xfs_io -d -c "pwrite -q $((4 * MiB)) 64k" \
++			-c "pwrite -q $((12 * MiB)) 64k" "${thin}2"
++		seek_map "${thin}2"
 +		udevadm settle
-+		xfs_io -r -c "seek -d 0" "$dev" 2>&1 | sed 1d
++		dmsetup remove blktests-thin2
 +	fi
 +
-+	dmsetup remove blktests-seek
-+	losetup -d "$loop_a" "$loop_b"
-+	umount --lazy "$TMPDIR/tmpfs"
-+	_exit_null_blk
++	udevadm settle
++	dmsetup remove blktests-thin0
++	dmsetup remove blktests-pool
++	losetup -d "$meta" "$data" "$origin"
++	umount --lazy "$dir"
 +	echo "Test complete"
 +}
-diff --git a/tests/dm/004.out b/tests/dm/004.out
+diff --git a/tests/dm/005.out b/tests/dm/005.out
 new file mode 100644
-index 0000000..8814828
+index 0000000..287912b
 --- /dev/null
-+++ b/tests/dm/004.out
-@@ -0,0 +1,59 @@
-+Running dm/004
-+linear targets over loop devices
-+DATA	0
-+HOLE	1048576
-+DATA	4194304
-+HOLE	5242880
-+DATA	10485760
-+HOLE	11534336
-+DATA	16777216
-+HOLE	17825792
-+DATA	10485760
-+HOLE	17825792
-+buffered write at 12M, not written back
-+DATA	0
-+HOLE	1048576
-+DATA	4194304
-+HOLE	5242880
-+DATA	10485760
-+HOLE	11534336
-+DATA	12582912
-+HOLE	12587008
-+DATA	16777216
-+HOLE	17825792
-+discard at 12M
-+DATA	0
-+HOLE	1048576
-+DATA	4194304
-+HOLE	5242880
-+DATA	10485760
-+HOLE	11534336
-+DATA	16777216
-+HOLE	17825792
-+linear over the dm device, offset 4M, length 16M
-+DATA	0
-+HOLE	1048576
-+DATA	6291456
-+HOLE	7340032
-+DATA	12582912
-+HOLE	13631488
-+table reload, 8-16M: b[0-8M]
-+DATA	0
-+HOLE	1048576
-+DATA	4194304
-+HOLE	5242880
-+DATA	14680064
-+HOLE	15728640
-+DATA	16777216
-+HOLE	17825792
-+linear over null_blk without hole support
++++ b/tests/dm/005.out
+@@ -0,0 +1,49 @@
++Running dm/005
++empty thin device
++HOLE	0
++direct writes at 1M, 3M+100K, and 32M at 16M
 +HOLE	0
 +DATA	1048576
-+HOLE	2097152
-+zero targets, 0-1M: a[3-4M], 2-3M: a[4-5M]
++HOLE	1114112
++DATA	3211264
++HOLE	3276800
++DATA	16777216
++HOLE	50331648
++HOLE	50331648
++DATA	3211264
++buffered write at 56M, not written back
 +HOLE	0
-+DATA	2097152
-+HOLE	3145728
-+table without a hole-aware target
-+ERR	0	Operation not supported
++DATA	1048576
++HOLE	1114112
++DATA	3211264
++HOLE	3276800
++DATA	16777216
++HOLE	50331648
++DATA	58720256
++HOLE	58785792
++discard of the block at 1M
++HOLE	0
++DATA	3211264
++HOLE	3276800
++DATA	16777216
++HOLE	50331648
++DATA	58720256
++HOLE	58785792
++snapshot
++HOLE	0
++DATA	3211264
++HOLE	3276800
++DATA	16777216
++HOLE	50331648
++DATA	58720256
++HOLE	58785792
++external origin, data at 0-1M, size 8M; writes at 4M, 12M
++DATA	0
++HOLE	1048576
++DATA	0
++HOLE	1048576
++DATA	4194304
++HOLE	4259840
++DATA	12582912
++HOLE	12648448
 +Test complete
 -- 
 2.53.0
