@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221666;
-	b=kC/Fh75KU7ijEUbXfTr2get9X9SrZYBzGamL7jmF1DXRZzisjybtYrAtJFMdNB/RXzQu
-	 w3P8SONYh3XZ565LFoWMF7R+hP5U3h7ksbkCfUShVKAREHnXbqrNo50PJ9lTWVu35mGJE
-	 6hP5Hzf8G6bsq4G5Ae5KrqwdLag41rTxl5A6BKsXOctsK/SBhfDtXeKaVvlA/+T/GSpQ9
-	 qximacQD2+G2Jd/bKeW6a1qSvomGR3WvkQTW6p2w7WmnxRvkUgZ2m2uYzALmZFcCFHmfQ
-	 b0VGhPOkVBlC/IqUz7xDhoRB5yKrTOsyj3O0KW+Pu1atzjYxjUR95nSYeZa0gNHXaEA==
+	t=1798221723;
+	b=5Z+aUTiM86oyOs+1Tv8kKYWfpre2LIlejVn6iMj0MVmBgTtf+d1807QzNSd6nJ6X0CFt
+	 TLrF05k4jjHkAeuH8uAqZlA9ut7vWjenkoKp4cVK2WMM41JKtCIwoufSB6YP5HLf7lmZn
+	 zgEHJcJviV/2EejRd99P4fpGpZW6Qk73j0BSqJYOgMsA7feb/MYF2s2+T0JPr21+xPegx
+	 sCCcBzZsRIldiD3I0jS82oEW+RTmdOr/oVVBttt4Bz9riHAVJs6Arz9KDCKcjZwlXEhWQ
+	 qzBwshAkM2kYu58kV6F1uvgSDKbzLLQognWrr1WmpcyG9dTzJ89V0lVn2jiS7nHVzRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221723;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SgfLqyeVdZ+aNX0e9BZ7JyNfjCW6t0kx2FPBvfYB+u0=;
-	b=JunRYnphVzk1ZBlegFKrW0WTu5y5UoAR1N+70LJ5OQqfLXCLjZw9dkzjoEB7bHzdn0SZ
-	 jfXcGEuSQjdRkpQfJLtfXSrDuPfaCWDjMz1Q39YvplFKpL2jdJ103MSy/YM5Xqb2Wg+FD
-	 MJgMGTrGqXZSs6m7vQff1GoRhAzEgTnZgnIVESJikcwqln41HdwvBW7BOG3NFZCxICPR9
-	 tTb13wI40Qa5kOZmTg+eoGHGXSF2PU5b0m+I/liAnPLWiJxyBP9oOfvDYpT1UFThgtKPZ
-	 ZH5P7zU+rijBt4tBZxSdS8CCyd8Vm/XbpB/hLWrvWQ4ZKBhzUAp3HDooVDBC+6NezDQ==
+	bh=HNEKUYxPaM6kulnHs6qYk9ZQE4oiSHNBBDWk/9yfc7s=;
+	b=dvUVGbV+dSzMGqC2iV+i1kHlgLGdsQqPWZFOID8pXYu1xCrYzY1VTp74XQCL8guTTO+h
+	 raNOjNAP9qcf2WpX4Ab9nud78n+nxQ0ZuFM0jJXXi3SW8zBPdm03tW+SkrxEsOVVwVh4O
+	 t4QC65a36r2tQRjKD91cvIgWDYrylftrcWQIy6Qz7YHn6uKwjr1VrPwfO3OcmbAdpB7Xa
+	 J/PjhICiBHgcz+pRcsTfL5sfyN4WnghTrgaiXBbrk/nLWVqUjBgNtvYH883vi8m8FCdCu
+	 wtCtMxsT0VlX14gmv7UbSs3PSYlL2Ccf6cVgTNFjAZFP3vi2YIp9Oapkk3tumvuP04w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpmJT7nU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gLXeGpY/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC19606A31A
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E2606A31A
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpmJT7nU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4B81F000DA;
-	Fri, 25 Dec 2026 18:01:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXeGpY/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972501F000D9;
+	Fri, 25 Dec 2026 18:02:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798221666;
-	bh=SgfLqyeVdZ+aNX0e9BZ7JyNfjCW6t0kx2FPBvfYB+u0=;
+	s=k20260515; t=1798221723;
+	bh=HNEKUYxPaM6kulnHs6qYk9ZQE4oiSHNBBDWk/9yfc7s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VpmJT7nUmXLT41EYMngm9lsjjZLJiWkM/8bDzgOOYy6g58A8kaHdtPPRJxaPU5MkU
-	 ZPwxKwJcNkV4JRZe3STKK9Ja9r3SSHhaekbfnTObNByys68PXXGqiNi/E5hwNc/Z/K
-	 UdHwdivA6CQ97+8V3paGsdr6uL0OqBOaXH/LqsijKk5f70VZ1EStgPiP751vyENeDO
-	 YDMilns+Us3GA690Od44EE7cvueRIKM1grPBHsyLKw+3z0X2E0hTxESiSSQS4sJ9zL
-	 KWG71Uhm6U/nFwd+j0u7gSnnq6Js5CTKS9GiwiqEhETKRtFRYvRXtsS7XDg0qC8cIr
-	 Jfr4Tp8QrWBSw==
-Message-ID: <sashiko-outbox-288385@kernel.org>
+	b=gLXeGpY/3LSsuJcGuWE5MU0Am3KRv4rou5/91XkyadzPEPZkzH3NBNUPy/HJHv8BO
+	 uh+GFdVykX8muxkXerir3G7ZVDy9z96U4zKWpyZ8rG5T5/eHk9/0fcPgnJoKkOUtk7
+	 7CdYiuCUQkvAvi2Mf0v3LhTODOToNSKxogJjgrtj2B3nyCrmsWx7s+K4SmA9T7DXjY
+	 H2XS0UpXixsgUlb5AZsr9VS5jCyGtmz0nQYoBQjQESQ6PnFHheMpwGLN+h0Jzc9WeD
+	 I4Invb210cM5ibtAVM3G9apqlfVeDSzUCLb4WTi7CiSYsKIQdqHs2HDMJ+N7kpp3RD
+	 eXMU0snwX2OnA==
+Message-ID: <sashiko-outbox-288386@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/9] dm: support SEEK_DATA and SEEK_HOLE
+Subject: Re: [RFC PATCH 7/9] dm thin: report unmapped blocks with SEEK_DATA
+ and SEEK_HOLE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>, "Alasdair
  Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
@@ -50,9 +51,9 @@ To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>
 Cc: dm-devel@lists.linux.dev, "Stefan Hajnoczi" <stefanha@redhat.com>, "Eric
  Blake" <eblake@redhat.com>, "Christoph Hellwig" <hch@lst.de>, "Ming Lei" <tom.leiming@gmail.com>, "Ville
  Baillie" <ville@vmb-tech.com>
-In-Reply-To: <6c08429d2dd574338a75f3d6bc1b0268681b21e5.1798220518.git.lars.ellenberg@linbit.com>
+In-Reply-To: <fee4b95b0082e3eba5b67545d0ac70c958bccec5.1798220518.git.lars.ellenberg@linbit.com>
 References: <cover.1798220518.git.lars.ellenberg@linbit.com>
- <6c08429d2dd574338a75f3d6bc1b0268681b21e5.1798220518.git.lars.ellenberg@linbit.com>
+ <fee4b95b0082e3eba5b67545d0ac70c958bccec5.1798220518.git.lars.ellenberg@linbit.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -64,283 +65,317 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 18:01:05 +0000
+Date: Fri, 25 Dec 2026 18:02:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] dm: dm_blk_seek_hole_data() omits suspend checks before target
-  calls
-- [Medium] dm: unconditional seek_hole_data breaks -EOPNOTSUPP and
-  forces writeback
-- [Medium] dm: dm_bdev_seek_hole_data() ignores disk->part0 capacity for
-  partitions
-- [Medium] block: bdev_seek_hole_data() ignores disk->part0 bound for
-  partitions
-- [Medium] dm: ABA resize race in dm_bdev_seek_hole_data() reports false
-  holes
-- [Medium] dm: dm_blk_seek_hole_data() races with __bind() capacity
-  update
-- [Medium] dm: unbounded recursion in dm_blk_seek_hole_data() can
-  overflow stack
-- [Low] dm: per-call O(N) table scan and repeated B-tree lookups in
+- [High] dm thin: thin_seek_hole_data() issues metadata I/O while
+  suspended
+- [Medium] dm thin: uninitialized and racy tc->origin_size read in
+  thin_origin_seek()
+- [Medium] dm thin: unbounded next * block_bytes overflow and SEEK_HOLE
+  loop
+- [Medium] dm thin: seek lookups exceed THIN_MAX_CONCURRENT_LOCKS bufio
+  limit
+- [Medium] dm thin: thin_origin_seek() mismatches read-only/OOS origin
+  reads
+- [Medium] dm thin: thin_seek_hole_data() queries origin when mapped =3D=3D
+  offset
+- [Medium] dm: unbounded stack recursion across stacked DM devices in
   seek_hole_data
+- [Medium] dm thin: thin_seek_hole_data() discards origin offset causing
+  O(N^2) rescans
+- [Medium] dm thin: thin_next_unmapped() stalls root_lock across
+  65536-block btree walk
+- [Medium] dm btree: unbounded stack recursion in
+  find_next_absent_single()
+- [Low] dm thin: redundant btree and origin seeks in
+  thin_seek_hole_data()
 --
 
-commit b5d5e0991e6bc479e73059a1c864dc5e545f919e
+commit d5895dfb61ce29253217aa7dfd4a4583d1c1bbf2
 Author: Lars Ellenberg <lars.ellenberg@linbit.com>
 
-dm: support SEEK_DATA and SEEK_HOLE
+dm thin: report unmapped blocks with SEEK_DATA and SEEK_HOLE
 
-This commit adds a ->seek_hole_data() callback to struct target_type,
-wires up dm_blk_seek_hole_data() for bio-based device-mapper devices, and
-exports dm_bdev_seek_hole_data() for targets that forward hole queries to
-an underlying block device.
+This commit implements ->seek_hole_data() for the dm-thin target so that
+unmapped blocks are reported as holes and mapped blocks as data, forwarding
+unmapped ranges below origin_size to the external origin when present.
 
-> diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-> index 27463872da0ab..435370cfb7d5c 100644
-> --- a/drivers/md/dm.c
-> +++ b/drivers/md/dm.c
-> @@ -410,6 +410,95 @@ static int dm_blk_getgeo(struct gendisk *disk, struc=
-t hd_geometry *geo)
->  	return dm_get_geometry(md, geo);
+> diff --git a/drivers/md/dm-thin-metadata.c b/drivers/md/dm-thin-metadata.c
+> index 8fca13dcbe538..f97ad0446cad8 100644
+> --- a/drivers/md/dm-thin-metadata.c
+> +++ b/drivers/md/dm-thin-metadata.c
+> @@ -1638,6 +1638,40 @@ int dm_thin_find_mapped_range(struct dm_thin_devic=
+e *td,
+>  	return r;
 >  }
-> =20
-> +/**
-> + * dm_bdev_seek_hole_data - bdev_seek_hole_data() for a target's device
-> + * @bdev:	device that a target maps to
-> + * @pos:	byte offset into @bdev
-> + * @whence:	%SEEK_DATA or %SEEK_HOLE
-> + *
-> + * I/O past the end of @bdev fails, for example after @bdev shrank, so t=
-hat
-> + * range is data. A device without hole support is all data.
-> + *
-> + * Return: the offset into @bdev of the first data or hole at or after @=
-pos,
-> + * %LLONG_MAX if there is none, or a negative error.
-> + */
-> +loff_t dm_bdev_seek_hole_data(struct block_device *bdev, loff_t pos,
-> +			      int whence)
-> +{
-> +	loff_t size =3D bdev_nr_bytes(bdev);
-> +	loff_t ret;
-> +
-> +	ret =3D bdev_seek_hole_data(bdev, pos, whence);
-
-[Severity: Medium]
-Can bdev_seek_hole_data() report a hole past the end of a shrunk whole
-disk when queried through a partition?
-
-In commit "block: support SEEK_DATA and SEEK_HOLE on block devices",
-bdev_seek_hole_data() checks start + pos against bdev_nr_bytes(disk->part0)
-on entry, but clamps the driver's return value only against
-bdev_nr_bytes(bdev):
-
-block/bdev.c:bdev_seek_hole_data() {
-    ...
-	ret =3D disk->fops->seek_hole_data(disk, start + pos, whence);
-	if (ret < 0)
-		return ret;
-	ret =3D max(ret - start, pos);
-	if (ret >=3D size)
-		return whence =3D=3D SEEK_DATA ? -ENXIO : size;
-	return ret;
-}
-
-When a whole disk shrinks below start + size while a partition is open, a
-driver returning the disk size (per the ->seek_hole_data() contract for
-nothing found) or an offset past disk->part0 produces ret < size.  That
-reports an unreachable range where reads fail with I/O errors as a hole
-inside the partition.
-
-> +	if (ret =3D=3D -EOPNOTSUPP)
-> +		return whence =3D=3D SEEK_DATA ? pos : LLONG_MAX;
-> +	if (ret < 0 && ret !=3D -ENXIO)
-> +		return ret;
-> +
-> +	/* before and after the query: a concurrent resize never adds a hole */
-> +	size =3D min(size, bdev_nr_bytes(bdev));
-> +	if (whence =3D=3D SEEK_HOLE)
-> +		return ret =3D=3D -ENXIO || ret >=3D size ? LLONG_MAX : ret;
-> +	if (ret =3D=3D -ENXIO || ret > size)
-> +		ret =3D size;
-> +	return max(ret, pos);
-> +}
-
-[Severity: Medium]
-Does dm_bdev_seek_hole_data() also miss the disk->part0 capacity bound for
-partitions?
-
-set_capacity() updates only disk->part0 and leaves open partition
-bdev_nr_bytes(bdev) unchanged.  When a DM target maps a partition on a
-shrunk or dead disk, bdev_seek_hole_data() returns -ENXIO for offsets past
-disk->part0, and dm_bdev_seek_hole_data() turns that -ENXIO into
-bdev_nr_bytes(bdev) for SEEK_DATA (and compares against bdev_nr_bytes(bdev)
-for SEEK_HOLE).  That reports unbacked sectors where reads fail with I/O
-errors as holes, so sparse-copy tools can synthesize zeroes instead of
-seeing the read error.
-
-[Severity: Medium]
-Can a shrink-then-grow resize around bdev_seek_hole_data() cause
-dm_bdev_seek_hole_data() to report allocated data as a hole?
-
-bdev_seek_hole_data() reads its own snapshot of bdev_nr_bytes(bdev) and
-uses it to return virtual EOF (or -ENXIO) without exposing that snapshot:
-
-CPU0                                  CPU1
-dm_bdev_seek_hole_data(..., SEEK_HOLE)
-  size =3D bdev_nr_bytes(bdev) /*100M*/
-                                      shrink bdev to 50M
-  bdev_seek_hole_data(bdev, 0, ...)
-    size =3D bdev_nr_bytes(bdev) /*50M*/
-    returns 50M (virtual EOF)
-                                      grow bdev to 100M (with data)
-  size =3D min(100M, 100M) /* 100M */
-  ret (50M) < size (100M) -> 50M      <-- false hole
-
-The same race affects SEEK_DATA: a transient -ENXIO during the shrink is
-clamped to the regrown size, falsely claiming the range is a hole and
-allowing sparse-copy tools to skip allocated data.
-
-> +EXPORT_SYMBOL_GPL(dm_bdev_seek_hole_data);
-> +
-> +static bool dm_table_reports_holes(struct dm_table *t)
-> +{
-> +	for (unsigned int i =3D 0; i < t->num_targets; i++)
-> +		if (dm_table_get_target(t, i)->type->seek_hole_data)
-> +			return true;
-> +	return false;
-> +}
-> +
-> +static loff_t dm_blk_seek_hole_data(struct gendisk *disk, loff_t pos,
-> +				    int whence)
-> +{
-> +	struct mapped_device *md =3D disk->private_data;
-> +	struct dm_target *ti;
-> +	struct dm_table *map;
-> +	loff_t begin, len, ret =3D -ENXIO;
-> +	int srcu_idx;
-> +
-> +	map =3D dm_get_live_table(md, &srcu_idx);
-> +	if (!map)
-> +		goto out;
-
-[Severity: High]
-Does dm_blk_seek_hole_data() need to check for device suspension before
-calling target callbacks?
-
-Sibling entry points such as dm_blk_report_zones(), dm_prepare_ioctl(),
-and dm_call_pr() check dm_suspended_md(md) and return -EAGAIN, while
-dm_submit_bio() checks DMF_BLOCK_IO_FOR_SUSPEND.  Without checking
-DMF_BLOCK_IO_FOR_SUSPEND, dm_suspended_md(md), and
-dm_suspended_internally_md(md), target ->seek_hole_data() can run while
-the device is suspended, during dm_table_postsuspend_targets() or
-dm_internal_suspend_fast(), or after dm_swap_table() publishes a new table
-before dm_resume() runs target preresume()/resume() hooks.
-
-[Severity: Medium]
-Can dm_blk_seek_hole_data() race with __bind() between set_capacity() and
-publishing md->map?
-
-CPU0                                  CPU1
-__bind() (under suspend_lock)
-  set_capacity(md->disk, new_size)
-                                      bdev_seek_hole_data()
-                                        pos < new_size -> enters DM
-                                        dm_blk_seek_hole_data()
-                                          dm_get_live_table() -> NULL
-                                          returns -ENXIO  <-- false hole
-  rcu_assign_pointer(md->map, t)
-
-On initial bind, returning -ENXIO makes SEEK_DATA treat the newly bound
-device as all hole.  On table growth, dm_table_find_target() on the old
-table returns NULL and yields LLONG_MAX, which bdev_seek_hole_data() turns
-into -ENXIO and falsely reports the extended range as a hole.  Rejecting
-queries while suspended would close this window as well.
-
-> +
-> +	ret =3D -EOPNOTSUPP;
-> +	if (!dm_table_reports_holes(map))
-> +		goto out;
-> +
-> +	ret =3D LLONG_MAX;
-> +	while ((ti =3D dm_table_find_target(map, pos >> SECTOR_SHIFT))) {
-
-[Severity: Low]
-Can dm_table_reports_holes() be precomputed at table load time, and can
-the walk advance sequentially instead of repeating B-tree lookups?
-
-dm_table_reports_holes() scans map->targets linearly on every SEEK_DATA
-and SEEK_HOLE call, whereas struct dm_table is immutable after
-dm_table_complete() and already has spare bitfield bits next to
-flush_bypasses_map for an O(1) flag set in dm_table_add_target().
-Likewise, adjoin() guarantees targets in map->targets[] are contiguous
-with no gaps, so after one initial dm_table_find_target() lookup the loop
-can step with ti++ instead of descending the table B-tree at every target
-boundary.
-
-> +		begin =3D (loff_t)ti->begin << SECTOR_SHIFT;
-> +		len =3D (loff_t)ti->len << SECTOR_SHIFT;
-> +
-> +		ret =3D -EOPNOTSUPP;
-> +		if (ti->type->seek_hole_data)
-> +			ret =3D ti->type->seek_hole_data(ti, pos - begin, whence);
-
-[Severity: Medium]
-Can recursive ->seek_hole_data() calls across stacked DM or loop devices
-overflow the kernel stack?
-
-Unlike bio submission, which avoids recursion via current->bio_list,
-forwarding targets call dm_bdev_seek_hole_data() -> bdev_seek_hole_data()
--> dm_blk_seek_hole_data() synchronously on the same stack with no depth
-limit.  Neither dm_get_device() nor bd_link_disk_holder() prevents
-multi-device cycles (such as dm-0 -> dm-1 -> dm-0) or caps stacking depth,
-and loop_validate_file() does not catch cross-driver cycles (loop0 -> dm-0
--> loop0).  On a cycle, ti->type->seek_hole_data() never returns to the
-fatal_signal_pending() check, overflowing the kernel stack.
 
 [ ... ]
 
-> @@ -3813,6 +3902,7 @@ static const struct block_device_operations dm_blk_=
-dops =3D {
->  	.ioctl =3D dm_blk_ioctl,
->  	.getgeo =3D dm_blk_getgeo,
->  	.report_zones =3D dm_blk_report_zones,
-> +	.seek_hole_data =3D dm_blk_seek_hole_data,
->  	.get_unique_id =3D dm_blk_get_unique_id,
->  	.pr_ops =3D &dm_pr_ops,
->  	.owner =3D THIS_MODULE
+> +int dm_thin_find_next_unmapped_block(struct dm_thin_device *td,
+> +				     dm_block_t begin, dm_block_t end,
+> +				     dm_block_t *result)
+> +{
+> +	int r =3D -EINVAL;
+> +	struct dm_pool_metadata *pmd =3D td->pmd;
+> +	dm_block_t keys[2] =3D { td->id, begin };
+> +
+> +	down_read(&pmd->root_lock);
+> +	if (!pmd->fail_io)
+> +		r =3D dm_btree_find_next_absent(&pmd->info, pmd->root, keys,
+> +					      end, result);
+> +	up_read(&pmd->root_lock);
 
 [Severity: Medium]
-Does setting .seek_hole_data unconditionally on dm_blk_dops break
--EOPNOTSUPP semantics and force page-cache writeback on tables without
-hole-reporting targets?
+Can dm_btree_find_next_absent() exceed THIN_MAX_CONCURRENT_LOCKS (6)?
 
-blkdev_seek_hole_data() checks bounds and flushes dirty page cache before
-calling into the driver:
+dm_btree_find_next_absent() keeps up to 2 top-level device-tree buffers
+locked in its ro_spine while find_next_absent_single() recursively locks
+every level of the bottom-level mapping btree.  On a large pool with more
+than 252 thin devices and a 5-level mapping btree, that holds 7 buffers at
+once; under memory pressure when no unclaimed dm_bufio buffer is available,
+the 7th request self-deadlocks in __wait_for_free_buffer() while holding
+pmd->root_lock and thin_md->io_barrier SRCU.
 
-block/fops.c:blkdev_seek_hole_data() {
-    ...
-	if (!bdev->bd_disk->fops->seek_hole_data)
-		return -EOPNOTSUPP;
-	if (offset < 0 || offset >=3D bdev_nr_bytes(bdev))
-		return -ENXIO;
+dm_btree_lookup_next() via dm_thin_find_next_mapped_block() has the same
+pattern.  Calling exit_ro_spine(&spine) after copying the bottom-level root
+keeps the lock count within THIN_MAX_CONCURRENT_LOCKS.
 
-	/* the driver does not see dirty page cache: write it back first */
-	error =3D filemap_fdatawrite_range(file->f_mapping, offset, LLONG_MAX);
-	if (error)
-		return error;
-	filemap_fdatawait_range_keep_errors(file->f_mapping, offset, LLONG_MAX);
-    ...
-}
+[Severity: Medium]
+Can find_next_absent_single() overflow the kernel stack on corrupted
+metadata?
 
-Because fops->seek_hole_data is always non-NULL, out-of-range seeks
-(including at EOF or on an empty DM device) return -ENXIO instead of
--EOPNOTSUPP.  In-range seeks synchronously write back and wait on all
-dirty page cache across [offset, LLONG_MAX] before dm_blk_seek_hole_data()
-returns -EOPNOTSUPP, which causes latency stalls, lets writeback errors
-override -EOPNOTSUPP, and can block on suspended devices with dirty cache.
+dm_thin_find_next_unmapped_block() is the first caller of
+dm_btree_find_next_absent(), whose helper find_next_absent_single()
+recurses on INTERNAL_NODE blocks without a depth limit (as does
+dm_btree_lookup_next_single() via dm_thin_find_next_mapped_block()).  With
+CONFIG_DM_DEBUG_BLOCK_MANAGER_LOCKING disabled, re-locking an already
+cached block succeeds, so a cyclic or deep INTERNAL_NODE chain recurses
+until kernel stack overflow.
+
+> diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
+> index e695fc356c4dc..8c98f8f242ca5 100644
+> --- a/drivers/md/dm-thin.c
+> +++ b/drivers/md/dm-thin.c
+> @@ -4468,6 +4468,93 @@ static void thin_status(struct dm_target *ti, stat=
+us_type_t type,
+>  	DMEMIT("Error");
+>  }
+> =20
+> +/* Unmapped blocks below origin_size read from the external origin. */
+> +static loff_t thin_origin_seek(struct thin_c *tc, loff_t pos, int whence)
+> +{
+> +	loff_t origin_end =3D (loff_t)tc->origin_size << SECTOR_SHIFT;
+> +	loff_t ret;
+> +
+> +	if (!tc->origin_dev || pos >=3D origin_end)
+> +		return whence =3D=3D SEEK_DATA ? LLONG_MAX : pos;
+
+[Severity: Medium]
+Can thin_origin_seek() observe tc->origin_size as 0 before thin_preresume()
+runs?
+
+thin_ctr() leaves tc->origin_size zeroed until thin_preresume() sets it,
+but do_resume() publishes the live table before calling dm_resume():
+
+CPU0                                CPU1
+do_resume()
+  dm_swap_table()
+    __bind()
+      rcu_assign_pointer(md->map, t)
+                                    dm_blk_seek_hole_data()
+                                      dm_get_live_table()
+                                      thin_seek_hole_data()
+                                        thin_origin_seek()
+                                          origin_end =3D 0  <-- origin is h=
+ole
+  dm_resume()
+    thin_preresume()
+      tc->origin_size =3D ...
+
+Because dm_blk_seek_hole_data() does not wait for resume, a seek in this
+window reports the entire external origin as a hole, causing copy tools to
+skip real origin data.
+
+There is also an unsynchronized plain store in thin_preresume() racing with
+the plain 64-bit load here, which can tear on 32-bit architectures during
+resume after an origin resize.  Initializing tc->origin_size in thin_ctr()
+and synchronizing updates resolves both.
+
+[Severity: Medium]
+Does clamping at origin_end match read behavior in PM_READ_ONLY,
+PM_OUT_OF_METADATA_SPACE, and PM_OUT_OF_DATA_SPACE modes?
+
+In those three modes, __process_bio_read_only() remaps all unmapped reads
+to origin_dev without checking tc->origin_size.  Unmapped reads at or past
+origin_end therefore fail with I/O errors (if the thin device is larger
+than origin_dev) or return non-zero data (if origin_dev grew since
+thin_preresume()), so reporting them as holes violates the SEEK_HOLE
+contract.
+
+> +
+> +	ret =3D dm_bdev_seek_hole_data(tc->origin_dev->bdev, pos, whence);
+
+[Severity: Medium]
+Is there any recursion depth limit when dm-thin targets are stacked via
+external origins?
+
+Unlike normal I/O flattened by current->bio_list, dm_blk_seek_hole_data()
+-> thin_seek_hole_data() -> thin_origin_seek() -> dm_bdev_seek_hole_data()
+-> bdev_seek_hole_data() recurses synchronously on the kernel stack.
+Because dm_get_device() and bd_link_disk_holder() only reject direct
+self-reference, reloading two thin devices into a mutual external-origin
+cycle or deep stack overflows the kernel stack on lseek().
+
+[ ... ]
+
+> +/* Bounds the time that one metadata walk holds the root lock. */
+> +#define SEEK_WINDOW_BLOCKS (1 << 16)
+> +
+> +static int thin_next_unmapped(struct thin_c *tc, dm_block_t block,
+> +			      dm_block_t nr_blocks, dm_block_t *result)
+> +{
+> +	dm_block_t end;
+> +	int r;
+> +
+> +	do {
+> +		if (fatal_signal_pending(current))
+> +			return -EINTR;
+> +		end =3D min(nr_blocks, block + SEEK_WINDOW_BLOCKS);
+> +		r =3D dm_thin_find_next_unmapped_block(tc->td, block, end, result);
+> +		block =3D end;
+> +	} while (!r && *result =3D=3D end && end < nr_blocks);
+> +
+> +	return r;
+> +}
+
+[Severity: Medium]
+Is 65536 blocks too large a window to hold pmd->root_lock?
+
+At 84 to 252 entries per 4 KiB btree leaf, one window reads 260 to 780 leaf
+blocks synchronously at queue depth 1 with no prefetching while holding
+pool-wide pmd->root_lock.  Because rw_semaphore is writer-fair, as soon as
+any pool metadata write waits on down_write(&pmd->root_lock), per-BIO
+dm_thin_find_block() lookups across all sibling thin volumes stall until
+the entire 65536-block scan finishes.
+
+> +
+> +static loff_t thin_seek_hole_data(struct dm_target *ti, loff_t offset,
+> +				  int whence)
+> +{
+> +	struct thin_c *tc =3D ti->private;
+> +	uint32_t spb =3D tc->pool->sectors_per_block;
+> +	loff_t block_bytes =3D (loff_t)spb << SECTOR_SHIFT;
+> +	dm_block_t nr_blocks =3D div_u64(ti->len + spb - 1, spb);
+> +	dm_block_t block, next;
+> +	loff_t ret, mapped;
+> +	int r;
+> +
+> +	if (get_pool_mode(tc->pool) =3D=3D PM_FAIL)
+> +		return -EIO;
+
+[Severity: High]
+Can thin_seek_hole_data() submit metadata I/O while the thin device and
+thin-pool are suspended?
+
+Neither dm_blk_seek_hole_data() nor thin_seek_hole_data() checks suspend
+state before walking metadata:
+
+CPU0                                CPU1
+pool_presuspend()
+  pool->suspended =3D true
+  pool_suspend_active_thins()
+    dm_internal_suspend_noflush()
+  (metadata LV _tmeta suspended)
+                                    dm_blk_seek_hole_data()
+                                      dm_get_live_table()  [SRCU]
+                                      thin_seek_hole_data()
+                                        down_read(&pmd->root_lock)
+                                        dm_bufio_read()
+                                          wait_on_bit_io() <-- hangs forever
+
+When pool->md_dev is also suspended (such as an LVM _tmeta device during
+pool maintenance), a cache miss in dm_bufio_read() sleeps in
+TASK_UNINTERRUPTIBLE while holding thin_md->io_barrier SRCU and
+pmd->root_lock, deadlocking subsequent suspend, table swap, or teardown on
+thin_md as well as metadata writers.
+
+> +
+> +	/* Each pass looks at one unmapped range and the mapped block after it.=
+ */
+> +	for (;;) {
+> +		block =3D div_u64(offset >> SECTOR_SHIFT, spb);
+> +		if (whence =3D=3D SEEK_HOLE) {
+> +			r =3D thin_next_unmapped(tc, block, nr_blocks, &block);
+> +			if (r)
+> +				goto fail;
+> +			if (block >=3D nr_blocks)
+> +				return LLONG_MAX;
+> +			offset =3D max_t(loff_t, offset, block * block_bytes);
+> +		}
+> +
+> +		r =3D dm_thin_find_next_mapped_block(tc->td, block, &next);
+> +		if (r =3D=3D -ENODATA)
+> +			mapped =3D LLONG_MAX;
+> +		else if (r)
+> +			goto fail;
+> +		else
+> +			mapped =3D max_t(loff_t, offset, next * block_bytes);
+
+[Severity: Medium]
+Can next * block_bytes overflow signed loff_t and put SEEK_HOLE into an
+infinite loop?
+
+dm_thin_find_next_mapped_block() returns a raw 64-bit btree key with no
+upper bound.  If corrupted metadata has a key large enough that
+next * block_bytes wraps so mapped =3D=3D offset, SEEK_HOLE fails ret < map=
+ped,
+sets offset =3D mapped without advancing, and spins forever while holding
+md->io_barrier SRCU (and SEEK_DATA returns the wrapped offset).
+
+Even without overflow, on a shrunk thin device with a mapping at
+next >=3D nr_blocks and an origin past ti->len, SEEK_HOLE advances offset
+past ti->len and passes begin > end to dm_thin_find_next_unmapped_block().
+Treating next >=3D nr_blocks the same as -ENODATA prevents both.
+
+[Severity: Low]
+Is dm_thin_find_next_mapped_block() needed on SEEK_HOLE when there is no
+external origin covering offset?
+
+When !tc->origin_dev or offset >=3D origin_end, thin_origin_seek() always
+returns offset, so the second root_lock acquisition and btree lookup
+(which can read cold sibling leaves from disk) is discarded immediately.
+
+> +
+> +		ret =3D thin_origin_seek(tc, offset, whence);
+> +		if (ret < 0 || ret < mapped)
+> +			return ret;
+> +		if (whence =3D=3D SEEK_DATA)
+> +			return mapped;
+
+[Severity: Medium]
+Should thin_origin_seek() be skipped when mapped =3D=3D offset?
+
+When the block at offset is already mapped in the thin device, [offset,
+mapped) is empty and reads at offset never touch origin_dev.  Calling
+thin_origin_seek() anyway performs a wasted origin scan whose non-negative
+result can never be less than mapped, and propagates negative errors such
+as -EIO from a failed origin to fail a seek on an already-mapped block.
+
+> +
+> +		offset =3D mapped;
+
+[Severity: Medium]
+Should SEEK_HOLE advance offset to ret instead of mapped here?
+
+When ret >=3D mapped, thin_origin_seek() has already shown that [offset, re=
+t)
+contains no holes in origin_dev.  Setting offset =3D mapped discards that
+progress and re-walks every thin transition and origin range across
+[mapped, ret), turning SEEK_HOLE into O(N^2) work on a sparse external
+origin while pinning md->io_barrier SRCU.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798220518.gi=
-t.lars.ellenberg@linbit.com?part=3D3
+t.lars.ellenberg@linbit.com?part=3D7
