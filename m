@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220802;
-	b=rjR9aMrtOXmRd3mJFqBaaMZ11/N3RWj22KMYddTyOi6U7fT1BQQV3W2xpWLiJJKC35p7
-	 DUAcQXR+1iRm8hBp7U2s4g73+vFRWKHU0T9mmDwmXOj2QKIsX4M3Iqg/UpVuSZXVNP0Hh
-	 fxMYJxErcjBcOJn6AlP0psTbrUqqypE+pbZSULzcBe1DnIb1esMtuQeryhQVjWi4uDP1p
-	 glCucvixBwC7fvCD6hwgVsag0h49h5Rao8RPJFf+TEZOu0jJ3igqKSC2jX6AkawH2Y+MA
-	 VK6PPqxB2mBJlkbsCzfUdxPypKhJbiJekHyje/FPqtMzE7b2wS0LOhksOxqBrLQ6qiQ==
+	t=1798220807;
+	b=vbfy6JyuGgN3qFbuN5qnOHUC5Yi8u4P9sCt4NfDTqpwN/awSe1BOlPqM7dfg4bqJXLt4
+	 Gu+9ou4xAXR6EuWOQG6htr1d2EJuXbUs51GPKYDHhd23/5rRgTu+1ReeB3A3ojTM63W2Z
+	 BwVO9SDKmq1FQ25z87dSNjhCOme1Mt39Cr5XrNUzreLjPeuXV7CYXA7Wha4VfZUPZkeDU
+	 9gvKd5wHTGbYpX1x63TlEztHgnDL7w2bMXa5GyA38F3/tG8cPPDgv3sBuZXx1IdlrWJ5d
+	 Ue7CuRHxtvfBunHclwjwXxxRsuDmaq03VXgBFNHKQd+0hM2puLI4JXx2OXpKlfrfnQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220807;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=1oNvHdhcU9epfUURShwhyhR+dPh6HQJxViHFrzvxYVM=;
-	b=KDzfpjg72a6yeklvyW9DE1oVyP4819XMAUzruKn6et+jXcW5NVD/TQA/2wDes9/6Bdxw
-	 IP1+4M0z/5gdc32m6KOIrblSIrYOPcPvQsisbvcKb4oC+tCCpIy5tv7SbqbgJhAEI2zd3
-	 fRKPd2o0jOMKxtW14AyZWVP4MxlWdODhITgJc645LRcmW/ObGV8oUFu6gw13wSf/pV9iE
-	 5OJtrKZnHuvyvWjqBhd2uKPbkRUF9q60XlHb8cYpjlSnrH7d7vKF3eaxQlNKp5Mc73W8Y
-	 k/jEEeKhzSshbgcKsv75sFBNRfJ0TKNuLVfxyPGYJrCE3w+ijebjrA18eJJ3ZyKuyqg==
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YkM8MXFWkgUBuN/FbSh64hqJ38Crna3x2DYnEvsobIc=;
+	b=29h2ZYsAYMat3gc9wYR/zPZ5PE5l0s+SMNJp6iM9ISMt9BWX9IVXpRtDzJuDpLxyB/Af
+	 wXLhUIuJVGzrtKhtYthlVNRHxJU9iwUuZmmRJKs1PBrjrK2vfJBbn5rIAVIzu4Sm8m7/T
+	 aT4WGPjvKa8y5Cs4s5s4/C4RQ93NksUBf6aQFmJxyj1MR92PU5WQYbFYDGBvipmW6VN/V
+	 +wsoks8Xh4dvSKAtn/Suw+ByIm+AI3vtzy1j0HfQISbjhCKxcummrBPSIsMER+jU+1wmW
+	 hso/x3ZbF0w9rbSbIxDyJUUvx0nC5uqfo0ZSjEjvblTqCcQsG/VJY1R1Kc8HPO0WocQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="kOFiGO8/";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=je4nbd1B;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF9A606A323
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 17:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF9A606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B8D606A324
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 17:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B8D606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=kOFiGO8/
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1685979f8f.2
-        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 09:46:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=je4nbd1B
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso33896545e9.0
+        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 09:46:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798220799; x=1798825599; darn=lists.linux.dev;
-        h=content-disposition:content-type:mime-version:mail-followup-to
-         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1oNvHdhcU9epfUURShwhyhR+dPh6HQJxViHFrzvxYVM=;
-        b=kOFiGO8/3vjjRJV42kMPoh+m6OseA9QnmZugAr/byjHmNB10j24AOKeGoHPfW0eIjK
-         TEu3q5ZqpaWFcrcx/DPR1wi7FzNaipY/0HHLiMIcePtQc8rd7OVELTmlIDb60brtnsMf
-         JjM8IRen8kq2FCNp6gwd35vC67500mGhucK2ug6k1RKPdiKG2ociCcGlqJ7oXPjhMGGy
-         Y1eq4TgSoqq17C3K2BVEyYHISsz/tzXC3t0hjFQJy/9zdPCl+7Q1Vs+dIb+4pfsUH3vs
-         itIrgqPTYo7AlghmugTY8bWzmowTfGi2t/oUhvVG42C5ILhNoBbPz6Nfgp5nvf3U5azd
-         zR5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798220799; x=1798825599;
-        h=content-disposition:content-type:mime-version:mail-followup-to
-         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+        d=linbit.com; s=google; t=1798220805; x=1798825605; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1oNvHdhcU9epfUURShwhyhR+dPh6HQJxViHFrzvxYVM=;
-        b=RfFa/1IU4CZTd25cYPMEdkXxlIaXEjdApn+1M4Jc2XB9RM1w0dbdPdK52AnW2PkgKs
-         Ws/wyNzstpsv8DGD4rLs61CQ4vj3fvmWQz7jXIuR24MObacAUSojUUQFq4ykt/BsQcHy
-         4tSBR8VyYlZMA5TE8ROsyn8ToFTypJRkwgEx29P9xDSZ0uE8CT+/wDuHuuIQvH5YE1Pd
-         1DJsIjFVtwHzoWCcIXaWF6bFtWeV+AvprKGE9o6hTzglsi58kd1pbh5GYuPRT8fpx5K7
-         lf4diHJ+undbuQZeB4sd7HWJCtZuTBZV6dgsnbQ+4uP7k7MaNCheeN5Bzalc1EaVKp31
-         h2HA==
-X-Forwarded-Encrypted: i=1; AL+hErF/olIB8avjAeP1pzHDeJ7DU03PoKBtmoPzfOjDa6a9YdOa7rDf2VcuqX/JiDqoXGma9cOPfnwHmg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH3cAfnEWYJPNMlJ1foOkJHGug2NwbHCkQ1nh1qzX8f+qfd3UuC
-	G/xLmRbVRo6pmC5Sc14ZlbZAYnr45sJ3bPf+/tRTu3U4P6TSUegdT1EIQBcxbl0mvo8=
-X-Gm-Gg: AZFdTZcUz6RhDE0vdOE5D4CwWwYm9WDeGSE+GGuHPY4BYNIYxYE50q1ti5JRyPD9fvv
-	CUzZjSOTVgBBRpI5rx7eqBju/fz71W6EmXlCKecn9ILDft/O5t+Fyk3jsKex0qAcD3DMPY+m3+4
-	WqktryYEsiASA/valo+kVngzDzL0EalXNXkxboEzeuqHZNMQE9oh10Pd4km1dvDI54X85e8d5Gk
-	azptZ/kzhjN2pi3CMshAS4kaOCndX+2k2MYstndoS9zMQUQXnzq5oBCQGveaYe0b3c4mGoSbJhn
-	ORGrew/MoxjXfOIdTc7+CVrgTOcAC8+CZVIi+w0PNk4ioA9D/7ovJd4Y+yU7zvQn4Un9Gjeh+tl
-	hIsl14FzpjQZZbhGz6kC4V400ddXgqq1kPsVgwJVdzkCOMMJdBeBKciWtYLFsrWlp0kd3XFDs6+
-	ShCO/YFrN5EZmixg+HF5Yn5xzcc1De1QtSR0H9enerdXi/O9OcrJub7cjrRJnKq+YxnyQI98/bl
-	bUVv7mk6LjAxjR/FPQxvFTAsSMABWpuKYyP06QONtNS/P70jFET8Cv2z+Gnr2OUi0zKbhKytM4c
-	5AqLwoU48rwfic8tzSTLRX/RcUMEEXyurGq0O0HQV5pOkbnAO1LxvsCtugUf/JvQ0NeB/BudyG0
-	pzE8w3OTu1uQeMNsfhpIJvlme7MDvGgpZ0lQi9k08FuI=
-X-Received: by 2002:a05:6000:1a8c:b0:4ee:ea59:1d49 with SMTP id ffacd0b85a97d-4effbcc8debmr20142757f8f.32.1798220798605;
-        Fri, 25 Dec 2026 09:46:38 -0800 (PST)
+        bh=YkM8MXFWkgUBuN/FbSh64hqJ38Crna3x2DYnEvsobIc=;
+        b=je4nbd1BEe8ckX9UgY26vb51CmG/Xb6iGyCkr0vM+tS+u0eCKZJmWvv/CFRzeXq3Pb
+         pGLJibw+kSj6mXeXyrh5/iZ3CH8MQPhXHbekjz7QYkW13q67SaG6S7ZojwBpt/SO2RBY
+         XuS+gLx0AY0cnG+PH19nLCJv5OgSyCQpV0WCGnlaRWVnR+keTAXznzNXGPmwCNhTfdYc
+         RjXWgUF9jvK1aCg0UU+JXfRnBpuHe+AIFmK8eh1JBk5bb/X33X88kOr8BRVQIm7zzT5P
+         BsGQXYL/A29BAwviZHXBYXDJWHmcmQ/rm1IWZiSdnNdvoGP0IKT+7JfGZ5bgmU9fo5Rz
+         okMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798220805; x=1798825605;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YkM8MXFWkgUBuN/FbSh64hqJ38Crna3x2DYnEvsobIc=;
+        b=LLIsizzqkZ1AGHn7lLNubT8GUmkMgrrZZK+Nu5tciM5nUQ+nDT8ERcUcmZU7wwLK6n
+         joP+eIfZuHQqNuofJZSTOB2HDrM+Q1alRurmBwR2TVkWKwDCwGDxqb+MuQPcKkf5BHO9
+         MkIOTTYEHL9k5xGNu6W2xaFn1ZlPRg8QBtlytdHtEdZ1dXxUAxG8wp95EJU99k6+aibd
+         cOvDu7Im65i74M7P+C7pCylWLg+D6YaSa5Y6vZ9EnAzc+ALRlFGLnrLJHshvVaxQIufT
+         IhJ3Ttj4xcIPhMgoFCcOzfDuzM92nXBVlRDI4Y5LMG3hzocSuiat0rNxhMh1yKzouWUB
+         nUkg==
+X-Forwarded-Encrypted: i=1; AL+hErH9x3FwEh41U8/gfbqoWoypCI0QGkkE+cDAW1KUQtM9N1sslX0IJ1vu/YsePIyqsFzleYyixngP0Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGnJDqlT11S+fsLckS8QjpqCFnB3OjchgIS5c2Q9k/oiugoJZXY
+	wKjhtHMEGpVhnYcZBfGCEwx7UFcOmbVQppiXLN02G0Q1LVZEJCtLCWfkn71TyatqZmQ=
+X-Gm-Gg: AZFdTZdD5EbnddbZ893/xAW06u4bh4M2gQkqDKYUK9Zc6gCUNKKmqQ4zYxynXvwt1Ny
+	hL6NIfIOFYaP6E2rxP0fuEIQ1BBxeeFxOkY2f4JsKIwCrhx4FogJLvuFQyVa7JUJSEBVblJ3sLy
+	f36qvq7qxK6TtlSL2PhGPOH/QBCoNBySy1aDc+T4iD/j0B+X2l3ls59dbQaxyODhj1NVaBciB45
+	/ZcvNC5R8JFAFVNYeM6gmKDhDqoQLMYppgpmNii39pzmFj077aUEsxvNqeoU9RIDmJ1rZBHNhww
+	jq75iUbnc5eUzhTGLfvBVVskytH0+anbdBIYk07Ze4HJ6/Wv5OFl0h0Yp/Vqpn4gmfEcZY9WhUa
+	y8fxFkxWYxksytmwkrgGe27nBECmvn9n1i7a7Ym4s2Cf1z0dPH5PlDDCVLUSBMteYwKiAPqqlJh
+	j+dLb+YyzdlEg7Mf9fVB6kwFu0VXRKRy1GmnWr0pJ6GZK2rYyTB8SIsZ0vE205juI8Fp0/4y/Is
+	qZ6IYYm15+/TiSdtb8WY14MKqg+vjSB0MYxquDkP56hXd9en0ud4esIIqS8iXP6EtKz4KBdvi4d
+	z1NtrKOiY55vvhAdcXUfPKOcgaI7mElvorIkPUqN46h4TAFi4NRepFs13jI4BfXkD3Nk3X4RaT+
+	lV0gKl2x4Or1Ev8s9Q1XmEA==
+X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr182107495e9.9.1798220805227;
+        Fri, 25 Dec 2026 09:46:45 -0800 (PST)
 Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm36010996f8f.37.2026.12.25.09.46.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm501972165e9.3.2026.12.25.09.46.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:46:38 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:46:36 +0100
+        Fri, 25 Dec 2026 09:46:44 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:46:43 +0100
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
@@ -91,9 +92,9 @@ Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
 	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
 	Ming Lei <tom.leiming@gmail.com>,
 	Ville Baillie <ville@vmb-tech.com>
-Subject: [RFC PATCH 0/9] block: support SEEK_DATA and SEEK_HOLE on block
+Subject: [RFC PATCH 1/9] block: support SEEK_DATA and SEEK_HOLE on block
  devices
-Message-ID: <cover.1798220518.git.lars.ellenberg@linbit.com>
+Message-ID: <20f5b21075a420de4f2ecd187468b0767d9c116f.1798220518.git.lars.ellenberg@linbit.com>
 Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
 	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
 	Mikulas Patocka <mpatocka@redhat.com>,
@@ -104,6 +105,7 @@ Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
 	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
 	Ming Lei <tom.leiming@gmail.com>,
 	Ville Baillie <ville@vmb-tech.com>
+References: <cover.1798220518.git.lars.ellenberg@linbit.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -115,192 +117,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-lseek(SEEK_DATA/SEEK_HOLE) on a block device returns -EINVAL. Tools
-that copy, back up or compare block devices therefore read every byte,
-also the unallocated ranges of a thin device or of a loop device over a
-sparse file. cp, qemu-img and backup tools already use SEEK_DATA on
-files; with this series they can use it on block devices too.
+lseek(SEEK_DATA/SEEK_HOLE) on a block device returns -EINVAL, so tools
+like cp and qemu-img copy every byte of a thin or file-backed device.
+Drivers such as loop and dm-thin know which ranges are unallocated.
 
-In-kernel consumers can use the same information. One example is a
-replication driver that skips unallocated ranges during a resync
-(DRBD is going to make use of it; not part of this series).
+Add ->seek_hole_data() to struct block_device_operations, and the
+exported helper bdev_seek_hole_data() for lseek and stacked drivers.
+The helper maps partition offsets to disk offsets, clamps the answer to
+the partition, and returns -ENXIO at or past the end, as filesystems do.
+A hole must read as zeroes and have no storage allocated; a driver may
+report less hole than exists, never more.
 
-This series adds an opt-in ->seek_hole_data() callback to struct
-block_device_operations and the exported helper bdev_seek_hole_data()
-for lseek and for stacked drivers. It implements the callback for loop,
-device-mapper (dm core, dm-linear, dm-zero, dm-thin) and memory-backed
-null_blk. The last patch changes how loop reads past the end of its
-backing file; it is separable, see below.
+blkdev_llseek() writes back dirty page cache from the start offset
+before it asks the driver, so that a completed buffered write is not
+reported as a hole. It keeps the mapping's error state for fsync.
+Asking only the page cache for the hole range found by the driver would
+avoid the writeback, but needs a retry loop for SEEK_HOLE.
 
-Semantics
-=========
+A device without the callback returns -EOPNOTSUPP instead of -EINVAL.
+Userspace can tell "not supported" from "no holes" and from an invalid
+whence, and a stacked driver gets the same code from the helper.
 
-- A hole is a range that reads as zeroes and has no storage allocated.
-  A driver reports a hole only if both hold. Everything else is data.
-- A driver may report less hole than exists, never more. Holes are
-  rounded to the driver's allocation unit in that direction.
-- The answer includes every write that completed before the call.
-  blkdev_llseek() writes back dirty page cache of the block device from
-  the start offset before it asks the driver, so a completed buffered
-  write is not reported as a hole.
-- An offset at or past the end returns -ENXIO for both SEEK_DATA and
-  SEEK_HOLE, and SEEK_DATA without data after the offset returns -ENXIO,
-  as on filesystems. Partitions work without driver code; the helper
-  translates and clamps the offsets.
-- A device without the callback, and a dm table without a hole-aware
-  target, fail with -EOPNOTSUPP; before this series every block device
-  returned -EINVAL. Userspace can tell "not supported" from "no holes"
-  and from an invalid whence. A stacked driver treats such a device as
-  all data.
-- The file position of the block device's backing file (loop) does not
-  change; loop opens a private struct file for the query.
-- The block layer does not enter the request queue around the callback,
-  as for ->report_zones(), so a driver may send requests to its own
-  queue to answer the query (nbd, SCSI GET LBA STATUS in the future).
+Assisted-by: LLM
+Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
+---
+ block/bdev.c           | 56 ++++++++++++++++++++++++++++++++++++++++++
+ block/fops.c           | 26 ++++++++++++++++++++
+ include/linux/blkdev.h |  3 +++
+ 3 files changed, 85 insertions(+)
 
-Patches
-=======
-
-1  block core: callback, helper, blkdev_llseek(), page cache writeback
-2  loop: ask the backing file
-3  dm core: walk the live table, target_type->seek_hole_data(),
-   dm_bdev_seek_hole_data() for targets that forward to a device.
-   If no target in the table has the callback, lseek() returns
-   -EOPNOTSUPP; otherwise a target without the callback is data
-4  dm-linear: forward to the underlying device
-5  dm-zero: the whole target is a hole
-6  dm btree: dm_btree_find_next_absent(), so that SEEK_HOLE over a long
-   mapped range does not need one btree lookup per block
-7  dm-thin: unmapped blocks are holes; external origin is forwarded
-8  null_blk: unwritten blocks of memory-backed, non-zoned devices
-9  loop: reads past the end of the backing file return zeroes, and
-   SEEK_HOLE reports that range as a hole
-
-Routing: patches 3 to 7 depend on patch 1. I would like to route the
-whole series through the block tree, with acks from the device-mapper
-maintainers for patches 3 to 7. If you prefer another split, please
-tell me how. The series is based on block/for-next 16fe2ed4af0f
-("Merge branch 'block-7.5' into for-next").
-
-Loop reads past the end of the backing file (patch 9)
-=====================================================
-
-Patch 9 changes loop I/O and is separable: drop it if you do not want
-the change. Patch 2 then keeps reporting that range as data.
-
-A read between the end of the backing file and the end of the loop
-device fails with an I/O error. This range exists when the backing
-file shrinks after setup. Before v6.15 that was true only for direct
-I/O; buffered mode returned zeroes. Commit
-f2fed441c69b ("loop: stop using vfs_iter_{read,write} for buffered I/O")
-moved buffered reads onto the direct I/O completion path, and its
-message does not mention this change. The EIO itself comes from
-f9de14bc7e7a ("loop: handle short DIO reads"), which needed a way to
-end a read that makes no progress. Commit
-306df0716aa2 ("loop: zero fill bio instead of return -EIO for partial read")
-argued earlier that reading past the end should return zeroes, not -EIO.
-
-Patch 9 treats that range as if the backing file were sparse up to the
-device size: a read at or past the backing file's end-of-file
-completes successfully with zeroes. Real I/O errors from the backing
-file still propagate, and loop still zero-fills the buffer on every
-failed or short read, so stale memory never reaches the reader (the
-information leak that 306df0716aa2 fixed). A write that makes no
-progress still fails, as it did since 59c18a860a42 ("loop: retry short
-writes"). Writes past the end already succeed and extend the backing
-file. With patch 9, SEEK_HOLE reports the range as a hole;
-without it, patch 2 reports it as data, which is correct
-under both behaviours.
-
-One case is left: if the backing file shrinks to a size that is not a
-multiple of 512 bytes, a read request that crosses the new end still
-fails, because 59c18a860a42 rejects unaligned completions. SEEK_HOLE
-reports the hole from the exact end of the file, so the last partial
-sector is reported as a hole, but a read of that sector fails.
-I felt that to be too obscure to fix, but I can round this up
-to the next sector, or let the read succeed, if you prefer one of them.
-
-Prior art
-=========
-
-- Stefan Hajnoczi, "[RFC 0/9] block: add llseek(SEEK_HOLE/SEEK_DATA)
-  support", 2024-03-28,
-  https://lore.kernel.org/all/20240328203910.2370087-1-stefanha@redhat.com/
-  This series is written independently, but its review by Eric Blake
-  was the checklist: -ENXIO at the end, a dm walk that does not skip
-  targets, bounded target callbacks, no f_pos side effect in loop, and
-  "unmapped" is not the same as "reads as zero". In addition, this
-  series handles the block device page cache and adds an efficient
-  SEEK_HOLE for dm-thin.
-- OpenVZ, find_hole() in block_device_operations, 2023-07,
-  http://lists.openvz.org/pipermail/devel/2023-July/080678.html
-
-Testing
-=======
-
-blktests cases, to be sent separately to the blktests project:
-one for loop, two for dm and one for null_blk.
-They cover sparse maps, offsets and partitions, unflushed buffered writes,
-stacking (loop on loop, linear on thin), discard, dm-thin external origins,
-zero targets, a dm table without a hole-aware target, and null_blk bad blocks
-and write cache.
-Past the end of a truncated backing file, the loop case checks that the answer
-agrees with what a read does there, with or without patch 9.
-The loop, dm and block groups of blktests pass in a qemu guest with KASAN
-and lockdep enabled, except block/001 and block/022: both time out for me
-waiting for the udev queue there, with and without this series.
-block/011 was not run.
-A man-pages patch for lseek(2) follows when the interface is agreed.
-
-Tool use
-========
-
-The patches, the tests and this text were written with Claude Code,
-an LLM coding assistant, over several sessions, from a plan with my
-decisions on interface, semantics and scope. The patches carry an
-Assisted-by: tag.
-
-Possible follow-up work
-=======================
-
-- An ioctl that returns several extents in one call.
-- A query that does not move the file position (a "SEEK_PEEK" modifier,
-  Eric Blake's idea); this would be useful for files as well.
-- Report the discard state of real devices (SCSI GET LBA STATUS, NVMe
-  LBA status).
-- More drivers: nbd (needs structured replies and
-  NBD_CMD_BLOCK_STATUS), ublk, zram (?), ...
-
-Lars Ellenberg (9):
-  block: support SEEK_DATA and SEEK_HOLE on block devices
-  loop: report holes of the backing file with SEEK_DATA and SEEK_HOLE
-  dm: support SEEK_DATA and SEEK_HOLE
-  dm-linear: report holes of the underlying device
-  dm-zero: report the target as a hole with SEEK_DATA and SEEK_HOLE
-  dm btree: add dm_btree_find_next_absent()
-  dm thin: report unmapped blocks with SEEK_DATA and SEEK_HOLE
-  null_blk: report unwritten blocks with SEEK_DATA and SEEK_HOLE
-  loop: read the range past the end of the backing file as zeroes
-
- block/bdev.c                          |  56 ++++++++++++
- block/fops.c                          |  26 ++++++
- drivers/block/loop.c                  |  67 +++++++++++++--
- drivers/block/null_blk/main.c         | 117 +++++++++++++++++++++++++-
- drivers/md/dm-linear.c                |  16 +++-
- drivers/md/dm-thin-metadata.c         |  34 ++++++++
- drivers/md/dm-thin-metadata.h         |  15 ++++
- drivers/md/dm-thin.c                  |  90 +++++++++++++++++++-
- drivers/md/dm-zero.c                  |  10 ++-
- drivers/md/dm.c                       |  90 ++++++++++++++++++++
- drivers/md/persistent-data/dm-btree.c |  70 +++++++++++++++
- drivers/md/persistent-data/dm-btree.h |   7 ++
- include/linux/blkdev.h                |   3 +
- include/linux/device-mapper.h         |  14 +++
- 14 files changed, 604 insertions(+), 11 deletions(-)
-
-
-base-commit: 16fe2ed4af0fd09d033ebe1a07f4160ad72881e3
+diff --git a/block/bdev.c b/block/bdev.c
+index 09fb3ea7da49..cb38c1d133c0 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -156,6 +156,62 @@ int bdev_validate_blocksize(struct block_device *bdev, int block_size)
+ }
+ EXPORT_SYMBOL_GPL(bdev_validate_blocksize);
+ 
++/**
++ * bdev_seek_hole_data - find the next hole or data in a block device
++ * @bdev:	block device to query
++ * @pos:	byte offset into @bdev to start the search at
++ * @whence:	%SEEK_DATA or %SEEK_HOLE
++ *
++ * A hole is a range that reads as zeroes and has no storage allocated.
++ * Everything else is data. The driver may report less hole than exists, but
++ * never more. The answer includes all writes that completed before the call.
++ * Writes in the page cache of @bdev that are not yet written back are not
++ * seen; the caller has to write them back first if it needs them.
++ *
++ * The file position of @bdev, or of any file the driver uses, does not change.
++ *
++ * Drivers implement ->seek_hole_data() in &struct block_device_operations.
++ * It works on whole-disk offsets: @pos is checked to be inside the disk, and
++ * a return value at or past the disk size means "nothing found before the
++ * end". It may sleep. A driver loop that can cover a large range checks
++ * fatal_signal_pending() and returns -%EINTR. The block layer does not enter
++ * the request queue around the call, so the driver may send requests to its
++ * own queue to find the answer. As for the other block_device_operations, the
++ * driver keeps the data it uses valid until ->free_disk(), or protects it
++ * itself.
++ *
++ * Return: the offset of the first data (%SEEK_DATA) or hole (%SEEK_HOLE) at or
++ * after @pos. With %SEEK_HOLE and no hole before the end of @bdev, the size of
++ * @bdev. -%ENXIO if @pos is outside of @bdev, or with %SEEK_DATA if there is
++ * no data at or after @pos. -%EOPNOTSUPP if the driver does not report holes;
++ * a stacked driver then treats the range as data. Other negative errors come
++ * from the driver.
++ */
++loff_t bdev_seek_hole_data(struct block_device *bdev, loff_t pos, int whence)
++{
++	struct gendisk *disk = bdev->bd_disk;
++	loff_t start = (loff_t)bdev->bd_start_sect << SECTOR_SHIFT;
++	loff_t size = bdev_nr_bytes(bdev);
++	loff_t ret;
++
++	if (whence != SEEK_DATA && whence != SEEK_HOLE)
++		return -EINVAL;
++	if (!disk->fops->seek_hole_data)
++		return -EOPNOTSUPP;
++	if (pos < 0 || pos >= size ||
++	    start + pos >= bdev_nr_bytes(disk->part0))
++		return -ENXIO;
++
++	ret = disk->fops->seek_hole_data(disk, start + pos, whence);
++	if (ret < 0)
++		return ret;
++	ret = max(ret - start, pos);
++	if (ret >= size)
++		return whence == SEEK_DATA ? -ENXIO : size;
++	return ret;
++}
++EXPORT_SYMBOL_GPL(bdev_seek_hole_data);
++
+ int set_blocksize(struct file *file, int size)
+ {
+ 	struct inode *inode = file->f_mapping->host;
+diff --git a/block/fops.c b/block/fops.c
+index c55cd2ce4733..2a08caa563e8 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -585,6 +585,29 @@ const struct address_space_operations def_blk_aops = {
+ };
+ #endif /* CONFIG_BUFFER_HEAD */
+ 
++static loff_t blkdev_seek_hole_data(struct file *file, loff_t offset,
++				    int whence)
++{
++	struct block_device *bdev = I_BDEV(file->f_mapping->host);
++	int error;
++
++	if (!bdev->bd_disk->fops->seek_hole_data)
++		return -EOPNOTSUPP;
++	if (offset < 0 || offset >= bdev_nr_bytes(bdev))
++		return -ENXIO;
++
++	/* the driver does not see dirty page cache: write it back first */
++	error = filemap_fdatawrite_range(file->f_mapping, offset, LLONG_MAX);
++	if (error)
++		return error;
++	filemap_fdatawait_range_keep_errors(file->f_mapping, offset, LLONG_MAX);
++
++	offset = bdev_seek_hole_data(bdev, offset, whence);
++	if (offset < 0)
++		return offset;
++	return vfs_setpos(file, offset, MAX_LFS_FILESIZE);
++}
++
+ /*
+  * for a block special file file_inode(file)->i_size is zero
+  * so we compute the size by hand (just as in block_read/write above)
+@@ -593,6 +616,9 @@ static loff_t blkdev_llseek(struct file *file, loff_t offset, int whence)
+ {
+ 	struct inode *bd_inode = bdev_file_inode(file);
+ 
++	if (whence == SEEK_DATA || whence == SEEK_HOLE)
++		return blkdev_seek_hole_data(file, offset, whence);
++
+ 	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+ }
+ 
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 888da05da931..747ce61f013a 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -1668,6 +1668,8 @@ struct block_device_operations {
+ 			enum blk_unique_id id_type);
+ 	int (*init_dma_buf_io_ctx)(struct block_device *,
+ 				   struct dma_buf_io_ctx *);
++	/* contract: see bdev_seek_hole_data() */
++	loff_t (*seek_hole_data)(struct gendisk *disk, loff_t pos, int whence);
+ 	struct module *owner;
+ 	const struct pr_ops *pr_ops;
+ 	const struct blk_se_ops	*se_ops;
+@@ -1720,6 +1722,7 @@ static inline void bio_end_io_acct(struct bio *bio, unsigned long start_time)
+ }
+ 
+ int bdev_validate_blocksize(struct block_device *bdev, int block_size);
++loff_t bdev_seek_hole_data(struct block_device *bdev, loff_t pos, int whence);
+ int set_blocksize(struct file *file, int size);
+ 
+ int lookup_bdev(const char *pathname, dev_t *dev);
 -- 
 2.53.0
 
