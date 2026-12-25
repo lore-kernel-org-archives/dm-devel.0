@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798222284;
-	b=rP8g+LVVYTI+XCwAQCRm2TMq7p6nCKg4Z+yPw5p7Um3z9HcCz2WEBmwD4aYj/qiOf5Y2
-	 butcE5vF7Hd9UB4FVDriHdA5W85S0BmY8r3jLbgbUTQ2sR3Ji1oNxl89sLRaTCQU86x3d
-	 IjVopGEQ/1TQOHEbPCQuYhZYB291i5gVCvIGSzVVputsC8Km6pgxJ5lH+B1XCO+ascQF9
-	 OCjwMeBh3by/oHBtYa4kgSBMkxYVhP6nrFslXRGXKRxQ9iQ7SmHCCJml1fA/X8xkDh94G
-	 nCNOh+uHM34Z7xcF42JyJJC62qlObL59Oqa0OyxuBYu70WoKORdpEcs4RYcnn2RaTzQ==
+	t=1798224373;
+	b=n8AWtLtyB2UbgN6uFNd464VdXEeo0ltyfuai/TVWCEGUhteuIrOtxvpQi3VylW8RjZFX
+	 HprLNlBUUDjrDEOCOIto6RIthZKlHabhbNR62sTiKHZMzWa+UPld6BWvUWfI4+m2ffL5H
+	 x7BPO2bF0JQblUHqpYMjLtX3tvC1P4Dhoe3N1qTK8r9cVIC/thhEGd2CtjDJmwnGTS/jE
+	 nivWT1oOjC9RPhVqHp784j7W0qL7JgGdglGTWMg2uJclN5PxqvzmlQw1iAdWPkk2rXnmD
+	 Gur22ge3kzBdSY8RfwfkY/i2+vpiTFEC7mqcX45uWn2dHSHoHgrXyoquqWYo2GKPS/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798222284;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jkHuf+eXneeGfK1FZEs6mWkVjCnRaQ7R0OsAciyfL4U=;
-	b=p/o1S9NzqTOs/oerLNc5MEHq8grFCxoGizd8KT0rL6AuzXMQw1N4DPbWxQHdGlkxGIy3
-	 5YT2Yl1vLO+OzZtb6Q6crYBYiCuOMblghRrb1CzaF3HEk2qzxGUdXVyZiy6H7lsrTlc3s
-	 ar9P1TGvFlSqtCSKExZsB/Yz/hpDcL3i3mkJ545gDe69pSy9WYUlpth7ELLNaj53HhYcV
-	 OFMygmLcXkIDjwU9ie77hJ7N3QNp2BjCaRCGy3++yvrmkbSm0+IgjbMFww8Nqljfoz55a
-	 O3YPnuEOKSYUpthT2XSV9cz6ElvRSjJwTe2u/qI3u3Vh/BflvNNai4WFoGex7IHLQKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Mail-Followup-To:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=Ct8wgRqLVX2QHdWeQW2wiz1u/pJuD1O6GqAKxUUPwU4=;
+	b=IGD2k6oJ5cgBDLJHHVL6Isbh69iDKNHPC0CARIciThEmCpfjttdX1GhNlSN1crZcNn9c
+	 SyW7T3+Eyi6TnmULCAXkfSbjyB0yaBrpHGqIePrhS4/HktXo8LHqdmnY/MJG3wrR6CCL5
+	 TkA4UrIi3JO7wpJ535I5zalvrCGzqm24lUSRkuDTVSZsIxjfVMlig2mvqqeLuTqj6/2oX
+	 q6haJhHFyX0pYK3TE0o4o/cbOHoAW2zdV1V5ML4hq9HOrK4D82hHwJZxFt8fKqHAcpRYG
+	 brArDuFTx+x6AHLyuBDhoyeuQRjThwzkdzAWsn7m7SaZvx8+5JNaxXkRYKF97bdDF2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvMjZdCE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="SjYzkvt/";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E617606A31A
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6C2606A31A
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvMjZdCE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CC71F000D9;
-	Fri, 25 Dec 2026 18:11:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798222283;
-	bh=jkHuf+eXneeGfK1FZEs6mWkVjCnRaQ7R0OsAciyfL4U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jvMjZdCE2DD/MfqZPLHe63H0HK8xurLVX/46LU/b6UBCgKz0hFBRhPi61q+Yc4+KK
-	 HAH5WxLJpRaLPUulwoWWQP+wFipAntyxNHZU7KDHINvUckfOFKx8zZk8CjGmoKo/Rq
-	 OQ/St6r2/Lu6nV40kPSZuX2SaC6VJdXSH0sxc0hlxLMzNoj0J3B9HPqkYVuJ8x1wEK
-	 1K4t2rFmU9zEBYpQnFUNB7SbYMwMEu81X5y0vC4uQEu6cxR4B3pDP9x1RZmQ/x8gqU
-	 IABUN08VQj/A4+NeDCQA41IIU9yoyGfT9LfSRG6rEsdvAsDQKddfZB9lwn/73HRjwB
-	 xXXziH7q1JJpA==
-Message-ID: <sashiko-outbox-288391@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 9/9] loop: read the range past the end of the
- backing file as zeroes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>, "Alasdair
- Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
- Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev, "Stefan Hajnoczi" <stefanha@redhat.com>, "Eric
- Blake" <eblake@redhat.com>, "Christoph Hellwig" <hch@lst.de>, "Ming Lei" <tom.leiming@gmail.com>, "Ville
- Baillie" <ville@vmb-tech.com>
-In-Reply-To: <4aab309db8c529036f409e84efa754167e1c3662.1798220518.git.lars.ellenberg@linbit.com>
-References: <cover.1798220518.git.lars.ellenberg@linbit.com>
- <4aab309db8c529036f409e84efa754167e1c3662.1798220518.git.lars.ellenberg@linbit.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=SjYzkvt/
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so25892855e9.0
+        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 10:46:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1798224370; x=1798829170; darn=lists.linux.dev;
+        h=content-disposition:content-type:mime-version:mail-followup-to
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ct8wgRqLVX2QHdWeQW2wiz1u/pJuD1O6GqAKxUUPwU4=;
+        b=SjYzkvt/D65X4dgIOAGnmg0sTLw7UiWKosd45RlLNwX+m/1oZRamjJvtygwFmvr+bm
+         we74hSHmG7+qiLtndJ7Sl5ZsUv2KmScxdsbgv5BI6CqK7dZL9uMy4KuMvDt0nfiBvLfC
+         r7xx7/vl40/QHysbFA0EY+6cZpxaxcq4Sw7MpFZmcbnhvVX34E5TizdOgVgVdQmEDDjA
+         GKfMmL6N32mDhVFTUEGjXXNva5xhU/yER/S0rzhDHGraY8/V+Fo0eDqU3NWZBdpoWMCV
+         k8qfn6Bq0ul1Rls39l4kxEwyMEM0g865YBLud8pxrFz1E5zO0U8H0FCmpSLcqVke8v28
+         akOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798224370; x=1798829170;
+        h=content-disposition:content-type:mime-version:mail-followup-to
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ct8wgRqLVX2QHdWeQW2wiz1u/pJuD1O6GqAKxUUPwU4=;
+        b=ZSN/eUl+QxX4wUlJhXivOxfl0F4+/cS36p1d2ME7mYALkELvm3xF+mFYjmEwnLpoKu
+         9GXMc1epsckcTWWEmFXeww5+sXOJrAxPxs2fbB+Qek99l0ybDBOfo1gnE+n1PGQWd/Ea
+         vqbrBu4ZpuKD0z8H/+N1QpkB+oecHjSJG/eWJioT6qzWDDvrsdBwH06TbgvN/u70UF4L
+         if88p/i4dvlhXYb/ZKPT2VRn3UsuctWjYmACjbdU5GH0HZtB0CXBk6WbT8lsVc2Qr675
+         jWrl+JbcpijqvcAIBo5cuUCzDG3LY52/eaUGsougiy9TT5GEpC6adIZRzm7UlWdd3eOW
+         ZQ8g==
+X-Gm-Message-State: AB4q+uGMNcH37CLpi1bYntJKbeq50Dxzf82UlclyU8FQcVkEspqrxDjk
+	7lgZ5I7pXA2d+8zG5WHQpVaun1BZkii4kWr8FRWTPu83ZVBJAEnvFkHRXrcgFFjWSmE=
+X-Gm-Gg: AZFdTZfgSBCx6eSU9W72ftCeTY9yXF52FHvVq0Ayr+/iYYZxvZNQsfDmrU/iyJ7S2TK
+	L03oBgNb3eimpUSVR5u0Yl47kN7ssYstiNmSBlVllgQPwAGlnp0cArEtvZIusTPMqHgI4uXwP2g
+	edYpr9UKmP3LLV9gfSrr1cuQiCfw/jlxw32OH2R7KX7TRVcdljWAGrLaX93wGMcMWx4J4WHfLk5
+	wfGz5jBmu5gaMCT2ZfGcU+OJB5ZrDLANamv6t8kMjaCOYH38/r1n9nYipn5nyvjLdsgZHonC3Ir
+	Y8Dwx8UszSNwH8mDCpOHmwxrp172bPO/8SctWbkUZySJqo35B18T7pZjI1KrdbgijW1qSoeo1rA
+	ujZcYNxqZC7kz83ItgUrAjuwe+aywUdxCnG4hGFxVoWCHUBRlQ5FqyjBdnBuzj0yANRjD9v+d/q
+	MKSCLtHmrDorsHD9h6sYhxEYXB+sZsZ+9I7gRpkK0VUUSSDGGbQm06kjI7HZulexqJPvaG0ZvrR
+	e5ph05CpjUDVQH0pQcSe1qZ6q7rTn2SZJPSGajfCwUa2oMAdJwSNUeFErn6Gf6fpyyXjMpGzyhW
+	A7NhxBhApW2p4KSvozO74/ChWFMZvtF/c+z14/2LHcCCwnyYEn5As7lyaZkN0+O4FlDBHZzGiJh
+	BFVG/TdDIHGrzB+YEroVz06Cs7QigES7/tysBTbRFSDkb
+X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr225872975e9.19.1798224370608;
+        Fri, 25 Dec 2026 10:46:10 -0800 (PST)
+Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm418438565e9.2.2026.12.25.10.46.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 10:46:10 -0800 (PST)
+Date: Fri, 25 Dec 2026 19:46:09 +0100
+From: Lars Ellenberg <lars.ellenberg@linbit.com>
+To: linux-block@vger.kernel.org,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Cc: dm-devel@lists.linux.dev
+Subject: [RFC PATCH blktests 0/4] test SEEK_DATA and SEEK_HOLE on block
+ devices
+Message-ID: <cover.1798222590.git.lars.ellenberg@linbit.com>
+Mail-Followup-To: linux-block@vger.kernel.org,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+	dm-devel@lists.linux.dev
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -65,189 +98,69 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 18:11:22 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] loop: lo_seek_hole_data() reports failing partial-sector EOF
-  tail as a hole
-- [Medium] loop: lo_seek_hole_data() drops SEEK_DATA via stale cached
-  i_size_read()
-- [Medium] loop: lo_seek_hole_data() reads lo_offset unlocked and before
-  smp_rmb()
-- [Medium] loop: lo_seek_hole_data() overflows pos + offset racing
-  LOOP_SET_STATUS64
-- [Low] loop: lo_seek_hole_data() calls vfs_llseek() concurrently
-  without f_pos_lock
---
+These tests cover the kernel series
+"[RFC PATCH 0/9] block: support SEEK_DATA and SEEK_HOLE on block devices":
+https://lore.kernel.org/all/cover.1798220518.git.lars.ellenberg@linbit.com/
 
-commit 381530071667a818aaff8e865b9171557ebb233f
-Author: Lars Ellenberg <lars.ellenberg@linbit.com>
+The kernel series is not merged, and review may still change the
+interface. I post the tests now so that reviewers of the kernel series
+can use them. Please do not merge them before the kernel side is
+settled.
 
-loop: read the range past the end of the backing file as zeroes
+1  loop/014: sparse backing file, offset and size limit, stacked loop
+   devices, truncated backing file; a small helper program checks that
+   the file offset of the backing file does not move
+2  dm/004: linear, zero and error targets, stacking, table reload
+3  dm/005: dm-thin with discard, snapshot and external origin
+4  block/054: memory-backed null_blk with discard, bad blocks and
+   write cache
 
-This commit changes lo_handle_short_io() so that a zero-length read at or
-past the end of the backing file completes with zero-filled buffers instead
-of an I/O error.  It also updates lo_seek_hole_data() to report that
-post-EOF range as a hole rather than data.
+On a kernel without SEEK_DATA support for the device, each test is
+skipped.
 
-> diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-> index cf44d3a36c7f7..52350caf1998f 100644
-> --- a/drivers/block/loop.c
-> +++ b/drivers/block/loop.c
+Testing: all four pass on the kernel series and are skipped on an
+unpatched kernel, in an x86_64 qemu guest with KASAN and lockdep
+enabled. That guest kernel has no CONFIG_BLK_DEV_ZONED, so the check of
+a zoned device in block/054 did not run. The expected output assumes
+4 KiB pages; I did not test other page sizes. "make check-parallel"
+reports nothing.
 
-[ ... ]
+The tests and this text were written with Claude Code, an LLM coding
+assistant.
 
-> @@ -1802,7 +1807,7 @@ static void lo_release(struct gendisk *disk)
->  		__loop_clr_fd(lo);
->  }
-> =20
-> -/* Reads past the end of the backing file fail: report that range as dat=
-a. */
-> +/* The range past the end of the backing file reads as zeroes: a hole. */
->  static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int wh=
-ence)
->  {
->  	struct loop_device *lo =3D disk->private_data;
+Lars Ellenberg (4):
+  loop/014: test SEEK_DATA and SEEK_HOLE on loop devices
+  dm/004: test SEEK_DATA and SEEK_HOLE on device-mapper devices
+  dm/005: test SEEK_DATA and SEEK_HOLE on dm-thin devices
+  block/054: test SEEK_DATA and SEEK_HOLE on null_blk devices
 
-[Severity: Medium]
-Is lo->lo_offset read safely in lo_seek_hole_data() without locking and
-before smp_rmb()?
+ src/.gitignore       |   1 +
+ src/Makefile         |   1 +
+ src/loop-seek-fpos.c |  68 +++++++++++++++++++++++
+ tests/block/054      | 127 ++++++++++++++++++++++++++++++++++++++++++
+ tests/block/054.out  |  45 +++++++++++++++
+ tests/dm/004         | 128 +++++++++++++++++++++++++++++++++++++++++++
+ tests/dm/004.out     |  59 ++++++++++++++++++++
+ tests/dm/005         | 104 +++++++++++++++++++++++++++++++++++
+ tests/dm/005.out     |  49 +++++++++++++++++
+ tests/loop/014       | 103 ++++++++++++++++++++++++++++++++++
+ tests/loop/014.out   |  43 +++++++++++++++
+ 11 files changed, 728 insertions(+)
+ create mode 100644 src/loop-seek-fpos.c
+ create mode 100755 tests/block/054
+ create mode 100644 tests/block/054.out
+ create mode 100755 tests/dm/004
+ create mode 100644 tests/dm/004.out
+ create mode 100755 tests/dm/005
+ create mode 100644 tests/dm/005.out
+ create mode 100755 tests/loop/014
+ create mode 100644 tests/loop/014.out
 
-drivers/block/loop.c:lo_seek_hole_data() {
-	loff_t offset =3D lo->lo_offset;
-	struct file *file;
-	loff_t ret, size;
 
-	if (READ_ONCE(lo->lo_state) !=3D Lo_bound)
-		return -ENXIO;
-	/* Pairs with the wmb() before setting Lo_bound in loop_configure(). */
-	smp_rmb();
-    ...
-}
+base-commit: bf3b597fb2a5e600044e2e8bccfeac84e29406a2
+-- 
+2.53.0
 
-Because lo->lo_offset is loaded before checking Lo_bound and before
-smp_rmb(), a concurrent seek racing with loop_configure() can see Lo_bound
-and lo->lo_seek_file paired with a stale lo->lo_offset of 0.
-
-Separately, loop_set_status() updates lo->lo_offset under lo->lo_mutex and
-blk_mq_freeze_queue(), neither of which excludes lo_seek_hole_data():
-
-CPU0                              CPU1
-loop_set_status()                 lo_seek_hole_data()
-  mutex_lock(&lo->lo_mutex)
-  blk_mq_freeze_queue(...)
-  loop_set_status_from_info()
-    lo->lo_offset =3D ...             offset =3D lo->lo_offset;  <-- data r=
-ace
-
-This is a data race on all architectures and can produce a torn 64-bit
-offset on 32-bit systems.
-
-[ ... ]
-
-> @@ -1820,19 +1825,17 @@ static loff_t lo_seek_hole_data(struct gendisk *d=
-isk, loff_t pos, int whence)
-> =20
->  	pos +=3D offset;
->  	ret =3D vfs_llseek(file, pos, whence);
-
-[Severity: Low]
-Can concurrent lseek() calls on the loop device race on
-lo->lo_seek_file->f_pos?
-
-Block device files do not set FMODE_ATOMIC_POS, so fdget_pos() does not
-serialize lseek() on /dev/loopN, allowing multiple threads to enter
-vfs_llseek() on the shared lo->lo_seek_file at the same time.  Backing
-filesystems such as ext4 call vfs_setpos() after dropping
-inode_lock_shared(), which performs unlocked 64-bit reads and writes of
-file->f_pos in vfs_setpos_cookie(), causing KCSAN reports and torn 64-bit
-writes on 32-bit systems.  Serializing with file->f_pos_lock would match
-the VFS contract for shared files.
-
-> +	size =3D i_size_read(file->f_mapping->host);
->  	if (ret =3D=3D -EINVAL || ret =3D=3D -EOPNOTSUPP)	/* no hole support */
-> -		ret =3D whence =3D=3D SEEK_DATA ? pos : LLONG_MAX;
-> +		ret =3D whence =3D=3D SEEK_DATA ? pos : size;
->  	else if (ret =3D=3D -ENXIO)
-> -		ret =3D LLONG_MAX;
-> +		ret =3D whence =3D=3D SEEK_DATA ? LLONG_MAX : pos;
->  	else if (ret < 0)
->  		return ret;
-> =20
-> -	size =3D i_size_read(file->f_mapping->host);
-> -	if (whence =3D=3D SEEK_DATA)
-> -		ret =3D max(min(ret, size), pos);
-> -	else if (ret >=3D size)
-> -		ret =3D LLONG_MAX;
-> -	return ret - offset;
-> +	if (whence =3D=3D SEEK_DATA && ret >=3D size)
-> +		return LLONG_MAX;
-
-[Severity: Medium]
-Can this discard valid SEEK_DATA results when cached i_size is stale?
-
-Filesystems that forward SEEK_DATA to a remote server or userspace daemon,
-such as _nfs42_proc_llseek() and fuse_lseek(), return the reported offset
-without refreshing inode->i_size.  If a backing file grows externally
-within the loop device capacity while cached i_size lags behind,
-vfs_llseek() returns a valid data offset ret >=3D size, and this check turns
-it into LLONG_MAX (-ENXIO in bdev_seek_hole_data()).  Sparse-copy tools
-using SEEK_DATA and SEEK_HOLE would then silently skip real data.
-
-The same stale i_size_read() is also used on the -EINVAL / -EOPNOTSUPP
-fallback path to report everything past cached size as a hole.  Note that
-lo_calculate_size() already avoids i_size_read() for non-block backing
-files for this reason.
-
-> +	return max(ret, pos) - offset;
->  }
-
-[Severity: Medium]
-Does lo_seek_hole_data() report a failing partial-sector tail as a hole
-when the backing file ends inside a sector?
-
-When size - offset is not SECTOR_SIZE-aligned (for example, a backing file
-truncated to 100 bytes with lo_offset =3D=3D 0), lo_handle_short_io() fails
-reads of the containing logical block with -EIO because cmd->ret is
-non-zero and unaligned.  Buffered reads also align down to
-bdev_logical_block_size() in blkdev_iomap_begin(), so reading any byte in
-that block fails with -EIO.
-
-Because lo_seek_hole_data() uses the unaligned byte size, SEEK_HOLE and
-SEEK_DATA report the post-EOF tail (or the entire logical block if [0, 100)
-is a hole) as a hole.  This violates bdev_seek_hole_data()'s contract that
-every reported hole reads as zeroes; rounding the hole boundary up past
-any partial logical block would keep the failing block reported as data.
-
-[Severity: Medium]
-Can pos +=3D offset overflow signed loff_t when racing with
-LOOP_SET_STATUS64 and return a bogus negative offset from lseek()?
-
-loop_validate_status_from_info() permits lo_offset up to LLONG_MAX, and
-loop_set_status() writes lo->lo_offset before loop_set_size() shrinks disk
-capacity while lo_seek_hole_data() is not excluded:
-
-CPU0                              CPU1
-                                  bdev_seek_hole_data(..., pos, SEEK_HOLE)
-                                    pos < bdev_nr_bytes(bdev)
-loop_set_status()
-  lo->lo_offset =3D LLONG_MAX
-                                  lo_seek_hole_data()
-                                    pos +=3D LLONG_MAX  <-- signed overflow
-                                    vfs_llseek() -> -EINVAL / -EOPNOTSUPP
-                                    ret =3D size
-                                    return max(ret, pos) - LLONG_MAX
-  loop_set_size(lo, 0)
-
-On SEEK_HOLE with -EINVAL or -EOPNOTSUPP, ret becomes size >=3D 0 > pos, so
-max(ret, pos) - offset evaluates to size - LLONG_MAX, a large negative
-loff_t (or fake errno) that blkdev_seek_hole_data() and ksys_lseek()
-return directly to userspace without updating file->f_pos.  On SEEK_HOLE
-with -ENXIO (or SEEK_DATA with -EINVAL / -EOPNOTSUPP), ret =3D pos < 0 also
-triggers signed underflow in max(ret, pos) - offset.  Checking
-check_add_overflow(pos, offset, &pos) would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798220518.gi=
-t.lars.ellenberg@linbit.com?part=3D9
