@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220807;
-	b=vbfy6JyuGgN3qFbuN5qnOHUC5Yi8u4P9sCt4NfDTqpwN/awSe1BOlPqM7dfg4bqJXLt4
-	 Gu+9ou4xAXR6EuWOQG6htr1d2EJuXbUs51GPKYDHhd23/5rRgTu+1ReeB3A3ojTM63W2Z
-	 BwVO9SDKmq1FQ25z87dSNjhCOme1Mt39Cr5XrNUzreLjPeuXV7CYXA7Wha4VfZUPZkeDU
-	 9gvKd5wHTGbYpX1x63TlEztHgnDL7w2bMXa5GyA38F3/tG8cPPDgv3sBuZXx1IdlrWJ5d
-	 Ue7CuRHxtvfBunHclwjwXxxRsuDmaq03VXgBFNHKQd+0hM2puLI4JXx2OXpKlfrfnQg==
+	t=1798220814;
+	b=0/b47ikWhKMWJImllkZ9D1G1J115td3xuGIpdgjG4rbrSwp/+pONm35GjUM3ypInJr/k
+	 S8XFBS+QPlaSFGfglulToS5tyaURhcklP59LTkJ8RyIx/n1r0kHuJwAOL8+/TiK/TnKTW
+	 +CnWHB6B1rdqC0brBkDNE/KlsOgxlVivqa4LADCzt66TULCVaDD/XZwCbGXUoa2ow2M/+
+	 +910Nak42BoP9BGrPVHgwVyqKjq6RBBtYQ5GtvPua3LTOGBBglh6Duj8ys4BiZ5ResUFA
+	 QrtfTvizv6cryMYKXY+6WxGHhO734HknWaGJMtTAmvrsq4K8aDoadG0K2sPs8WTl9Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220814;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YkM8MXFWkgUBuN/FbSh64hqJ38Crna3x2DYnEvsobIc=;
-	b=29h2ZYsAYMat3gc9wYR/zPZ5PE5l0s+SMNJp6iM9ISMt9BWX9IVXpRtDzJuDpLxyB/Af
-	 wXLhUIuJVGzrtKhtYthlVNRHxJU9iwUuZmmRJKs1PBrjrK2vfJBbn5rIAVIzu4Sm8m7/T
-	 aT4WGPjvKa8y5Cs4s5s4/C4RQ93NksUBf6aQFmJxyj1MR92PU5WQYbFYDGBvipmW6VN/V
-	 +wsoks8Xh4dvSKAtn/Suw+ByIm+AI3vtzy1j0HfQISbjhCKxcummrBPSIsMER+jU+1wmW
-	 hso/x3ZbF0w9rbSbIxDyJUUvx0nC5uqfo0ZSjEjvblTqCcQsG/VJY1R1Kc8HPO0WocQ==
+	bh=m034SbyDiqSF+NYcLYnFe+ii7s5ylgn3FZ0KewABISE=;
+	b=S+Aez41Oa4B5s1wQcthgGFp2fdU6q1pR0PvnC+yUvEKjkid5SKL4DcC0ck5Th4Ls2Rsh
+	 C46rjj+9T3MguMJCSzea6xWHGr9bT/EktGUAcCx4tBSZsW0GkQdmDKxDKd1qsipAvOsnu
+	 LPZOryzDuPKqcFjxURDyfzUdF61aGaYSzI0BX+NYgPCL+XwE188mtI+xsi581nsiYlWHb
+	 JQ6hM/eF3HvzNe+vYkNqiFHL/82QK80d5ganGo4RhdNq6TacqIU2q5+f1Zc4FrpFQ/LpQ
+	 G/ZwP4pHCB/9e8uh/s3EgywoCpa+T+pXFTLd4KjW6gQdnfUXjQUufT7Rmmh4PQYdOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=je4nbd1B;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=kfWD0wwZ;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B8D606A324
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 17:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B8D606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1723606A322
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 17:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1723606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=je4nbd1B
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso33896545e9.0
-        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 09:46:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=kfWD0wwZ
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f15e363f36so225023f8f.2
+        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 09:46:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798220805; x=1798825605; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1798220812; x=1798825612; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YkM8MXFWkgUBuN/FbSh64hqJ38Crna3x2DYnEvsobIc=;
-        b=je4nbd1BEe8ckX9UgY26vb51CmG/Xb6iGyCkr0vM+tS+u0eCKZJmWvv/CFRzeXq3Pb
-         pGLJibw+kSj6mXeXyrh5/iZ3CH8MQPhXHbekjz7QYkW13q67SaG6S7ZojwBpt/SO2RBY
-         XuS+gLx0AY0cnG+PH19nLCJv5OgSyCQpV0WCGnlaRWVnR+keTAXznzNXGPmwCNhTfdYc
-         RjXWgUF9jvK1aCg0UU+JXfRnBpuHe+AIFmK8eh1JBk5bb/X33X88kOr8BRVQIm7zzT5P
-         BsGQXYL/A29BAwviZHXBYXDJWHmcmQ/rm1IWZiSdnNdvoGP0IKT+7JfGZ5bgmU9fo5Rz
-         okMw==
+        bh=m034SbyDiqSF+NYcLYnFe+ii7s5ylgn3FZ0KewABISE=;
+        b=kfWD0wwZtwm63GrahbLkKtZZ48AeEkAEY4UM0Yv2vwPX9GKVbDk041mF326AZWSqtO
+         RxMok5kXMLqI+/E1gMDEdjg7na8y0avOfVQcVQ8cP6DVzWqmgKtUULFz2BsMA8P1267S
+         HZTdcFOqGmegS8+txG7ebDt42fJ8li6tT84iYKfWK54cnfOfQmc4DuTDl1auSBszjF/U
+         YuXdL8ii4C6NIzVe/8vidJkNUUC08BVGbQU9ILO3pFSkCM1DxdcidzLpS+r7di6gCs0I
+         XcyH7CR+Twg+PeU2drVKbozmrwp5LN4BwjoL24q0EPLZNguW5WfeNKqg+1VZR10vruzY
+         0Jrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798220805; x=1798825605;
+        d=1e100.net; s=20260707; t=1798220812; x=1798825612;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=YkM8MXFWkgUBuN/FbSh64hqJ38Crna3x2DYnEvsobIc=;
-        b=LLIsizzqkZ1AGHn7lLNubT8GUmkMgrrZZK+Nu5tciM5nUQ+nDT8ERcUcmZU7wwLK6n
-         joP+eIfZuHQqNuofJZSTOB2HDrM+Q1alRurmBwR2TVkWKwDCwGDxqb+MuQPcKkf5BHO9
-         MkIOTTYEHL9k5xGNu6W2xaFn1ZlPRg8QBtlytdHtEdZ1dXxUAxG8wp95EJU99k6+aibd
-         cOvDu7Im65i74M7P+C7pCylWLg+D6YaSa5Y6vZ9EnAzc+ALRlFGLnrLJHshvVaxQIufT
-         IhJ3Ttj4xcIPhMgoFCcOzfDuzM92nXBVlRDI4Y5LMG3hzocSuiat0rNxhMh1yKzouWUB
-         nUkg==
-X-Forwarded-Encrypted: i=1; AL+hErH9x3FwEh41U8/gfbqoWoypCI0QGkkE+cDAW1KUQtM9N1sslX0IJ1vu/YsePIyqsFzleYyixngP0Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGnJDqlT11S+fsLckS8QjpqCFnB3OjchgIS5c2Q9k/oiugoJZXY
-	wKjhtHMEGpVhnYcZBfGCEwx7UFcOmbVQppiXLN02G0Q1LVZEJCtLCWfkn71TyatqZmQ=
-X-Gm-Gg: AZFdTZdD5EbnddbZ893/xAW06u4bh4M2gQkqDKYUK9Zc6gCUNKKmqQ4zYxynXvwt1Ny
-	hL6NIfIOFYaP6E2rxP0fuEIQ1BBxeeFxOkY2f4JsKIwCrhx4FogJLvuFQyVa7JUJSEBVblJ3sLy
-	f36qvq7qxK6TtlSL2PhGPOH/QBCoNBySy1aDc+T4iD/j0B+X2l3ls59dbQaxyODhj1NVaBciB45
-	/ZcvNC5R8JFAFVNYeM6gmKDhDqoQLMYppgpmNii39pzmFj077aUEsxvNqeoU9RIDmJ1rZBHNhww
-	jq75iUbnc5eUzhTGLfvBVVskytH0+anbdBIYk07Ze4HJ6/Wv5OFl0h0Yp/Vqpn4gmfEcZY9WhUa
-	y8fxFkxWYxksytmwkrgGe27nBECmvn9n1i7a7Ym4s2Cf1z0dPH5PlDDCVLUSBMteYwKiAPqqlJh
-	j+dLb+YyzdlEg7Mf9fVB6kwFu0VXRKRy1GmnWr0pJ6GZK2rYyTB8SIsZ0vE205juI8Fp0/4y/Is
-	qZ6IYYm15+/TiSdtb8WY14MKqg+vjSB0MYxquDkP56hXd9en0ud4esIIqS8iXP6EtKz4KBdvi4d
-	z1NtrKOiY55vvhAdcXUfPKOcgaI7mElvorIkPUqN46h4TAFi4NRepFs13jI4BfXkD3Nk3X4RaT+
-	lV0gKl2x4Or1Ev8s9Q1XmEA==
-X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr182107495e9.9.1798220805227;
-        Fri, 25 Dec 2026 09:46:45 -0800 (PST)
+        bh=m034SbyDiqSF+NYcLYnFe+ii7s5ylgn3FZ0KewABISE=;
+        b=RuJ0ceDWyAJMRyp7KDNVPqi9tb4K4gCZrVS2Kx7tQR9ZW9Gviy59DnZGX/CisjVa6J
+         7bpCsYfZSdk9rDRDkWJlCV8fPnRkqnuKARqmC9rzvkdX7fhDaufAYTpWJA4m9DQrFNhO
+         JsYClxlqjf+1SsKZjYsDJIslkIpHAYR6ciyWMD6jIAMZvSav+1QvKxfMbUOkkPpntLb7
+         LwAOAHmQRJ3Q2kyUx/cJBqc2S3KGLNB0R7eh/ayylLDVxV/QwM52sdtF4TmV+hCaeTFO
+         QMLSAd0yAnzGzFtP6zz9bepzbIPQuf4n6Fq4jg+lgbWTUj4MNsg6KAgEmhZ8BXRijmt9
+         HgpQ==
+X-Forwarded-Encrypted: i=1; AL+hErHera2CmgYRzyBylgdklfXogoIPR1rnySa7/QdqtTGg93GEVdegM3BrW8Xxx4dyde/Zf3ppgI9F0A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGGVsjfPKDqslGUWcK+eJzMs4LmvlJDEMKYK6JLK3HoSBBtiCgv
+	Eg0aK7zOvlRtIBD65Do90sIW2qsIrxCpF+nco8qcV3n1AZjzb8hHYZoKSz7MwAspprg=
+X-Gm-Gg: AZFdTZfcBu2YGfbRiaSKrxvOuTIAiIre+O93v1Dr7Ny5pE7wg5r1iA7un0QylJgLyzT
+	cWvoZISIpevbvfpJOgbUc2JM5CPxcoq4HqnlhaBWGbQOjZaKt9hbtqsSFqVfUKHrHPhrD0AHf9M
+	swjXdNYWlO4YRUGAUDCKEa+3NfXjdcKRCJLQUgutAnY6y/J4OhBWAdfw/cZxtpCSswNm5ZXZMZy
+	5oszGyuXRmL+zJNa1NP+5q3wfkR0Gr1CZAA6/H0FbCE47wXETutFvdzie2Z9fAyxU9ITqKvB0TJ
+	YtlxFEg4Oo47o19rywfZRTYw4FuZmOr0e3M4gqhLp/S3Uvpq7o+IwY/+VCmTae6noHyGj9PP7ih
+	+mHAMIu4H2oLT+N0BMN1WXjeD5udYK/FhCwAZMoG+T5yJ/HhGQuGtOldV4M11g+qOG4X3PXH4Wa
+	UAn48JyLrq1dZxLSSU6r/SQkrcKMjpWxJ4LCM5Y7Z6oWWdpoRp/nGvTxWl6f2uSgO0I33fkS18X
+	PAVL/HLPF2NWvuM1IOWi5y2DcL7PQDWqNUgHBoeuqATfNHaqC2C/CCt3OL76o7RDh2Cd3Rsivs8
+	IcMGRZmJo7niQsxghHCseRQkXiU2sdZeEmO2XJ6/X75DrC+58jenws9lkVJmdmpWLM9V/KZ9DwS
+	mKIxMxkFVXzdKgAr8zOnmUg==
+X-Received: by 2002:a05:6000:2502:b0:4ef:debc:4051 with SMTP id ffacd0b85a97d-4f00dbfcfe1mr21723810f8f.25.1798220812224;
+        Fri, 25 Dec 2026 09:46:52 -0800 (PST)
 Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm501972165e9.3.2026.12.25.09.46.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm43495829f8f.23.2026.12.25.09.46.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:46:44 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:46:43 +0100
+        Fri, 25 Dec 2026 09:46:51 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:46:50 +0100
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
@@ -92,9 +92,9 @@ Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
 	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
 	Ming Lei <tom.leiming@gmail.com>,
 	Ville Baillie <ville@vmb-tech.com>
-Subject: [RFC PATCH 1/9] block: support SEEK_DATA and SEEK_HOLE on block
- devices
-Message-ID: <20f5b21075a420de4f2ecd187468b0767d9c116f.1798220518.git.lars.ellenberg@linbit.com>
+Subject: [RFC PATCH 2/9] loop: report holes of the backing file with
+ SEEK_DATA and SEEK_HOLE
+Message-ID: <d908b2bc88b754c3ee1e1b0f8b26723077978e24.1798220518.git.lars.ellenberg@linbit.com>
 Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
 	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
 	Mikulas Patocka <mpatocka@redhat.com>,
@@ -119,167 +119,153 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-lseek(SEEK_DATA/SEEK_HOLE) on a block device returns -EINVAL, so tools
-like cp and qemu-img copy every byte of a thin or file-backed device.
-Drivers such as loop and dm-thin know which ranges are unallocated.
+A loop device over a sparse file reports all of its range as data, so
+tools that copy or verify the device read and write the holes too.
 
-Add ->seek_hole_data() to struct block_device_operations, and the
-exported helper bdev_seek_hole_data() for lseek and stacked drivers.
-The helper maps partition offsets to disk offsets, clamps the answer to
-the partition, and returns -ENXIO at or past the end, as filesystems do.
-A hole must read as zeroes and have no storage allocated; a driver may
-report less hole than exists, never more.
+Implement ->seek_hole_data() by asking the backing file, with lo_offset
+and the device size applied. The query uses a second struct file that
+loop_configure() opens from the backing file's path and credentials:
+llseek() moves f_pos, and the user's backing file descriptor may still
+be in use. If that open fails, the device does not support the query.
+The device is open while the callback runs, so the file stays valid.
 
-blkdev_llseek() writes back dirty page cache from the start offset
-before it asks the driver, so that a completed buffered write is not
-reported as a hole. It keeps the mapping's error state for fsync.
-Asking only the page cache for the hole range found by the driver would
-avoid the writeback, but needs a retry loop for SEEK_HOLE.
-
-A device without the callback returns -EOPNOTSUPP instead of -EINVAL.
-Userspace can tell "not supported" from "no holes" and from an invalid
-whence, and a stacked driver gets the same code from the helper.
+A read past the end of the backing file fails with an I/O error, so
+that range is data, also when the backing file was truncated after
+setup. A backing file without SEEK_DATA support (-EINVAL) is all data.
+A backing block device answers through its own ->seek_hole_data() and
+writes back its dirty page cache first, so stacked loop devices work.
 
 Assisted-by: LLM
 Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 ---
- block/bdev.c           | 56 ++++++++++++++++++++++++++++++++++++++++++
- block/fops.c           | 26 ++++++++++++++++++++
- include/linux/blkdev.h |  3 +++
- 3 files changed, 85 insertions(+)
+ drivers/block/loop.c | 52 +++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
 
-diff --git a/block/bdev.c b/block/bdev.c
-index 09fb3ea7da49..cb38c1d133c0 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -156,6 +156,62 @@ int bdev_validate_blocksize(struct block_device *bdev, int block_size)
- }
- EXPORT_SYMBOL_GPL(bdev_validate_blocksize);
+diff --git a/drivers/block/loop.c b/drivers/block/loop.c
+index 0754c2b0aea0..cf44d3a36c7f 100644
+--- a/drivers/block/loop.c
++++ b/drivers/block/loop.c
+@@ -58,6 +58,8 @@ struct loop_device {
+ 	char		lo_file_name[LO_NAME_SIZE];
  
-+/**
-+ * bdev_seek_hole_data - find the next hole or data in a block device
-+ * @bdev:	block device to query
-+ * @pos:	byte offset into @bdev to start the search at
-+ * @whence:	%SEEK_DATA or %SEEK_HOLE
-+ *
-+ * A hole is a range that reads as zeroes and has no storage allocated.
-+ * Everything else is data. The driver may report less hole than exists, but
-+ * never more. The answer includes all writes that completed before the call.
-+ * Writes in the page cache of @bdev that are not yet written back are not
-+ * seen; the caller has to write them back first if it needs them.
-+ *
-+ * The file position of @bdev, or of any file the driver uses, does not change.
-+ *
-+ * Drivers implement ->seek_hole_data() in &struct block_device_operations.
-+ * It works on whole-disk offsets: @pos is checked to be inside the disk, and
-+ * a return value at or past the disk size means "nothing found before the
-+ * end". It may sleep. A driver loop that can cover a large range checks
-+ * fatal_signal_pending() and returns -%EINTR. The block layer does not enter
-+ * the request queue around the call, so the driver may send requests to its
-+ * own queue to find the answer. As for the other block_device_operations, the
-+ * driver keeps the data it uses valid until ->free_disk(), or protects it
-+ * itself.
-+ *
-+ * Return: the offset of the first data (%SEEK_DATA) or hole (%SEEK_HOLE) at or
-+ * after @pos. With %SEEK_HOLE and no hole before the end of @bdev, the size of
-+ * @bdev. -%ENXIO if @pos is outside of @bdev, or with %SEEK_DATA if there is
-+ * no data at or after @pos. -%EOPNOTSUPP if the driver does not report holes;
-+ * a stacked driver then treats the range as data. Other negative errors come
-+ * from the driver.
-+ */
-+loff_t bdev_seek_hole_data(struct block_device *bdev, loff_t pos, int whence)
+ 	struct file	*lo_backing_file;
++	/* second open of the backing file, so lseek() leaves the user's f_pos */
++	struct file	*lo_seek_file;
+ 	unsigned int	lo_min_dio_size;
+ 	unsigned int	lo_dio_mem_align;
+ 	struct block_device *lo_device;
+@@ -985,6 +987,7 @@ static int loop_configure(struct loop_device *lo, blk_mode_t mode,
+ 			  const struct loop_config *config)
+ {
+ 	struct file *file = fget(config->fd);
++	struct file *seek_file;
+ 	struct queue_limits lim;
+ 	int error;
+ 	loff_t size;
+@@ -1002,6 +1005,12 @@ static int loop_configure(struct loop_device *lo, blk_mode_t mode,
+ 
+ 	is_loop = is_loop_device(file);
+ 
++	/* Without it, SEEK_DATA and SEEK_HOLE are not supported. */
++	seek_file = kernel_file_open(&file->f_path, O_RDONLY | O_LARGEFILE,
++				     file->f_cred);
++	if (IS_ERR(seek_file))
++		seek_file = NULL;
++
+ 	/* This is safe, since we have a reference from open(). */
+ 	__module_get(THIS_MODULE);
+ 
+@@ -1060,6 +1069,7 @@ static int loop_configure(struct loop_device *lo, blk_mode_t mode,
+ 
+ 	lo->lo_device = bdev;
+ 	loop_assign_backing_file(lo, file);
++	lo->lo_seek_file = seek_file;
+ 
+ 	lim = queue_limits_start_update(lo->lo_queue);
+ 	loop_update_limits(lo, &lim, config->block_size);
+@@ -1111,6 +1121,8 @@ static int loop_configure(struct loop_device *lo, blk_mode_t mode,
+ 	if (!(mode & BLK_OPEN_EXCL))
+ 		bd_abort_claiming(bdev, loop_configure);
+ out_putf:
++	if (seek_file)
++		fput(seek_file);
+ 	fput(file);
+ 	/* This is safe: open() is still holding a reference. */
+ 	module_put(THIS_MODULE);
+@@ -1120,13 +1132,15 @@ static int loop_configure(struct loop_device *lo, blk_mode_t mode,
+ static void __loop_clr_fd(struct loop_device *lo)
+ {
+ 	struct queue_limits lim;
+-	struct file *filp;
++	struct file *filp, *seek_file;
+ 	gfp_t gfp = lo->old_gfp_mask;
+ 	int err;
+ 
+ 	spin_lock_irq(&lo->lo_lock);
+ 	filp = lo->lo_backing_file;
+ 	lo->lo_backing_file = NULL;
++	seek_file = lo->lo_seek_file;
++	lo->lo_seek_file = NULL;
+ 	spin_unlock_irq(&lo->lo_lock);
+ 	lo->clear_limits_reported = 0;
+ 
+@@ -1188,6 +1202,8 @@ static void __loop_clr_fd(struct loop_device *lo)
+ 	 * lo_mutex triggers a circular lock dependency possibility warning as
+ 	 * fput can take open_mutex which is usually taken before lo_mutex.
+ 	 */
++	if (seek_file)
++		fput(seek_file);
+ 	fput(filp);
+ }
+ 
+@@ -1786,6 +1802,39 @@ static void lo_release(struct gendisk *disk)
+ 		__loop_clr_fd(lo);
+ }
+ 
++/* Reads past the end of the backing file fail: report that range as data. */
++static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int whence)
 +{
-+	struct gendisk *disk = bdev->bd_disk;
-+	loff_t start = (loff_t)bdev->bd_start_sect << SECTOR_SHIFT;
-+	loff_t size = bdev_nr_bytes(bdev);
-+	loff_t ret;
++	struct loop_device *lo = disk->private_data;
++	loff_t offset = lo->lo_offset;
++	struct file *file;
++	loff_t ret, size;
 +
-+	if (whence != SEEK_DATA && whence != SEEK_HOLE)
-+		return -EINVAL;
-+	if (!disk->fops->seek_hole_data)
-+		return -EOPNOTSUPP;
-+	if (pos < 0 || pos >= size ||
-+	    start + pos >= bdev_nr_bytes(disk->part0))
++	if (READ_ONCE(lo->lo_state) != Lo_bound)
 +		return -ENXIO;
++	/* Pairs with the wmb() before setting Lo_bound in loop_configure(). */
++	smp_rmb();
++	file = lo->lo_seek_file;
++	if (!file)
++		return -EOPNOTSUPP;
 +
-+	ret = disk->fops->seek_hole_data(disk, start + pos, whence);
-+	if (ret < 0)
++	pos += offset;
++	ret = vfs_llseek(file, pos, whence);
++	if (ret == -EINVAL || ret == -EOPNOTSUPP)	/* no hole support */
++		ret = whence == SEEK_DATA ? pos : LLONG_MAX;
++	else if (ret == -ENXIO)
++		ret = LLONG_MAX;
++	else if (ret < 0)
 +		return ret;
-+	ret = max(ret - start, pos);
-+	if (ret >= size)
-+		return whence == SEEK_DATA ? -ENXIO : size;
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(bdev_seek_hole_data);
 +
- int set_blocksize(struct file *file, int size)
- {
- 	struct inode *inode = file->f_mapping->host;
-diff --git a/block/fops.c b/block/fops.c
-index c55cd2ce4733..2a08caa563e8 100644
---- a/block/fops.c
-+++ b/block/fops.c
-@@ -585,6 +585,29 @@ const struct address_space_operations def_blk_aops = {
- };
- #endif /* CONFIG_BUFFER_HEAD */
- 
-+static loff_t blkdev_seek_hole_data(struct file *file, loff_t offset,
-+				    int whence)
-+{
-+	struct block_device *bdev = I_BDEV(file->f_mapping->host);
-+	int error;
-+
-+	if (!bdev->bd_disk->fops->seek_hole_data)
-+		return -EOPNOTSUPP;
-+	if (offset < 0 || offset >= bdev_nr_bytes(bdev))
-+		return -ENXIO;
-+
-+	/* the driver does not see dirty page cache: write it back first */
-+	error = filemap_fdatawrite_range(file->f_mapping, offset, LLONG_MAX);
-+	if (error)
-+		return error;
-+	filemap_fdatawait_range_keep_errors(file->f_mapping, offset, LLONG_MAX);
-+
-+	offset = bdev_seek_hole_data(bdev, offset, whence);
-+	if (offset < 0)
-+		return offset;
-+	return vfs_setpos(file, offset, MAX_LFS_FILESIZE);
++	size = i_size_read(file->f_mapping->host);
++	if (whence == SEEK_DATA)
++		ret = max(min(ret, size), pos);
++	else if (ret >= size)
++		ret = LLONG_MAX;
++	return ret - offset;
 +}
 +
- /*
-  * for a block special file file_inode(file)->i_size is zero
-  * so we compute the size by hand (just as in block_read/write above)
-@@ -593,6 +616,9 @@ static loff_t blkdev_llseek(struct file *file, loff_t offset, int whence)
+ static void lo_free_disk(struct gendisk *disk)
  {
- 	struct inode *bd_inode = bdev_file_inode(file);
- 
-+	if (whence == SEEK_DATA || whence == SEEK_HOLE)
-+		return blkdev_seek_hole_data(file, offset, whence);
-+
- 	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
- }
- 
-diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 888da05da931..747ce61f013a 100644
---- a/include/linux/blkdev.h
-+++ b/include/linux/blkdev.h
-@@ -1668,6 +1668,8 @@ struct block_device_operations {
- 			enum blk_unique_id id_type);
- 	int (*init_dma_buf_io_ctx)(struct block_device *,
- 				   struct dma_buf_io_ctx *);
-+	/* contract: see bdev_seek_hole_data() */
-+	loff_t (*seek_hole_data)(struct gendisk *disk, loff_t pos, int whence);
- 	struct module *owner;
- 	const struct pr_ops *pr_ops;
- 	const struct blk_se_ops	*se_ops;
-@@ -1720,6 +1722,7 @@ static inline void bio_end_io_acct(struct bio *bio, unsigned long start_time)
- }
- 
- int bdev_validate_blocksize(struct block_device *bdev, int block_size);
-+loff_t bdev_seek_hole_data(struct block_device *bdev, loff_t pos, int whence);
- int set_blocksize(struct file *file, int size);
- 
- int lookup_bdev(const char *pathname, dev_t *dev);
+ 	struct loop_device *lo = disk->private_data;
+@@ -1803,6 +1852,7 @@ static const struct block_device_operations lo_fops = {
+ 	.open =         lo_open,
+ 	.release =	lo_release,
+ 	.ioctl =	lo_ioctl,
++	.seek_hole_data = lo_seek_hole_data,
+ #ifdef CONFIG_COMPAT
+ 	.compat_ioctl =	lo_compat_ioctl,
+ #endif
 -- 
 2.53.0
 
