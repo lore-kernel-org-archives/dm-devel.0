@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798222024;
-	b=kUZ/UT1ONa2VEPTo2QDtCaPsIQWq5XxTPy3YYVMImkIa+J+qa/LoheVfsBqtlBydSMJU
-	 xqYgQC97OpLSTmu6tHsRam1TOoGsIgY9UpwtKw+tJRI69y2wJLLHX4dzHzzpBYQd9n66Y
-	 qxiBwweD2v4+qqXIkPTlNt6/oKhfnRuFPs6cf8Gulirz3bOQI8jIdKCNHG41wTWr9VOSC
-	 Psrii7lQxT23plZN6g3uPQTPUka2I7rsY9sxGC6el0GkRcjrY/2vC9YpwLakM7IUE0zyr
-	 f+tq2UMQRmtAO/luItLmco9Qg2XkAhJ2sn+JxGt9QC1oSsGxslSyhyxywauumjFExiw==
+	t=1798222284;
+	b=rP8g+LVVYTI+XCwAQCRm2TMq7p6nCKg4Z+yPw5p7Um3z9HcCz2WEBmwD4aYj/qiOf5Y2
+	 butcE5vF7Hd9UB4FVDriHdA5W85S0BmY8r3jLbgbUTQ2sR3Ji1oNxl89sLRaTCQU86x3d
+	 IjVopGEQ/1TQOHEbPCQuYhZYB291i5gVCvIGSzVVputsC8Km6pgxJ5lH+B1XCO+ascQF9
+	 OCjwMeBh3by/oHBtYa4kgSBMkxYVhP6nrFslXRGXKRxQ9iQ7SmHCCJml1fA/X8xkDh94G
+	 nCNOh+uHM34Z7xcF42JyJJC62qlObL59Oqa0OyxuBYu70WoKORdpEcs4RYcnn2RaTzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798222024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798222284;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wOJprjHR/8hQwhM2S1JZGou3pQ/kw7bquaH5vMD3ynM=;
-	b=42Ki3cKO5u2QC9y92RCeriVOEeSxzKxuyAQiYrG19kSqpEHpAfVmLTyb8d9hnVjQ0sOT
-	 SnOdopS6JMI4oi92GiN2h1pSdCow18e5pv8cwUkyaDzv63Uey0MHv6E34p75ZAQuygStr
-	 7Wn2YhxFxX0vn73TggXaYvDFZdNFW+JRZJd7T+i5or31t/oP8tVCuPCX8LmI9K/7l2HgB
-	 7Hhr0MfR0Fz4IXhXhXm9eHGWrukRM+Mf7YJ+pnRr+CpsarMlCrnmH6ZQG5RTUDp2TZ+Th
-	 u5KlKMULjZrzCKVibdKtmRhScDz9JWlEVKQjyALxHx5JBF9Go2L/cizZ/YObNwsbvXw==
+	bh=jkHuf+eXneeGfK1FZEs6mWkVjCnRaQ7R0OsAciyfL4U=;
+	b=p/o1S9NzqTOs/oerLNc5MEHq8grFCxoGizd8KT0rL6AuzXMQw1N4DPbWxQHdGlkxGIy3
+	 5YT2Yl1vLO+OzZtb6Q6crYBYiCuOMblghRrb1CzaF3HEk2qzxGUdXVyZiy6H7lsrTlc3s
+	 ar9P1TGvFlSqtCSKExZsB/Yz/hpDcL3i3mkJ545gDe69pSy9WYUlpth7ELLNaj53HhYcV
+	 OFMygmLcXkIDjwU9ie77hJ7N3QNp2BjCaRCGy3++yvrmkbSm0+IgjbMFww8Nqljfoz55a
+	 O3YPnuEOKSYUpthT2XSV9cz6ElvRSjJwTe2u/qI3u3Vh/BflvNNai4WFoGex7IHLQKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqmvs6bu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvMjZdCE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 676E0606A31A
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E617606A31A
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:11:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqmvs6bu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784C11F000D9;
-	Fri, 25 Dec 2026 18:07:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvMjZdCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CC71F000D9;
+	Fri, 25 Dec 2026 18:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798222024;
-	bh=wOJprjHR/8hQwhM2S1JZGou3pQ/kw7bquaH5vMD3ynM=;
+	s=k20260515; t=1798222283;
+	bh=jkHuf+eXneeGfK1FZEs6mWkVjCnRaQ7R0OsAciyfL4U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wqmvs6buUbZQVSXlhyqABvK6NTJlAjl1qUeq7Eg8QoOvrRP3gtBKD+HD51vuDQvW3
-	 K0ZbI/wW5uyOAZqunalqj378YQNub1XCZ4bTZ/PYJpOzM4/1RiPCVQAtrDrf9VU/hn
-	 GKQ5OZYhnsHHWKV5MwfuEL/Xf2KapVUng3i50xPQuWWiqB4YD0NDfmQVDcoVLCOIiO
-	 /31n9+IMpNLNUmHH59tsqh+mMjSS3mdOp+ZznJnhHuN3YLtB6HDMq+kiwNmKUph0NA
-	 0FCIJgVu1QWBl2Z9bQw9zmId9TRyoiFhhbHlcXNXF06vfS7S6J5hU4En+t+aOWlLTw
-	 B+OBDHXf0avVA==
-Message-ID: <sashiko-outbox-288390@kernel.org>
+	b=jvMjZdCE2DD/MfqZPLHe63H0HK8xurLVX/46LU/b6UBCgKz0hFBRhPi61q+Yc4+KK
+	 HAH5WxLJpRaLPUulwoWWQP+wFipAntyxNHZU7KDHINvUckfOFKx8zZk8CjGmoKo/Rq
+	 OQ/St6r2/Lu6nV40kPSZuX2SaC6VJdXSH0sxc0hlxLMzNoj0J3B9HPqkYVuJ8x1wEK
+	 1K4t2rFmU9zEBYpQnFUNB7SbYMwMEu81X5y0vC4uQEu6cxR4B3pDP9x1RZmQ/x8gqU
+	 IABUN08VQj/A4+NeDCQA41IIU9yoyGfT9LfSRG6rEsdvAsDQKddfZB9lwn/73HRjwB
+	 xXXziH7q1JJpA==
+Message-ID: <sashiko-outbox-288391@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 8/9] null_blk: report unwritten blocks with
- SEEK_DATA and SEEK_HOLE
+Subject: Re: [RFC PATCH 9/9] loop: read the range past the end of the
+ backing file as zeroes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>, "Alasdair
  Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
@@ -51,9 +51,9 @@ To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>
 Cc: dm-devel@lists.linux.dev, "Stefan Hajnoczi" <stefanha@redhat.com>, "Eric
  Blake" <eblake@redhat.com>, "Christoph Hellwig" <hch@lst.de>, "Ming Lei" <tom.leiming@gmail.com>, "Ville
  Baillie" <ville@vmb-tech.com>
-In-Reply-To: <2dd87f69b375bd2027c6cf345e94a38ea97ce843.1798220518.git.lars.ellenberg@linbit.com>
+In-Reply-To: <4aab309db8c529036f409e84efa754167e1c3662.1798220518.git.lars.ellenberg@linbit.com>
 References: <cover.1798220518.git.lars.ellenberg@linbit.com>
- <2dd87f69b375bd2027c6cf345e94a38ea97ce843.1798220518.git.lars.ellenberg@linbit.com>
+ <4aab309db8c529036f409e84efa754167e1c3662.1798220518.git.lars.ellenberg@linbit.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -65,196 +65,189 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 18:07:03 +0000
+Date: Fri, 25 Dec 2026 18:11:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] null_blk: unaligned badblocks handling in
-  null_seek_hole_data() and null_seek_step()
-- [Medium] null_blk: dev->blocksize =3D=3D 0 causes infinite loop and
-  WARN_ON in null_seek_hole_data()
-- [Medium] null_blk: UAF in null_seek_hole_data() racing with unlocked
-  null_init() err_dev unwind
-- [Medium] null_blk: global mutex held across full scan in
-  null_seek_hole_data()
-- [Medium] null_blk: per-unit XArray walks and 1024-step irq-off lock in
-  null_seek_step()
-- [Low] null_blk: 32-bit unsigned long truncation of page index in
-  null_seek_step()
+- [Medium] loop: lo_seek_hole_data() reports failing partial-sector EOF
+  tail as a hole
+- [Medium] loop: lo_seek_hole_data() drops SEEK_DATA via stale cached
+  i_size_read()
+- [Medium] loop: lo_seek_hole_data() reads lo_offset unlocked and before
+  smp_rmb()
+- [Medium] loop: lo_seek_hole_data() overflows pos + offset racing
+  LOOP_SET_STATUS64
+- [Low] loop: lo_seek_hole_data() calls vfs_llseek() concurrently
+  without f_pos_lock
 --
 
-commit a0696976820159a73ce493b0565494ef890af7a4
+commit 381530071667a818aaff8e865b9171557ebb233f
 Author: Lars Ellenberg <lars.ellenberg@linbit.com>
 
-null_blk: report unwritten blocks with SEEK_DATA and SEEK_HOLE
+loop: read the range past the end of the backing file as zeroes
 
-This commit implements ->seek_hole_data() for memory-backed, non-zoned
-null_blk devices by scanning the data and cache XArrays and badblocks under
-the configfs mutex and per-device spinlock.
+This commit changes lo_handle_short_io() so that a zero-length read at or
+past the end of the backing file completes with zero-filled buffers instead
+of an I/O error.  It also updates lo_seek_hole_data() to report that
+post-EOF range as a hole rather than data.
 
-> diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-> index d439f29e52101..f16ba5702d0ad 100644
-> --- a/drivers/block/null_blk/main.c
-> +++ b/drivers/block/null_blk/main.c
-> @@ -1814,11 +1814,123 @@ static void null_config_discard(struct nullb *nu=
-llb, struct queue_limits *lim)
+> diff --git a/drivers/block/loop.c b/drivers/block/loop.c
+> index cf44d3a36c7f7..52350caf1998f 100644
+> --- a/drivers/block/loop.c
+> +++ b/drivers/block/loop.c
 
 [ ... ]
 
-> +/* True if @*sector starts the wanted data or hole, else advance @*secto=
-r. */
-> +static bool null_seek_step(struct nullb *nullb, sector_t *sector,
-> +			   sector_t unit, sector_t end, int whence)
-> +{
-> +	bool cache =3D null_cache_active(nullb);
-> +	sector_t first_bad, bad_sectors;
-> +	unsigned long idx;
-> +
-> +	/* As in copy_from_nullb(), the bit of a unit's first sector is its sta=
-te. */
-> +	if (whence =3D=3D SEEK_DATA) {
-> +		idx =3D *sector >> PAGE_SECTORS_SHIFT;
-> +		if (!null_next_page(nullb, &idx)) {
-> +			*sector =3D end;
-> +			return false;
-> +		}
-> +		if ((sector_t)idx << PAGE_SECTORS_SHIFT > *sector) {
-> +			*sector =3D (sector_t)idx << PAGE_SECTORS_SHIFT;
-> +			return false;
-> +		}
+> @@ -1802,7 +1807,7 @@ static void lo_release(struct gendisk *disk)
+>  		__loop_clr_fd(lo);
+>  }
+> =20
+> -/* Reads past the end of the backing file fail: report that range as dat=
+a. */
+> +/* The range past the end of the backing file reads as zeroes: a hole. */
+>  static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int wh=
+ence)
+>  {
+>  	struct loop_device *lo =3D disk->private_data;
+
+[Severity: Medium]
+Is lo->lo_offset read safely in lo_seek_hole_data() without locking and
+before smp_rmb()?
+
+drivers/block/loop.c:lo_seek_hole_data() {
+	loff_t offset =3D lo->lo_offset;
+	struct file *file;
+	loff_t ret, size;
+
+	if (READ_ONCE(lo->lo_state) !=3D Lo_bound)
+		return -ENXIO;
+	/* Pairs with the wmb() before setting Lo_bound in loop_configure(). */
+	smp_rmb();
+    ...
+}
+
+Because lo->lo_offset is loaded before checking Lo_bound and before
+smp_rmb(), a concurrent seek racing with loop_configure() can see Lo_bound
+and lo->lo_seek_file paired with a stale lo->lo_offset of 0.
+
+Separately, loop_set_status() updates lo->lo_offset under lo->lo_mutex and
+blk_mq_freeze_queue(), neither of which excludes lo_seek_hole_data():
+
+CPU0                              CPU1
+loop_set_status()                 lo_seek_hole_data()
+  mutex_lock(&lo->lo_mutex)
+  blk_mq_freeze_queue(...)
+  loop_set_status_from_info()
+    lo->lo_offset =3D ...             offset =3D lo->lo_offset;  <-- data r=
+ace
+
+This is a data race on all architectures and can produce a torn 64-bit
+offset on 32-bit systems.
+
+[ ... ]
+
+> @@ -1820,19 +1825,17 @@ static loff_t lo_seek_hole_data(struct gendisk *d=
+isk, loff_t pos, int whence)
+> =20
+>  	pos +=3D offset;
+>  	ret =3D vfs_llseek(file, pos, whence);
 
 [Severity: Low]
-Can assigning (*sector >> PAGE_SECTORS_SHIFT) to unsigned long idx truncate
-the page index on 32-bit kernels?
+Can concurrent lseek() calls on the loop device race on
+lo->lo_seek_file->f_pos?
 
-null_validate_conf() bounds device size by BLK_DEV_MAX_SECTORS, which allows
-memory-backed devices larger than 16 TiB (2^32 4 KiB pages) on 32-bit
-builds.  For SEEK_DATA at or above 16 TiB, idx wraps modulo 2^32, so
-null_next_page() returns a low-region page index where
-((sector_t)idx << PAGE_SECTORS_SHIFT > *sector) is false.  The scan then
-falls back to stepping unit-by-unit under the global lock and aliases
-lower-offset pages as false data hits.
+Block device files do not set FMODE_ATOMIC_POS, so fdget_pos() does not
+serialize lseek() on /dev/loopN, allowing multiple threads to enter
+vfs_llseek() on the shared lo->lo_seek_file at the same time.  Backing
+filesystems such as ext4 call vfs_setpos() after dropping
+inode_lock_shared(), which performs unlocked 64-bit reads and writes of
+file->f_pos in vfs_setpos_cookie(), causing KCSAN reports and torn 64-bit
+writes on 32-bit systems.  Serializing with file->f_pos_lock would match
+the VFS contract for shared files.
 
-[ ... ]
-
-> +static loff_t null_seek_hole_data(struct gendisk *disk, loff_t pos,
-> +				  int whence)
-> +{
-> +	struct nullb *nullb =3D disk->private_data;
-> +	sector_t sector, start, end, unit, first_bad, bad_sectors;
-> +	bool found =3D false;
-> +	loff_t ret;
-> +	int i;
-> +
-> +	/* null_del_dev() runs under lock and marks the disk dead first. */
-> +	mutex_lock(&lock);
-> +	if (test_bit(GD_DEAD, &disk->state)) {
-> +		ret =3D -ENXIO;
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Can null_seek_hole_data() race with null_init()'s err_dev unwind and
-use-after-free nullb and nullb->dev?
-
-null_init() publishes each device with add_disk() while the module is in
-MODULE_STATE_COMING, during which try_module_get() in bdev_open() succeeds.
-If a later null_create_dev() or configfs_register_subsystem() fails, err_dev
-calls null_destroy_dev() without holding lock:
-
-CPU0                                  CPU1
-null_init()
-  null_create_dev() -> add_disk()
-                                      bdev_open()
-                                      null_seek_hole_data()
-                                        mutex_lock(&lock)
-                                        test_bit(GD_DEAD, ...) =3D=3D false
-  configfs_register_subsystem() fails
-  err_dev:
-    null_destroy_dev(nullb)
-      null_del_dev() -> kfree(nullb)
-      null_free_dev() -> kfree(dev)
-                                        spin_lock_irq(&nullb->lock)
-                                          <-- use-after-free
-
-Wrapping the err_dev cleanup loop in scoped_guard(mutex, &lock), matching
-null_exit(), closes this window.
+> +	size =3D i_size_read(file->f_mapping->host);
+>  	if (ret =3D=3D -EINVAL || ret =3D=3D -EOPNOTSUPP)	/* no hole support */
+> -		ret =3D whence =3D=3D SEEK_DATA ? pos : LLONG_MAX;
+> +		ret =3D whence =3D=3D SEEK_DATA ? pos : size;
+>  	else if (ret =3D=3D -ENXIO)
+> -		ret =3D LLONG_MAX;
+> +		ret =3D whence =3D=3D SEEK_DATA ? LLONG_MAX : pos;
+>  	else if (ret < 0)
+>  		return ret;
+> =20
+> -	size =3D i_size_read(file->f_mapping->host);
+> -	if (whence =3D=3D SEEK_DATA)
+> -		ret =3D max(min(ret, size), pos);
+> -	else if (ret >=3D size)
+> -		ret =3D LLONG_MAX;
+> -	return ret - offset;
+> +	if (whence =3D=3D SEEK_DATA && ret >=3D size)
+> +		return LLONG_MAX;
 
 [Severity: Medium]
-Does holding the module-global lock across the entire scan loop serialize
-all null_blk seeks and stall unrelated configfs operations?
+Can this discard valid SEEK_DATA results when cached i_size is stale?
 
-The same mutex protects configfs attribute show/store, device creation and
-removal, and module unload.  A large SEEK_DATA or SEEK_HOLE scan blocks all
-of those operations and forces concurrent seek callers to wait
-uninterruptibly on mutex_lock(&lock) despite the fatal_signal_pending()
-check.  Using per-device synchronization or keeping device state valid until
-->free_disk() would avoid global control-plane contention.
+Filesystems that forward SEEK_DATA to a remote server or userspace daemon,
+such as _nfs42_proc_llseek() and fuse_lseek(), return the reported offset
+without refreshing inode->i_size.  If a backing file grows externally
+within the loop device capacity while cached i_size lags behind,
+vfs_llseek() returns a valid data offset ret >=3D size, and this check turns
+it into LLONG_MAX (-ENXIO in bdev_seek_hole_data()).  Sparse-copy tools
+using SEEK_DATA and SEEK_HOLE would then silently skip real data.
 
-> +
-> +	unit =3D min_t(unsigned int, nullb->dev->blocksize, PAGE_SIZE) >>
-> +		SECTOR_SHIFT;
-> +	start =3D round_down(pos >> SECTOR_SHIFT, unit);
+The same stale i_size_read() is also used on the -EINVAL / -EOPNOTSUPP
+fallback path to report everything past cached size as a hole.  Note that
+lo_calculate_size() already avoids i_size_read() for non-block backing
+files for this reason.
 
-[Severity: Medium]
-Can unit evaluate to 0 and cause an infinite loop and WARN_ON when
-dev->blocksize is 0?
-
-Neither null_init() nor null_validate_conf() rejects blocksize=3D0 (or bs=
-=3D0),
-and blk_validate_limits() silently defaults a zero logical_block_size to
-SECTOR_SIZE without updating dev->blocksize.  When unit is 0,
-null_seek_step() passes sectors=3D0 to badblocks_check() (hitting
-WARN_ON(bb->shift < 0 || sectors =3D=3D 0)) and makes no forward progress on
-*sector +=3D unit, spinning forever under the global lock until killed.
-Using bdev_logical_block_size(disk->part0) or rejecting dev->blocksize =3D=
-=3D 0
-in null_validate_conf() avoids this.
-
-[ ... ]
-
-> +		spin_lock_irq(&nullb->lock);
-> +		for (i =3D 0; i < 1024 && !found && sector < end; i++)
-> +			found =3D null_seek_step(nullb, &sector, unit, end, whence);
-> +		spin_unlock_irq(&nullb->lock);
+> +	return max(ret, pos) - offset;
+>  }
 
 [Severity: Medium]
-Does stepping unit-by-unit inside a 1024-iteration spin_lock_irq() batch
-perform redundant XArray walks and cause long IRQ-off stalls?
+Does lo_seek_hole_data() report a failing partial-sector tail as a hole
+when the backing file ends inside a sector?
 
-With the default 512-byte blocksize, SEEK_HOLE calls null_lookup_page() on
-every sector, repeating 8 to 16 root-to-leaf xa_load() walks per 4 KiB page
-(up to 256 on 64 KiB pages) instead of walking pages with an XA_STATE cursor
-and testing bitmap words.  Holding spin_lock_irq(&nullb->lock) across 1024
-steps also blocks concurrent I/O in null_handle_data_transfer() and spikes
-local IRQ latency on populated devices.
+When size - offset is not SECTOR_SIZE-aligned (for example, a backing file
+truncated to 100 bytes with lo_offset =3D=3D 0), lo_handle_short_io() fails
+reads of the containing logical block with -EIO because cmd->ret is
+non-zero and unaligned.  Buffered reads also align down to
+bdev_logical_block_size() in blkdev_iomap_begin(), so reading any byte in
+that block fails with -EIO.
 
-[ ... ]
-
-> +	sector =3D min(sector, end);
-> +	if (whence =3D=3D SEEK_DATA && sector > start &&
-> +	    null_sector_is_bad(nullb->dev, start, sector - start, &first_bad,
-> +			       &bad_sectors))
-> +		sector =3D max(first_bad, start);
+Because lo_seek_hole_data() uses the unaligned byte size, SEEK_HOLE and
+SEEK_DATA report the post-EOF tail (or the entire logical block if [0, 100)
+is a hole) as a hole.  This violates bdev_seek_hole_data()'s contract that
+every reported hole reads as zeroes; rounding the hole boundary up past
+any partial logical block would keep the failing block reported as data.
 
 [Severity: Medium]
-Can unaligned badblocks cause null_seek_hole_data() and null_seek_step() to
-report unreadable parts of a bad logical block as a hole?
+Can pos +=3D offset overflow signed loff_t when racing with
+LOOP_SET_STATUS64 and return a bogus negative offset from lseek()?
 
-null_handle_badblocks() fails reads across the entire dev->blocksize logical
-block containing any bad 512-byte sector, while configfs allows marking
-arbitrary 512-byte sectors bad.  With blocksize=3D4096 and sector 3 bad on =
-an
-unwritten disk, SEEK_DATA from 0 returns 1536 (reporting bytes 0..1535 as a
-hole) whereas SEEK_HOLE from 0 returns 4096, violating the
-bdev_seek_hole_data() contract never to report more hole than exists.
+loop_validate_status_from_info() permits lo_offset up to LLONG_MAX, and
+loop_set_status() writes lo->lo_offset before loop_set_size() shrinks disk
+capacity while lo_seek_hole_data() is not excluded:
 
-When dev->blocksize exceeds PAGE_SIZE (allowed up to 64 KiB under THP),
-unit is smaller than block_sectors, so SEEK_HOLE in null_seek_step() only
-checks unit sectors and reports unreadable sibling pages of a bad logical
-block as holes.  Both SEEK_DATA and SEEK_HOLE need to query and align
-badblocks at full dev->blocksize >> SECTOR_SHIFT granularity.
+CPU0                              CPU1
+                                  bdev_seek_hole_data(..., pos, SEEK_HOLE)
+                                    pos < bdev_nr_bytes(bdev)
+loop_set_status()
+  lo->lo_offset =3D LLONG_MAX
+                                  lo_seek_hole_data()
+                                    pos +=3D LLONG_MAX  <-- signed overflow
+                                    vfs_llseek() -> -EINVAL / -EOPNOTSUPP
+                                    ret =3D size
+                                    return max(ret, pos) - LLONG_MAX
+  loop_set_size(lo, 0)
+
+On SEEK_HOLE with -EINVAL or -EOPNOTSUPP, ret becomes size >=3D 0 > pos, so
+max(ret, pos) - offset evaluates to size - LLONG_MAX, a large negative
+loff_t (or fake errno) that blkdev_seek_hole_data() and ksys_lseek()
+return directly to userspace without updating file->f_pos.  On SEEK_HOLE
+with -ENXIO (or SEEK_DATA with -EINVAL / -EOPNOTSUPP), ret =3D pos < 0 also
+triggers signed underflow in max(ret, pos) - offset.  Checking
+check_add_overflow(pos, offset, &pos) would avoid both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798220518.gi=
-t.lars.ellenberg@linbit.com?part=3D8
+t.lars.ellenberg@linbit.com?part=3D9
