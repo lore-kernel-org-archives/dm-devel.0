@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221655;
-	b=bZIm1MOHs+hfDOg/sQCXb0TBx1t8i3jUZDcfnmpVtMiI3pH3qhr73ECgPlug+T6Ve2un
-	 X2cbmrYQAtOjmRRTx6K3nK2o659eNfFs+1wayBFn5NIuCrU7nWfAuaHXJc4NqMvqlldV8
-	 Srr73amjtUqZg20ucoJqLyJ1VHv9sdn+bRzyIR0HVoaNiucrua2J0eyim4kLbrZXzDhxJ
-	 339ReUTYJZX1DuQu223PLhLEc0shDgHInOHfBIVnCUb8cgLxhp4YFN9b2kLdsO7WLGSxw
-	 q4wNJsaNEZA5x6jGrWB/Yiu5jGoJqMnyp4gghhv/yJ7Ij9xvVapsmH5YuRPLweEH3ow==
+	t=1798221666;
+	b=kC/Fh75KU7ijEUbXfTr2get9X9SrZYBzGamL7jmF1DXRZzisjybtYrAtJFMdNB/RXzQu
+	 w3P8SONYh3XZ565LFoWMF7R+hP5U3h7ksbkCfUShVKAREHnXbqrNo50PJ9lTWVu35mGJE
+	 6hP5Hzf8G6bsq4G5Ae5KrqwdLag41rTxl5A6BKsXOctsK/SBhfDtXeKaVvlA/+T/GSpQ9
+	 qximacQD2+G2Jd/bKeW6a1qSvomGR3WvkQTW6p2w7WmnxRvkUgZ2m2uYzALmZFcCFHmfQ
+	 b0VGhPOkVBlC/IqUz7xDhoRB5yKrTOsyj3O0KW+Pu1atzjYxjUR95nSYeZa0gNHXaEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221666;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QAwCxJ+pEXxEXn1LiviZth6fhNqbr4whHDg9Zc3V7gE=;
-	b=X8ajCwJL4nDmqWuMdenkxerBQ3QxlxfExqu9MYKqzziw97TpN9lYaTa0+X6IMrA1u+i2
-	 f/PlAQlnvKnujiZ+BxIq+Ydw6viKQcm3gDQB0MiGXYojMDvD1hQkyVCzltQfGKu6aiaW5
-	 RnoQp0OsfjbSTPPpKQX4OElGn6HRY0THeLzYYMZMcc/QXH78k2iXtHnAGvZ/Qs1ItlNgc
-	 0UNN5PApzpkuB8EFqzbl/EYDTWBbkfMcouQKMBamM9/1NbrkdTQusgrrA7t9zBWfOO39I
-	 TcFqgXQr535ELQgC8VqK2npfAu8f4SP/Yvp0JCH3y0VHZO2axFKLrNsDm8+xaxv+tQw==
+	bh=SgfLqyeVdZ+aNX0e9BZ7JyNfjCW6t0kx2FPBvfYB+u0=;
+	b=JunRYnphVzk1ZBlegFKrW0WTu5y5UoAR1N+70LJ5OQqfLXCLjZw9dkzjoEB7bHzdn0SZ
+	 jfXcGEuSQjdRkpQfJLtfXSrDuPfaCWDjMz1Q39YvplFKpL2jdJ103MSy/YM5Xqb2Wg+FD
+	 MJgMGTrGqXZSs6m7vQff1GoRhAzEgTnZgnIVESJikcwqln41HdwvBW7BOG3NFZCxICPR9
+	 tTb13wI40Qa5kOZmTg+eoGHGXSF2PU5b0m+I/liAnPLWiJxyBP9oOfvDYpT1UFThgtKPZ
+	 ZH5P7zU+rijBt4tBZxSdS8CCyd8Vm/XbpB/hLWrvWQ4ZKBhzUAp3HDooVDBC+6NezDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuY98QnY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpmJT7nU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76372606A31A
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC19606A31A
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 18:01:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuY98QnY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 871DC1F000D9;
-	Fri, 25 Dec 2026 18:00:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpmJT7nU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4B81F000DA;
+	Fri, 25 Dec 2026 18:01:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798221655;
-	bh=QAwCxJ+pEXxEXn1LiviZth6fhNqbr4whHDg9Zc3V7gE=;
+	s=k20260515; t=1798221666;
+	bh=SgfLqyeVdZ+aNX0e9BZ7JyNfjCW6t0kx2FPBvfYB+u0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iuY98QnYiOH8n6iZKpidg244tiymv4Oac2bRBAZFxw2fZ7IH5YXdp5CTIUHJ2Bj/M
-	 wi01f6axXE+0nKAiX22DyUXrR2p6lJ7QXBl8+6KvVMA+BROjsmdKnbh0DErPTO7y1F
-	 9eYugUuYIRa19sUXw79VnIggJfNsJEf6+eAiF3xFBuu587KH1d/THy0uzuXIJhQzlB
-	 yXrKXfk4JGBF8XUxCtsGjU2j2bU/ruXsq1ycL3D9JxbQvE+KTHh0tdv445Pawi8JLT
-	 h11A5QfAv0CJvvdzfGDrEz8TH35usEWhrWomv+oS9lhIYJHp2xfgicgg1vHCt1neqZ
-	 KEAp3iPIm6Edg==
-Message-ID: <sashiko-outbox-288384@kernel.org>
+	b=VpmJT7nUmXLT41EYMngm9lsjjZLJiWkM/8bDzgOOYy6g58A8kaHdtPPRJxaPU5MkU
+	 ZPwxKwJcNkV4JRZe3STKK9Ja9r3SSHhaekbfnTObNByys68PXXGqiNi/E5hwNc/Z/K
+	 UdHwdivA6CQ97+8V3paGsdr6uL0OqBOaXH/LqsijKk5f70VZ1EStgPiP751vyENeDO
+	 YDMilns+Us3GA690Od44EE7cvueRIKM1grPBHsyLKw+3z0X2E0hTxESiSSQS4sJ9zL
+	 KWG71Uhm6U/nFwd+j0u7gSnnq6Js5CTKS9GiwiqEhETKRtFRYvRXtsS7XDg0qC8cIr
+	 Jfr4Tp8QrWBSw==
+Message-ID: <sashiko-outbox-288385@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/9] block: support SEEK_DATA and SEEK_HOLE on block
- devices
+Subject: Re: [RFC PATCH 3/9] dm: support SEEK_DATA and SEEK_HOLE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>, "Alasdair
  Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
@@ -51,9 +50,9 @@ To: "Lars Ellenberg" <lars.ellenberg@linbit.com>, "Jens Axboe" <axboe@kernel.dk>
 Cc: dm-devel@lists.linux.dev, "Stefan Hajnoczi" <stefanha@redhat.com>, "Eric
  Blake" <eblake@redhat.com>, "Christoph Hellwig" <hch@lst.de>, "Ming Lei" <tom.leiming@gmail.com>, "Ville
  Baillie" <ville@vmb-tech.com>
-In-Reply-To: <20f5b21075a420de4f2ecd187468b0767d9c116f.1798220518.git.lars.ellenberg@linbit.com>
+In-Reply-To: <6c08429d2dd574338a75f3d6bc1b0268681b21e5.1798220518.git.lars.ellenberg@linbit.com>
 References: <cover.1798220518.git.lars.ellenberg@linbit.com>
- <20f5b21075a420de4f2ecd187468b0767d9c116f.1798220518.git.lars.ellenberg@linbit.com>
+ <6c08429d2dd574338a75f3d6bc1b0268681b21e5.1798220518.git.lars.ellenberg@linbit.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dm-devel@lists.linux.dev
@@ -65,220 +64,283 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 18:00:54 +0000
+Date: Fri, 25 Dec 2026 18:01:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] block: blkdev_seek_hole_data() breaks lseek UAPI by returning
-  EOPNOTSUPP
-- [High] block: blkdev_seek_hole_data() ignores writeback error from
-  fdatawait
-- [Medium] block: bdev_seek_hole_data() mishandles EOF when disk is
-  smaller than partition
-- [Medium] block: TOCTOU race with resize and torn size reads in
-  bdev_seek_hole_data()
-- [Medium] block: blkdev_seek_hole_data() runs full-tail WB_SYNC_ALL
-  writeback on seek
-- [Medium] block: seek_hole_data() omits upper bound for partitions and
-  segments
-- [Low] block: blkdev_seek_hole_data() caps offset at MAX_LFS_FILESIZE
-  on 32-bit
+- [High] dm: dm_blk_seek_hole_data() omits suspend checks before target
+  calls
+- [Medium] dm: unconditional seek_hole_data breaks -EOPNOTSUPP and
+  forces writeback
+- [Medium] dm: dm_bdev_seek_hole_data() ignores disk->part0 capacity for
+  partitions
+- [Medium] block: bdev_seek_hole_data() ignores disk->part0 bound for
+  partitions
+- [Medium] dm: ABA resize race in dm_bdev_seek_hole_data() reports false
+  holes
+- [Medium] dm: dm_blk_seek_hole_data() races with __bind() capacity
+  update
+- [Medium] dm: unbounded recursion in dm_blk_seek_hole_data() can
+  overflow stack
+- [Low] dm: per-call O(N) table scan and repeated B-tree lookups in
+  seek_hole_data
 --
 
-commit a757598069479e7cbce699f048f6f359c4ae5c4c
+commit b5d5e0991e6bc479e73059a1c864dc5e545f919e
 Author: Lars Ellenberg <lars.ellenberg@linbit.com>
 
-block: support SEEK_DATA and SEEK_HOLE on block devices
+dm: support SEEK_DATA and SEEK_HOLE
 
-This commit adds a ->seek_hole_data() callback to struct
-block_device_operations, exports bdev_seek_hole_data() to translate and
-clamp partition offsets, and wires SEEK_DATA and SEEK_HOLE into
-blkdev_llseek().
+This commit adds a ->seek_hole_data() callback to struct target_type,
+wires up dm_blk_seek_hole_data() for bio-based device-mapper devices, and
+exports dm_bdev_seek_hole_data() for targets that forward hole queries to
+an underlying block device.
 
-> diff --git a/block/bdev.c b/block/bdev.c
-> index 09fb3ea7da496..cb38c1d133c00 100644
-> --- a/block/bdev.c
-> +++ b/block/bdev.c
-
-[ ... ]
-
-> +loff_t bdev_seek_hole_data(struct block_device *bdev, loff_t pos, int wh=
-ence)
+> diff --git a/drivers/md/dm.c b/drivers/md/dm.c
+> index 27463872da0ab..435370cfb7d5c 100644
+> --- a/drivers/md/dm.c
+> +++ b/drivers/md/dm.c
+> @@ -410,6 +410,95 @@ static int dm_blk_getgeo(struct gendisk *disk, struc=
+t hd_geometry *geo)
+>  	return dm_get_geometry(md, geo);
+>  }
+> =20
+> +/**
+> + * dm_bdev_seek_hole_data - bdev_seek_hole_data() for a target's device
+> + * @bdev:	device that a target maps to
+> + * @pos:	byte offset into @bdev
+> + * @whence:	%SEEK_DATA or %SEEK_HOLE
+> + *
+> + * I/O past the end of @bdev fails, for example after @bdev shrank, so t=
+hat
+> + * range is data. A device without hole support is all data.
+> + *
+> + * Return: the offset into @bdev of the first data or hole at or after @=
+pos,
+> + * %LLONG_MAX if there is none, or a negative error.
+> + */
+> +loff_t dm_bdev_seek_hole_data(struct block_device *bdev, loff_t pos,
+> +			      int whence)
 > +{
-> +	struct gendisk *disk =3D bdev->bd_disk;
-> +	loff_t start =3D (loff_t)bdev->bd_start_sect << SECTOR_SHIFT;
 > +	loff_t size =3D bdev_nr_bytes(bdev);
 > +	loff_t ret;
 > +
-> +	if (whence !=3D SEEK_DATA && whence !=3D SEEK_HOLE)
-> +		return -EINVAL;
-> +	if (!disk->fops->seek_hole_data)
-> +		return -EOPNOTSUPP;
-> +	if (pos < 0 || pos >=3D size ||
-> +	    start + pos >=3D bdev_nr_bytes(disk->part0))
-> +		return -ENXIO;
-> +
-> +	ret =3D disk->fops->seek_hole_data(disk, start + pos, whence);
-> +	if (ret < 0)
+> +	ret =3D bdev_seek_hole_data(bdev, pos, whence);
+
+[Severity: Medium]
+Can bdev_seek_hole_data() report a hole past the end of a shrunk whole
+disk when queried through a partition?
+
+In commit "block: support SEEK_DATA and SEEK_HOLE on block devices",
+bdev_seek_hole_data() checks start + pos against bdev_nr_bytes(disk->part0)
+on entry, but clamps the driver's return value only against
+bdev_nr_bytes(bdev):
+
+block/bdev.c:bdev_seek_hole_data() {
+    ...
+	ret =3D disk->fops->seek_hole_data(disk, start + pos, whence);
+	if (ret < 0)
+		return ret;
+	ret =3D max(ret - start, pos);
+	if (ret >=3D size)
+		return whence =3D=3D SEEK_DATA ? -ENXIO : size;
+	return ret;
+}
+
+When a whole disk shrinks below start + size while a partition is open, a
+driver returning the disk size (per the ->seek_hole_data() contract for
+nothing found) or an offset past disk->part0 produces ret < size.  That
+reports an unreachable range where reads fail with I/O errors as a hole
+inside the partition.
+
+> +	if (ret =3D=3D -EOPNOTSUPP)
+> +		return whence =3D=3D SEEK_DATA ? pos : LLONG_MAX;
+> +	if (ret < 0 && ret !=3D -ENXIO)
 > +		return ret;
-> +	ret =3D max(ret - start, pos);
-> +	if (ret >=3D size)
-> +		return whence =3D=3D SEEK_DATA ? -ENXIO : size;
-> +	return ret;
+> +
+> +	/* before and after the query: a concurrent resize never adds a hole */
+> +	size =3D min(size, bdev_nr_bytes(bdev));
+> +	if (whence =3D=3D SEEK_HOLE)
+> +		return ret =3D=3D -ENXIO || ret >=3D size ? LLONG_MAX : ret;
+> +	if (ret =3D=3D -ENXIO || ret > size)
+> +		ret =3D size;
+> +	return max(ret, pos);
 > +}
 
 [Severity: Medium]
-Does bdev_seek_hole_data() mishandle a driver EOF return when disk->part0
-has been shrunk smaller than the partition?
+Does dm_bdev_seek_hole_data() also miss the disk->part0 capacity bound for
+partitions?
 
-set_capacity() updates only disk->part0 without resizing existing
-partitions, so start + size can exceed bdev_nr_bytes(disk->part0).  When
-nothing is found before the end of the disk, ->seek_hole_data() returns
-disk_size, and ret - start is then smaller than the partition size.
-
-SEEK_DATA would return disk_size - start as valid data instead of -ENXIO,
-and SEEK_HOLE would report a zero-filled hole past the end of the disk
-where reads fail with -EIO.  Clamping size to
-bdev_nr_bytes(disk->part0) - start would handle this.
+set_capacity() updates only disk->part0 and leaves open partition
+bdev_nr_bytes(bdev) unchanged.  When a DM target maps a partition on a
+shrunk or dead disk, bdev_seek_hole_data() returns -ENXIO for offsets past
+disk->part0, and dm_bdev_seek_hole_data() turns that -ENXIO into
+bdev_nr_bytes(bdev) for SEEK_DATA (and compares against bdev_nr_bytes(bdev)
+for SEEK_HOLE).  That reports unbacked sectors where reads fail with I/O
+errors as holes, so sparse-copy tools can synthesize zeroes instead of
+seeing the read error.
 
 [Severity: Medium]
-Can a concurrent disk shrink or removal race with bdev_seek_hole_data()
-across the sleeping ->seek_hole_data() call?
+Can a shrink-then-grow resize around bdev_seek_hole_data() cause
+dm_bdev_seek_hole_data() to report allocated data as a hole?
 
-CPU0                                CPU1
-bdev_seek_hole_data(bdev, 5G, ...)
-  size =3D bdev_nr_bytes(bdev) // 10G
-  pos < size, start+pos < disk_size
-                                    set_capacity(disk, 1G)
-  ->seek_hole_data(disk, 5G, ...)
-    // past end; returns 1G (EOF)
-  ret =3D max(1G - 0, 5G)      // 5G
-  ret < size (10G)           <-- returns 5G past shrunk disk
+bdev_seek_hole_data() reads its own snapshot of bdev_nr_bytes(bdev) and
+uses it to return virtual EOF (or -ENXIO) without exposing that snapshot:
 
-This passes a pos past the current disk capacity despite the documented
-precondition, and clamping the driver's EOF return up to pos against the
-stale size snapshot turns EOF into a valid in-bounds hit.  A concurrent
-bdev_resize_partition() shrink can similarly return an offset past the
-resized partition.
+CPU0                                  CPU1
+dm_bdev_seek_hole_data(..., SEEK_HOLE)
+  size =3D bdev_nr_bytes(bdev) /*100M*/
+                                      shrink bdev to 50M
+  bdev_seek_hole_data(bdev, 0, ...)
+    size =3D bdev_nr_bytes(bdev) /*50M*/
+    returns 50M (virtual EOF)
+                                      grow bdev to 100M (with data)
+  size =3D min(100M, 100M) /* 100M */
+  ret (50M) < size (100M) -> 50M      <-- false hole
 
-In addition, both bdev_seek_hole_data() and blkdev_seek_hole_data() read
-64-bit bd_nr_sectors unlocked via bdev_nr_bytes() instead of
-i_size_read(BD_INODE(bdev)), allowing torn 64-bit reads on 32-bit SMP.
+The same race affects SEEK_DATA: a transient -ENXIO during the shrink is
+clamped to the regrown size, falsely claiming the range is a hole and
+allowing sparse-copy tools to skip allocated data.
 
-> diff --git a/block/fops.c b/block/fops.c
-> index c55cd2ce4733d..2a08caa563e83 100644
-> --- a/block/fops.c
-> +++ b/block/fops.c
-> @@ -585,6 +585,29 @@ const struct address_space_operations def_blk_aops =
-=3D {
->  };
->  #endif /* CONFIG_BUFFER_HEAD */
-> =20
-> +static loff_t blkdev_seek_hole_data(struct file *file, loff_t offset,
+> +EXPORT_SYMBOL_GPL(dm_bdev_seek_hole_data);
+> +
+> +static bool dm_table_reports_holes(struct dm_table *t)
+> +{
+> +	for (unsigned int i =3D 0; i < t->num_targets; i++)
+> +		if (dm_table_get_target(t, i)->type->seek_hole_data)
+> +			return true;
+> +	return false;
+> +}
+> +
+> +static loff_t dm_blk_seek_hole_data(struct gendisk *disk, loff_t pos,
 > +				    int whence)
 > +{
-> +	struct block_device *bdev =3D I_BDEV(file->f_mapping->host);
-> +	int error;
+> +	struct mapped_device *md =3D disk->private_data;
+> +	struct dm_target *ti;
+> +	struct dm_table *map;
+> +	loff_t begin, len, ret =3D -ENXIO;
+> +	int srcu_idx;
 > +
-> +	if (!bdev->bd_disk->fops->seek_hole_data)
-> +		return -EOPNOTSUPP;
+> +	map =3D dm_get_live_table(md, &srcu_idx);
+> +	if (!map)
+> +		goto out;
 
 [Severity: High]
-Does returning -EOPNOTSUPP here break the existing lseek(2) UAPI for
-block devices that do not implement ->seek_hole_data()?
+Does dm_blk_seek_hole_data() need to check for device suspension before
+calling target callbacks?
 
-Previously blkdev_llseek() delegated to fixed_size_llseek(), which
-returned -EINVAL for SEEK_DATA and SEEK_HOLE, matching
-Documentation/filesystems/porting.rst.  Userspace tools such as cp, tar,
-and qemu-img that probe SEEK_DATA/SEEK_HOLE and fall back only on EINVAL
-can treat EOPNOTSUPP as a hard failure on every unsupported block device.
-
-bdev_seek_hole_data() can still return -EOPNOTSUPP for stacked drivers
-while blkdev_seek_hole_data() returns -EINVAL (or falls back to all-data
-semantics) to userspace.
-
-> +	if (offset < 0 || offset >=3D bdev_nr_bytes(bdev))
-> +		return -ENXIO;
-> +
-> +	/* the driver does not see dirty page cache: write it back first */
-> +	error =3D filemap_fdatawrite_range(file->f_mapping, offset, LLONG_MAX);
-> +	if (error)
-> +		return error;
+Sibling entry points such as dm_blk_report_zones(), dm_prepare_ioctl(),
+and dm_call_pr() check dm_suspended_md(md) and return -EAGAIN, while
+dm_submit_bio() checks DMF_BLOCK_IO_FOR_SUSPEND.  Without checking
+DMF_BLOCK_IO_FOR_SUSPEND, dm_suspended_md(md), and
+dm_suspended_internally_md(md), target ->seek_hole_data() can run while
+the device is suspended, during dm_table_postsuspend_targets() or
+dm_internal_suspend_fast(), or after dm_swap_table() publishes a new table
+before dm_resume() runs target preresume()/resume() hooks.
 
 [Severity: Medium]
-Won't running filemap_fdatawrite_range() and waiting up to LLONG_MAX on
-every seek force full-tail WB_SYNC_ALL writeback stalls?
+Can dm_blk_seek_hole_data() race with __bind() between set_capacity() and
+publishing md->map?
 
-Even a single lseek(fd, 0, SEEK_DATA) when offset 0 already has data
-stalls behind flushing all dirty page cache on the device.  Under
-concurrent buffered writes, extent-scanning loops in cp or qemu-img
-degrade into O(N) full-tail sync barriers that break writeback coalescing
-and trigger premature thin-pool allocation.
+CPU0                                  CPU1
+__bind() (under suspend_lock)
+  set_capacity(md->disk, new_size)
+                                      bdev_seek_hole_data()
+                                        pos < new_size -> enters DM
+                                        dm_blk_seek_hole_data()
+                                          dm_get_live_table() -> NULL
+                                          returns -ENXIO  <-- false hole
+  rcu_assign_pointer(md->map, t)
 
-Because bdev->bd_mapping is local, querying the page cache with
-mapping_seek_hole_data() as fs/iomap/seek.c does would avoid flushing on
-seek.
+On initial bind, returning -ENXIO makes SEEK_DATA treat the newly bound
+device as all hole.  On table growth, dm_table_find_target() on the old
+table returns NULL and yields LLONG_MAX, which bdev_seek_hole_data() turns
+into -ENXIO and falsely reports the extended range as a hole.  Rejecting
+queries while suspended would close this window as well.
 
-> +	filemap_fdatawait_range_keep_errors(file->f_mapping, offset, LLONG_MAX);
 > +
-> +	offset =3D bdev_seek_hole_data(bdev, offset, whence);
-
-[Severity: High]
-Should blkdev_seek_hole_data() check the return value of
-filemap_fdatawait_range_keep_errors()?
-
-filemap_fdatawrite_range() submits bios asynchronously and usually
-returns 0 even when writeback fails with -ENOSPC on a full thin pool or
--EIO.  Ignoring the wait error proceeds to bdev_seek_hole_data(), where
-the driver sees no allocated storage and reports the buffered range as a
-hole even though the page cache holds non-zero data, causing sparse-copy
-tools like cp or qemu-img to silently drop data.
-
-Sampling the error state with filemap_sample_wb_err() before writeback
-and checking filemap_check_wb_err() after waiting would propagate
-writeback failures without consuming file->f_wb_err for fsync().
-
-> +	if (offset < 0)
-> +		return offset;
-> +	return vfs_setpos(file, offset, MAX_LFS_FILESIZE);
-> +}
+> +	ret =3D -EOPNOTSUPP;
+> +	if (!dm_table_reports_holes(map))
+> +		goto out;
+> +
+> +	ret =3D LLONG_MAX;
+> +	while ((ti =3D dm_table_find_target(map, pos >> SECTOR_SHIFT))) {
 
 [Severity: Low]
-Will passing MAX_LFS_FILESIZE to vfs_setpos() reject valid offsets above
-16 TiB on 32-bit kernels?
+Can dm_table_reports_holes() be precomputed at table load time, and can
+the walk advance sequentially instead of repeating B-tree lookups?
 
-On 32-bit systems MAX_LFS_FILESIZE is ((loff_t)ULONG_MAX << PAGE_SHIFT),
-which is smaller than valid block device capacities, whereas
-blkdev_llseek() passes i_size_read(bd_inode) for SEEK_SET, SEEK_CUR, and
-SEEK_END.  On a >16 TiB device with no holes, lseek(fd, 0, SEEK_HOLE)
-would fail with -EINVAL instead of returning the device size.
+dm_table_reports_holes() scans map->targets linearly on every SEEK_DATA
+and SEEK_HOLE call, whereas struct dm_table is immutable after
+dm_table_complete() and already has spare bitfield bits next to
+flush_bypasses_map for an O(1) flag set in dm_table_add_target().
+Likewise, adjoin() guarantees targets in map->targets[] are contiguous
+with no gaps, so after one initial dm_table_find_target() lookup the loop
+can step with ti++ instead of descending the table B-tree at every target
+boundary.
 
-> diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-> index 888da05da9310..747ce61f013a6 100644
-> --- a/include/linux/blkdev.h
-> +++ b/include/linux/blkdev.h
-> @@ -1668,6 +1668,8 @@ struct block_device_operations {
->  			enum blk_unique_id id_type);
->  	int (*init_dma_buf_io_ctx)(struct block_device *,
->  				   struct dma_buf_io_ctx *);
-> +	/* contract: see bdev_seek_hole_data() */
-> +	loff_t (*seek_hole_data)(struct gendisk *disk, loff_t pos, int whence);
+> +		begin =3D (loff_t)ti->begin << SECTOR_SHIFT;
+> +		len =3D (loff_t)ti->len << SECTOR_SHIFT;
+> +
+> +		ret =3D -EOPNOTSUPP;
+> +		if (ti->type->seek_hole_data)
+> +			ret =3D ti->type->seek_hole_data(ti, pos - begin, whence);
 
 [Severity: Medium]
-Should ->seek_hole_data() and bdev_seek_hole_data() take an upper bound
-(end offset or length) for partitions and stacked segments?
+Can recursive ->seek_hole_data() calls across stacked DM or loop devices
+overflow the kernel stack?
 
-Without a bound, querying a partition with no matching hole or data
-inside [pos, size) makes the driver scan past the partition end across
-sibling partitions all the way to the end of disk->part0.  Any negative
-error hit outside the partition is returned to the partition opener
-before bdev_seek_hole_data() clamps the offset, breaking partition
-isolation.
+Unlike bio submission, which avoids recursion via current->bio_list,
+forwarding targets call dm_bdev_seek_hole_data() -> bdev_seek_hole_data()
+-> dm_blk_seek_hole_data() synchronously on the same stack with no depth
+limit.  Neither dm_get_device() nor bd_link_disk_holder() prevents
+multi-device cycles (such as dm-0 -> dm-1 -> dm-0) or caps stacking depth,
+and loop_validate_file() does not catch cross-driver cycles (loop0 -> dm-0
+-> loop0).  On a cycle, ti->type->seek_hole_data() never returns to the
+fatal_signal_pending() check, overflowing the kernel stack.
 
-For stacked devices with many linear segments over a sparse PV, each
-segment without a hit also scans to the end of the underlying device,
-turning a single seek into an O(N^2) metadata walk.
+[ ... ]
+
+> @@ -3813,6 +3902,7 @@ static const struct block_device_operations dm_blk_=
+dops =3D {
+>  	.ioctl =3D dm_blk_ioctl,
+>  	.getgeo =3D dm_blk_getgeo,
+>  	.report_zones =3D dm_blk_report_zones,
+> +	.seek_hole_data =3D dm_blk_seek_hole_data,
+>  	.get_unique_id =3D dm_blk_get_unique_id,
+>  	.pr_ops =3D &dm_pr_ops,
+>  	.owner =3D THIS_MODULE
+
+[Severity: Medium]
+Does setting .seek_hole_data unconditionally on dm_blk_dops break
+-EOPNOTSUPP semantics and force page-cache writeback on tables without
+hole-reporting targets?
+
+blkdev_seek_hole_data() checks bounds and flushes dirty page cache before
+calling into the driver:
+
+block/fops.c:blkdev_seek_hole_data() {
+    ...
+	if (!bdev->bd_disk->fops->seek_hole_data)
+		return -EOPNOTSUPP;
+	if (offset < 0 || offset >=3D bdev_nr_bytes(bdev))
+		return -ENXIO;
+
+	/* the driver does not see dirty page cache: write it back first */
+	error =3D filemap_fdatawrite_range(file->f_mapping, offset, LLONG_MAX);
+	if (error)
+		return error;
+	filemap_fdatawait_range_keep_errors(file->f_mapping, offset, LLONG_MAX);
+    ...
+}
+
+Because fops->seek_hole_data is always non-NULL, out-of-range seeks
+(including at EOF or on an empty DM device) return -ENXIO instead of
+-EOPNOTSUPP.  In-range seeks synchronously write back and wait on all
+dirty page cache across [offset, LLONG_MAX] before dm_blk_seek_hole_data()
+returns -EOPNOTSUPP, which causes latency stalls, lets writeback errors
+override -EOPNOTSUPP, and can block on suspended devices with dirty cache.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798220518.gi=
-t.lars.ellenberg@linbit.com?part=3D1
+t.lars.ellenberg@linbit.com?part=3D3
