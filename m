@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220820;
-	b=Pf+ZzOKSyipROn572nZ3OUNCWjSqllrDjcagDdNFeVeHiXWo4ZbEofQqwlMX26G/6vPJ
-	 XKfMVMUaVE9S+0xCEyYEKVzI2bR+RpkUzncZD64iB0oNYm2m/QqOd9Bi26am02c7vwdX2
-	 aNn9AmoIQIWZqBWOE2mxPq+DSiWM+l2AGicwn7E9yaSmDMIitAIIwYp2Flv14lIDZurRK
-	 opoWKFM3EbVXywhgiGJArzy/4rIIiFMSp4lFdbBopRAaF3tfiNIvdpwDvwRQSo+4gmCn6
-	 DTNJdq3XK2XL/i8GSyWJghVx8c7nF3ha/g7jgn282EF24fklUXlEQemsod5PTUkRc2Q==
+	t=1798220827;
+	b=pxD5AUgC9W1B6vW/vzJzYmQzpS+6C5cFou4UukBugOFwv5m9G4UvFFwmXoPIhT9uJ/88
+	 3IjnIOaytTGduPqpF5uW6fxNUcxGPoIkWQ0l3WoZjrvRInkYQv9DvGXhZ8JvdwuXBtdhc
+	 C3JezS82W0T3HQmZ8eQyEX9k9lHJpmB7Iv0GKeEw1VwHJFmqMoNlA/QruHtOmGSgq1/OP
+	 a461/GLnp+DJTtKr0LkpzwhWsXoUdwl8CPXnB5fbFmV4vsXxVD9OfO/QhKSzG+Saq3otv
+	 eD+kJhPzLLyQHpw1CQKzGf/fys8slxXjBwQ57V49IkbjsDsm5xbD5M1CwsxEi2SE54Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R07wQDuSEiFWaUmcev05Bd8KTeDy6xX1sivgZ+Fi3tE=;
-	b=PMeeTzMFiFOEUzMBIhE1gLlvzI64+vaz4QOtCeswysK+g+V7GG34cVzuuUUXgpw2V+d2
-	 /xwf1I1TH7PAV3jirfcgNvNc27gLgFqYc7hIKWUl+Eguf0Wom3uNeMNCc54GlAuRkbeRv
-	 ifE23lxj+w4hZtkcRvFBDfN6E7UEIG1kv5kr8sThwe7iCgk/4EPG8ZNyVxDobN8u1iPPG
-	 9R1Pn4WcxVFBSmw6mtmOljVnplYL3X7Q0ztee6vKE9iUYNekfEEAgBZLzUwEi8cJBcbbD
-	 juntgoSyxtOQj4dP82CFMFpvssmbUcIpm+WK8VsTLTlYE3VXZtfqvgea1E8AH4VwqUg==
+	bh=WVaT+n3Enhezphg1XFHTD60tjOOyhEJAH41BnEP1wPc=;
+	b=MgRqlRJDVyUs3nJSAdPOGF28a5xITMBabcXxyrI/GY8M235hU1fNvWCZY2YOyjIoft9/
+	 tQ/H2xpL1ioW2L6keOBDpdlbly8LxwP/1h3RAR64eajcy8LMjhA+w97Gm4323ryA1tT5I
+	 Z0CNpth2u27wLtQA16L7hkZcgjQ+9IzSa7j7U/yBc7vkLzFSdpqOb3fgfWaH28zt5Silz
+	 hm4az4kHbey7T0p9rpWyCWiPIsWCYkd+w4s1CpIF3I3+M5QeYVz62StF7j7OlPUBKX1d1
+	 Ub3EmNBE84qinxMo4z38+xvAxiAzOb3kmQM69zmrR7vynqHExLk/hkScrxfXGUgzKTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Gym1khz2;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="mmI5s0j/";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A36B606A31A
-	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 17:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A36B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF9C606A322
+	for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 17:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF9C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Gym1khz2
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so33757175e9.1
-        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 09:47:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=mmI5s0j/
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso1963681f8f.3
+        for <dm-devel@lists.linux.dev>; Fri, 25 Dec 2026 09:47:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798220819; x=1798825619; darn=lists.linux.dev;
+        d=linbit.com; s=google; t=1798220825; x=1798825625; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R07wQDuSEiFWaUmcev05Bd8KTeDy6xX1sivgZ+Fi3tE=;
-        b=Gym1khz2HAaZbi9rrZlpNOUgfqUkDcmXVh2WHXSGLyshRCU/CTIjtNOU4RPInEmayh
-         LRHQXK9n7ju/2irf1bfVlV4Ar65fY5Idn9542e1hGup433rbpTFPHsEYiymGIbNL2bI1
-         V2uhoaPN/q0MvS91ZkuTeuSAvRvamgcWABjDR+3YGDBZuQR/QcwuZvj9uuOKfRyq6LNc
-         6cBoizST9I4EMsuqP22w1LnZuZtVchi/gI2u2/ehrvpKOEQidKMpMGn8G5wArJMZ/Kqp
-         4pFyiU5yJ+2hcCTH1Ev5rWiUPw7cB5mqndIyCq+zfqGkf/WE89d2m+o533/Q9xIGVAzA
-         5xPw==
+        bh=WVaT+n3Enhezphg1XFHTD60tjOOyhEJAH41BnEP1wPc=;
+        b=mmI5s0j/sgGzFgcDZ3KfabqNaj6bnBIYHCvMzfaLJLKfibFzkWiDVHkmE0HkhJHlpt
+         80P0C+1/C22skBbNnftll/OILH438KRNt3NKFbb4idpm5FP3ES5kjIqwplYaRKEyfFSf
+         FMTRNFrjuxAJYXPPwxa1zimaQ+uXx+hNmXqRLr5rJzYNSNeUzQfhKGPHZ5inXWig67Cv
+         Jki88tnM5TAh5lckn9a+VmWgd39Gq85CfGZ8xAaWO6iDEM7tEtGKXEGAKPZeJ6/TTq0s
+         cN11aQD/+eYjuP/NgrYc1DtpBl8d+LZKGMEnNaJPHFA41UXWFk87VHJksSrI4uqERBgW
+         SeCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798220819; x=1798825619;
+        d=1e100.net; s=20260707; t=1798220825; x=1798825625;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=R07wQDuSEiFWaUmcev05Bd8KTeDy6xX1sivgZ+Fi3tE=;
-        b=ggcjDiYFID+RsufDiGY7kk1SM5K/9DeKOLKnbXuVe5ZlIh6YI+UQso/3S82kXTf+Dw
-         8fFz/jh6j4Iwrx3HtYWgk2gKw8hWSOiTZ5yWuGe12ByY6ZfPUy7EWlCMVUu9Tj27JOaj
-         HINwbjYtFQ3XklLWD8X0f+khE4R4D4WRYfBTqevAivLDy78Vd1a2ZvxxqObzqeo6qpXI
-         fFyPHFZu4NHMLufcIByT7jfBripf4TaFd/Vf9AU0aJeZJPSwt+itE78uibhLlL8zY9be
-         CZRfhT4K8u73X1kDAtBbjxaTmpILYRefUnlD2oenLHkizbezuSWAMuufKs74MtDD2A0+
-         RLXw==
-X-Forwarded-Encrypted: i=1; AL+hErFIrXYupcuoBZHqGO6jkSPki35DIPvEM5IuTM9kqCUTA849s+sojbg9k4kXmrpNQG1jfq5bi2sATQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH80LOh4de2kmL0QGE+PP3bwbR+bvukU1x3DMP+K+Nb93jlnf35
-	xFHauP+4vhryGu1e2M4/LniRFwASGOhoLX/zUJ0vTryDqwv2LTH8hytuzstZ/YsPGMQ=
-X-Gm-Gg: AZFdTZdBzszU6dztOMhBv4bjNuFBDt/WQohCxXpzzrK2+0epVeVIp2YeTjkOiTr9Nxk
-	itbdALxfbiuvxmUBmFF/v1gSIRK0mv6bf22+X35yKSY/vexaaO5MvMUXVJHIgR5gxEZKCh2py43
-	pDPl+PPbF4B0Czskbtru66fAvA27wrw/ruSRq6NzQ04BBR9+1pB5xjC2nbOLDloo7U/CmLoKrwS
-	RNdy4f7I5CnoCFy708sozLaHlz+GiarwtJwUUS01PtB2UY0ZhRQQs+k93537vuML9ztxJbx8k2b
-	nGuErIiZxttolOrBVS0X2cLC9938/HElmIQdrLhvj8wJi+gYtXm6mjYDtUxdqD4j0eDOJ9RhOFU
-	KKvBtIcK13Ogv9m7bU83GHhmrcQgvyVwCbfDLvrBF6GVbtcKN94uI2iVBwnwy/w9Ir6i9FFWhZp
-	JS8XtlSscwYKBdEzlwnEcAbz63qajK96B6TUS51UsJX8X9LU+SNYScIemM9G2fevHGYIKvmytXV
-	QgUEbL1t93uQStRER2CQ0ye/79fcZF30iEQnm6H5+fe17rBpK4Bej7WtVA3Gt2dlpThYsrX1kp1
-	vW7pAKRSefPjhF58YXUaBVcyoV4RzTP/u4Cym5ouOcMsvWLICYTUb49+j1KbntsQ5KkWZNeyGFa
-	xlmjjrJqn2aaHOQ4V9s9LxA==
-X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bdcf85c8e6mr217756265e9.1.1798220818874;
-        Fri, 25 Dec 2026 09:46:58 -0800 (PST)
+        bh=WVaT+n3Enhezphg1XFHTD60tjOOyhEJAH41BnEP1wPc=;
+        b=0bZoMdVf73aI30JCLFSmsuBJLtY7UmQLi4lOR8E5rJ7eewk2gxugCaQ66+naoYUbHb
+         dZ/7MECDGwOBTqOF7yOi91VR4bqk60FzkV6oW/NIP47yd0BXgVvuPhAfnt9Vnrk+Mh7u
+         ahhtJOvDYNu3FndgfNX5Z96tExZVVh15NHRAUxE5GXRktvSUK4amyZv9Mi8S6c7wbS6k
+         /aKR45XfJtk/zd2O/vPguHn4TWA+9LAcJU2YEBgFHLkINOlq8dpBY2XV1BBA4Q3XJjKh
+         wCxhFC0Of2pL6g8V3LBLKO/WpdwZNmAggBrNlGoGzeNKSIgmVBiF/SoX+9KSl4bnwiAo
+         BOkQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXpXPBRj8ipT3cfgRW18IEPlcoCMNRFG5mBRTfHDzLOrEP7VX+a0VaPqyG5bTGKK3TKFpEx2wCmQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGmxKEe2G2ACbBrKFH7UMvVczHxKjuJN8ORh3Z901w8NAejF+Jd
+	W78Z/zXZ6S5Z2bUbZNEybHTPsVKK7tHfYjqT3ZnxC4pdr0iu7jddZfwC2H8UnDALWBE=
+X-Gm-Gg: AZFdTZe8VlZZGPsmZexPmKoUgu7/mK0JW4J1kon9zsDX/V3VIjDhpCDCjNFJRXGkt7W
+	RV/DnoQsPzcgqiFlPJEWBZYyL1eQ1JLI+b2mAaDsABu8KUA+nCiFMK+aHU1MCPo8MXIoIXZUDCj
+	l4K9EwkOR5P6+CtGq42wgs80/iiZ8cSXU0jy5f9eCaouNPiRHGa7+k5oS3r1028zqKQkp2Ch/Iy
+	qGieY3dWKmf9i+Q7INF/uBdG1f9Y+qjcL9vrWDotXTQZkpLFFtyfmR4dx0/JffBeQI/pB1aXIDx
+	JSvSPHPyaPgzlW74+23Yv06MtoBo1pb8fIYcETbwyGov8lPUex9wodaY3jHUP5g2eeAClVn++HH
+	hEQ9wPlqNY0dEVSLho1wRKNHI2QN3xtF5Q1J1+oMgHUSStfwB2j7asBG7FuMTk0sOeQOw2TUe3O
+	Vw0/BD0d3n2+tyqdxOo+FxwXQMcGl71IstDmGQfVYOaPBEdz6rAjZoRNeLSrzHc0QQ5ZsyjdPF3
+	oDvVZ55HYho5C08YHjFXdhrxCS6LuoshpZIsryr3YhxNbPMXDD9aQkr/fWEAqR6f7r2hziZsFNv
+	j/L/+FI7mf2dtzS69e+r6gwVSAOV/a+45kTaL9sDFRhz1d9BZRBFWmekM2aAaR9+jkFevHc2n1c
+	Lqhel0RTn/zIVxD5SZZI9QQ==
+X-Received: by 2002:a05:6000:1845:b0:4f1:4df7:5270 with SMTP id ffacd0b85a97d-4f14df752f4mr10553249f8f.32.1798220825206;
+        Fri, 25 Dec 2026 09:47:05 -0800 (PST)
 Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm425640815e9.6.2026.12.25.09.46.57
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea1423fsm18825495f8f.0.2026.12.25.09.47.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:46:58 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:46:57 +0100
+        Fri, 25 Dec 2026 09:47:04 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:47:03 +0100
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
@@ -92,8 +92,8 @@ Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
 	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
 	Ming Lei <tom.leiming@gmail.com>,
 	Ville Baillie <ville@vmb-tech.com>
-Subject: [RFC PATCH 3/9] dm: support SEEK_DATA and SEEK_HOLE
-Message-ID: <6c08429d2dd574338a75f3d6bc1b0268681b21e5.1798220518.git.lars.ellenberg@linbit.com>
+Subject: [RFC PATCH 4/9] dm-linear: report holes of the underlying device
+Message-ID: <c5d4a79cd0378ced3ac7d9766a6936f1f3519c61.1798220518.git.lars.ellenberg@linbit.com>
 Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
 	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
 	Mikulas Patocka <mpatocka@redhat.com>,
@@ -118,180 +118,57 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-lseek(SEEK_DATA/SEEK_HOLE) on a device-mapper device is not supported,
-also when every target maps to storage that knows its holes.
+A linear target over a loop device, a thin device or another dm device
+reports all of its range as data.
 
-Add ->seek_hole_data() to struct target_type and implement the block
-device callback for bio-based devices. A table in which no target has
-the callback is not supported (-EOPNOTSUPP, as for a driver without
-the callback). Otherwise the walk starts at the target that holds the
-start offset and asks each target with a target-relative offset. A
-target without the callback, or one that returns -EOPNOTSUPP, is data.
-When a target has no match, the walk continues with the next target,
-so a hole that crosses a target boundary is found, and SEEK_HOLE does
-not stop at a target without holes.
-
-Add dm_bdev_seek_hole_data() for targets that forward the query to a
-device. It reports the range past the end of that device as data, as
-I/O there fails, also when the device shrinks during the query.
-
-Request-based devices do not get the callback. The walk holds the live
-table's SRCU read lock, so a table swap waits for a running query.
+Implement ->seek_hole_data() with dm_bdev_seek_hole_data() on the
+underlying device, with the target's start offset applied. If the
+underlying device does not support the query, the target is all data.
 
 Assisted-by: LLM
 Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 ---
- drivers/md/dm.c               | 90 +++++++++++++++++++++++++++++++++++
- include/linux/device-mapper.h | 14 ++++++
- 2 files changed, 104 insertions(+)
+ drivers/md/dm-linear.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-index 27463872da0a..435370cfb7d5 100644
---- a/drivers/md/dm.c
-+++ b/drivers/md/dm.c
-@@ -410,6 +410,95 @@ static int dm_blk_getgeo(struct gendisk *disk, struct hd_geometry *geo)
- 	return dm_get_geometry(md, geo);
- }
- 
-+/**
-+ * dm_bdev_seek_hole_data - bdev_seek_hole_data() for a target's device
-+ * @bdev:	device that a target maps to
-+ * @pos:	byte offset into @bdev
-+ * @whence:	%SEEK_DATA or %SEEK_HOLE
-+ *
-+ * I/O past the end of @bdev fails, for example after @bdev shrank, so that
-+ * range is data. A device without hole support is all data.
-+ *
-+ * Return: the offset into @bdev of the first data or hole at or after @pos,
-+ * %LLONG_MAX if there is none, or a negative error.
-+ */
-+loff_t dm_bdev_seek_hole_data(struct block_device *bdev, loff_t pos,
-+			      int whence)
-+{
-+	loff_t size = bdev_nr_bytes(bdev);
-+	loff_t ret;
-+
-+	ret = bdev_seek_hole_data(bdev, pos, whence);
-+	if (ret == -EOPNOTSUPP)
-+		return whence == SEEK_DATA ? pos : LLONG_MAX;
-+	if (ret < 0 && ret != -ENXIO)
-+		return ret;
-+
-+	/* before and after the query: a concurrent resize never adds a hole */
-+	size = min(size, bdev_nr_bytes(bdev));
-+	if (whence == SEEK_HOLE)
-+		return ret == -ENXIO || ret >= size ? LLONG_MAX : ret;
-+	if (ret == -ENXIO || ret > size)
-+		ret = size;
-+	return max(ret, pos);
-+}
-+EXPORT_SYMBOL_GPL(dm_bdev_seek_hole_data);
-+
-+static bool dm_table_reports_holes(struct dm_table *t)
-+{
-+	for (unsigned int i = 0; i < t->num_targets; i++)
-+		if (dm_table_get_target(t, i)->type->seek_hole_data)
-+			return true;
-+	return false;
-+}
-+
-+static loff_t dm_blk_seek_hole_data(struct gendisk *disk, loff_t pos,
-+				    int whence)
-+{
-+	struct mapped_device *md = disk->private_data;
-+	struct dm_target *ti;
-+	struct dm_table *map;
-+	loff_t begin, len, ret = -ENXIO;
-+	int srcu_idx;
-+
-+	map = dm_get_live_table(md, &srcu_idx);
-+	if (!map)
-+		goto out;
-+
-+	ret = -EOPNOTSUPP;
-+	if (!dm_table_reports_holes(map))
-+		goto out;
-+
-+	ret = LLONG_MAX;
-+	while ((ti = dm_table_find_target(map, pos >> SECTOR_SHIFT))) {
-+		begin = (loff_t)ti->begin << SECTOR_SHIFT;
-+		len = (loff_t)ti->len << SECTOR_SHIFT;
-+
-+		ret = -EOPNOTSUPP;
-+		if (ti->type->seek_hole_data)
-+			ret = ti->type->seek_hole_data(ti, pos - begin, whence);
-+		if (ret == -EOPNOTSUPP)
-+			ret = whence == SEEK_DATA ? pos - begin : len;
-+		if (ret < 0)
-+			goto out;
-+		if (ret < len) {
-+			ret = begin + max(ret, pos - begin);
-+			goto out;
-+		}
-+
-+		/* nothing found in this target, continue with the next one */
-+		pos = begin + len;
-+		ret = LLONG_MAX;
-+		if (fatal_signal_pending(current)) {
-+			ret = -EINTR;
-+			goto out;
-+		}
-+	}
-+out:
-+	dm_put_live_table(md, srcu_idx);
-+	return ret;
-+}
-+
- static int dm_prepare_ioctl(struct mapped_device *md, int *srcu_idx,
- 			    struct block_device **bdev, unsigned int cmd,
- 			    unsigned long arg, bool *forward)
-@@ -3813,6 +3902,7 @@ static const struct block_device_operations dm_blk_dops = {
- 	.ioctl = dm_blk_ioctl,
- 	.getgeo = dm_blk_getgeo,
- 	.report_zones = dm_blk_report_zones,
-+	.seek_hole_data = dm_blk_seek_hole_data,
- 	.get_unique_id = dm_blk_get_unique_id,
- 	.pr_ops = &dm_pr_ops,
- 	.owner = THIS_MODULE
-diff --git a/include/linux/device-mapper.h b/include/linux/device-mapper.h
-index cd4faaf5d427..512e06f35686 100644
---- a/include/linux/device-mapper.h
-+++ b/include/linux/device-mapper.h
-@@ -115,6 +115,17 @@ typedef int (*dm_report_zones_fn) (struct dm_target *ti,
- typedef int (*dm_report_zones_fn) (struct dm_target *dummy);
+diff --git a/drivers/md/dm-linear.c b/drivers/md/dm-linear.c
+index 38c17846deb0..3dbd173a40f1 100644
+--- a/drivers/md/dm-linear.c
++++ b/drivers/md/dm-linear.c
+@@ -150,6 +150,19 @@ static int linear_report_zones(struct dm_target *ti,
+ #define linear_report_zones NULL
  #endif
  
-+/*
-+ * Find the next data (SEEK_DATA) or hole (SEEK_HOLE) at or after the byte
-+ * offset @offset, relative to the start of @ti and below the target length.
-+ * Returns a target-relative offset; a value at or past the target length
-+ * means "none in this target". -EOPNOTSUPP means the target is all data.
-+ * Holes must read as zeroes and have no storage allocated, as for
-+ * bdev_seek_hole_data(). Without this callback, the target is all data.
-+ */
-+typedef loff_t (*dm_seek_hole_data_fn) (struct dm_target *ti, loff_t offset,
-+					int whence);
++static loff_t linear_seek_hole_data(struct dm_target *ti, loff_t offset,
++				    int whence)
++{
++	struct linear_c *lc = ti->private;
++	loff_t start = (loff_t)lc->start << SECTOR_SHIFT;
++	loff_t ret;
 +
- /*
-  * These iteration functions are typically used to check (and combine)
-  * properties of underlying devices.
-@@ -216,6 +227,7 @@ struct target_type {
- 	dm_message_fn message;
- 	dm_prepare_ioctl_fn prepare_ioctl;
- 	dm_report_zones_fn report_zones;
-+	dm_seek_hole_data_fn seek_hole_data;
- 	dm_busy_fn busy;
- 	dm_iterate_devices_fn iterate_devices;
- 	dm_io_hints_fn io_hints;
-@@ -623,6 +635,8 @@ void dm_sync_table(struct mapped_device *md);
-  * Queries
-  */
- sector_t dm_table_get_size(struct dm_table *t);
-+loff_t dm_bdev_seek_hole_data(struct block_device *bdev, loff_t pos,
-+			      int whence);
- blk_mode_t dm_table_get_mode(struct dm_table *t);
- struct mapped_device *dm_table_get_md(struct dm_table *t);
- const char *dm_table_device_name(struct dm_table *t);
++	ret = dm_bdev_seek_hole_data(lc->dev->bdev, start + offset, whence);
++	if (ret < 0 || ret == LLONG_MAX)
++		return ret;
++	return ret - start;
++}
++
+ static int linear_iterate_devices(struct dm_target *ti,
+ 				  iterate_devices_callout_fn fn, void *data)
+ {
+@@ -201,11 +214,12 @@ static size_t linear_dax_recovery_write(struct dm_target *ti, pgoff_t pgoff,
+ 
+ static struct target_type linear_target = {
+ 	.name   = "linear",
+-	.version = {1, 5, 0},
++	.version = {1, 6, 0},
+ 	.features = DM_TARGET_PASSES_INTEGRITY | DM_TARGET_NOWAIT |
+ 		    DM_TARGET_ZONED_HM | DM_TARGET_PASSES_CRYPTO |
+ 		    DM_TARGET_ATOMIC_WRITES,
+ 	.report_zones = linear_report_zones,
++	.seek_hole_data = linear_seek_hole_data,
+ 	.module = THIS_MODULE,
+ 	.ctr    = linear_ctr,
+ 	.dtr    = linear_dtr,
 -- 
 2.53.0
 
