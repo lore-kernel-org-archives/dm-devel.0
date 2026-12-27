@@ -1,67 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798354895;
-	b=Mno7yZbK8Bo2P1kYGXCpuD/fGL0nFceHDeCGkq2Xsc9V0Ss5Oquu2Vy3TWFeJPf724BW
-	 r7szJeWb97a3pr1snXlNUNbDL+xj8orNRjcWSQuRfmZDBnBQeH2LpdXYLK5G70xW1MF/t
-	 E4Q9f1f5X+RdMqH6DMRJJcIPQCrLRZkg99Ye89hRimDolX6h4rjbpjrrL6OSY6oBlrYLa
-	 k3MdSt/Xf+MKyxFLbtPULWHEZwqzMntgKX8awkhJiacpjTujrkNDWL6Ww4zEWEBJMZAv3
-	 ouZWmCg7F+WcBjaIW/Y3rQi+atX8yVIe+CqYIvJOh226BUWq2DZ9gaKPdCO+qt2ordw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798354895;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=kEplRjburz+GmYUqnYmO+QKL4dd8WEfWnG62Bd+ZLHs=;
-	b=F3Ked/hG710N5ZE73O1twoeP8J/RDY62rC1G/FIQNsFimuDEyvw4kRq/x3mr5v4j/zg7
-	 h2z46pgFDxVBen//EBqgoGA1Fl3gjoZtf90v028MumOsRVzYzgqakuIZVeyup5Xjv4LCZ
-	 irMPfo6FqqBijZboRHB24P7hVpZZQ/MxmZVVlUNBiffUjHzSzMIhrDTRiUBtZb77Uh8ej
-	 mb9s4f0GeHK68/nsi+9GxtpkfGrrJH4nNJA0Ai63Fyx3oT88yXfRhxRKOGJFjpeGKPRgA
-	 4JA2/zuJUmRixcWr4+h27KEFJLi7PdceUsjdim6I7hr9Tvn6ZrbkVw/rLIgO8dFhxIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=KmIKvOCa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798387396;
+	b=a+NNbGDWIaHCiC/2guaGPzBNBV+7zPEVh2W7eETgkwW/cRtUCX5sg8VYp8sroDaDdzJq
+	 drLtjy9y99mSfY3Q+4WLzMOBW42B/+fNh2yWGwSTrph9Rg7KQ/whGQc3Crhnn3sD6F3TE
+	 NYvur62G+mc3Baplt7cgCrb1ub7fgnPzbsNQ/4Q563EVu5NCz58kR+b6+H7bO6cVMrqSL
+	 NMSiJb4HlvNhHe9d0GtL8BWw+7Dc1cTAHM+tveK5BHG7eLIb1JXmezjY4ttkYu+s3MRCI
+	 rdrixzE9s0JV++ut7Tj+BVTEQqeAXm+VeSfJB0A/yciuShg5B9UEHbt+Zo8b7rcAFnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=cU6ZbscVqpTtuSQ30nlv0xyEZJbTU7NRat/pBLEyveQ=;
+	b=JvWIpf7HU8oMM/IrGip8ahnGR6ilztFq2vAhSi1y8BEOpyjGCE87Tne3KvjIf+dttdB7
+	 THzLIWil7XsFXYHOOuct9m5YIBmkhICkCqlhzaBGMQqEDQ/HtcDkIPUkCx0Ox4WDBfM+e
+	 i92iSJlTJREDf9cBGnmhf2ga9X39Go9He6NdtRrXfbUoVb8MeAAHMP43PzZ6EyUpiCNQQ
+	 /Ri8KAYTFcmDS+SO1CKSyBLM0hUxpNZHzrfjaR5+VKUb/Onnel1dkgtB7UEkcfQXIyYJH
+	 VDArFaGoZJPfRJwGpByT2ttEoxRsK5a/nd811b9VpfT2PBbnPKTuVDRTeCBFKkpp/Gw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GaqvDdUH;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A2F606A31A
-	for <dm-devel@lists.linux.dev>; Sun, 27 Dec 2026 07:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0A2F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0A3606A31A
+	for <dm-devel@lists.linux.dev>; Sun, 27 Dec 2026 16:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=KmIKvOCa
-ARC-Seal: i=1; a=rsa-sha256; t=1798354889; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=TMYyGn8DhLJ6PmYPwS+AftkZIIL/8i5jidRHN+q9w13IEaLyFIr90fcc2kvj8CsWOfQTylttZ8DFbSOvLSeccLvJxUOoopc4vHEomakcz4RNZ/4m7KEiDzNP63708pp5hHlsz7HhA03NiKp5gJLptg3iRAwtEkUzZPCBp9MdiKk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798354889; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=kEplRjburz+GmYUqnYmO+QKL4dd8WEfWnG62Bd+ZLHs=; 
-	b=M8fECCwh8tq1afTrQmiZxGNYy7U/qbJTALT0GUpB6bj5zMaeSNajFW9Rw1ADNtUEAbk4WXQ3LkbsNYwW+LDgnz/NE8rJPDZU8gI41rja0vZ1kpaWs5/OvoMlI76CX7lMdlV3ZEYEGovgHDXrIA4kb3hZViS7PmhBkYMmPskHzHE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=KmIKvOCamIJLrJJMDrkmNpB070I5VvjpZ7OqX2D+zAAJn7e01g3PQKJ3PhbW65jzabk9XB6C0cyd8r8Kirb8Upb6TABUD7Z8TiV8HK5DDiMwsBM0X+5+treAyaTyq00PAF7J8HbrFgMwULdFBra0ohGrKv/WxB9X0XoDSu+QpmA=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=kEplRjburz+GmYUqnYmO+QKL4dd8WEfWnG62Bd+ZLHs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798354886121317.34934884483334;
-	Sat, 26 Dec 2026 23:01:26 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Ignat Korchagin <ignat@linux.win>,
-	Milan Broz <gmazyland@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Yu Junzhe <junzheyu1@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
-Date: Sun, 27 Dec 2026 00:01:23 -0700
-Message-ID: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GaqvDdUH
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so7943182eec.1
+        for <dm-devel@lists.linux.dev>; Sun, 27 Dec 2026 08:03:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798387395; x=1798992195; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cU6ZbscVqpTtuSQ30nlv0xyEZJbTU7NRat/pBLEyveQ=;
+        b=GaqvDdUHzxgDbPeBASIp8usHWmhWBiKcvYt+jj3iehL3kGn3poQX10hEqAuZrzOITT
+         nK2oqLGD6K7p21i2oaA643o6ZNRtSgDsfcJ6IZW9r1NOP4vTLgX5FfLYIYHa2+ej53au
+         zeRKzmWLYrcHj5CAlsnMjaGIKbrlXo2U8KFUiQaahZEi+Ed5cGLt4jxU3HO8216HH5rU
+         aWCRYTTdEsVDwpdMyl7qYcn7INaGpkZvTjT18yUzstAbYQm8WS1soytUxz66PGz4RsPO
+         5tb9+ldqifBGzmf+x51Mz2F010iy9kodifayNUM7qu7LQv2seJm2K/S07mMqn5SM3zhK
+         Xbtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798387395; x=1798992195;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cU6ZbscVqpTtuSQ30nlv0xyEZJbTU7NRat/pBLEyveQ=;
+        b=Mc+rdyDEw3NlJGF1GSd61YSxwAtkF4LXO06r4b/sE25YSUGkL2w4ZMy3C644vp3mUW
+         BUR53/1gYcaAr3BP++NgsaFZObG4mEcFiEu6UL1KDovt39i85j0vKSnxM+8ZJKWztSsI
+         cBSrm4M4JMDWKJfS47xA8NmKI8xkMTv5lmuDfI61jHcxQwjAsobhcoOU6XHSJ/XNuzjI
+         bKRfVzW+b1qHwrqcQPZlYqb9V8zrcg/o3/olyvujHGtHtvsSkJ/scM/+wPef/etrn/u8
+         RTmP2hcfmO1Rr0MxafBUQUuabM3MoB10UX+T1xlUHGLzbrGz7e6v35AEnlZDi0OkGaAL
+         Ri4w==
+X-Gm-Message-State: AB4q+uHXyPFib+Q5QSP+5Xx2l3e4ejZhag482p7TOnnLH3iaWsklGzKo
+	pg7mdGwZjH67Pvdbh5ut15kxZC4+QFbGtttnxQjNDSA+nUuwSj4Vtl62
+X-Gm-Gg: AZFdTZdwD1A4+fvlq3Ty4aqg2dJVxcx+ygjjyky+AhRxw54uFxCtgv9LWtajA8W0w5X
+	YJvHaVoDybFDQhSOcaL6N6wFHz6jpaXxpxILzt8yPklcoxj6AOu3m8rovJmdTRL6CnUlzUHwGUm
+	pDX5q7wawqiNHlo08LH6w0Pjs+s4QMhbqkhlVuqeDCgKaEE/bNyaK+adBm2jg+bxQ3xfGjooLAb
+	IKWFWveAIeZcp8VOLWmLVYRr2uq4RZKilp8H1NmdkGzPo4Wm7iUneCDlnGqnJR7YClNrvspSBYj
+	rHR30sKmRdIKuq6avcRF44GGt0fJANhrI68DsO5y36caKjxosDgopKdf4NxAzTOy00TDsv3P1Hu
+	D+Q+j5dFjneDg5uhiO+gXSb46hPRWEUOaCbO7ly3wbBpvnZac8ihHSRmCl6aE41AOciGJnYnKfD
+	woSe93gwE82EarWJW/n/JM8gs4/JlLg6KFxF0+OQSzjqDnfRBn1Cj244wMOD1Jzk0anU6pXiWqU
+	JtHQt/vjI7bwELv9cM0cleh7R71sVofnURJJdA7MULSp3Ms39OctaJQrCcP6N6oMtWwknF8lEGr
+	ZAzB6S4o90vRKIA+508kWV8ThDdQ8P8iNEipH+IeVbCFP5BvkFM7hQzOK6B5dqM7UB8wG8LN9t+
+	2v0AO
+X-Received: by 2002:a05:693c:2d86:b0:38d:5509:3528 with SMTP id 5a478bee46e88-38d55093983mr436002eec.24.1798387395303;
+        Sun, 27 Dec 2026 08:03:15 -0800 (PST)
+Received: from localhost.localdomain ([155.69.193.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm34751662eec.11.2026.12.27.08.03.13
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 08:03:14 -0800 (PST)
+From: "Yaoqi Guo (NTU Singapore)" <ianwalls0903@gmail.com>
+To: mpatocka@redhat.com,
+	bmarzins@redhat.com,
+	snitzer@kernel.org,
+	agk@redhat.com
+Cc: dm-devel@lists.linux.dev,
+	mtsai@redhat.com,
+	hexlabsecurity@proton.me
+Subject: [PATCH] dm array: don't BUG() on a wrong nr_entries when resizing
+Date: Mon, 28 Dec 2026 00:03:11 +0800
+Message-ID: <20261227160311.79912-1-ianwalls0903@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -72,183 +98,95 @@ List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Reading from an eboiv or elephant device with no_read_workqueue triggers
-"sleeping function called from invalid context" and can panic with an
-asynchronous cipher. With the flag, reads are decrypted in atomic context.
-The IV generator cannot run there as it allocates with GFP_NOIO and waits
-for its cipher.
+Commit 296578772308 ("dm array: validate array block headers on read")
+made array_block_check() reject an array block whose nr_entries is above
+the capacity of the block. The check does not know how many entries the
+array has, so a block whose count is within the capacity but does not
+fit the size of the array is still accepted. A resize then passes the
+block to fill_ablock() or trim_ablock(), which check the count with
+BUG_ON().
 
-With cbc(aes) the IV is one AES block. Use the AES library to make it for
-reads and writes since the library does not sleep. With other ciphers
-decrypt reads in the workqueue.
+Activating a dm-cache device with such metadata and a cache device of a
+different size crashes the kernel:
 
-Fixes: 39d42fa96ba1 ("dm crypt: add flags to optionally bypass kcryptd workqueues")
-Cc: stable@vger.kernel.org # 7.1+
-Reported-by: Yu Junzhe <junzheyu1@gmail.com>
-Closes: https://lore.kernel.org/r/20261201043001.269-1-junzheyu1@gmail.com
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
+  kernel BUG at drivers/md/persistent-data/dm-array.c:203!
+  RIP: 0010:fill_ablock+0x331/0x340
+  Call Trace:
+   grow+0x563/0x890
+   dm_array_resize+0x1b5/0x290
+   dm_cache_resize+0x392/0x710
+   cache_preresume+0x3d6/0xe60
+   dm_table_resume_targets+0x17d/0x3f0
+   __dm_resume+0x22/0x1d0
+   dm_resume+0x21a/0x2e0
+   dev_suspend+0x719/0xad0
+   dm_ctl_ioctl+0xa0a/0xe40
+
+Growing an array hits the BUG_ON() in fill_ablock(), shrinking it the
+one in trim_ablock(). Dm-array does not write such metadata, the count
+has to be damaged with the checksum still valid, and activating the
+device needs root.
+
+Compare the count with the new size in grow_extend_tail_block() and
+shrink(), where the size is known, and return -EILSEQ like the other
+header checks do. Dm-cache then aborts the transaction, sets needs_check
+and fails the resume. Other wrong counts are still accepted, since
+arrays with them can be resized today.
+
+The bug was found with test programs written by an AI model, and the fix
+and this description were written with an AI assistant. Tested in a
+virtual machine on x86-64 with KASAN: without the patch, growing and
+shrinking a cache with a wrong count crash the kernel; with it, both
+fail with an error, and a cache with the right count can still be grown
+and shrunk.
+
+Fixes: 6513c29f44f2 ("dm persistent data: add transactional array")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yaoqi Guo (NTU Singapore) <ianwalls0903@gmail.com>
+Assisted-by: Claude:claude-opus-5-6
 ---
-Notes:
+A reproducer is available and is sent to the maintainers only.
 
-I tested on arm64 and x86_64. Reads splatted without the patch and worked
-with it.
+ drivers/md/persistent-data/dm-array.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-I also ran 6 read workloads 3 times each with null_blk on x86_64. With the
-flag set, 4k eboiv reads were about 13% faster and no workload got slower.
-
-I tagged stable for 7.1+ only. On older kernels, the patch would need
-to be reworked.
-
-I used an LLM to help me with the research, the initial code, tests and
-reviews. I did the final changes and reviews myself.
-
- drivers/md/dm-crypt.c | 63 +++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 58 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 010a720208031..539b18555e7b2 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -180,6 +180,7 @@ struct crypt_config {
- 		struct iv_tcw_private tcw;
- 		struct iv_elephant_private elephant;
- 	} iv_gen_private;
-+	struct aes_enckey *eboiv_key;
- 	u64 iv_offset;
- 	unsigned int iv_size;
- 	unsigned int sector_size;
-@@ -321,6 +322,11 @@ static struct crypto_aead *any_tfm_aead(struct crypt_config *cc)
- 	return cc->cipher_tfm.tfms_aead[0];
- }
+diff --git a/drivers/md/persistent-data/dm-array.c b/drivers/md/persistent-data/dm-array.c
+index f1afbb89bce6..2efa051bf093 100644
+--- a/drivers/md/persistent-data/dm-array.c
++++ b/drivers/md/persistent-data/dm-array.c
+@@ -528,6 +528,14 @@ static int shrink(struct resize *resize)
+ 		if (r)
+ 			return r;
  
-+static unsigned int crypt_subkey_size(struct crypt_config *cc)
-+{
-+	return (cc->key_size - cc->key_extra_size) >> ilog2(cc->tfms_count);
-+}
++		if (le32_to_cpu(ab->nr_entries) < resize->new_nr_entries_in_last_block) {
++			DMERR_LIMIT("%s failed: nr_entries %u < new nr_entries %u",
++				    __func__, le32_to_cpu(ab->nr_entries),
++				    resize->new_nr_entries_in_last_block);
++			unlock_ablock(resize->info, block);
++			return -EILSEQ;
++		}
 +
- /*
-  * Different IV generation algorithms:
-  *
-@@ -720,6 +726,12 @@ static int crypt_iv_random_gen(struct crypt_config *cc, u8 *iv,
- 	return 0;
- }
- 
-+static void crypt_iv_eboiv_dtr(struct crypt_config *cc)
-+{
-+	kfree_sensitive(cc->eboiv_key);
-+	cc->eboiv_key = NULL;
-+}
-+
- static int crypt_iv_eboiv_ctr(struct crypt_config *cc, struct dm_target *ti,
- 			    const char *opts)
- {
-@@ -733,9 +745,35 @@ static int crypt_iv_eboiv_ctr(struct crypt_config *cc, struct dm_target *ti,
- 		return -EINVAL;
+ 		trim_ablock(resize->info, ab, resize->new_nr_entries_in_last_block);
+ 		unlock_ablock(resize->info, block);
  	}
+@@ -549,6 +557,14 @@ static int grow_extend_tail_block(struct resize *resize, uint32_t new_nr_entries
+ 	if (r)
+ 		return r;
  
-+	/* Other ciphers go through the crypto API, which can sleep */
-+	if (strcmp(crypto_tfm_alg_name(crypto_skcipher_tfm(any_tfm(cc))),
-+		   "cbc(aes)")) {
-+		clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
-+		return 0;
++	if (le32_to_cpu(ab->nr_entries) > new_nr_entries) {
++		DMERR_LIMIT("%s failed: nr_entries %u > new nr_entries %u",
++			    __func__, le32_to_cpu(ab->nr_entries),
++			    new_nr_entries);
++		unlock_ablock(resize->info, block);
++		return -EILSEQ;
 +	}
 +
-+	cc->eboiv_key = kmalloc_obj(*cc->eboiv_key);
-+	if (!cc->eboiv_key)
-+		return -ENOMEM;
-+
- 	return 0;
- }
+ 	fill_ablock(resize->info, ab, resize->value, new_nr_entries);
+ 	unlock_ablock(resize->info, block);
  
-+static int crypt_iv_eboiv_init(struct crypt_config *cc)
-+{
-+	if (!cc->eboiv_key)
-+		return 0;
-+
-+	return aes_prepareenckey(cc->eboiv_key, cc->key,
-+				 crypt_subkey_size(cc));
-+}
-+
-+static void crypt_iv_eboiv_wipe(struct crypt_config *cc)
-+{
-+	if (cc->eboiv_key)
-+		memzero_explicit(cc->eboiv_key, sizeof(*cc->eboiv_key));
-+}
-+
- static int crypt_iv_eboiv_gen(struct crypt_config *cc, u8 *iv,
- 			    struct dm_crypt_request *dmreq)
- {
-@@ -747,6 +785,16 @@ static int crypt_iv_eboiv_gen(struct crypt_config *cc, u8 *iv,
- 	int err;
- 	u8 *buf;
- 
-+	if (cc->eboiv_key) {
-+		__le64 block[2] = {
-+			cpu_to_le64(dmreq->iv_sector * cc->sector_size),
-+		};
-+
-+		/* Same as CBC encryption of one zero block with this IV */
-+		aes_encrypt(cc->eboiv_key, iv, (const u8 *)block);
-+		return 0;
-+	}
-+
- 	reqsize = sizeof(*req) + crypto_skcipher_reqsize(tfm);
- 	reqsize = ALIGN(reqsize, __alignof__(__le64));
- 
-@@ -776,6 +824,7 @@ static void crypt_iv_elephant_dtr(struct crypt_config *cc)
- 
- 	kfree_sensitive(elephant->key);
- 	elephant->key = NULL;
-+	crypt_iv_eboiv_dtr(cc);
- }
- 
- static int crypt_iv_elephant_ctr(struct crypt_config *cc, struct dm_target *ti,
-@@ -1015,6 +1064,11 @@ static int crypt_iv_elephant_init(struct crypt_config *cc)
- {
- 	struct iv_elephant_private *elephant = &cc->iv_gen_private.elephant;
- 	int key_offset = cc->key_size - cc->key_extra_size;
-+	int r;
-+
-+	r = crypt_iv_eboiv_init(cc);
-+	if (r)
-+		return r;
- 
- 	return aes_prepareenckey(elephant->key, &cc->key[key_offset], cc->key_extra_size);
- }
-@@ -1024,6 +1078,7 @@ static void crypt_iv_elephant_wipe(struct crypt_config *cc)
- 	struct iv_elephant_private *elephant = &cc->iv_gen_private.elephant;
- 
- 	memzero_explicit(elephant->key, sizeof(*elephant->key));
-+	crypt_iv_eboiv_wipe(cc);
- }
- 
- static const struct crypt_iv_operations crypt_iv_plain_ops = {
-@@ -1076,6 +1131,9 @@ static const struct crypt_iv_operations crypt_iv_random_ops = {
- 
- static const struct crypt_iv_operations crypt_iv_eboiv_ops = {
- 	.ctr	   = crypt_iv_eboiv_ctr,
-+	.dtr	   = crypt_iv_eboiv_dtr,
-+	.init	   = crypt_iv_eboiv_init,
-+	.wipe	   = crypt_iv_eboiv_wipe,
- 	.generator = crypt_iv_eboiv_gen
- };
- 
-@@ -2366,11 +2424,6 @@ static int crypt_alloc_tfms(struct crypt_config *cc, char *ciphermode)
- 		return crypt_alloc_tfms_skcipher(cc, ciphermode);
- }
- 
--static unsigned int crypt_subkey_size(struct crypt_config *cc)
--{
--	return (cc->key_size - cc->key_extra_size) >> ilog2(cc->tfms_count);
--}
--
- static unsigned int crypt_authenckey_size(struct crypt_config *cc)
- {
- 	return crypt_subkey_size(cc) + RTA_SPACE(sizeof(struct crypto_authenc_key_param));
 
-base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
 -- 
-2.43.0
+2.53.0
 
