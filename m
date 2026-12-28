@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798476662;
-	b=kz41hHLDOgrB4cA1yapPOGSPUFtNp0TKIzN7xEJkreEExqIHFQ8Pt8wNY+labzUvzDXJ
-	 fnOi38sbF5IZ5SmrkJO+2mmqZIqxFwamJNHQ0iHadgfiOd9unnrLblYceR+Wo5yCZHbh2
-	 exQn9qIKmdp9ZLg0PF7OxaVe+mXQ29umoHsy1+jBXSAKx9Q8iOUvihHidYvizta8Tqo7i
-	 4BtM5wktr8/uDogY213j/Mv8wsgZmF5/74JgfaMbudUT8vY5JUEAKXD6UZHMPzmNT+nhA
-	 ZBDozeV/0TxQSDfuBl53yWiBoxEb662PSPxUz44SuTqrYfaCkRHn2UBEBYPmkrWVDQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476662;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=;
-	b=gIlB9wJqzfFMHIfde8StHAyAbwsE+v7sjDTOxhC9wVh6JIXiz7NwTVcvxd9iBUzK7grt
-	 NMd/wmCDVpD+q7dfRebZERwtdJQBk0wi0VjNLczRLxWranYML1mUmVWvRdTp1msKwQFrR
-	 F+bpf4wn75ryE4V7+gjSRCtgPOhVHk/lHl0Ffpr15tW6rgAyqqViLtC7kBbScHSQMS31g
-	 qI7Wz7f+yNrKfbk5m1EYEaM2ZDaM1XRd3oS23lytvwftuGXq0fslmvRyUbiPmlQpO3aU/
-	 kfxvaf3bPfdnkzpeflywpoj16UIVWBNXMhbRq5beujnI/jdKJPy7Tck87b1r6IXb2IA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=U9Bxjy7d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798479884;
+	b=Ppr19uL/6wQrSdjIJB+qjC9nUgGLQxPpje2ARUhYTgJNclU670upFwL6ETX102iASI7I
+	 MgmgkRkiqH0N1aPWTuMbADnOWJGHmkSzFYEDO8KWjBTUsYO4h+jQe8QBKGmNd584yFDMZ
+	 as1Ny0IGfs0jbb/tHJEywBQrkOwwuLoyFXrMPysA2wImhuu/+wpTJvqUqPYJsLpVSK52i
+	 YoKhOE/nirMGD5GzBiTNnPWw42KyAN/v22DCXyK3JQXx2KeZP7TLXqcVHM1uKxOstc2dM
+	 MXCDQusMQmI3ovpJdbvAADSmEWrBiTLwkCxqK3ipMZ34937BGleCOUy+bqSoF8bK+ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479884;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qiUgGlUbprgFpuQ9gfZOXTg788z50Z8rz9uBI9Ry8J0=;
+	b=Tty2ZeuRwaM4vSqAJGDKrFc+eS1ilElsuTbTEc7qUjpv8COEalEHJJY70+4ihHWwvw01
+	 mdcbTRP0yVeqYlbPrNWO5FCHG/qtzHq6IPVLGn1R5TToiIc7XDPtT5B9L6gGWIX5vF3Uu
+	 wUlGSb7hpdfVh0gqW0TtO4CxD8uoOgnJObq4BOqC6AsXjRxZUOtWSHDUIbxFlMPC1Pofv
+	 QqoA0fwtk0UyzzgCZOoRplfCfFHwq5zJPsjsuXBt0pYBBkFB6A2YLPA9fWzFwMgJw68fo
+	 xj3C2AoxMi4dpfUSLW0sxvjDleK+G92v6H4I2yaKZb1i8pZjiZ1N1aZwzrt9TaOxDmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhF5GGs3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C29606A31F
-	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 16:51:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C29606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D14606A684
+	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 17:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=U9Bxjy7d
-ARC-Seal: i=1; a=rsa-sha256; t=1798476657; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=E2dX1g8MdG4cYS7VpMRuW8DtHHIgoRsGyb+VQTd1ZGyVXxrvEhNdiZRZYiUJ4Z4EUTWLKhljXxAD/NrAhy3RRuolWXZE9a4od2D8S2GoNf6uvV1AsvS2KTOuucHuAjDsXEKT5Tlct7iVGWKUGj1CWf5lZgSMIO5xbLrEIWIHHY0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798476657; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=; 
-	b=j8fcmGkyvmhfZlRcAOekeXcMQYYdmcI8FRtSQwbnfXy4BggORQpNjvl5IcekDUQXvRV/FGvWxLQgjcTWqVltjRUVNfEMmhIOpvXs4KrHgD9uaFYjtDTnilW7QuX3W6qGbRlPGXJnxGqgb+WB6vNWRw3qttenBmvshsXnMeFxazw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=U9Bxjy7dWPgDn50mkrzgEtxApI5ydgCOkIwZ4qNsNWxjyWXlLl5UZevFXTrD0qf9Yp32OD+p3Z0ArZ6om5jcYzLbhunxhYh9465t5K3Zvuq4G2/fkC3C7K5cMXgR6O2KGKGPy4pVlGiujePoaqyszdcICcqN2ggAJXNFv9OU4XQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798476656019714.9406965783738;
-	Mon, 28 Dec 2026 08:50:56 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Ignat Korchagin <ignat@linux.win>
-Cc: Alasdair Kergon <agk@redhat.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhF5GGs3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BFFF1F000D9;
+	Mon, 28 Dec 2026 17:44:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798479884;
+	bh=qiUgGlUbprgFpuQ9gfZOXTg788z50Z8rz9uBI9Ry8J0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AhF5GGs3GTKEGnlGS7Rqh5CQyiQs3kAXXiRqqOJ35RKfD72niIr4EGEzzNSUi1KBw
+	 ZCS7+DPVMY/Tu9/wX2cohMQIm6qbHSJrKM/8IeuvOKC9+bCzSizut0SdJpwAKLgZWv
+	 UlB3lUD7lpyk8VclAC+wAbMtSUBGuGBhN0Nu9CCoj9qQMdAnyp6/EJgWa3Cdvb2B6F
+	 hL/PS221WlgK+qLtN0IEIpdQ0MRp+44ODgYBd45380hzZEaPvjvfWvVn5CWv8KHldy
+	 OeVQHACaKUDEWDA2KxS18wZ9v/kgSeEyXFFJnEPKcSFjx70Q7iPa+10OCJUfCB358h
+	 1O6HAbcc04XKA==
+From: Sasha Levin <sashal@kernel.org>
+To: Mikulas Patocka <mpatocka@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Milan Broz <gmazyland@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Yu Junzhe <junzheyu1@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
-Date: Mon, 28 Dec 2026 08:50:53 -0800
-Message-ID: <20261228165053.61374-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com>
-References: <20261227070123.46943-1-laveeshb@laveeshbansal.com> <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com>
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev,
+	Joe Thornber <ejt@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 2/2] dm-bufio: don't call cond_resched() under a no-sleep client's locks
+Date: Mon, 28 Dec 2026 12:44:41 -0500
+Message-ID: <20261228174441.506698-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228174441.506698-1-sashal@kernel.org>
+References: <20261228174441.506698-1-sashal@kernel.org>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -74,26 +63,50 @@ List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Hi Ignat
+__cache_iterate() calls cond_resched() after each buffer. For a client
+with DM_BUFIO_CLIENT_NO_SLEEP the caller holds the client's spinlock
+and the iterator a tree's rwlock, both taken with bottom halves off.
+When drop_buffers() finds a buffer left in such a client, it walks the
+lists to report the leak, and the report is followed by
 
-Thanks for the review.
+  BUG: sleeping function called from invalid context at drivers/md/dm-bufio.c:793
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 421, name: dmsetup
+  preempt_count: 402, expected: 0
+  Call Trace:
+   __might_resched+0x33e/0x490
+   cache_iterate+0x109/0x2e0
+   drop_buffers+0x36d/0x4d0
+   dm_bufio_client_reset+0x12/0x30
+   verity_postsuspend+0x80/0xe0
 
-On Mon, 28 Dec 2026 12:42:08 +0000, Ignat Korchagin wrote:
-> So maybe the optimisation for cbc(aes) belongs in the eboiv generator
-> code instead and the patch here just disables it for other ciphers?
+The previous patch removes the cause of this report, but a buffer that
+is really leaked still gets here.
 
-Do you mean splitting this into two patches? One would use the AES
-library for cbc(aes) and the next would clear the flag for other
-ciphers.
+Skip the call for a no-sleep client, as lru_evict() does.
 
-> > +		clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
->
-> Maybe use pr_xxx() here to notify the system admin that the flag they
-> configured is being disabled, because of incompatible crypto
+Found with slockdep, a static lock-order checker.
 
-Ack, will do in v2.
+Fixes: 450e8dee51aa ("dm bufio: improve concurrent IO performance")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/md/dm-bufio.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Thanks
-Laveesh
+diff --git a/drivers/md/dm-bufio.c b/drivers/md/dm-bufio.c
+index 5d719c8b681b8..a58d980df4132 100644
+--- a/drivers/md/dm-bufio.c
++++ b/drivers/md/dm-bufio.c
+@@ -790,7 +790,8 @@ static void __cache_iterate(struct dm_buffer_cache *bc, int list_mode,
+ 		case IT_COMPLETE:
+ 			return;
+ 		}
+-		cond_resched();
++		if (!bc->no_sleep)
++			cond_resched();
+ 
+ 		le = to_le(le->list.next);
+ 	} while (le != first);
+-- 
+2.53.0
+
