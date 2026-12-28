@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798483368;
-	b=nW7+DV8D9k7MjPiCJ3Hm4UOEisAO6fuMPkSiRYLJ2gUaL98RhYNZ3vzJGWHCc99Mf9aI
-	 BIQbyddwm8JbO+p7moFjOULWt0qKHmxTVskNzd8qzoaVVjzlGsjlnw35XUor+bw0bh3W7
-	 lFRu1rX6irySbQi7/xxKbelKXVQ/5g+ssnGrBLUExlob8v7IxwqPug0pRQLowWuPV7DT5
-	 wBkfNSYNT9KGeOoH5fi7t07VeE2pchoRW1i/JzbF6yUaoCiyXRvPelgQQ0PXSsZPQKpbi
-	 pnZ56ni47yqgEG4b+VyCcRKi56Gz/JQCZINAa6joSsYE5xKX3ynsz8KysPnU9sqv68A==
+	t=1798495036;
+	b=TMAL0jWj9vQVauqtUvOPqdfGeT7cVtVuYrpiL2eRGBMNd4Xsz9JfaY2IwUBrpMfci2IU
+	 xWnJBB6bFv6RmvMmzKbiyHr6SG6CY65APR7mVBSqlp+jzPAt/ZlxOEoMk2Xefz5rXiUx1
+	 mL6x5XwxdoD9oERWnbd63KypjE3fJjePrYJ0PJ/7QCf0YKXuWvjzAbSpJfz1ol2zS9a3A
+	 Yrtu9fzLVic3sHDKTZVFEjZ4EUznqVFSphpY3T8fSgqABM6tSxaNsLRar6B6zoL5FlXyf
+	 Rj546lgtI/HiItfWSufBWDeRhQxGxZ6+sPaEwIDbJHh6L127UbW0cHG1HQ3TWXFomMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798483368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5dcGej3uXjrNIwsFOhAsDdpWSnPTWB7T4J7H+ayw1Nk=;
-	b=T7hNW79k2TgwDNdUfNOaUwdgG4r8MHcLDM/D0Ry/2gT9gWtj5XocLHzUTujU1fpTBgR+
-	 laPNu5t5JwBJJgn6zJsJQ6UQnYTvFhnryzrHIReRKT50Abni+TmvmA0L1e4JO5D1BwySb
-	 a4VQA4oNNkkLAqnBWN4FzvRIKXSHQL9pOqv6Rtly0E4H1ufe3mo85RlOVtwORu8q1TqzC
-	 f8P4gL7cuRwCGlxCtBVfKk+eYPkNUNEyJmaO5VuE91xfd83hj6OwUpL4YF+GpPTXSUqlr
-	 zEuzV7n/hiNiFUE1V8TrraqdSoplzdZnH5ux0xPxfR1PDXGMvYTqfNg0rM47ClZYmrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495036;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Y0SLNdG0WV08CH+YRnhFWPcfW12YDjAE9Z0U/w2tdE0=;
+	b=rewxtYeY4nk/NLGaNO6Wko3hzGvDF31WlnUcIQBGizBR8jOVoyCy5HNIBAbok/jKpv7i
+	 7CFgMFiZ+I5HxxjgEFSBQzmsHDmOvGh88ckgwShAtf+93thl5mwMuiP7O2rd3T+/BBeiy
+	 +TW15XJXBLShWV3eDSgMscZW2o1T1lZbGklYnk9u/17leUfGqtDu5HXY+q2V3g1C50JiR
+	 Ey/3hmHhR0mLCVatu3kTZf/Zl/6i1QRTYL80wyr4p44bhdIIbMP4nz/lGI0o+VlJGjG3j
+	 50koHyekLqWjl63LKFqHCNmr4GzNLZ6gL+ktIKpLpz9vvqW4NuuCFnoL7K1MA0CH8lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=linux.win;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IW8KYC4P;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F59606A31F
-	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 18:42:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F59606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCF6606A335
+	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 21:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCF6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.win
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IW8KYC4P
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so3388635f8f.1
-        for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 10:42:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798483366; x=1799088166; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5dcGej3uXjrNIwsFOhAsDdpWSnPTWB7T4J7H+ayw1Nk=;
-        b=IW8KYC4PQf8xdYUm+2nJbRLRNEITCkHKZ2yf6gjBLT+dWxYh9MmuYvaaFupr8cXzA0
-         lNZy3UpHGLkWKcLcPw64RX0R43b+eO9klnKv7nMdQxLiKcrZsa5wBJbbCJ8hJ+Qc/6y5
-         edzNgUzZqXAUaXlZpEkm620ywZNMa0ceyC0QQjrwbOzwp7KYPH5nsN41YWu1O8Lg7UL5
-         BMTPbvd+mR8AIjgzmfHbHG/A0JynsBmQxTLdS0vdXnr4hHUFI9vp2natAO1UI25hfwo8
-         OdUIfNWvq0GrEEVYO5EN3DtxQnc2x4/fc70tYoFOJfUc+dt391UTDbCkYG+EcKhmkIma
-         GkHA==
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8664d69383eso4075821a34.3
+        for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 13:57:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798483366; x=1799088166;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5dcGej3uXjrNIwsFOhAsDdpWSnPTWB7T4J7H+ayw1Nk=;
-        b=tAeSn2G0O4dfrikDsSv+Ctyn+Ul+5MPlH+j+rJ1z5Lq0RsNBEyjrZsZ+wvQN032zxv
-         4wm9X8Drit7/Rr34S+6egvDPenfq7+FuY+q/Wo34BtiLj6ZoDmROR5xv4AEIuxfsEHme
-         NaoAeyIHfsrl/GyueIViadZzdLWJnyft4oKHZrI0huF5MuEGizYzUa8xB8SfXFjSoyDJ
-         xL0l1aIt4hDaMA/QoCJurB/A/7u2Xzzr0vjybRbU+/fTGxQqotKGc16wsAuz0xEqEjaw
-         WxqTC2RZyr04ullSRUNGEHjT3h+XUTn/69lxd3QobnU/kLAPOZR6lOMCLgMCOfGVmYeu
-         zNaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVjvSkQZveSTC8ijlXJpRqVLPpyqW6HWUOAsecvvtiaaqjh314S8d6dw1jCHS2reSltTKaZbZ5Hw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHyKcZ5E4zLXdfytR89PaXvNHdj21bLBaLrw9O3ogK0V8WnEwtD
-	CjWay1968QMO5TDzP6Jh/q0ImTX6CbxZLDkHFLaGE0B7GCt9XpKBMQwx
-X-Gm-Gg: AZFdTZflM8uZlPa4IIzJIE2UYeUz2niertGe1sx2kJdnzml3vwiTWGzGc4Z/AItv3wM
-	Vy4zKBnZ/tMFkVk0ZdfDCYHwM7kUkbJzDDwM5DMtz2rBK4U+s3krKtiynGmdkWzy9nReuAVIQtH
-	vIHMuVovfuj8O2adLQfU+T8ANb4RLAdVKcXXO3Ug549t1HhkSMiOQ1u359CFQa2A1whjUEU4gnC
-	YB3Uy5I+HIVE8n2+XK57YLzpNtZY6CILXW+8e26Mze96GeXGUawCCze+BU+SlpsGZCF56DqjSDG
-	Aw2/yzcEb2gkvZrc/Cq15s62cZ9PcZqwwT7P6hScNXFsE9R52h+OwCFzTcts2y0Vn27R7a3TfcG
-	OmTB9j4JP1/Np1Mu/pWyCajQR7Msx9X3A3Qms/S7L5KvRpViuMv6+2EDx6GNJKZN6TjKTV92j0a
-	xKqROuqO9rF9DPqLuvBK8ctliFNd6mzJCK1BErp4Ag0nI58v247wuzIZvsk31CaCKAzrgbmPjkJ
-	a1RtuJztRTPoO/V5Fp0eHourh7VwzZrjtwLILV+ZX61cv/7cDSo466F+bT+GBndtQjhQI+HEtEn
-	kyuwAEHD7SnfUfXT+nfSPCqGnCEM0FCJ3DP5T1Bp+XfrAiocz6LLDLLW
-X-Received: by 2002:a05:6000:609:b0:4f1:68e0:a469 with SMTP id ffacd0b85a97d-4f168e0a58dmr8208696f8f.48.1798483365947;
-        Mon, 28 Dec 2026 10:42:45 -0800 (PST)
-Received: from [192.168.8.101] ([109.183.19.123])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm53947261f8f.24.2026.12.28.10.42.44
+        d=1e100.net; s=20260707; t=1798495035; x=1799099835;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y0SLNdG0WV08CH+YRnhFWPcfW12YDjAE9Z0U/w2tdE0=;
+        b=fwyFz/FdMDgiz07NYCWIzHE5lfZy+4wBVT11PtVMukXEqhuZK9m4LDvVMD9GYrHSf+
+         eQOv6uyl7ujDqCUpOx0JI7rCQUn3ySA1M6iMIWz590i3AhPT4httG7UpqCvr9uA6ksZ1
+         tlQvZe1DzRETlPl1L3RoPb1LdlB9g/0unB9SwHOIPbI2MeQ77ffm0ycTTM7es1wykwVG
+         tGvmv7lJJseFaPPnrWrZvi2ZjrW1czOLKek/2jTzB1HEteVnXGWDT52E9/DQeKzE8ohe
+         ut3SBtQAoH93mFwcjEirG/ilR76mTYq/PEwHznXeYIq1oEj5hQlhBdN2mR9nqQ9q5Jgj
+         W9tQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0x5yXtTxqg0j04eAySEF9KLge8SUOCxvG8MtOFFWxNZlCydiKzD5viIJCme4dHDSZwRSrQK5YAQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHpO2ts2pk5bCDcU94GOhXzWDfag5erNDqU8DfJTxdC0gZ4jTeD
+	YLvivPuCIcWwZe5Sk9XSlJD2eqXraBlV2z0AkGk9dxiGXf1UP0IwFMcvOde1w7foJe8=
+X-Gm-Gg: AZFdTZfe6iPPKu73TGvYxODS9R97V+e9P3+qoxYwuNLXNU1Kh5KJU0Z4wEKwRgCkSc4
+	NQWF2AwYdHX7Q4GA4FLD7Zs4rJLhfn0xVTTic7b7jtuY5W7ar8vwk7ooL67LLjxO3xDhMNrrfnD
+	FlVC9eX9N/zrThDsdR40wUlUrK87gYmmfFmuZm5gqPPEgiwoUES1mvqL/HccJOR+JKlHZAc5/4y
+	XKPJva3C6Ll4yXoXiLRxYJ7IpARQkoln8LvKOkcjn3gGfdMqggjt+nFum+CDouVnG0qQQQ7R2/x
+	fBRdtaDP8vu7FX3uuTQI70T2uO/fBOZ4EQp81WU7sYNYMI7on+fu2XUnlz+zQv69alDEXrtxOmO
+	pyAIv9lBSadjuHLc4hO/b+PtUzj7tNtm7OUiNUmDWwGpgBMJvke4Ay1zPESVYxKdT2L+TCisca0
+	nqA+/UP+CwTGSQ+DcbRlUCtXs/atV80oQFKzgkF7kuWdb/1Dj7EBbtsriHERRCFdcRM2mioG+V8
+	QUajSM/GGYJ/iysLZ2wnX9K1aGyfOQiaL3XboSVObBJFp+wy5zob0grRDqU20Uzc6l2HcEBEQb+
+	imFzeF4KoDBWoZOBPaz4AC/8mU9NcxITZcqL1Z1L1OFVvrZbE7EYegY5mMQtV9koJ4Dl8DQJp5l
+	F/9Eh+A==
+X-Received: by 2002:a05:6820:f48:b0:72c:7084:600e with SMTP id 006d021491bc7-73ac3e114dbmr14529632eaf.16.1798495035147;
+        Mon, 28 Dec 2026 13:57:15 -0800 (PST)
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com. [209.85.161.42])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18984797eaf.8.2026.12.28.13.57.14
+        for <dm-devel@lists.linux.dev>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 10:42:45 -0800 (PST)
-Message-ID: <05af0ce5-395c-4b14-be3d-25ecab54400b@gmail.com>
-Date: Mon, 28 Dec 2026 19:42:44 +0100
+        Mon, 28 Dec 2026 13:57:15 -0800 (PST)
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71ec031ae62so3131327eaf.0
+        for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 13:57:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXWzGgeuaagwb9H0zyo6A/Du83BQOeLizBA9LS5oLZUJt/I2MR4lVD3ewDv7+awVok7DcgED1E3w==@lists.linux.dev
+X-Received: by 2002:a05:6820:216:b0:716:c1ed:fbd1 with SMTP id
+ 006d021491bc7-73ac5af123fmr16464855eaf.47.1798495034103; Mon, 28 Dec 2026
+ 13:57:14 -0800 (PST)
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -92,63 +82,50 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and
- elephant
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>,
- Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
- Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Ignat Korchagin <ignat@linux.win>, Eric Biggers <ebiggers@kernel.org>,
- Yu Junzhe <junzheyu1@gmail.com>, dm-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
 References: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
-Content-Language: en-US
-From: Milan Broz <gmazyland@gmail.com>
-In-Reply-To: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+ <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com> <20261228165053.61374-1-laveeshb@laveeshbansal.com>
+In-Reply-To: <20261228165053.61374-1-laveeshb@laveeshbansal.com>
+From: Ignat Korchagin <ignat@linux.win>
+Date: Mon, 28 Dec 2026 21:57:03 +0000
+X-Gmail-Original-Message-ID: <CAOs+rJVGg-8xr6igQkYGMdX9vpKJrLh2ss+OoZCh-_h8tYVh8w@mail.gmail.com>
+X-Gm-Features: Aa3M54o41cTr-FXCbDoLwo_Nf8J-og_yIyzvfMHdhlkTFD3h06trzUoFMIfiPRM
+Message-ID: <CAOs+rJVGg-8xr6igQkYGMdX9vpKJrLh2ss+OoZCh-_h8tYVh8w@mail.gmail.com>
+Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
+To: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, 
+	Milan Broz <gmazyland@gmail.com>, Eric Biggers <ebiggers@kernel.org>, 
+	Yu Junzhe <junzheyu1@gmail.com>, dm-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/27/26 8:01 AM, Laveesh Bansal wrote:
-> Reading from an eboiv or elephant device with no_read_workqueue triggers
-> "sleeping function called from invalid context" and can panic with an
-> asynchronous cipher. With the flag, reads are decrypted in atomic context.
-> The IV generator cannot run there as it allocates with GFP_NOIO and waits
-> for its cipher.
+On Mon, Dec 28, 2026 at 4:51=E2=80=AFPM Laveesh Bansal
+<laveeshb@laveeshbansal.com> wrote:
+>
+> Hi Ignat
+>
+> Thanks for the review.
+>
+> On Mon, 28 Dec 2026 12:42:08 +0000, Ignat Korchagin wrote:
+> > So maybe the optimisation for cbc(aes) belongs in the eboiv generator
+> > code instead and the patch here just disables it for other ciphers?
+>
+> Do you mean splitting this into two patches? One would use the AES
+> library for cbc(aes) and the next would clear the flag for other
+> ciphers.
 
-Running IV generator through async API was never optimal.
-It is one block, it should be always synchronous...
+Yes, but I would agree with Milan that if the only reason for this is
+to provide compatibility with old bitlocker we should just simplify
+the whole thing.
 
-> With cbc(aes) the IV is one AES block. Use the AES library to make it for
-> reads and writes since the library does not sleep. With other ciphers
-> decrypt reads in the workqueue.
-
-Elephant and eboiv were intended to provide compatibility with AES-CBC BitLocker.
-No other mode than CBC (and perhaps even no other cipher than AES) should be used with it.
-
-I think we can limit it to this if needed.
-
-...
-
-> diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-> index 010a720208031..539b18555e7b2 100644
-> --- a/drivers/md/dm-crypt.c
-> +++ b/drivers/md/dm-crypt.c
-> @@ -180,6 +180,7 @@ struct crypt_config {
->   		struct iv_tcw_private tcw;
->   		struct iv_elephant_private elephant;
->   	} iv_gen_private;
-> +	struct aes_enckey *eboiv_key;
-
-This is private for IV, it should not be here in the global context.
-
->   	u64 iv_offset;
->   	unsigned int iv_size;
->   	unsigned int sector_size;
-> @@ -321,6 +322,11 @@ static struct crypto_aead *any_tfm_aead(struct crypt_config *cc)
->   	return cc->cipher_tfm.tfms_aead[0];
->   }
-
-
-Milan
-
+>
+> > > +           clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
+> >
+> > Maybe use pr_xxx() here to notify the system admin that the flag they
+> > configured is being disabled, because of incompatible crypto
+>
+> Ack, will do in v2.
+>
+> Thanks
+> Laveesh
