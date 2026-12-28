@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479883;
-	b=uD568goRu4kwDtQHnEv9N4ItDMIP0frf6Lp3rIhPyBLbDQMp/o4ZBkYiB1l3K/9Y6n4k
-	 Jgq8dShS7wrM9eHF4dILteumkoMLxMaUcVhtea087hjIgV5pYh4cENQphIz5nebmf7sj5
-	 jkDQNK9O1DQqY+XrFI72mu6EfDMXFEx14wsYkfMJn2w+qzs8lLV78008jU6tJP6x5wU+X
-	 bAq3TX6APJPEYguSKyho8ge+EiBQ52Cb0jPGShjlPCBCmYfSEeOcFeKP4S98Byewd/laX
-	 zFZvQx95YLV01QNJm3o7wYaXf4An1CKtMHMW6AFMOv/xNZkrltuDcAH9pO3WN9PeLHg==
+	t=1798483368;
+	b=nW7+DV8D9k7MjPiCJ3Hm4UOEisAO6fuMPkSiRYLJ2gUaL98RhYNZ3vzJGWHCc99Mf9aI
+	 BIQbyddwm8JbO+p7moFjOULWt0qKHmxTVskNzd8qzoaVVjzlGsjlnw35XUor+bw0bh3W7
+	 lFRu1rX6irySbQi7/xxKbelKXVQ/5g+ssnGrBLUExlob8v7IxwqPug0pRQLowWuPV7DT5
+	 wBkfNSYNT9KGeOoH5fi7t07VeE2pchoRW1i/JzbF6yUaoCiyXRvPelgQQ0PXSsZPQKpbi
+	 pnZ56ni47yqgEG4b+VyCcRKi56Gz/JQCZINAa6joSsYE5xKX3ynsz8KysPnU9sqv68A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479883;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6372tmTxLTWE1JwcZN4jDiJkJszA3alyucDkQ0halQA=;
-	b=d607kX2nIdp1+RGIMnk+lcueCxiCEt5SVXSUqtEn/Hd5R4HNKFSL8LvXOQQSTXRpEBKV
-	 vbnHQjxdRwqD59A1bJTuPsQ5giN/Vx9+l2IgNnq+5EsLq7Vg4LbAh0gmYEWT/XZtQ2ffo
-	 VeMJjWg5PvXawxbTKs2IxbIcr9J7DGXzVX41LXW8QlQS4Tc1v+0+LqrHOAlNspcOtFOwl
-	 oH7EGMpniXcRYEN7rcfvVuXjqCNMC5I2sU3PsAHg7qXXT7dmXOuluAaTUyK4+N/hJL2xg
-	 H6b0nwwRmSiNv07NjPRbikj45Swwx1SXh1NhgJHa+Na0BF3qCfmDlOoMyhHNdn3mOaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798483368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5dcGej3uXjrNIwsFOhAsDdpWSnPTWB7T4J7H+ayw1Nk=;
+	b=T7hNW79k2TgwDNdUfNOaUwdgG4r8MHcLDM/D0Ry/2gT9gWtj5XocLHzUTujU1fpTBgR+
+	 laPNu5t5JwBJJgn6zJsJQ6UQnYTvFhnryzrHIReRKT50Abni+TmvmA0L1e4JO5D1BwySb
+	 a4VQA4oNNkkLAqnBWN4FzvRIKXSHQL9pOqv6Rtly0E4H1ufe3mo85RlOVtwORu8q1TqzC
+	 f8P4gL7cuRwCGlxCtBVfKk+eYPkNUNEyJmaO5VuE91xfd83hj6OwUpL4YF+GpPTXSUqlr
+	 zEuzV7n/hiNiFUE1V8TrraqdSoplzdZnH5ux0xPxfR1PDXGMvYTqfNg0rM47ClZYmrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHkOiR4V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IW8KYC4P;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660BD606A31F;
-	Mon, 28 Dec 2026 17:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F59606A31F
+	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 18:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F59606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHkOiR4V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194E81F000DA;
-	Mon, 28 Dec 2026 17:44:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798479883;
-	bh=6372tmTxLTWE1JwcZN4jDiJkJszA3alyucDkQ0halQA=;
-	h=From:To:Cc:Subject:Date;
-	b=NHkOiR4VBxvtEyEF8J73ZbcXQwOlnVYAChuuRq1qITV5OLB939aD47D1FFwOxDTSR
-	 rJSLtSAAiQm0qszcdmhH23D2NDq3WzyD8YraUOyLlDNdSDEAtB67ooOB7H/BDFLfep
-	 f6FQLrcWgiqimlTpfJ0M6fozR2u8Q8Ga/31/+pXKr9LPHH55kSzeD+UvzpOD57U2n4
-	 qXCU4tstyUsWVajhYIP3GP6hOZEOFM5zgkE+OL500RuKeOi6UliwWlgpDOwJ/pZR9Q
-	 zAdRWjwvibtGz302ClwPdnCPI482f0NVmC1v/e8QeZBxXCThumVqeyoHSXyt74cmJM
-	 ckbJRL26INuFA==
-From: Sasha Levin <sashal@kernel.org>
-To: Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev,
-	Joe Thornber <ejt@redhat.com>,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] dm-bufio: make drop_buffers() wait for the reads of a no-sleep client
-Date: Mon, 28 Dec 2026 12:44:40 -0500
-Message-ID: <20261228174441.506698-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IW8KYC4P
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so3388635f8f.1
+        for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 10:42:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798483366; x=1799088166; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5dcGej3uXjrNIwsFOhAsDdpWSnPTWB7T4J7H+ayw1Nk=;
+        b=IW8KYC4PQf8xdYUm+2nJbRLRNEITCkHKZ2yf6gjBLT+dWxYh9MmuYvaaFupr8cXzA0
+         lNZy3UpHGLkWKcLcPw64RX0R43b+eO9klnKv7nMdQxLiKcrZsa5wBJbbCJ8hJ+Qc/6y5
+         edzNgUzZqXAUaXlZpEkm620ywZNMa0ceyC0QQjrwbOzwp7KYPH5nsN41YWu1O8Lg7UL5
+         BMTPbvd+mR8AIjgzmfHbHG/A0JynsBmQxTLdS0vdXnr4hHUFI9vp2natAO1UI25hfwo8
+         OdUIfNWvq0GrEEVYO5EN3DtxQnc2x4/fc70tYoFOJfUc+dt391UTDbCkYG+EcKhmkIma
+         GkHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798483366; x=1799088166;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5dcGej3uXjrNIwsFOhAsDdpWSnPTWB7T4J7H+ayw1Nk=;
+        b=tAeSn2G0O4dfrikDsSv+Ctyn+Ul+5MPlH+j+rJ1z5Lq0RsNBEyjrZsZ+wvQN032zxv
+         4wm9X8Drit7/Rr34S+6egvDPenfq7+FuY+q/Wo34BtiLj6ZoDmROR5xv4AEIuxfsEHme
+         NaoAeyIHfsrl/GyueIViadZzdLWJnyft4oKHZrI0huF5MuEGizYzUa8xB8SfXFjSoyDJ
+         xL0l1aIt4hDaMA/QoCJurB/A/7u2Xzzr0vjybRbU+/fTGxQqotKGc16wsAuz0xEqEjaw
+         WxqTC2RZyr04ullSRUNGEHjT3h+XUTn/69lxd3QobnU/kLAPOZR6lOMCLgMCOfGVmYeu
+         zNaQ==
+X-Forwarded-Encrypted: i=1; AL+hErHVjvSkQZveSTC8ijlXJpRqVLPpyqW6HWUOAsecvvtiaaqjh314S8d6dw1jCHS2reSltTKaZbZ5Hw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHyKcZ5E4zLXdfytR89PaXvNHdj21bLBaLrw9O3ogK0V8WnEwtD
+	CjWay1968QMO5TDzP6Jh/q0ImTX6CbxZLDkHFLaGE0B7GCt9XpKBMQwx
+X-Gm-Gg: AZFdTZflM8uZlPa4IIzJIE2UYeUz2niertGe1sx2kJdnzml3vwiTWGzGc4Z/AItv3wM
+	Vy4zKBnZ/tMFkVk0ZdfDCYHwM7kUkbJzDDwM5DMtz2rBK4U+s3krKtiynGmdkWzy9nReuAVIQtH
+	vIHMuVovfuj8O2adLQfU+T8ANb4RLAdVKcXXO3Ug549t1HhkSMiOQ1u359CFQa2A1whjUEU4gnC
+	YB3Uy5I+HIVE8n2+XK57YLzpNtZY6CILXW+8e26Mze96GeXGUawCCze+BU+SlpsGZCF56DqjSDG
+	Aw2/yzcEb2gkvZrc/Cq15s62cZ9PcZqwwT7P6hScNXFsE9R52h+OwCFzTcts2y0Vn27R7a3TfcG
+	OmTB9j4JP1/Np1Mu/pWyCajQR7Msx9X3A3Qms/S7L5KvRpViuMv6+2EDx6GNJKZN6TjKTV92j0a
+	xKqROuqO9rF9DPqLuvBK8ctliFNd6mzJCK1BErp4Ag0nI58v247wuzIZvsk31CaCKAzrgbmPjkJ
+	a1RtuJztRTPoO/V5Fp0eHourh7VwzZrjtwLILV+ZX61cv/7cDSo466F+bT+GBndtQjhQI+HEtEn
+	kyuwAEHD7SnfUfXT+nfSPCqGnCEM0FCJ3DP5T1Bp+XfrAiocz6LLDLLW
+X-Received: by 2002:a05:6000:609:b0:4f1:68e0:a469 with SMTP id ffacd0b85a97d-4f168e0a58dmr8208696f8f.48.1798483365947;
+        Mon, 28 Dec 2026 10:42:45 -0800 (PST)
+Received: from [192.168.8.101] ([109.183.19.123])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm53947261f8f.24.2026.12.28.10.42.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 10:42:45 -0800 (PST)
+Message-ID: <05af0ce5-395c-4b14-be3d-25ecab54400b@gmail.com>
+Date: Mon, 28 Dec 2026 19:42:44 +0100
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -61,96 +92,63 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and
+ elephant
+To: Laveesh Bansal <laveeshb@laveeshbansal.com>,
+ Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+ Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Ignat Korchagin <ignat@linux.win>, Eric Biggers <ebiggers@kernel.org>,
+ Yu Junzhe <junzheyu1@gmail.com>, dm-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
+Content-Language: en-US
+From: Milan Broz <gmazyland@gmail.com>
+In-Reply-To: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-dm-verity prefetches hash blocks without waiting for them. With
-try_verify_in_tasklet and a slow hash device, such a read can still be
-in flight when the device is suspended or removed, and dm-bufio takes
-its buffer for a leak:
+On 12/27/26 8:01 AM, Laveesh Bansal wrote:
+> Reading from an eboiv or elephant device with no_read_workqueue triggers
+> "sleeping function called from invalid context" and can panic with an
+> asynchronous cipher. With the flag, reads are decrypted in atomic context.
+> The IV generator cannot run there as it allocates with GFP_NOIO and waits
+> for its cipher.
 
-  WARNING: drivers/md/dm-bufio.c:2343 at warn_leak+0xc9/0x150, CPU#1: dmsetup/421
-  device-mapper: bufio: leaked buffer 2, hold count 0, list 0
+Running IV generator through async API was never optimal.
+It is one block, it should be always synchronous...
 
-On removal dm_bufio_client_destroy() then frees the client under the
-read and leaks the buffer and its slab cache. If the read went through
-dm-io, its completion uses the freed dm-io client. This was seen with
-8 MiB hash blocks, and with 4 KiB blocks when the bio allocation failed:
+> With cbc(aes) the IV is one AES block. Use the AES library to make it for
+> reads and writes since the library does not sleep. With other ciphers
+> decrypt reads in the workqueue.
 
-  BUG: KASAN: slab-use-after-free in mempool_free_bulk+0x517/0x650
-  Read of size 4 at addr ff110000058439cc by task ksoftirqd/0/15
-  Call Trace:
-   mempool_free_bulk+0x517/0x650
-   mempool_free+0x40/0xe0
-   bio_free+0x133/0x250
-   endio+0xa3/0x110
-   clone_endio+0x1c1/0x5e0
-   blk_update_request+0x2e2/0xcb0
-  Freed by task 424:
-   kfree+0x165/0x500
-   dm_bufio_client_destroy+0x4ea/0x610
-   verity_dtr+0xc5/0x2b0
-   dm_table_destroy+0x15e/0x3b0
+Elephant and eboiv were intended to provide compatibility with AES-CBC BitLocker.
+No other mode than CBC (and perhaps even no other cipher than AES) should be used with it.
 
-dm_bufio_prefetch() leaves such reads behind with nobody holding their
-buffers, and dm-verity prefetches a cluster of hash blocks for a read.
-For a normal client drop_buffers() waits for them in
-__make_buffer_clean(). A client with DM_BUFIO_CLIENT_NO_SLEEP cannot do
-that with its spinlock held, so __get_unclaimed_buffer() skips a buffer
-that is being read, and drop_buffers() takes it for a leak.
+I think we can limit it to this if needed.
 
-Take these buffers out of the cache as well and wait for the read with
-the lock dropped. Both callers can sleep.
+...
 
-Found with slockdep, a static lock-order checker.
+> diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+> index 010a720208031..539b18555e7b2 100644
+> --- a/drivers/md/dm-crypt.c
+> +++ b/drivers/md/dm-crypt.c
+> @@ -180,6 +180,7 @@ struct crypt_config {
+>   		struct iv_tcw_private tcw;
+>   		struct iv_elephant_private elephant;
+>   	} iv_gen_private;
+> +	struct aes_enckey *eboiv_key;
 
-Fixes: e3a7c2947b9e ("dm bufio: fix some cases where the code sleeps with spinlock held")
-Fixes: 2de510fccbca ("dm-verity: fix prefetch-vs-suspend race")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/md/dm-bufio.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+This is private for IV, it should not be here in the global context.
 
-diff --git a/drivers/md/dm-bufio.c b/drivers/md/dm-bufio.c
-index 3b66cf1cb9319..5d719c8b681b8 100644
---- a/drivers/md/dm-bufio.c
-+++ b/drivers/md/dm-bufio.c
-@@ -2352,6 +2352,12 @@ static enum it_action warn_leak(struct dm_buffer *b, void *context)
- 	return IT_NEXT;
- }
- 
-+/* __evict_pred() has tested the hold count. */
-+static enum evict_result is_unclaimed(struct dm_buffer *b, void *context)
-+{
-+	return ER_EVICT;
-+}
-+
- static void drop_buffers(struct dm_bufio_client *c)
- {
- 	int i;
-@@ -2370,6 +2376,20 @@ static void drop_buffers(struct dm_bufio_client *c)
- 	while ((b = __get_unclaimed_buffer(c)))
- 		__free_buffer_wake(b);
- 
-+	/*
-+	 * A no-sleep client can't wait for a read with its spinlock held, so
-+	 * __get_unclaimed_buffer() skipped the buffers that are being read.
-+	 * Take them out of the cache and wait with the lock dropped.
-+	 */
-+	if (static_branch_unlikely(&no_sleep_enabled) && c->no_sleep) {
-+		while ((b = cache_evict(&c->cache, LIST_CLEAN, is_unclaimed, NULL))) {
-+			dm_bufio_unlock(c);
-+			wait_on_bit_io(&b->state, B_READING, TASK_UNINTERRUPTIBLE);
-+			dm_bufio_lock(c);
-+			__free_buffer_wake(b);
-+		}
-+	}
-+
- 	for (i = 0; i < LIST_SIZE; i++) {
- 		bool warned = false;
- 
+>   	u64 iv_offset;
+>   	unsigned int iv_size;
+>   	unsigned int sector_size;
+> @@ -321,6 +322,11 @@ static struct crypto_aead *any_tfm_aead(struct crypt_config *cc)
+>   	return cc->cipher_tfm.tfms_aead[0];
+>   }
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.53.0
+
+Milan
 
