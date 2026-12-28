@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.152.24.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473487;
-	b=16DdRbM6iwF8u0ulm8CMsePsWGPCtvmDMXSTpPwzbVSsEyb9XomEaarQefbxKagdfMfx
-	 +lQLjE6uBZ66sp+yjgfhiS2E2idmft6790SNzIlft6vUmYLFevV0T9Vn3hqUfVxzA8efk
-	 Pyf0kFd881GMqUD8w2Jd5E5AEHNYflrURe9Y0VjxOyYVtOQGTyd/fwK9sgjy9AOQU3euH
-	 RAPgECRizMNRlze7OEJAGiBHn6uocHSKoDejMFqtXknMemCBJDvQ6WKBb6Z6zw9GZEFqM
-	 MJGRBpl23yHBD+/xsKEkC03fcBIZ/gsrQAmczQjyLP3yadd4x+Azt0PeUGYSt7wtR+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473487;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:MIME-Version:Content-Type:Message-Id:Date:
-	 X-Synology-Spam-Flag:X-Synology-Spam-Status:X-Synology-Auth;
-	bh=1N9eSJwSHBWX6TD5Lc/iMb3U9ZV8912NdBa57CzykLU=;
-	b=2Y6p9qNZilDyAqqY3BaSNznxAKXUqppiFrjHGzSUjpK3FNVwdG2kAD6Dv55ME4Yx1+vd
-	 D2knBxf/snGZBRklXtJjESQz7M7qMFSg/dOc7Egf/3PmCGzHanB2H6syRzwXDZPM9l5SS
-	 1ZhHtaWhVW3OxxPLjMKHqRXGGFwLIpNeD0bEnF6aQwqkYZEQkFhiK7KmnSEulxoGbCoXs
-	 JO3xe49ASgJfRQqek6QwVSPV6FZA5MC4UJu2bsrc0cUlbLX7JmLeUhvmgu5vj0u3Bg9Ze
-	 XG55RX91RWcF0+FB0nXyAY0DPibLblX4he/DCczI/lz7E3JF7RSPPgJj8iyKYvvrShw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=get22.me;
-	spf=pass smtp.mailfrom=get22.me;
-	dkim=pass header.d=get22.me header.i=@get22.me header.a=rsa-sha256 header.s=cy header.b=nabGg4yQ;
-	arc=none smtp.remote-ip=129.152.24.123
-Received: from mail.dab.ac (mail.dab.ac [129.152.24.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798476662;
+	b=kz41hHLDOgrB4cA1yapPOGSPUFtNp0TKIzN7xEJkreEExqIHFQ8Pt8wNY+labzUvzDXJ
+	 fnOi38sbF5IZ5SmrkJO+2mmqZIqxFwamJNHQ0iHadgfiOd9unnrLblYceR+Wo5yCZHbh2
+	 exQn9qIKmdp9ZLg0PF7OxaVe+mXQ29umoHsy1+jBXSAKx9Q8iOUvihHidYvizta8Tqo7i
+	 4BtM5wktr8/uDogY213j/Mv8wsgZmF5/74JgfaMbudUT8vY5JUEAKXD6UZHMPzmNT+nhA
+	 ZBDozeV/0TxQSDfuBl53yWiBoxEb662PSPxUz44SuTqrYfaCkRHn2UBEBYPmkrWVDQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476662;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=;
+	b=gIlB9wJqzfFMHIfde8StHAyAbwsE+v7sjDTOxhC9wVh6JIXiz7NwTVcvxd9iBUzK7grt
+	 NMd/wmCDVpD+q7dfRebZERwtdJQBk0wi0VjNLczRLxWranYML1mUmVWvRdTp1msKwQFrR
+	 F+bpf4wn75ryE4V7+gjSRCtgPOhVHk/lHl0Ffpr15tW6rgAyqqViLtC7kBbScHSQMS31g
+	 qI7Wz7f+yNrKfbk5m1EYEaM2ZDaM1XRd3oS23lytvwftuGXq0fslmvRyUbiPmlQpO3aU/
+	 kfxvaf3bPfdnkzpeflywpoj16UIVWBNXMhbRq5beujnI/jdKJPy7Tck87b1r6IXb2IA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=U9Bxjy7d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C083606A31F
-	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 15:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C083606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=get22.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=get22.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C29606A31F
+	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 16:51:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C29606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=get22.me header.i=@get22.me header.a=rsa-sha256 header.s=cy header.b=nabGg4yQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=get22.me; s=cy;
-	t=1798473478;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1N9eSJwSHBWX6TD5Lc/iMb3U9ZV8912NdBa57CzykLU=;
-	b=nabGg4yQp8sM80zf3m+ZR40JpP933svoVKK+0iyjoNgucyGVWN3hQMn5bZgfTgtP6NYocr
-	mnYPKwL1bkBOfcBKm15IptLbr2qRZW38K68JQnETo9mM861Z8lbldP626nhV3quG9XngzX
-	DiBjkIGS1iOa3PnOErxOfcXxISJy4+mO/Hs+0Fo0MchxX+Z6SlUO8Fh3aXCXdtVhlc3XR/
-	xNJznn1R1UAqet2GGb8HvNwr9ISuYR/bxn5CdsNHUI0mxdinSrN3GasrFzzsetsik0zYQZ
-	8iE1of6Wri19bXx2kNRy2nreUAodfzkbANpKLOvT6wxIGDaWaKcr/Gm1UJglfw==
-Authentication-Results: mail.cy.dab.ac;
-	spf=pass (whitelist);
-	dkim=pass (whitelist);
-	dmarc=pass (whitelist)
-From: Kevin Understreet <kernem@get22.me>
-To: Mikulas Patocka <mpatocka@redhat.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, Askar Safin <safinaskar@gmail.com>, Christoph Hellwig <hch@infradead.org>, linux-pm@vger.kernel.org, dm-devel@lists.linux.dev
-Subject: Re: [PATCH 1/2] pm-hibernate: flush disk cache when suspending
-In-Reply-To: <c44942f2-cf4d-04c2-908f-d16e2e60aae2@redhat.com>
-References: <c44942f2-cf4d-04c2-908f-d16e2e60aae2@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=U9Bxjy7d
+ARC-Seal: i=1; a=rsa-sha256; t=1798476657; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=E2dX1g8MdG4cYS7VpMRuW8DtHHIgoRsGyb+VQTd1ZGyVXxrvEhNdiZRZYiUJ4Z4EUTWLKhljXxAD/NrAhy3RRuolWXZE9a4od2D8S2GoNf6uvV1AsvS2KTOuucHuAjDsXEKT5Tlct7iVGWKUGj1CWf5lZgSMIO5xbLrEIWIHHY0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798476657; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=; 
+	b=j8fcmGkyvmhfZlRcAOekeXcMQYYdmcI8FRtSQwbnfXy4BggORQpNjvl5IcekDUQXvRV/FGvWxLQgjcTWqVltjRUVNfEMmhIOpvXs4KrHgD9uaFYjtDTnilW7QuX3W6qGbRlPGXJnxGqgb+WB6vNWRw3qttenBmvshsXnMeFxazw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=U9Bxjy7dWPgDn50mkrzgEtxApI5ydgCOkIwZ4qNsNWxjyWXlLl5UZevFXTrD0qf9Yp32OD+p3Z0ArZ6om5jcYzLbhunxhYh9465t5K3Zvuq4G2/fkC3C7K5cMXgR6O2KGKGPy4pVlGiujePoaqyszdcICcqN2ggAJXNFv9OU4XQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798476656019714.9406965783738;
+	Mon, 28 Dec 2026 08:50:56 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Ignat Korchagin <ignat@linux.win>
+Cc: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Milan Broz <gmazyland@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Yu Junzhe <junzheyu1@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
+Date: Mon, 28 Dec 2026 08:50:53 -0800
+Message-ID: <20261228165053.61374-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com>
+References: <20261227070123.46943-1-laveeshb@laveeshbansal.com> <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -63,29 +73,27 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Message-Id: <4jygwQ2264zPTVSV@mail.cy.dab.ac>
-Date: Mon, 28 Dec 2026 17:57:57 +0200 (EET)
-X-Synology-Spam-Flag: no
-X-Synology-Spam-Status: score=-0.101, required 5, FREEMAIL_ENVRCPT 0, FROM_HAS_DN 0, FROM_EQ_ENVFROM 0, FREEMAIL_CC 0, LOCAL_OUTBOUND 0, TO_MATCH_ENVRCPT_ALL 0, SURBL_MULTI_FAIL 0, MIME_GOOD -0.1, NO_RECEIVED -0.001, RCPT_COUNT_SEVEN 0, RCVD_COUNT_ZERO 0, DBL_BLOCKED_OPENRESOLVER 0, ARC_NA 0, MISSING_XM_UA 0, TO_DN_SOME 0, MIME_TRACE 0, __THREADED 0, __NOT_SPOOFED 0
-X-Synology-Auth: pass
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Hi Mikulas,
+Hi Ignat
 
-Could you resend this one on its own? It doesn't need 2/2.
+Thanks for the review.
 
-I tested it on a79543c10b20 in QEMU, with plain swap on virtio-blk.
-Successful resumes:
+On Mon, 28 Dec 2026 12:42:08 +0000, Ignat Korchagin wrote:
+> So maybe the optimisation for cbc(aes) belongs in the eboiv generator
+> code instead and the patch here just disables it for other ciphers?
 
-                                          before   after
-normal disk                                3/3     3/3
-signature hits disk, rest of cache lost    0/3     3/3
-writes after the signature fail            0/3     3/3
+Do you mean splitting this into two patches? One would use the AES
+library for cbc(aes) and the next would clear the flag for other
+ciphers.
 
-The failed runs all reported a successful save.
+> > +		clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
+>
+> Maybe use pr_xxx() here to notify the system admin that the flag they
+> configured is being disabled, because of incompatible crypto
 
-The last case is because the final swap map page is written after the
-signature, and its error is ignored, since fef9c8d28e28 ("PM: hibernate:
-flush swap writer after marking").
+Ack, will do in v2.
 
-Kevin
+Thanks
+Laveesh
