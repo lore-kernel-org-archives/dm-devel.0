@@ -1,49 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554254;
-	b=UlY0Nw+FlR2oIUvUlXCb6A6TAyDNk8vlExPF292jkPYPh0rN+85fGf1q43hI2G+qDgmz
-	 Yi+kZhE6Cs7DRBZRzpezJr5WpuHqY6OL2y0Nd2hWmR+fJVZ24+sm49NbxWxWvdSKZD6m7
-	 T7vxkbFntvStYsK78GOZMai3IAev1O2iaCqvy43XgGiVfPUM73agg+92QpQLlHuMPJy6L
-	 eJlwtaT1gycoNBr7eliQnhKHzNYnHUNVRYeHHrQOd5vCsNfiqbJQgW5mLOQ0AUC9sXjok
-	 UkGOO0RsJW4voyNSuBJfYzN9wlfC/b4NLHJZpAFQT+O6/EN9STS+D6B53BMfRYcHbWA==
+	t=1798556187;
+	b=gCJJQ9N19xWIdqkeXTtZn7yLMUMZr3VV0OPnb1t4dKbsThZVNUpJO4pMeK9rJ/MCa9rU
+	 UD7KkLz/rcIyz+A53hLmpoX/Lv+/2ryNndYzTX7io2qu8GedAyKMhURtOQOxwvNw+Ep1V
+	 eigjC2jykLZsuLMrSeSHtstjvOpzrEpg+j/egfYwwVC+yf5zTHbi5hSnnveBJUeCgxQcO
+	 ciFByPtV3apOghvpAPYHCCfT4pjkwOdC6TCauxzeQ/vXsPNkrtr0oFuinzCbfUjjp1jf/
+	 Hr3+cia+RPayMC+J5KiNfRiQNZoTrIVgB53fAk5Qz9xg4lecM/STnVwLMMP95eZlaSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554254;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
-	b=CLVO+0d/uNxGa9MnFyVKc8nmJEve+v6AnbvKbX+BxT5YWCaDkWdJyK/kBy46802qB31t
-	 XFhiSGb60h0cIDAp1GDJnneprMV0+qYSzdogFWOKHkaQwCixCBttYFrE6ufBn5zT9uO9v
-	 TMxLQxuyBO95NqPSGeHkMIG0/6eR71uaBm850CX3o7iPLN1vuaHDmuKuS7Ln+7lzYNvzw
-	 pZ1RgDgcT0VCEmIoD01sH0fLx4pFi3PgJAQkx3VrkqIRSIdKHbkTZs03l8ct74K2n8LmT
-	 uBeGdxHNsOtUgWUG5IxUnNBc5RZakGUZ3zdmzgfb646y4D2MEgxw38cwqQ01Vh/hcqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556187;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=OjTzzVyP75ad788gLyFacWzR+C8BoHLelNYjEP+02hY=;
+	b=IHYCjTH77oMx82Y9jiswhV+GQg/mwJ9s+eZepRMBECxWD+pts8yfDgP9/VARbdA11Xh/
+	 lwfr/5GWc/BLqRY40MzLAn9yeVi+4lSmUHk/UDLK9WojrM1Mvtnl/NK8zhEX8pO4jD5pA
+	 l33TqbLa34MG9mNToZZhoxYOtcOsTuCL6Bkn5ZzJC++UyeOnT7Tg4Y+Hsbi7eM1aDzChX
+	 B6LYjfpApcyBlJSy8eA45otMYFd8ndcVCcUNo4b/z2wLkpPKGpIBQlS+abQWOBV45XCnV
+	 fdjglr0Iw7qysRJf+7HP+7MQXi29tDowGpd3avachVh3UZlohX/LHPnp4O7gnOAe6Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 389B4606A31F;
-	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 669041F000D9;
-	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798554253;
-	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
-	h=From:To:Cc:Subject:Date;
-	b=Z6LJIVnvmen3B6u+bcBGxesZlyc8sBto8Vi+DpmAN8KD2smwnl7WjLi8Ng8+6j353
-	 RT4MHVDPncV9ufkQwN7UP5p5WYZTwh0fbxRC7pKn18CXp+8AAdJKZGpxpPR6HVNUUw
-	 O0i9SaIu0FWZ3I6t04L94bg08uDvheIhFMhpopLWxT7sF2PdR34x9S+4NqyiEWE9N5
-	 iSv5c+FluCsB0Xgp6ubJnpygYsDWpQAHtpySSLTlGI76quPEVvQ55RSE8X4jT96qg4
-	 EOpwu0uZa65iTjKPBYC4w12uTMLPYtsZHmh37EOLk2ov6zSzPvdy8LOuyCyQ3wxao0
-	 Fety/tKOOw7lg==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, <dm-devel@lists.linux.dev>, "Mikulas Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>
-Cc: nogikh@google.com, stable@vger.kernel.org, syzbot@lists.linux.dev
-Subject: [PATCH] dm: reject empty request-based tables on bio-based devices
-Message-ID: <d94ef8f0-22c0-405a-a29c-3048de56e77e@mail.kernel.org>
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 490B7606A31F
+	for <dm-devel@lists.linux.dev>; Tue, 29 Dec 2026 14:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
+ (Coremail) ; Tue, 29 Dec 2026 22:56:12 +0800 (GMT+08:00)
+Date: Tue, 29 Dec 2026 22:56:12 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: agk@redhat.com, snitzer@kernel.org, mpatocka@redhat.com, 
+	bmarzins@redhat.com
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [BUG] dm crypt: NULL pointer dereference in crypt_setkey() with
+ non-authenc AEAD cipher and integrity_key_size
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -53,86 +52,66 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
+Message-ID: <705eb0b.12bb7.1a2c24d41ed.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygDXe8oNyjNrUm+tAA--.20938W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcPAmsyS1sJRgABsM
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VW3Jw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
-
-In dm_table_determine_type(), the request-based verification path
-overwrites t->type with the live table's type when the new table's device
-list is empty. If a bio-based mapped_device is active and userspace loads
-an empty request-based table such as a multipath target with zero priority
-groups, the target retains its request-mode private state while t->type is
-overwritten from DM_TYPE_REQUEST_BASED to DM_TYPE_BIO_BASED (or
-DM_TYPE_DAX_BIO_BASED). This hides the type mismatch from the
-is_valid_type() check in table_load() and binds a request-based target onto
-a bio-based device whose md->queue->requeue_work was never initialized.
-Subsequent suspend calls multipath_presuspend(), which reaches
-dm_mq_kick_requeue_list() on the uninitialized requeue_work, triggering
-debugobjects and workqueue warnings ("ODEBUG: assert_init not available"
-and warnings in __queue_delayed_work() and __queue_work()).
-
-Request-only type inheritance already existed before commit 6936c12cf809,
-and it was restricted to a request-based live device. Commit 6936c12cf809
-moved that handling under the verify_rq_based label so it could also copy
-all_blk_mq. However, that move dropped the request-based check and allowed
-copying a bio-based live type. Later, commit 6a23e05c2fe3 removed the
-legacy request-based I/O path and all_blk_mq, and commit 953923c09fe8
-renamed the remaining mode to DM_TYPE_REQUEST_BASED. Only one request-based
-type remains, so compatible empty request-based tables no longer need to
-copy the live type.
-
-Remove the live_table type inheritance from the request-based path in
-dm_table_determine_type() while keeping the early return when the device
-list is empty. Since DM_TYPE_REQUEST_BASED is the only request-based mode,
-keeping the selected t->type lets is_valid_type() in table_load() reject
-incompatible bio-based devices. Valid empty request-based tables still pass
-is_valid_type() on request-based devices and keep the empty-device early
-return.
-
-For table loading, a live bio-based device with an empty request-mode
-multipath table is rejected with EINVAL, a live bio-based device with an
-explicit queue_mode bio multipath table is accepted, and a live
-request-based device with an empty request-mode multipath table is
-accepted, including table replacement. This has been confirmed in
-validation testing.
-
-Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
-Link: https://syzkaller.appspot.com/ai_job?id=c3ba3e76-0a32-4962-9555-e09a42e2acd4
-Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
-
----
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 48f25ab6b..a95a0ecc0 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
- 		return -EINVAL;
- 	}
- 
--	if (list_empty(devices)) {
--		int srcu_idx;
--		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
--
--		/* inherit live table's type */
--		if (live_table)
--			t->type = live_table->type;
--		dm_put_live_table(t->md, srcu_idx);
-+	if (list_empty(devices))
- 		return 0;
--	}
- 
- 	ti = dm_table_get_immutable_target(t);
- 	if (!ti) {
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+4oCLIEhpLAoKCiAgICBJIGFtIHJlcG9ydGluZyBhIGtlcm5lbCBOVUxMIHBvaW50ZXIgZGVyZWZl
+cmVuY2UgKGdlbmVyYWwgcHJvdGVjdGlvbgogICAgZmF1bHQpIGluIGBkcml2ZXJzL21kL2RtLWNy
+eXB0LmNgIChgY3J5cHRfc2V0a2V5KClgIC0+CiAgICBgY3J5cHRfY29weV9hdXRoZW5ja2V5KClg
+KSByZXByb2R1Y2VkIG9uIExpbnV4IDcuMy4xLgoKCiAgICBBbmFseXNpczoKICAgIDEuIEluIGBk
+cml2ZXJzL21kL2RtLWNyeXB0LmM6MTA4Ni0xMDg5YCwgYGNyeXB0X2ludGVncml0eV9obWFjKGNj
+KWAgaXMKICAgICAgIGRlZmluZWQgYXM6CgoKICAgICAgICAgICByZXR1cm4gY3J5cHRfaW50ZWdy
+aXR5X2FlYWQoY2MpICYmIGNjLT5rZXlfbWFjX3NpemU7CgoKICAgIDIuIFdoZW4gbG9hZGluZyBh
+IGBjcnlwdGAgdGFibGUgdmlhIGBETV9UQUJMRV9MT0FEYCB3aXRoIGEgbm9uLWF1dGhlbmMKICAg
+ICAgIEFFQUQgY2lwaGVyIChlLmcuLCBgY2FwaTpnY20oYWVzKS1yYW5kb21gKSB0b2dldGhlciB3
+aXRoIGJvdGgKICAgICAgIGBpbnRlZ3JpdHk6Mjg6YWVhZGAgYW5kIGBpbnRlZ3JpdHlfa2V5X3Np
+emU6MTZgOgogICAgICAgLSBgY3J5cHRfY3RyX29wdGlvbmFsKClgIHNldHMgYENSWVBUX01PREVf
+SU5URUdSSVRZX0FFQURgIGFuZAogICAgICAgICBgY2MtPmtleV9tYWNfc2l6ZSA9IDE2YCAoYENS
+WVBUX0tFWV9NQUNfU0laRV9TRVRgKS4KICAgICAgIC0gYGNyeXB0X2N0cl9hdXRoX2NpcGhlcigp
+YCAobGluZSAyODI5KSByZXR1cm5zIGAwYCBlYXJseSBiZWNhdXNlCiAgICAgICAgIGAhc3Ryc3Rh
+cnRzKGNpcGhlcl9hcGksICJhdXRoZW5jKCIpYCwgbGVhdmluZyBgY2MtPmF1dGhlbmNfa2V5YAog
+ICAgICAgICBhcyBgTlVMTGAuCiAgICAgICAtIGBjcnlwdF9jdHJfY2lwaGVyKClgIHRoZW4gY2Fs
+bHMgYGNyeXB0X3NldF9rZXkoKWAgLT4KICAgICAgICAgYGNyeXB0X3NldGtleSgpYC4KICAgICAg
+IC0gYGNyeXB0X3NldGtleSgpYCAobGluZSAyMzk1KSBzZWVzIGBjcnlwdF9pbnRlZ3JpdHlfaG1h
+YyhjYykgPT0gdHJ1ZWAKICAgICAgICAgYW5kIGNhbGxzIGBjcnlwdF9jb3B5X2F1dGhlbmNrZXko
+Y2MtPmF1dGhlbmNfa2V5LCAuLi4pYCB3aXRoCiAgICAgICAgIGBjYy0+YXV0aGVuY19rZXkgPT0g
+TlVMTGAsIGNhdXNpbmcgYW4gaW1tZWRpYXRlIGtlcm5lbCBOVUxMIHBvaW50ZXIKICAgICAgICAg
+ZGVyZWZlcmVuY2UgYXQgYGRtLWNyeXB0LmM6MjM3OGAuCgoKICAgIFJlcHJvZHVjdGlvbiAoMy8z
+IGRldGVybWluaXN0aWMgdmlhIHNpbmdsZSBETV9UQUJMRV9MT0FEIGlvY3RsOyAwLzEgb24KICAg
+IGNvbnRyb2wpOgogICAgLSBUcmlnZ2VyIHBhcmFtczoKICAgICAgYGNhcGk6Z2NtKGFlcyktcmFu
+ZG9tIDw2NC1oZXgta2V5PiAwIC9kZXYvbG9vcDAgMCAyIGludGVncml0eToyODphZWFkIGludGVn
+cml0eV9rZXlfc2l6ZToxNmAKICAgIC0gQ29udHJvbCBwYXJhbXMgKG9taXRzIGBpbnRlZ3JpdHlf
+a2V5X3NpemU6MTZgKToKICAgICAgYGNhcGk6Z2NtKGFlcyktcmFuZG9tIDw2NC1oZXgta2V5PiAw
+IC9kZXYvbG9vcDAgMCAxIGludGVncml0eToyODphZWFkYAogICAgICBSZXR1cm5zIGAtRUlOVkFM
+YCBjbGVhbmx5IHdpdGggemVybyBjcmFzaGVzLgoKCiAgICBTdWdnZXN0ZWQgZml4OgogICAgSW4g
+YGNyeXB0X2N0cl9hdXRoX2NpcGhlcigpYCAoYGRyaXZlcnMvbWQvZG0tY3J5cHQuYzoyODI5YCks
+IHJlamVjdAogICAgYENSWVBUX0tFWV9NQUNfU0laRV9TRVRgIHdpdGggYC1FSU5WQUxgIHdoZW4g
+YCFzdHJzdGFydHMoY2lwaGVyX2FwaSwKICAgICJhdXRoZW5jKCIpYDoKCgogICAgICAgIGlmICgh
+c3Ryc3RhcnRzKGNpcGhlcl9hcGksICJhdXRoZW5jKCIpKSB7CiAgICAgICAgICAgIGlmICh0ZXN0
+X2JpdChDUllQVF9LRVlfTUFDX1NJWkVfU0VULCAmY2MtPmNpcGhlcl9mbGFncykpCiAgICAgICAg
+ICAgICAgICByZXR1cm4gLUVJTlZBTDsKICAgICAgICAgICAgcmV0dXJuIDA7CiAgICAgICAgfQoK
+CiAgICBUaGlzIGNhbiBiZSByZXByb2R1Y2VkIG9uOgogICAgSEVBRCBjb21taXQ6IDc5YTkwNzYw
+OWQ1M2Q1Y2Q2NDViNDJjMTE1NTBkMjk1ZDQzYWJmOTkKICAgIGdpdCB0cmVlOiBzdGFibGUvbGlu
+dXggKHRhZyB2Ny4zLjEpCiAgICBrZXJuZWwgdmVyc2lvbjogNy4zLjEtY2Z1enotZGVidWdsaXN0
+ICMzIFBSRUVNUFQobGF6eSkgKFFFTVUgeDg2XzY0LCBLQVNBTikKICAgIHJlcG9ydDogaHR0cHM6
+Ly9wYXN0ZWJpbi5jb20vcmF3L2ZqZ0Z1bUhKCiAgICBjb25zb2xlIG91dHB1dDogaHR0cHM6Ly9w
+YXN0ZWJpbi5jb20vcmF3L1NVOTRoODZ2CiAgICBrZXJuZWwgY29uZmlnOiBodHRwczovL3Bhc3Rl
+YmluLmNvbS9yYXcvZnV6ZFpOaWcKICAgIEMgcmVwcm9kdWNlcjogaHR0cHM6Ly9wYXN0ZWJpbi5j
+b20vcmF3LzZ5Q3lZMzROCgoKICAgIFsgICAxNi4zNzQ2NDRdIE9vcHM6IGdlbmVyYWwgcHJvdGVj
+dGlvbiBmYXVsdCwgcHJvYmFibHkgZm9yIG5vbi1jYW5vbmljYWwgYWRkcmVzcyAweGRmZmZmYzAw
+MDAwMDAwMDA6IDAwMDAgWyMxXSBTTVAgS0FTQU4gTk9QVEkKICAgIFsgICAxNi4zNzk0MTBdIEtB
+U0FOOiBudWxsLXB0ci1kZXJlZiBpbiByYW5nZSBbMHgwMDAwMDAwMDAwMDAwMDAwLTB4MDAwMDAw
+MDAwMDAwMDAwN10KICAgIFsgICAxNi4zODk1ODldIFJJUDogMDAxMDpjcnlwdF9zZXRrZXkrMHgx
+N2UvMHg3NzAKICAgIFsgICAxNi40MTM1NTRdIENhbGwgVHJhY2U6CiAgICBbICAgMTYuNDEzNTU0
+XSAgPFRBU0s+CiAgICBbICAgMTYuNDEzNTU0XSAgY3J5cHRfc2V0X2tleSsweDE4NC8weDZiMAog
+ICAgWyAgIDE2LjQxNTg2NF0gIGNyeXB0X2N0cisweGViMy8weDNiODAKICAgIFsgICAxNi40MTc4
+MTJdICBkbV90YWJsZV9hZGRfdGFyZ2V0KzB4N2NmLzB4ZjYwCiAgICBbICAgMTYuNDE4OTEwXSAg
+dGFibGVfbG9hZCsweDMyNi8weDk0MAogICAgWyAgIDE2LjQxOTgyMF0gIGN0bF9pb2N0bCsweDUx
+Yi8weGIyMAogICAgWyAgIDE2LjQyMDcxMF0gIGRtX2N0bF9pb2N0bCsweDI1LzB4NDAKICAgIFsg
+ICAxNi40MjE2MjBdICA8L1RBU0s+CgoKICAgIEJlc3QgcmVnYXJkcywKICAgbGluZ2NoZW4gS29u
+Zwo=
