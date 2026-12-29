@@ -1,78 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495036;
-	b=TMAL0jWj9vQVauqtUvOPqdfGeT7cVtVuYrpiL2eRGBMNd4Xsz9JfaY2IwUBrpMfci2IU
-	 xWnJBB6bFv6RmvMmzKbiyHr6SG6CY65APR7mVBSqlp+jzPAt/ZlxOEoMk2Xefz5rXiUx1
-	 mL6x5XwxdoD9oERWnbd63KypjE3fJjePrYJ0PJ/7QCf0YKXuWvjzAbSpJfz1ol2zS9a3A
-	 Yrtu9fzLVic3sHDKTZVFEjZ4EUznqVFSphpY3T8fSgqABM6tSxaNsLRar6B6zoL5FlXyf
-	 Rj546lgtI/HiItfWSufBWDeRhQxGxZ6+sPaEwIDbJHh6L127UbW0cHG1HQ3TWXFomMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495036;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y0SLNdG0WV08CH+YRnhFWPcfW12YDjAE9Z0U/w2tdE0=;
-	b=rewxtYeY4nk/NLGaNO6Wko3hzGvDF31WlnUcIQBGizBR8jOVoyCy5HNIBAbok/jKpv7i
-	 7CFgMFiZ+I5HxxjgEFSBQzmsHDmOvGh88ckgwShAtf+93thl5mwMuiP7O2rd3T+/BBeiy
-	 +TW15XJXBLShWV3eDSgMscZW2o1T1lZbGklYnk9u/17leUfGqtDu5HXY+q2V3g1C50JiR
-	 Ey/3hmHhR0mLCVatu3kTZf/Zl/6i1QRTYL80wyr4p44bhdIIbMP4nz/lGI0o+VlJGjG3j
-	 50koHyekLqWjl63LKFqHCNmr4GzNLZ6gL+ktIKpLpz9vvqW4NuuCFnoL7K1MA0CH8lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.win;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798525691;
+	b=FlalhQ09W+XXpuCUjXCF0BKcjPvlUapgNhrN7vSudbXB12Dyj+N1j5MbOH5/5r8zf0u1
+	 xdqRkP7APniKB3ABOsZ3JzHQFEzlpSoH9kcKuH4UrRINwPAobv5eCAIr3nYHyStvaE/N9
+	 uHdCRqoR3NgLRaUDo6h4CjXw4BOzkoCsOu2izkNom2kMzInncBCkGkJn9jPqASVasgm+c
+	 DW1y2pUn9ZoKbEij4sNdiNfCFVtEDnYTN2c3OYhP6dALFFPZ7LQlkMworbWxqb1hyFvvE
+	 35WkPZfNDVlsrnau5ECZJruosn28uJc5PPKUrN/7vTOHYqF9FdgVZxxWzTpW/qfak2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525691;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=fNzVhbccRCN1ap1Zwn9lu2Kz6wblgYm9s/LZ5IMcDnI=;
+	b=wPv9X9bI8o2BaZqdb8B/5Bk2B4SAFoS57Nnx+rkA1EVxydhBRLKWxf2jCN0qFEN9HrIT
+	 33bBhfjYEd4xFecgLTqYooIXL5arNgJ9aTah5Jk+F8rLXfVoZdEITZIfvGXdQGLQlwfO/
+	 a0k630SY0IIXb5051mC7Xl0rVeozqY7W01z/dX1sILZbLe9d49Te5IiBGn/uifQiUlrw/
+	 ongcxtuZomWCaI/wGVlSEdmkWGDuvqTot9yS0CObulzW4YFwuYNbr7U1LrC6abRc2jXLT
+	 VcZjgCSO3q8JubB/v7cU4gCAn4vaDPel8WjZQElB3f/44yLdW6g+9rPaZnCE3JkwK3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=F4OSFqNU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCF6606A335
-	for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 21:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCF6606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.win
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8664d69383eso4075821a34.3
-        for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 13:57:16 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798495035; x=1799099835;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y0SLNdG0WV08CH+YRnhFWPcfW12YDjAE9Z0U/w2tdE0=;
-        b=fwyFz/FdMDgiz07NYCWIzHE5lfZy+4wBVT11PtVMukXEqhuZK9m4LDvVMD9GYrHSf+
-         eQOv6uyl7ujDqCUpOx0JI7rCQUn3ySA1M6iMIWz590i3AhPT4httG7UpqCvr9uA6ksZ1
-         tlQvZe1DzRETlPl1L3RoPb1LdlB9g/0unB9SwHOIPbI2MeQ77ffm0ycTTM7es1wykwVG
-         tGvmv7lJJseFaPPnrWrZvi2ZjrW1czOLKek/2jTzB1HEteVnXGWDT52E9/DQeKzE8ohe
-         ut3SBtQAoH93mFwcjEirG/ilR76mTYq/PEwHznXeYIq1oEj5hQlhBdN2mR9nqQ9q5Jgj
-         W9tQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0x5yXtTxqg0j04eAySEF9KLge8SUOCxvG8MtOFFWxNZlCydiKzD5viIJCme4dHDSZwRSrQK5YAQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHpO2ts2pk5bCDcU94GOhXzWDfag5erNDqU8DfJTxdC0gZ4jTeD
-	YLvivPuCIcWwZe5Sk9XSlJD2eqXraBlV2z0AkGk9dxiGXf1UP0IwFMcvOde1w7foJe8=
-X-Gm-Gg: AZFdTZfe6iPPKu73TGvYxODS9R97V+e9P3+qoxYwuNLXNU1Kh5KJU0Z4wEKwRgCkSc4
-	NQWF2AwYdHX7Q4GA4FLD7Zs4rJLhfn0xVTTic7b7jtuY5W7ar8vwk7ooL67LLjxO3xDhMNrrfnD
-	FlVC9eX9N/zrThDsdR40wUlUrK87gYmmfFmuZm5gqPPEgiwoUES1mvqL/HccJOR+JKlHZAc5/4y
-	XKPJva3C6Ll4yXoXiLRxYJ7IpARQkoln8LvKOkcjn3gGfdMqggjt+nFum+CDouVnG0qQQQ7R2/x
-	fBRdtaDP8vu7FX3uuTQI70T2uO/fBOZ4EQp81WU7sYNYMI7on+fu2XUnlz+zQv69alDEXrtxOmO
-	pyAIv9lBSadjuHLc4hO/b+PtUzj7tNtm7OUiNUmDWwGpgBMJvke4Ay1zPESVYxKdT2L+TCisca0
-	nqA+/UP+CwTGSQ+DcbRlUCtXs/atV80oQFKzgkF7kuWdb/1Dj7EBbtsriHERRCFdcRM2mioG+V8
-	QUajSM/GGYJ/iysLZ2wnX9K1aGyfOQiaL3XboSVObBJFp+wy5zob0grRDqU20Uzc6l2HcEBEQb+
-	imFzeF4KoDBWoZOBPaz4AC/8mU9NcxITZcqL1Z1L1OFVvrZbE7EYegY5mMQtV9koJ4Dl8DQJp5l
-	F/9Eh+A==
-X-Received: by 2002:a05:6820:f48:b0:72c:7084:600e with SMTP id 006d021491bc7-73ac3e114dbmr14529632eaf.16.1798495035147;
-        Mon, 28 Dec 2026 13:57:15 -0800 (PST)
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com. [209.85.161.42])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18984797eaf.8.2026.12.28.13.57.14
-        for <dm-devel@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 13:57:15 -0800 (PST)
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71ec031ae62so3131327eaf.0
-        for <dm-devel@lists.linux.dev>; Mon, 28 Dec 2026 13:57:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFXWzGgeuaagwb9H0zyo6A/Du83BQOeLizBA9LS5oLZUJt/I2MR4lVD3ewDv7+awVok7DcgED1E3w==@lists.linux.dev
-X-Received: by 2002:a05:6820:216:b0:716:c1ed:fbd1 with SMTP id
- 006d021491bc7-73ac5af123fmr16464855eaf.47.1798495034103; Mon, 28 Dec 2026
- 13:57:14 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6655F606A31F
+	for <dm-devel@lists.linux.dev>; Tue, 29 Dec 2026 06:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6655F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=F4OSFqNU
+ARC-Seal: i=1; a=rsa-sha256; t=1798525685; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=HI3tBTwUyuddk95gmVwNJKIyrrT5Og3kL5qiTB6wFufdlmqBS1YwUVbKIFifPYmNUe1T9cqxuuLXfE6nOHdmTP5XRrLb8XnHUKw4MQpr+/QpJSpwuRph3+9vPd3biaiZ4zR9XuY+8oA3o3qKd1OzWd+vL7yYWDn0qhTvZ5G2fFY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798525685; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=fNzVhbccRCN1ap1Zwn9lu2Kz6wblgYm9s/LZ5IMcDnI=; 
+	b=divqNiTJ/XwVbrxSCxAKmwtjkOh3W5jHnoWanae350/NdRS/l85lmzd5zNLMFwhupYyiAdO1nvpmQ+9o3wQRUfFZe8p2kMPDn+Cfc4nBQ8scx9VWw71I2Iq4XESC3PK2mAVDn+fV4gb2TlmbsIIDomaJwrib2UuGkzCy1X/Lmas=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=F4OSFqNUbmzSa9snq2aEVllrEWq5M2W9Cs/m7KaiWeeYt5Yk8EK+4IVoWJe5XRBhAoDkR/LR1Exz3Lb3v180WxKPPOFGBSUOQQYmMeEQ/PSz+YOAzyHDCLD5/FPz7RpKZa7Z9bXWjA3GYeEso30hR1GwZMu0ZeTMTJDQCOntPl8=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=fNzVhbccRCN1ap1Zwn9lu2Kz6wblgYm9s/LZ5IMcDnI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798525679536216.69954501385882;
+	Mon, 28 Dec 2026 22:27:59 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Milan Broz <gmazyland@gmail.com>,
+	Ignat Korchagin <ignat@linux.win>
+Cc: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Yu Junzhe <junzheyu1@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
+Date: Mon, 28 Dec 2026 22:27:57 -0800
+Message-ID: <20261229062757.86337-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <05af0ce5-395c-4b14-be3d-25ecab54400b@gmail.com>
+References: <20261227070123.46943-1-laveeshb@laveeshbansal.com> <05af0ce5-395c-4b14-be3d-25ecab54400b@gmail.com>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -82,50 +73,22 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
- <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com> <20261228165053.61374-1-laveeshb@laveeshbansal.com>
-In-Reply-To: <20261228165053.61374-1-laveeshb@laveeshbansal.com>
-From: Ignat Korchagin <ignat@linux.win>
-Date: Mon, 28 Dec 2026 21:57:03 +0000
-X-Gmail-Original-Message-ID: <CAOs+rJVGg-8xr6igQkYGMdX9vpKJrLh2ss+OoZCh-_h8tYVh8w@mail.gmail.com>
-X-Gm-Features: Aa3M54o41cTr-FXCbDoLwo_Nf8J-og_yIyzvfMHdhlkTFD3h06trzUoFMIfiPRM
-Message-ID: <CAOs+rJVGg-8xr6igQkYGMdX9vpKJrLh2ss+OoZCh-_h8tYVh8w@mail.gmail.com>
-Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
-	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski <bmarzins@redhat.com>, 
-	Milan Broz <gmazyland@gmail.com>, Eric Biggers <ebiggers@kernel.org>, 
-	Yu Junzhe <junzheyu1@gmail.com>, dm-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Mon, Dec 28, 2026 at 4:51=E2=80=AFPM Laveesh Bansal
-<laveeshb@laveeshbansal.com> wrote:
->
-> Hi Ignat
->
-> Thanks for the review.
->
-> On Mon, 28 Dec 2026 12:42:08 +0000, Ignat Korchagin wrote:
-> > So maybe the optimisation for cbc(aes) belongs in the eboiv generator
-> > code instead and the patch here just disables it for other ciphers?
->
-> Do you mean splitting this into two patches? One would use the AES
-> library for cbc(aes) and the next would clear the flag for other
-> ciphers.
+Hey Milan, Ignat
 
-Yes, but I would agree with Milan that if the only reason for this is
-to provide compatibility with old bitlocker we should just simplify
-the whole thing.
+On Mon, 28 Dec 2026 19:42:44 +0100, Milan Broz wrote:
+> Elephant and eboiv were intended to provide compatibility with AES-CBC
+> BitLocker. No other mode than CBC (and perhaps even no other cipher
+> than AES) should be used with it.
+>
+> I think we can limit it to this if needed.
 
->
-> > > +           clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
-> >
-> > Maybe use pr_xxx() here to notify the system admin that the flag they
-> > configured is being disabled, because of incompatible crypto
->
-> Ack, will do in v2.
->
-> Thanks
-> Laveesh
+I looked into this. The limit would be a breaking change though. For
+example a plain dm-crypt volume using aes-xts-eboiv would no longer open
+even without no_read_workqueue. I want to double check if we are ok with
+it.
+
+Thanks
+Laveesh
