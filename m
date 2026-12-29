@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549217;
-	b=CDEwMJQpfBsScS0cJoE73AWUsHloFMlh3V2rExgrUQE5JUIWTcWairX4K/S/PkYUBXIJ
-	 gjeNekLBDesDQk4TwY37vkCi2lzi+YUC+eY2r0WnLUkGZA28vJhKReFvcjPuIo+2YSfv2
-	 tj+SdV7cTRV2CsIb82QK0ejq/RDl3DWM6tWgwcwCdJ1/4cL9CuqcGinSr8NVTX/dndGO5
-	 1WYvlZO0hP7vmFjfYj06X7a81zHmdWruY1VxtPmYjnUQFxoeM688TbrPopyXff4tPsVUn
-	 JuF/M8hGYOaE9jAHztxVXJcFD0+fz0hLzP7kRMIgtDrTSf0mRRQ3waLzOv9QryQMiwg==
+	t=1798554254;
+	b=UlY0Nw+FlR2oIUvUlXCb6A6TAyDNk8vlExPF292jkPYPh0rN+85fGf1q43hI2G+qDgmz
+	 Yi+kZhE6Cs7DRBZRzpezJr5WpuHqY6OL2y0Nd2hWmR+fJVZ24+sm49NbxWxWvdSKZD6m7
+	 T7vxkbFntvStYsK78GOZMai3IAev1O2iaCqvy43XgGiVfPUM73agg+92QpQLlHuMPJy6L
+	 eJlwtaT1gycoNBr7eliQnhKHzNYnHUNVRYeHHrQOd5vCsNfiqbJQgW5mLOQ0AUC9sXjok
+	 UkGOO0RsJW4voyNSuBJfYzN9wlfC/b4NLHJZpAFQT+O6/EN9STS+D6B53BMfRYcHbWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549217;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eB912V3F8bXStyjDnzKOEyre+iBymUhNFaUzeFpvF70=;
-	b=xV1YsOlTu3qwszUMPkfDGXBEnk4GEkb1jd6UrY/QTNiVDW5wntPjN/OEMRJ3FAvX1xcJ
-	 BGjsZejYrlFgKYelWOz4YBNQ96NWdNC8wt2LLZDoF0BCbzQzRB8ihfwWMru8C3H/aPfkE
-	 l11WdYdzhBt/5JJQPeOc/EJF7Vn86aHBJngwgZ+kUnNH4mCXzjQqLHc+ry0hCW1UWM4ii
-	 cPleF5jH6toD1LtiZVTRf9Wist+AI032Jny4jf/lsV7CxAVPAY5UW8gBg/tAGPU+yxS1u
-	 UZ7tRqLw8P5sKzpL+wa/QDJGHlwxaWqQn6CpQv1RWvJ92x0nQVm2/A3t9vstrZOXT+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554254;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
+	b=CLVO+0d/uNxGa9MnFyVKc8nmJEve+v6AnbvKbX+BxT5YWCaDkWdJyK/kBy46802qB31t
+	 XFhiSGb60h0cIDAp1GDJnneprMV0+qYSzdogFWOKHkaQwCixCBttYFrE6ufBn5zT9uO9v
+	 TMxLQxuyBO95NqPSGeHkMIG0/6eR71uaBm850CX3o7iPLN1vuaHDmuKuS7Ln+7lzYNvzw
+	 pZ1RgDgcT0VCEmIoD01sH0fLx4pFi3PgJAQkx3VrkqIRSIdKHbkTZs03l8ct74K2n8LmT
+	 uBeGdxHNsOtUgWUG5IxUnNBc5RZakGUZ3zdmzgfb646y4D2MEgxw38cwqQ01Vh/hcqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GikGps6Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFB0606A684;
-	Tue, 29 Dec 2026 13:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 389B4606A31F;
+	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GikGps6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEBF11F000DA;
-	Tue, 29 Dec 2026 13:00:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 669041F000D9;
+	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549216;
-	bh=eB912V3F8bXStyjDnzKOEyre+iBymUhNFaUzeFpvF70=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GikGps6ZsK2mo/PxxGVxsboST2U41uQxtra+XC/j5l/Z+pgRUipK1ltjgye5Hjap2
-	 z52kwiwcoLtPgOpgjQlTLrFd4pfGkaL3fAwH03NTRXUibjQE/gX8RZJo1wfE73ER9S
-	 kSmqyv20LPfVa/rrrobMg8ZlamWkR8+7ZC/nUjzvA4LuRNk52s7fw8IwTUmjFv8pQV
-	 EuE8MOp697J20+ABF+2vGfiSfWG8jwsw+Nx1nMBoq0egRn81yL/NhSahcF32NcDdLw
-	 Y14HUl+94323D68d+ap2zeYrIya7+fGMNagqcemvyHOT5sz8DfX4KpomtsZqzdfXjO
-	 KNvSZKfcT32+Q==
-Message-ID: <sashiko-outbox-291551@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] dm-verity: keep restricted keyrings across
- module reloads
-Reply-To: sashiko-reviews@lists.linux.dev
-To: luca.boccassi@gmail.com
-Cc: keyrings@vger.kernel.org, brauner@kernel.org, dm-devel@lists.linux.dev
-In-Reply-To: <20261229124831.1309521-1-luca.boccassi@gmail.com>
-References: <20261229124831.1309521-1-luca.boccassi@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798554253;
+	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
+	h=From:To:Cc:Subject:Date;
+	b=Z6LJIVnvmen3B6u+bcBGxesZlyc8sBto8Vi+DpmAN8KD2smwnl7WjLi8Ng8+6j353
+	 RT4MHVDPncV9ufkQwN7UP5p5WYZTwh0fbxRC7pKn18CXp+8AAdJKZGpxpPR6HVNUUw
+	 O0i9SaIu0FWZ3I6t04L94bg08uDvheIhFMhpopLWxT7sF2PdR34x9S+4NqyiEWE9N5
+	 iSv5c+FluCsB0Xgp6ubJnpygYsDWpQAHtpySSLTlGI76quPEVvQ55RSE8X4jT96qg4
+	 EOpwu0uZa65iTjKPBYC4w12uTMLPYtsZHmh37EOLk2ov6zSzPvdy8LOuyCyQ3wxao0
+	 Fety/tKOOw7lg==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, <dm-devel@lists.linux.dev>, "Mikulas Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>
+Cc: nogikh@google.com, stable@vger.kernel.org, syzbot@lists.linux.dev
+Subject: [PATCH] dm: reject empty request-based tables on bio-based devices
+Message-ID: <d94ef8f0-22c0-405a-a29c-3048de56e77e@mail.kernel.org>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -60,74 +53,86 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 13:00:16 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] keys: missing KEY_FLAG_INVALIDATED check in
-  keyring_restrict()
---
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
 
-commit 3bb2cfca5f76eb5ad53f8a7f2d5b98391d92a1ee
-Author: Luca Boccassi <luca.boccassi@gmail.com>
+In dm_table_determine_type(), the request-based verification path
+overwrites t->type with the live table's type when the new table's device
+list is empty. If a bio-based mapped_device is active and userspace loads
+an empty request-based table such as a multipath target with zero priority
+groups, the target retains its request-mode private state while t->type is
+overwritten from DM_TYPE_REQUEST_BASED to DM_TYPE_BIO_BASED (or
+DM_TYPE_DAX_BIO_BASED). This hides the type mismatch from the
+is_valid_type() check in table_load() and binds a request-based target onto
+a bio-based device whose md->queue->requeue_work was never initialized.
+Subsequent suspend calls multipath_presuspend(), which reaches
+dm_mq_kick_requeue_list() on the uninitialized requeue_work, triggering
+debugobjects and workqueue warnings ("ODEBUG: assert_init not available"
+and warnings in __queue_delayed_work() and __queue_work()).
 
-dm-verity: keep restricted keyrings across module reloads
+Request-only type inheritance already existed before commit 6936c12cf809,
+and it was restricted to a request-based live device. Commit 6936c12cf809
+moved that handling under the verify_rq_based label so it could also copy
+all_blk_mq. However, that move dropped the request-based check and allowed
+copying a bio-based live type. Later, commit 6a23e05c2fe3 removed the
+legacy request-based I/O path and all_blk_mq, and commit 953923c09fe8
+renamed the remaining mode to DM_TYPE_REQUEST_BASED. Only one request-based
+type remains, so compatible empty request-based tables no longer need to
+copy the live type.
 
-This commit moves ownership of the dm-verity keyring into the keys subsystem
-so that a restricted keyring survives dm-verity module reloads, and
-serializes keyring_restrict() against revocation on unload.
+Remove the live_table type inheritance from the request-based path in
+dm_table_determine_type() while keeping the early return when the device
+list is empty. Since DM_TYPE_REQUEST_BASED is the only request-based mode,
+keeping the selected t->type lets is_valid_type() in table_load() reject
+incompatible bio-based devices. Valid empty request-based tables still pass
+is_valid_type() on request-based devices and keep the empty-device early
+return.
 
-[ ... ]
+For table loading, a live bio-based device with an empty request-mode
+multipath table is rejected with EINVAL, a live bio-based device with an
+explicit queue_mode bio multipath table is accepted, and a live
+request-based device with an empty request-mode multipath table is
+accepted, including table replacement. This has been confirmed in
+validation testing.
 
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 7143f3079d200..18b881d1be331 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
+Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
+Link: https://syzkaller.appspot.com/ai_job?id=c3ba3e76-0a32-4962-9555-e09a42e2acd4
+Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
 
-[ ... ]
+---
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+index 48f25ab6b..a95a0ecc0 100644
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
+ 		return -EINVAL;
+ 	}
+ 
+-	if (list_empty(devices)) {
+-		int srcu_idx;
+-		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
+-
+-		/* inherit live table's type */
+-		if (live_table)
+-			t->type = live_table->type;
+-		dm_put_live_table(t->md, srcu_idx);
++	if (list_empty(devices))
+ 		return 0;
+-	}
+ 
+ 	ti = dm_table_get_immutable_target(t);
+ 	if (!ti) {
 
-> @@ -1071,7 +1072,9 @@ int keyring_restrict(key_ref_t keyring_ref, const c=
-har *type,
->  	down_write(&keyring->sem);
->  	down_write(&keyring_serialise_restrict_sem);
-> =20
-> -	if (keyring->restrict_link) {
-> +	if (test_bit(KEY_FLAG_REVOKED, &keyring->flags)) {
-> +		ret =3D -EKEYREVOKED;
-> +	} else if (keyring->restrict_link) {
->  		ret =3D -EEXIST;
->  	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
->  		ret =3D -EDEADLK;
 
-[Severity: Medium]
-Should keyring_restrict() also check KEY_FLAG_INVALIDATED under keyring->se=
-m?
-
-keyctl_restrict_keyring() checks for invalidation in lookup_user_key() befo=
-re
-calling keyring_restrict().  If key_invalidate() runs before
-keyring_restrict() acquires keyring->sem, restrict_link is installed on the
-invalidated keyring instead of returning -ENOKEY:
-
-CPU0                               CPU1
-keyctl_restrict_keyring()
-  lookup_user_key()
-    key_validate()
-                                   keyctl_invalidate_key()
-                                     key_invalidate()
-                                       down_write_nested(&key->sem, 1)
-                                       set KEY_FLAG_INVALIDATED
-                                       up_write(&key->sem)
-  keyring_restrict()
-    down_write(&keyring->sem)
-    keyring->restrict_link =3D ...  <-- installed on invalidated keyring
-
-For dm-verity, key_register_dm_verity_keyring() grants KEY_USR_SEARCH witho=
-ut
-KEY_ALLOC_SET_KEEP, so root can invalidate .dm-verity.  If that races with
-sealing, key_unregister_dm_verity_keyring() retains the invalidated keyring
-across reloads and KEY_SPEC_DM_VERITY_KEYRING lookups fail with -ENOKEY.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229124831.1309=
-521-1-luca.boccassi@gmail.com?part=3D1
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
