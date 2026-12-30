@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798607370;
-	b=k4LQUUPQ7XKtoEbPS3Az7d2X+z9TPQCiHfp1Aiinx7QSn3duhu624IhYFzEa6kWas5M/
-	 v7c98RVSbSqzbTfst1YDCtCNW+IdxRzYw3cB/nQfd2oBswM+an3VwLz178aYxBU2NHMNt
-	 TBRaT6NRoJJD169Szo0vJ6OjotqJIHobtChXXXNzowp0VU54GC3sVwMzih5DJGHeKOczx
-	 XyMQGWOWgolQLjX5+qT8TEap+yVqGLF9oSwh/HrLISQRoJpk1H0/Pr4LmCp40k/mOXp5X
-	 /9ZAvXAq76QyUSuX7hnHhy7qdPP1C3imgf/cD/q1sPbVIInJWLC6GRTd6ln6jpDOm8A==
+	t=1798655366;
+	b=0UdgIJzTmGJPDR9QDzV5mC7IhzcKcfdqHe7HkoSe0kNU8tta8pnBudaOwDcghVvh49Vy
+	 sGfUcdWnaEmqy30AHE+O+KjkTUzD8gdropCxqOy61PlurTe6FhEPXnJS4vbTktX7TetMW
+	 u5V/bNgHttJGkm01Ess4yUhgz+fU2NmKUnyWEDpG7OqYSMtCGs9MrBEK2hMJK6f1iqCTs
+	 BXcNXn2sZPfQ9aIwhm7nUf7QHhPvp+SEUrfF6Ys9ggaRMoOLnZG78s81cdEVqVjs4+X1j
+	 FWXzV5OYlJ5BQ4ihaU91qqxToeXrM3T64x47LDuo9NTuEbXbQzksfUUBj8wb9suq1qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798607370;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hycDyNlVvrbaKtZXbyp5ZJ08Nkof+tgHrx4+sAHIwek=;
-	b=dbMhjaC+wwFdLBmaTVsWbrFmgQG6RL8rkRehidYBd2AbpAFOrUMGWGHsv8FsxUeb5jcG
-	 nHoMgD4tiBYWZIAukHgGNkfuGZdRwT/6m+qRECRcHETmHfbAsB049SV9NCL2XbhvOFxz2
-	 FqeP635q+X/Z17F1ydKO5F+kFxrixRdX9eM+DqE/YLOwxUMoEC2H6r20zvytLShdnUq9X
-	 niXpXQcy3TxlxSH+o4p/p0gpk+giWCfYdZBR1BRNTl2PWBa+FkYudw0ufiljUMyVuCliZ
-	 l6HiVNxWKrTG8SfJbxM106OxHVSQDhotgGloxukU1pA91SIQfyWvS5NjlYJ1kYbRDxg==
+	bh=uLCTd2pJAadhP+79SziPXArmw6VHcmU7gfeieMLRJoQ=;
+	b=FPo0BdQCqqNJViniuBnxzoGN3dLsPW/1qg5ihm8+GmpTUYgybn8vqCVq7e6sQfVAE9i8
+	 hhAc4shFKaCjVZpwXbaNzhGq0lPDBL16csdobkJs9NmHdsVR3FVXuvGf2rDL+04rYJkZs
+	 zr9hH/Jmbt2AadZQXJkfF72L/ZU2JdGpe9+tyvKCirvlBF7cDqHkQM7mQfFzjcGWRqd4W
+	 TZE5dSaqZn1OSESn0tQUic3E8pxl5a2QnTe+trzpwwNzHHynXpMR947ydAu+8YonRwQ5c
+	 KZon/9luM5HMK5j7K2LwCVLWIOsY9GIx3FjooVw9aSiHUjppfP59mXS8GYStR68XyWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=ZZbA38vp;
-	arc=none smtp.remote-ip=51.250.60.161
-Received: from forward101d.mail.yandex.net (forward101d.mail.yandex.net [51.250.60.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbo7BhfW;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846FF606A31F
-	for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 05:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 846FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268B6606A683
+	for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 18:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268B6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=ZZbA38vp
-Received: from mail-nwsmtp-smtp-production-main-14 (mail-nwsmtp-smtp-production-main-14.yp-c.yandex.net)
-	by forward101d.mail.yandex.net (postfix) with ESMTPS id E4718C004D;
-	Wed, 30 Dec 2026 08:09:17 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-14 with ESMTPSA id F9fixt3heGk0-UURif8AT;
-	Wed, 30 Dec 2026 08:09:17 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1798607357; bh=hycDyNlVvrbaKtZXbyp5ZJ08Nkof+tgHrx4+sAHIwek=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=ZZbA38vplbuaJ4UKiLBsIZVkE9TIvfqXj4F4TL0f3oxvvjXykjBaJHIfE4BUjAfs4
-	 xQyh9E+g1ZRVLpc4jVVgry4RpRTkPS961GKxwYO2Tdoy/867LZblJAEgW2ZWfO7Wcp
-	 wbPoAiZWRoA7Q+rRJ1JhZ0aaKBwj6ZEgbEJe4ock=
-Authentication-Results: mail-nwsmtp-smtp-production-main-14; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Taiqi Ding <yinshibai114@gmail.com>,
-	dm-devel@lists.linux.dev,
-	Dmitry Antipov <dmantipov@yandex.ru>
-Subject: [PATCH v2] dm-io: do not submit an uninitialized bio in do_region()
-Date: Wed, 30 Dec 2026 08:09:14 +0300
-Message-ID: <20261230050914.1174824-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbo7BhfW
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa699ce1cso12490485eec.1
+        for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 10:29:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798655365; x=1799260165; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uLCTd2pJAadhP+79SziPXArmw6VHcmU7gfeieMLRJoQ=;
+        b=dbo7BhfWqGJaXBALl0ms0oqKU01VAiqH1iI5sgDdPX1Cva2ZhMvJbcyw3/VJspmGqL
+         z3XIOZ7NmHSVALdDUWotGyJEB7Go6ctdd4YTuVHNumdPS8EZclg0v+v2yPvXmWU7Lxqy
+         Gg4qAn9jGO++TIPRamepPkG+vj8vISfsc8M34A8sIC0GeD+YopRxNCrh6wPBnzIh6jnZ
+         ZTna+pZd/m1lasAFtn60YysgOUzp4iiczWsGneo61q2wJkPE+oP1RAwl5zl4NLPHkeTp
+         zQpVvA+d/w2Ix9vWrDFZ840mgbQt/tP2F0EQiVgF8DnlWigwySlDGNCh4prYJG649yce
+         PDqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798655365; x=1799260165;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uLCTd2pJAadhP+79SziPXArmw6VHcmU7gfeieMLRJoQ=;
+        b=HUobDkSvwav0j2vpbLB4i7pFjXnERdn4KqhPmU3h9MiqbSR8r2lDe1KEwVcqQgkw06
+         9a4U5TSmwsuidRJGs3w0ypoWODbXE8sYDcyDbIxjXax1O1fxpAP7poOpDESssqgEX/Lb
+         hUdfOqsveLi0XotW9G4JAClTbgPlcWjseh7w6ij/tKgIQ7vbFBU1Rkc3CU6qZhrpafmb
+         espqWgZbmOUnkLRwtK9MokXYc0IrGEXjB3UPF69uGxcHXBjIlpPpIw+XChoE34e4N3au
+         pylGXBLl0Y33/mQuZ7D9Wst45owcF4OQUQyJhP/wNWzIJ70OpeM7K0bnNJXkEW3JYQXX
+         6xcQ==
+X-Gm-Message-State: AB4q+uE2qjytyanEc2TcYkLusaMZkXnrgsVRv5K1ELf2tpp2O9CDWGhI
+	5aGBX/AgCYPUVfiHyZunvG/ZoG3i3Q/3ayw5Imlg+uzUZRFvlR/l0I0j
+X-Gm-Gg: AZFdTZdmhB/KQrjbpQ7O1T9FIm4GNcmRcA+5GbwEyXfc5cAIHunZucBsjEi31f1QVK1
+	Mss8quate2oaFsX/MYKqjkcfMiDHT4pWKjscjzyiFWLZUD5vXVBjRg5GIfRrMejdaE0qqj+shZT
+	jTMQJumZ1Q/V+tOxcvC4GzJ83CP3bHKm7hNW8ZDRo8+7LH4bvO5EG3ryg+3ahyR47hPDIvvVv/v
+	2G5sBJOGqksl8vNTLgykeMwFgzaFDb9glU3xlpjnlGpuwNZ5dqq9PHOg2mqPi2wciuplNoC5udU
+	8xchg6HxLQo6ZXhTidinpOQg+Cszmp5sT0bsDgBTltNJ4qgk9t1WYHMKH9voGqH+Lzxvk3iDXtI
+	8q0wCzKj5S4p71R6pbvHee8CpaOJcny2M2dAD4lC+qadlcpSTz+Pvnuyg7SX6hLFexNWeNENRbl
+	EQNL8hE3aQQiI/KfwkIh4PBSlJ6BCXWFiJkyXu2DYqQ4dhnkHXJaEgDz0djV1qbUnTMpQaO5UIQ
+	TLJVudYsWZTm6yqGV5aPerIWjP1P0pcY2mDazrKkOB+M5Bcr1pcPgI0kAHNRp7zCSyEASLU96pK
+	fVLCxlirxFWVbJhdb71ItZlyi2YcaqCwwHKMGCQxmH0gqfPdHoBCJvpVZXGsJ41rMjsnE12tkhC
+	bpMyO
+X-Received: by 2002:a05:7300:7312:b0:38a:bdf8:e70b with SMTP id 5a478bee46e88-38b278c53e8mr35788580eec.24.1798655364609;
+        Wed, 30 Dec 2026 10:29:24 -0800 (PST)
+Received: from localhost.localdomain ([155.69.193.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm85393937eec.0.2026.12.30.10.29.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 10:29:24 -0800 (PST)
+From: "Yaoqi Guo (NTU Singapore)" <ianwalls0903@gmail.com>
+To: sashiko-bot@kernel.org,
+	mpatocka@redhat.com,
+	bmarzins@redhat.com,
+	snitzer@kernel.org,
+	agk@redhat.com
+Cc: dm-devel@lists.linux.dev,
+	mtsai@redhat.com,
+	hexlabsecurity@proton.me
+Subject: Re: [PATCH] dm array: don't BUG() on a wrong nr_entries when resizing
+Date: Thu, 31 Dec 2026 02:29:19 +0800
+Message-ID: <20261230182919.5349-1-ianwalls0903@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <sashiko-outbox-289664@kernel.org>
+References: <sashiko-outbox-289664@kernel.org>
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -69,71 +104,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Testing around [1] with AI-suggested patch [2], I've noticed the following:
+On Sun, 27 Dec 2026 16:19:16 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can returning -EILSEQ after shadow_ablock() leave the caller with a stale
+> root pointing to zero-refcount blocks?
+[...]
+> Unlike dm-cache, dm-era's metadata_resize() (called from era_preresume())
+> does not abort its transaction on dm_array_resize() failure.  A subsequent
+> resume retry re-enters dm_array_resize() with the stale md->era_array_root
+> and hits a refcount underflow (-EINVAL in sm_ll_dec_bitmap()).
+>
+> Checking ab->nr_entries read-only via lookup_ablock() before calling
+> drop_blocks() or shadow_ablock() would avoid mutating resize->root and
+> space-map refcounts before returning -EILSEQ.
 
-BUG: KMSAN: uninit-value in blk_mq_submit_bio+0x31a2/0x3550
- blk_mq_submit_bio+0x31a2/0x3550
- __submit_bio+0x6e/0x7e0
- submit_bio_noacct_nocheck+0x2f9/0x10d0
- submit_bio_noacct+0xef3/0x1370
- submit_bio+0x492/0x4c0
- async_io+0xed7/0x17c0
- dm_io+0x5b9/0x910
- dm_bufio_write_dirty_buffers+0xf83/0x1250
- dm_bm_flush+0x6d/0xc0
- dm_tm_pre_commit+0xd3/0x160
- __create_persistent_data_structures+0x870/0x1340
- dm_clone_metadata_open+0x2d2/0x1070
- clone_ctr+0xca5/0x1990
- dm_table_add_target+0xa45/0x1510
- table_load+0x49e/0x1390
- dm_ctl_ioctl+0xe64/0x1450
- __se_sys_ioctl+0x1ae/0x370
- __x64_sys_ioctl+0x92/0xf0
- x64_sys_call+0x302f/0x3350
- do_syscall_64+0x12b/0x370
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+The finding is right, thanks.
 
-This report is triggered by the following scenario:
+I tested v1 with dm-era (mainline 902b6b938e50, x86-64, QEMU, KASAN),
+growing and shrinking the device with a wrong nr_entries. The first resume
+fails with -EILSEQ as intended. Resuming the same device again prints
 
-1) dispatch_io() calls do_region() due to RQ_PREFLUSH with
-   where[i].count is 0.
-2) do_region() extracts an op, which is REQ_OP_WRITE, and makes
-   an attempt to create suitable bio using bio_alloc_bioset().
-3) since 'remaining' is 0, bio_max_segs(...) returns 1, and
-   resulting bio has 1 I/O vector.
-4) again, since 'remaining' is 0, this vector is never filled
-   by bio_add_page() and passed uninitialized to submit_bio().
+  device-mapper: space map common: unable to decrement block
 
-Fix this issue by adding an extra I/O vector only if there is
-some data to submit.
+and fails with -EINVAL, in all runs. I did not see damage on disk: three
+metadata blocks had been written, but the superblock was unchanged after
+both failures, and with the count repaired a new device could be grown and
+shrunk.
 
-[1] https://syzkaller.appspot.com/bug?extid=3de65d76e09d6917dd63
-[2] https://lore.kernel.org/all/179825348110.35552.18442404284937488341@gmail.com
+v2 checks nr_entries with a read-only lookup_ablock() before drop_blocks()
+and shadow_ablock(), as suggested. Both resumes then fail with -EILSEQ, and
+the message is gone. The counts that are refused are the same as in v1.
 
-Fixes: 06a0b333e584 ("dm io: bump num_bvecs to handle offset memory")
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
----
-v2: adjust bio_max_segs(...) to return 0 if there is no data (somewhat
-    suggested by Sashiko) and add Fixes: tag
----
- drivers/md/dm-io.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Other errors in the middle of a resize, for example -ENOSPC after the tail
+block was shadowed, still leave dm-era with the old root and the lowered
+reference counts. That is from reading the code only: in the one -ENOSPC
+case that I tried, both resumes failed with -ENOSPC and the message did
+not appear. It was like this before the patch, and v2 does not change it.
 
-diff --git a/drivers/md/dm-io.c b/drivers/md/dm-io.c
-index 777b917be400..d112674214d6 100644
---- a/drivers/md/dm-io.c
-+++ b/drivers/md/dm-io.c
-@@ -329,7 +329,8 @@ static void do_region(const blk_opf_t opf, unsigned int region,
- 			break;
- 		default:
- 			num_bvecs = bio_max_segs(dm_sector_div_up(remaining,
--						(PAGE_SIZE >> SECTOR_SHIFT)) + 1);
-+						(PAGE_SIZE >> SECTOR_SHIFT)) +
-+						 (remaining ? 1 : 0));
- 		}
- 
- 		bio = bio_alloc_bioset(where->bdev, num_bvecs, opf, GFP_NOIO,
--- 
-2.98.0
+The tests and this reply were done with an AI assistant (Claude).
 
+Yaoqi Guo
