@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656155;
-	b=QYXaFPqbF7aEgQgBkJDiyKAOuXFdMqGvQFGjQ3SZENgfA9gm1N3KrYqXF/u0LXt+3O+j
-	 rkF71Qj6JYnnR3cf6CurKAE4PdVii52Vh910nKWwzwyPq9KluC2Ggzk4y4IKHKX2CaI9j
-	 66MYeB9voACYwjq1wqOEi5YVY1Ax6qpItku7HOUqk0El/JtBDLSmE0MTeRm6ZNz9So9zx
-	 tELuv2A7fkmPbgz1M3zDo6/fgfGjk7CFLKzG1viqw4efIAE68RWgCEChOG3Nrm+f0k3Xq
-	 XUR2jzrVVoiRkTq4pzsoYGd1ipXacWRp/2FlgbKnfLMrkTVCKvykVo74F9xwiW+H3mQ==
+	t=1798659906;
+	b=XmnhFfrDRQlZBfGMZSmbV9Iri8Y9y3fztcHINclEgN7luEud+Og8U/1G8aKSlhCZzae9
+	 +y/H23CWkprYybyS1k9dUxJ+ZxUzBimx0ERzZyfCY442qrn/h1wOG8VZ1/uY2pQQENeRs
+	 JsLh2BJ3H50FnawdRRofpXfCGd1SlIHkW7w0rj9fr2PNoanX1RVPR/b9tBdIJyyGMLQSu
+	 X/Asfm2tvu2PDVhbdXgJZlSVw3XJmB5mUMQhHCTHcxcj7l3XPdogiUisqqbLcNnZsM/0E
+	 RfX/H+x0rLbo4ti1bsSEAVodSMmMadQNI0ACVTzTeif18GXXZd4fm8WOcyJ9xYRjXeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656155;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ft7AtdQctEVKz+0oHXMYTEOE1aef0WVkjufG8ySu+iI=;
-	b=lLGE7ATiht0UjYKLv83A8QrHmf6stdp7hfi3U5isP/WIwPvMB2Nydpk8CFGG8p+7s795
-	 3UJDCqydCxOiZ6NXsM6fvyseCTfTY4+qjZ0lBTPP/ElUFuPiWDMAMUGScPwgKGhXaTOxq
-	 SHPMD4lfhVQGdQ2834rNhilZnJFC5DTYKy/9l21KGxP41SwsWAZzxt0LsCF3mFuFulwwG
-	 7fPFkUl8pn3TjO2kqny9X7uHokPVhfNp90UoVc2CNOaUmK/1fD5/NtkxWpjouh4qcQ5Uu
-	 qvCMblBf82pa4iTagActLK8rN0Gvk9ZYxMjzQ6Jxhh3SXlTKkjbT4djzShYJmi3j/Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659906;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Patchwork-Bot:Content-Transfer-Encoding;
+	bh=vI78h+8gkq+sQ4hGsgYX+044R0w+VP6wE2PKqvaJpVc=;
+	b=bV9YTz79qAt0gwU7UdlEFwlNbhSt9Wi8CEkpoorgSdvLTpWXTIpOBk7WB1vT14Tmtyoh
+	 r7BuemunbwtC7dirf/HrCt1137qkAM13cpmTtsncCNZwpNNL74m1sUhUlDxAVHnErv093
+	 UYssHHp3DYjC6I1k+8S65/TRes1L6ScoWwHrkjfNyJEWaEKg80KDVdvFdKabE0mKLw9zY
+	 +P/EbZO94lfQzoq9WB5Y/6gh8BG42Mge6Bnrj2nSSOOs3vYWSab8mHdy8WYssujODRbvs
+	 yMyOzeecuYQabt3Ga1QTsorb9dvn4xNxkjUmjZjP7/txp2+Bx3GIh3no9DP5vOkINiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ble4JscI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uaVbcahN;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AB6606A31F
-	for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 18:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4263606A685
+	for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 19:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4263606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ble4JscI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 622061F000DA;
-	Wed, 30 Dec 2026 18:42:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656154;
-	bh=Ft7AtdQctEVKz+0oHXMYTEOE1aef0WVkjufG8ySu+iI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ble4JscI/l3YujKbroytkH1jmLkX2rphygM36hjjgM0AHk6CsRl5PfqPMcOKKQnBZ
-	 755+UtSe4LBi8YDx8s3XJXfJfxvZCiVewiI00fyN1NYIhNag01WP0IMoHwWy/C0/Gu
-	 OeBw1lhKHZa+74r+HAuxkCxrK/LdWgl0DzIzD3Dwcy4sJDd+QF1JeoOvQIt+UhcSJr
-	 ntyGdNLgFTIR72Pn2aTK72dHEjUCdpM4p6b5sixKgv0+91DAmj+fbqF+Qyk7qoDGJm
-	 DYhytgZ0nJoF8USzLjFQunGpUb1Ahgc75tBsXdbPZAo85Y37bdwheUlP8qIpwV7055
-	 +oCyoNuFj37nQ==
-Message-ID: <sashiko-outbox-293196@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dm array: don't BUG() on a wrong nr_entries when
- resizing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?WWFvcWkgR3VvIChOVFUgU2luZ2Fwb3JlKQ==?= <ianwalls0903@gmail.com>, mpatocka@redhat.com, bmarzins@redhat.com, snitzer@kernel.org, agk@redhat.com
-Cc: dm-devel@lists.linux.dev, mtsai@redhat.com, hexlabsecurity@proton.me
-In-Reply-To: <20261230182938.5859-1-ianwalls0903@gmail.com>
-References: <20261230182938.5859-1-ianwalls0903@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uaVbcahN
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf40abf0dbso1795675e9.1
+        for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 11:45:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798659904; x=1799264704; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vI78h+8gkq+sQ4hGsgYX+044R0w+VP6wE2PKqvaJpVc=;
+        b=uaVbcahNXQVTkbEvp8UsjJ5BRTDx8aakRimrt5Eqn1G1GM/zPx0GIHswSmSUDkRUU2
+         pfM6/DeeEptHNX/cNMSGt0x7dKYnMycuA/RyLxjsaS0P6GajsT+H5KfwHReQxLZRZmvV
+         NWCFFj2BqOOhvIFP0FNg/RHovcZ7ImcdvgQuLqiKAU166vRjSWsT1H7s//PxSKq0UX6R
+         b0nd0YX2sGdYxftd9SW8VVDq5divLANzRjr/6pYG8e5yoXozrSDUqcCaTo2mmVyWHBv1
+         CDk2dJM7ar/s/MyttF+dEdNZzsQXqoAJAuWyP1lipqvNZvAHMBdPklNc22xaaK08ZUSu
+         0nWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798659904; x=1799264704;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vI78h+8gkq+sQ4hGsgYX+044R0w+VP6wE2PKqvaJpVc=;
+        b=ana+AiD8WTfaZkmiolF7M4tsLiV4h4AZ3JXq/qZflnhwruj/ZQBIZ3BiQt+HX/HdzU
+         FghEV1PSthjhpz5bQloJeYC/aY2bkIjQIUWg+fM4BjApquz/N+5JDWicbzxLWz0yoADp
+         bC0+45kxi0avQ42CiB09XP2jYqRaPlm6uglkG2UqypBTnbLq/tNvtA6MewEka/gfOWEA
+         8y/36RzL3dxTENF/iIRYolO1mo4vTGjtuHsn3vdUn8LmpZcq3ky5qp5d+9JkAdHCl6eG
+         /TysyRvI0qu8FHPDVQMEw5RRGOgVUZqNalMWV3CGMmCJH6Vg93N0sE3VCqVydqtmW00S
+         tifQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0p/puGdbR3r2v3NPaXcYvqvXIvmOaR5y1jUJTWVoIHluqSnW+WbC8bzPTlqwyPLxQgw1+TETYvA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEGpu0/VujtIg/vb5sGM9vM7tWxeBO17AOnKWe5th1wAaHBgLFW
+	A3SKo1M18z3jaEmeFyyQvo/287PmET7HWS4swQpyEfbqfMWoWbD3HfI=
+X-Gm-Gg: AZFdTZekVGLREvMGk0zRpbpOHGXG/9V/wGTinF504uVPulkhOHRmDOFXhP3pc5Uornc
+	cVUzBTxH7Lk/E+Ntt+f0nrASh7uHhgCTgEi+K/DNahMhpCts2KPwueIV/a3pDnTZo0AGUUQe+uS
+	Z4NeA4MDZEEcwB5c5eA3Oqw5eCkY5d2uL73IvZvZA5B3hPCnQaXXxm7OMbtWqOhTaW7a+errHqo
+	Kgry2IA3q10ZaiCabMjHegzsPZcPRw/lmryotoHvYXEV/+K1UIidGufqMDO64Y2qEbJItwCzlSm
+	U55HXg/lOJ96dhymz7ZGnHiGVvpvV5qV3THSCYpX0iUCloha483HiYhdWRAGCQ851oCiYhRo9GF
+	xwh81n059XVXgfysx4bpJbL28kN6UGScPq29hbjwgP5HYvtb7nMkIUDDfMYaepzHjpZH/nf7TNb
+	7pN44qc+E8JSmXgoqaZklZbTRKd45ioR7MpzQmL8ZoblqMRVsWaV2d7Cblk6TG/SXv2Uy6ixBtU
+	Zvv69PhKIX8Qkj0VjohgJdOui8gT7jbabbm4rvlWu8vXQgg+7dzZEoK0wj+G67IWKzUx/Ryalhr
+	bu/JoLf99U7bjy5RLhePwPl4yGRYjtpEOKEur4CFnUjk0bcG0SFcc+aYF96ptJ83PNkeecVMAi2
+	i702cVMYyvKlxCgY=
+X-Received: by 2002:a05:6000:4509:b0:4f1:7111:14f9 with SMTP id ffacd0b85a97d-4f1711115bfmr8279101f8f.2.1798659904138;
+        Wed, 30 Dec 2026 11:45:04 -0800 (PST)
+Received: from localhost (28.red-83-37-247.dynamicip.rima-tde.net. [83.37.247.28])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm76696823f8f.40.2026.12.30.11.45.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:45:03 -0800 (PST)
+From: Xose Vazquez Perez <xose.vazquez@gmail.com>
+To: 
+Cc: Xose Vazquez Perez <xose.vazquez@gmail.com>,
+	John Garry <john.garry@linux.dev>,
+	Guixin Liu <kanie@linux.alibaba.com>,
+	Daniel Wagner <wagi@monom.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Martin Wilck <mwilck@suse.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	Christophe Varoqui <christophe.varoqui@opensvc.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	SCSI-ML <linux-scsi@vger.kernel.org>,
+	DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Subject: [PATCH] scsi: multipath: default I/O policy to queue-depth
+Date: Wed, 30 Dec 2026 20:45:01 +0100
+Message-ID: <20261230194502.365389-1-xose.vazquez@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -60,75 +106,58 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:42:33 +0000
+X-Patchwork-Bot: notify
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dm array: shrink() check_nr_entries() bypassed after
-  drop_blocks()
---
+In SCSI SAN environments, NUMA affinity can be missing or uninformative
+(NUMA_NO_NODE or virtualized HBAs) and keeps I/O anchored to a single
+selected path per NUMA node rather than distributing load across multiple
+paths on the same node, while fabric congestion and controller asymmetry
+are also invisible to it.
+While multipath-tools defaults to service-time, an equivalent in-tree
+selector is still pending:
+https://lore.kernel.org/linux-nvme/20261026111019.3724465-1-kanie@linux.alibaba.com/T/,
+making queue-depth the closest practical default.
 
-commit 3579899fb548f259252e6807afbd92da554f5e30
-Author: Yaoqi Guo (NTU Singapore) <ianwalls0903@gmail.com>
+Cc: John Garry <john.garry@linux.dev>
+Cc: Guixin Liu <kanie@linux.alibaba.com>
+Cc: Daniel Wagner <wagi@monom.org>
+Cc: Hannes Reinecke <hare@suse.de>
+Cc: Martin Wilck <mwilck@suse.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Laurence Oberman <loberman@redhat.com>
+Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
+Cc: James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Martin K. Petersen <mkp@kernel.org>
+Cc: SCSI-ML <linux-scsi@vger.kernel.org>
+Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
+Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
+---
+ drivers/scsi/scsi_multipath.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-dm array: don't BUG() on a wrong nr_entries when resizing
+diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
+index 58b0be88a952..dd84a8429ae0 100644
+--- a/drivers/scsi/scsi_multipath.c
++++ b/drivers/scsi/scsi_multipath.c
+@@ -61,7 +61,7 @@ static const struct kernel_param_ops multipath_param_ops = {
+ module_param_cb(multipath, &multipath_param_ops, &scsi_multipath, 0444);
+ MODULE_PARM_DESC(multipath, "turn on native multipath support, options: on, off, always");
+ 
+-static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_NUMA;
++static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_QD;
+ 
+ static int scsi_mpath_set_iopolicy_param(const char *val, const struct kernel_param *kp)
+ {
+@@ -76,7 +76,7 @@ static int scsi_mpath_get_iopolicy_param(char *buf, const struct kernel_param *k
+ module_param_call(multipath_iopolicy, scsi_mpath_set_iopolicy_param,
+ 		scsi_mpath_get_iopolicy_param, &iopolicy, 0644);
+ MODULE_PARM_DESC(multipath_iopolicy,
+-	"Default multipath I/O policy; 'numa' (default), 'round-robin' or 'queue-depth'");
++	"Default multipath I/O policy; 'numa', 'round-robin' or 'queue-depth' (default)");
+ 
+ static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
+ {
+-- 
+2.98.0
 
-This commit adds check_nr_entries() to validate an array block's nr_entries
-via a read-only lookup before shrink() or grow_extend_tail_block() modifies
-the btree, returning -EILSEQ instead of hitting BUG_ON() in trim_ablock() or
-fill_ablock().
-
-> diff --git a/drivers/md/persistent-data/dm-array.c b/drivers/md/persisten=
-t-data/dm-array.c
-> index f1afbb89bce6c..3f14927a28c66 100644
-> --- a/drivers/md/persistent-data/dm-array.c
-> +++ b/drivers/md/persistent-data/dm-array.c
-
-[ ... ]
-
-> @@ -505,6 +535,14 @@ static int shrink(struct resize *resize)
->  	struct dm_block *block;
->  	struct array_block *ab;
-> =20
-> +	if (resize->new_nr_entries_in_last_block) {
-> +		r =3D check_nr_entries(resize, resize->new_nr_full_blocks,
-> +				     resize->new_nr_entries_in_last_block,
-> +				     resize->max_entries);
-> +		if (r)
-> +			return r;
-> +	}
-> +
->  	/*
->  	 * Lose some blocks from the back?
->  	 */
-
-[Severity: Medium]
-Can shrink() still hit BUG_ON() in trim_ablock() if drop_blocks() causes
-shadow_ablock() to resolve a different array block than check_nr_entries()
-did?
-
-node_check() in dm-btree-spine.c does not reject duplicate btree keys, and
-bsearch() in dm-btree.c returns mid immediately on mid_key =3D=3D key.  When
-drop_blocks() removes a trailing key, the leaf's nr_entries shrinks and
-changes the mid index bsearch() selects for a duplicated key.
-
-For example, consider a single-leaf btree root with keys [0, 0, 1] pointing
-to [block_A (nr_entries=3D10), block_B (nr_entries=3D100), block_C] when
-shrinking across a block boundary to new_nr_full_blocks =3D 0 and
-new_nr_entries_in_last_block =3D 50:
-
-- check_nr_entries() looks up key 0 with hi =3D 3, gets mid =3D 1 (block_B),
-  and passes.
-- drop_blocks() deletes key 1, leaving keys [0, 0] with hi =3D 2.
-- shadow_ablock() looks up key 0 with hi =3D 2, gets mid =3D 0 (block_A), a=
-nd
-  passes it to trim_ablock(), hitting
-  BUG_ON(new_nr > le32_to_cpu(ab->nr_entries)).
-
-Re-checking ab->nr_entries after shadow_ablock() (while keeping the earlier
-check_nr_entries() for clean rollback on a normal corrupted tail block)
-would close this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230182938.5859=
--1-ianwalls0903@gmail.com?part=3D1
