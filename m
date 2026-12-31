@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712971;
-	b=V2KDgEMDA5oCAgewtZSC1DZmx/a6ZZXqbKNPOa80mI9OY+UlBXW+D34ig8OFMSFuAPM3
-	 yGJHyKI5M1t/MMb60cBIGM5UHLqZy76VV2G9nGw8ztBzgrUpSuJhlsQ2mbTmccGilGBbf
-	 Iu+YRMHa/xvKCEzBGqLblYvNDeRoFi04MJcit6GoQWkyYtuR9kxwityYrP1AyZ0jpN2NS
-	 /OVbdP5XMtaKQ4+io6BqKv+kcC+5fuhs54wuuDgpfZ3RAW5HGloX1ZC0uTzVZ3l1c83Je
-	 auhsmn3CKHSmx/7t5tNoFlW4tYt12jmrcxBma9IE5z9EfsA62sLJFsmDpl9fBqCYBxA==
+	t=1798749099;
+	b=Okt/IRpr0o0JKw7rn+2/1UjDg10RUmviRHD0c+Vx0G7qOpyAenAwhtwG16zzE0bYuLeD
+	 zh/3Q1de0yWmASeO3PjnuuCBETBTc/phM9kRTnRzTKIUV12gV0tPc3y+bHoPdVeDg7cSu
+	 VmIKGB0Ulj3oiPd+t+XQmCXMxOzuERCVeWlvwwKacbsuQ0NuNiZfK5WYSqjSihtnp3TDU
+	 DoO0wQwyvw2+WTwhnPyE7Hn/6wgWYDZZD9nNHFPMd/ql37eRScZWxUYwrTn5o2gyfCUKs
+	 p3UlPuGpdwi7MDI3Wq6jIpLwwlkjzA3DETrSOqzucdmqzPaiemQZXrtLsz8RQKhxlJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712971;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZQ6YIHVUPoruq3F9QzQTLsjYc+H5CN8yo9/QhDFk6+U=;
-	b=41e7RGpIw7iV0J1DmYUnd56j7hSsKfnVw/yvAOz1VY2tzHI48XtswCa8Vj+98OxuhC6Z
-	 WEpRe/aV0hU9mptX1HXaRCXnbPURZWUzGu4WbK6NRK+Mx/tMJZiR9CItXkLEk9ZCBZZ8D
-	 OGdMpJj0lmtr6WFDrJsJdh5D8QmxEWbHsALau11chrpZnd8GhExR+gmmFT57rijkAMkBd
-	 qVirAAAUkESU0pgS1VV/+pxftWny6Dhazi7Gx/aok6d046x/xppx23JknVzpc842+jcJ7
-	 zNXgUG08l7P3C66DETMuRocrWeelZgHdVAQhdJzS1CkzodsL7uI0zEHXDWKTepCl0Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749099;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0exNgox3wqdVH6D8dP+99tBa9AkkvXbj9E7EmSLctHQ=;
+	b=uUhxuOHCc9FI4KtUg8LzJTYBdMNct6/bFgyZUPBM13g5n587c+IoP1r7xsHE/L27jrkD
+	 NRVBzEZvtxmaizQv2ov8Fi3IvBbxxaGEG9KtIScwLeXOcYRM8k8mG4MJEfLLqO+9e8GC+
+	 bPVFbSsYbPfOC1g8VsdDrXoLWCJHVUJ9M5SoOB9RBeJ7T77PP6mzXEet0Zr3XocmEzY1b
+	 u1vjBgsb9fS9EYaoIib9rY0guP8GQQXgWp+vpDzQ/epuIwR4ZQM//EeUNDYLYrFcFFz3w
+	 rVohEjP1t012oCaXCDQGfGdUIvUb802B3/Q2cq918uMbDbnpd5FMzynxYMXQhFqpIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzgYVSpj;
-	arc=none smtp.remote-ip=95.215.58.44
-Received: from out-44.mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIq3sfbH;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C48E606A31F
-	for <dm-devel@lists.linux.dev>; Thu, 31 Dec 2026 10:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C48E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B601606A683
+	for <dm-devel@lists.linux.dev>; Thu, 31 Dec 2026 20:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B601606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzgYVSpj
-X-Envelope-To: dm-devel@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=cpL/MHH07I+XMQNfwZAeggoY5VC9KCYlg9SF0DKdFoI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798712968; v=1; x=1799317768;
- b=vzgYVSpjPzTQUGyMj85CkdXsW38puEK3k2EUQXejHFvyuLQebg2f71ZK2wEPa9vJWzKzfosq
- I+9R8/d/dCbZ7eFB4brWbkSEPHzro9vl/bk2pGiZ3/03MJcZ2AQ0oBfVx9+QTa6AmKvgA5Vz1M1
- 5Bbsp+mKqqxIYbQlaWbUpCB8=
-X-Envelope-To: dm-devel@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id bace0f597fb3f668;
-	Thu, 31 Dec 2026 10:29:28 +0000
-X-Mizu-Trace-ID: bace0f597fb3f668
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8aa487da-c926-4efd-adba-1f1156859dee@linux.dev>
-Date: Thu, 31 Dec 2026 10:29:23 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIq3sfbH
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso15355525eec.0
+        for <dm-devel@lists.linux.dev>; Thu, 31 Dec 2026 12:31:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798749098; x=1799353898; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0exNgox3wqdVH6D8dP+99tBa9AkkvXbj9E7EmSLctHQ=;
+        b=xIq3sfbHHJJvN9H8r/ZKRdIWZ3NlPcMZbks4S6rHZYbvLwXlwTLDeiqP6pQjhCNG8J
+         x2f85l+sXHPW4lfJy6rrDODOJyl3V2mhNT3qv3Loqsli6v3qgUUu3XUvC6zariTHxSy0
+         EUBOO/MPr+Wo6sMIpiQpkwM8Wptpenrn8T1m8BmGo3cD/2o510siCdDINWzk7+WGWr21
+         hrk9Qsd+F2DSuMNgUi2mQ8MY76iZ2Saa0BItad3zqnprQ3fTTMcSJ1SLxx0VUn068abx
+         hSGJCn881ypYQMAdT0ysfZlVlXehXqftvFcfa9wKJoeBl59YXMFhbbfRk8AEJVaa8ULa
+         6bSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798749098; x=1799353898;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0exNgox3wqdVH6D8dP+99tBa9AkkvXbj9E7EmSLctHQ=;
+        b=EnvrG55UK6utVDLLnuozgHagVLh1uoDKPce0AzCRxP3dX4XZls8nQoeM7ZS4ZJto34
+         7FwpArAVo0N5hTxlSf0o4jPTvsSOd0MX4Vag5FGjv/GZKRhW9SZCZ1WD0g6sxxoMQzAh
+         2uw0ByLrNYS2gwfD0jp1lDTuru1AiES+ZiQ4BgI0CqwhD6xiC61JlP9exbXZ8T+oXES6
+         bTSlegE/V0NonSXSUCwUQNPrOEEjsbcuTjRJtNz3teNVteugtE1y3TfvCENoUvA/A/ao
+         HUgFX53w9qkPnjV8CQwzs9yKN3R5ma0KW5vpXIB8PMoCK59k4N4z2GZjc76tGCNwhgtF
+         r8OA==
+X-Gm-Message-State: AB4q+uFRU/4sXH9yAusCL1vZ+52iIcXp+PWWTfYOUMF3G0miRfaItGyV
+	aUBiDOApWuMxKCUEIBG4cO8tIci9aiGKSS3b73c19PqFUUSKrdeMMsqg
+X-Gm-Gg: AZFdTZfX6ul3Gg0WpoDeOOyq2n6Qfkwm0jgd35dR9QmQ/ZR9oAJ+LNrPaTKRe7bpnW8
+	eN2TfMLewZkuJ2anI1iZAlR+Ufhy763DKxH3nmLRcpk56YiC+lrHz1NYjS9ndMMG6x0gY+c1s8w
+	J6XFMI6K3t8RQkYz5LlUPDpDb7US0VxBbrwVX3xC/0vpbSjSU8jeQSidgEKriFFAdAUj97MO1vH
+	G+nhlAgYeJIH8P6ZmrFpor6lvT3e5ixh9uP+ainUszN+iO8PFxSNxKtAxv/ITyrw0uHMiVDZ0Nr
+	P2Cs30QPi1gxmg0duQJf1+idz75kW0gLPHOBW421R1Y1ypjx4T5FAB9129ZmhKNcY2kuXBWljcC
+	rdkC/8TUq9K084ZdfV4olD1zOOpafJygOEZLf73zPeF1FJFFs5kntzbXn0bd8k1fl4mJOI3aWbo
+	+Eeh70HYbIamvXnKTVOMBSGdBuDA3MX+cTHeJ6UaYfGBW5r0PNXztyTIvH5YIcZrQsvCzN5hQ/g
+	hJzGhngPUcPYV8uIeR7+3oDpGgHffBhjFCBAamrRb1EoPODTSMegjbcDr5D4iokxo3i7uDv71V7
+	2X8zHBP2pNsurkrEnZP9iR4Rc+ChkgI6UxY=
+X-Received: by 2002:a05:7300:a947:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38b2785aaaamr50268360eec.5.1798749098392;
+        Thu, 31 Dec 2026 12:31:38 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm70368624eec.2.2026.12.31.12.31.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 12:31:38 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] dm log userspace: cancel flush work unconditionally on dtr
+Date: Fri,  1 Jan 2027 04:31:33 +0800
+Message-ID: <20261231203133.3228639-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -58,84 +95,48 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] scsi: multipath: default I/O policy to queue-depth
-To: Xose Vazquez Perez <xose.vazquez@gmail.com>
-Cc: Guixin Liu <kanie@linux.alibaba.com>, Daniel Wagner <wagi@monom.org>,
- Hannes Reinecke <hare@suse.de>, Martin Wilck <mwilck@suse.com>,
- Benjamin Marzinski <bmarzins@redhat.com>,
- Laurence Oberman <loberman@redhat.com>,
- Christophe Varoqui <christophe.varoqui@opensvc.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, SCSI-ML <linux-scsi@vger.kernel.org>,
- DM_DEVEL-ML <dm-devel@lists.linux.dev>
-References: <20261230194502.365389-1-xose.vazquez@gmail.com>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <20261230194502.365389-1-xose.vazquez@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/30/26 19:45, Xose Vazquez Perez wrote:
-> In SCSI SAN environments, NUMA affinity can be missing or uninformative
-> (NUMA_NO_NODE or virtualized HBAs) and keeps I/O anchored to a single
-> selected path per NUMA node rather than distributing load across multiple
-> paths on the same node, while fabric congestion and controller asymmetry
-> are also invisible to it.
-> While multipath-tools defaults to service-time, an equivalent in-tree
-> selector is still pending:
-> https://lore.kernel.org/linux-nvme/20261026111019.3724465-1-kanie@linux.alibaba.com/T/,
-> making queue-depth the closest practical default.
-> 
+userspace_dtr() only flushes flush_log_work when sched_flush is set.
+A racing do_flush() clears sched_flush after userspace_flush() requeued
+the delayed work, so dtr skips the flush, destroys dmlog_wq and frees
+the log context while flush_log_work is still armed.
 
-I don't have any strong objection to this change. As you would have 
-seen, NVMe defaults to NUMA also (which determined my choice).
+Cancel the delayed work unconditionally on dtr, and flush it
+unconditionally on postsuspend, independent of sched_flush.
 
-You could add a kernel config option for the default, but I don't think 
-that it is necessary.
+Fixes: 5066a4df1f42 ("dm log userspace: allow mark requests to piggyback on flush requests")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+ drivers/md/dm-log-userspace-base.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Reviewed-by: John Garry <john.garry@linux.dev>
-
-BTW, adding a "iopolicies" sysfs file would be useful, like NVMe, just 
-to keep in sync. I can do that unless someone beats me to it.
-
-> Cc: John Garry <john.garry@linux.dev>
-> Cc: Guixin Liu <kanie@linux.alibaba.com>
-> Cc: Daniel Wagner <wagi@monom.org>
-> Cc: Hannes Reinecke <hare@suse.de>
-> Cc: Martin Wilck <mwilck@suse.com>
-> Cc: Benjamin Marzinski <bmarzins@redhat.com>
-> Cc: Laurence Oberman <loberman@redhat.com>
-> Cc: Christophe Varoqui <christophe.varoqui@opensvc.com>
-> Cc: James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
-> Cc: Martin K. Petersen <mkp@kernel.org>
-> Cc: SCSI-ML <linux-scsi@vger.kernel.org>
-> Cc: DM_DEVEL-ML <dm-devel@lists.linux.dev>
-> Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
-> ---
->   drivers/scsi/scsi_multipath.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
-> index 58b0be88a952..dd84a8429ae0 100644
-> --- a/drivers/scsi/scsi_multipath.c
-> +++ b/drivers/scsi/scsi_multipath.c
-> @@ -61,7 +61,7 @@ static const struct kernel_param_ops multipath_param_ops = {
->   module_param_cb(multipath, &multipath_param_ops, &scsi_multipath, 0444);
->   MODULE_PARM_DESC(multipath, "turn on native multipath support, options: on, off, always");
->   
-> -static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_NUMA;
-> +static enum mpath_iopolicy_e iopolicy = MPATH_IOPOLICY_QD;
->   
->   static int scsi_mpath_set_iopolicy_param(const char *val, const struct kernel_param *kp)
->   {
-> @@ -76,7 +76,7 @@ static int scsi_mpath_get_iopolicy_param(char *buf, const struct kernel_param *k
->   module_param_call(multipath_iopolicy, scsi_mpath_set_iopolicy_param,
->   		scsi_mpath_get_iopolicy_param, &iopolicy, 0644);
->   MODULE_PARM_DESC(multipath_iopolicy,
-> -	"Default multipath I/O policy; 'numa' (default), 'round-robin' or 'queue-depth'");
-> +	"Default multipath I/O policy; 'numa', 'round-robin' or 'queue-depth' (default)");
->   
->   static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
->   {
+diff --git a/drivers/md/dm-log-userspace-base.c b/drivers/md/dm-log-userspace-base.c
+index 48daa41..886ae5d 100644
+--- a/drivers/md/dm-log-userspace-base.c
++++ b/drivers/md/dm-log-userspace-base.c
+@@ -335,10 +335,7 @@ static void userspace_dtr(struct dm_dirty_log *log)
+ 	struct log_c *lc = log->context;
+ 
+ 	if (lc->integrated_flush) {
+-		/* flush workqueue */
+-		if (atomic_read(&lc->sched_flush))
+-			flush_delayed_work(&lc->flush_log_work);
+-
++		cancel_delayed_work_sync(&lc->flush_log_work);
+ 		destroy_workqueue(lc->dmlog_wq);
+ 	}
+ 
+@@ -373,7 +370,7 @@ static int userspace_postsuspend(struct dm_dirty_log *log)
+ 	/*
+ 	 * Run planned flush earlier.
+ 	 */
+-	if (lc->integrated_flush && atomic_read(&lc->sched_flush))
++	if (lc->integrated_flush)
+ 		flush_delayed_work(&lc->flush_log_work);
+ 
+ 	r = dm_consult_userspace(lc->uuid, lc->luid, DM_ULOG_POSTSUSPEND,
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.53.0
 
