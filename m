@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660571;
-	b=HacNhbEcPCtP7/fGhm3oCNftk23+JGvYSYgniR6dojmJv6ttSjc1sYG7HYi4baNJILcr
-	 ugTaNTzrhWgQPgSbBHywWQT9vXXBazw89KG548TLbT5fRu73KOFluw0WFl+pZG+z0pfU5
-	 8oAPUJc/ytApqNGgshRX3gtilQa0+GURXcjW4Uc54ofV1ZqyXB1lYhEq+jcXDyp2JD2zo
-	 +qmfK6IOUBFyjphSV4T9Kahc0Pn1gqLt8gzKobn+kU7aRCFGVLTYg+nVQk3CSJnbRHOZO
-	 cPtWx66KwttuHUq/4Bu1lxuDaJfpHbB0y1bdm1tUJkT+qxuYP06x1uC2uYELDx6mI3w==
+	t=1798687010;
+	b=V//uHbi4ARTjriH7SQlAiB+kz+G2wc3mWWzWHCg9iYQTs/5qQkEgCBcSZfOp/BWJMaJE
+	 qDKgIWKOBXxc0Ster2pl2SaL/kqlLfo2AGjjMZBbz6s7GZP1oWDqXThVqC6A4fmNnfT+1
+	 Yeon9M+sK2NmEM91HRX44MNde9a6j9dph8jgGmHDazasrX+Jfs4t4QtZpC7jr1P+hZBsn
+	 EmzpDASFBhkWE4Jjkq8O9BVZUFk3Q1S2ID35gPprNmGWXmtrNDpWVqB9FK35j2dw21q0D
+	 tBTRsYTFLOuZpu3GuTAtbG7KLOD3htXjGgxWBs4LcDnB4XockM8dbBYvc3yUi4Mu8qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660571;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3sS92YDiB18FcaK8yAPspR+a0Bk1+KiZZki8y9/LxF0=;
-	b=W8G6bC/Mm0BIsO4gOLBpbMbAF5/XHqtxLNh7fW+yvCMBGFSMyoBNtvGDPoEzNmiI9eEA
-	 pi9rMRJQ75aYo2poaNnL9VXIODLLrGYFweNVoZ0ZKLlFGcWvPVbJE6/gaKeAhg848ai6T
-	 IjJHRHpRYAMa/EOFHCK+odm4F1j29iNiCbGcb2bv0Dw5ehUNsgG+Sltg/7bQ+Y55071gv
-	 1KpCKwbYt77WReE3Auq/4pU9ueG3nS+i6VFuZuN0pff+uJ9GDLCGjrDmVQxBwWrPBSMj3
-	 ISWNXRknJFKi+TwVRp1BQd9NvX/2s4XWJzCjgIAOGtnOuElkzxhoqmBM0yFbHjscnhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687010;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4QfoKioy9nBn85Bfo8WC9tVJtAHeiPuwymT8bhKmXoI=;
+	b=LhL/zzirNqqaBUCR0N7ETM0rY66sMf5JaNXTaMPxCvwKqXerz3EBr0jqlb3ZvUcOEGgr
+	 TAY1sfoWF6w/FC+NMDJ0OZSVulY7V1cDCuUwgdsyF1bAM5ny3H7p+ELweuwQxRtzvU1vW
+	 Jueo7RIKsiQLTcUFxw0HrV5gOs6rQoBB/VyscYwA2j38QdVkshsJoAe99PNLm0h/ioY8b
+	 P5MNJz+KfZ6yBnVxxBZBB3ar4WTru9bKgjViwK4gmAiaOMQ3ZK7DQrAJM9EnhDvkSb8+q
+	 nIYuT+NgKheG1BozrNNewfLhtohZM9S++MVTWZucEDspPntZEqmwLZ2CZ9GTrMvPAnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmWUwTAg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMNYsLqY;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A47606A31F;
-	Wed, 30 Dec 2026 19:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B99606A683
+	for <dm-devel@lists.linux.dev>; Thu, 31 Dec 2026 03:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B99606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmWUwTAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972F41F000DA;
-	Wed, 30 Dec 2026 19:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660571;
-	bh=3sS92YDiB18FcaK8yAPspR+a0Bk1+KiZZki8y9/LxF0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UmWUwTAgd0BNWNcwl7Haf/PCBdp/xf4vs00dvZRrF0m/c6/ulO2tG+Yp7Zlik7jGx
-	 gWdm6lFs9MNvSYLERVJ+8yFYMouzYwceyIKGkY4OJ3ebd8vKiGj6vSDpevg2luhNrj
-	 srV679X0OBOzmOb24W7r75X1XnOPcfSX/fFSdlgoC8iki4zD2PTw0mWFROWyJvWyrn
-	 ClTeonbtGOaRQd1jzsFp1tR+BeO9sNNRBPL4Mbfl3UHXRFcoAFqW3LNC9ryLRr8I16
-	 H+QnTCKQZL299xl4WFD8MF5PynvfJ4LX3RPcTGrk5YmlD3gnZx8BiytmnVOR4A8Zie
-	 d7J19USahFx8w==
-Message-ID: <sashiko-outbox-293259@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: multipath: default I/O policy to queue-depth
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xose Vazquez Perez" <xose.vazquez@gmail.com>
-Cc: "John Garry" <john.garry@linux.dev>, "Guixin Liu" <kanie@linux.alibaba.com>, "Daniel
- Wagner" <wagi@monom.org>, "Hannes Reinecke" <hare@suse.de>, "Martin Wilck" <mwilck@suse.com>, "Benjamin
- Marzinski" <bmarzins@redhat.com>, "Laurence Oberman" <loberman@redhat.com>, "Christophe
- Varoqui" <christophe.varoqui@opensvc.com>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin
- K. Petersen" <mkp@kernel.org>, SCSI-ML <linux-scsi@vger.kernel.org>, DM_DEVEL-ML <dm-devel@lists.linux.dev>
-In-Reply-To: <20261230194502.365389-1-xose.vazquez@gmail.com>
-References: <20261230194502.365389-1-xose.vazquez@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMNYsLqY
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso14779102eec.0
+        for <dm-devel@lists.linux.dev>; Wed, 30 Dec 2026 19:16:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798687009; x=1799291809; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4QfoKioy9nBn85Bfo8WC9tVJtAHeiPuwymT8bhKmXoI=;
+        b=LMNYsLqY2YoSUvIrSx1xgElHt1+gCaE8YLvbrU/pPGAULx8o59OAm4MuBWbLHhNZG3
+         dHDzQAkqz7STiPm65s6e7dNLK1lpF1HymkJZWZ+BkF0v0n9RiX2XrC6d96QF081z+l7q
+         +u5H6s6BoUhFQ/2+tXJopiFzmMxh1T/cn5R1hEXm/VmoImCDnb2mBprYQ36dOVJVANqg
+         5OumnD5rEdpwvNYMMYZofnLNKcUUS0ZHczTdKuuQUrVlgcLPgvIt0BJ9tnT0CzjVs+ZA
+         1o6cbBo6QbiwrM/d9j7G5umWn5h4jHZyFpEigCVwi3HF0CEnGprwJhMlt1mSQtYGtniH
+         JBng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798687009; x=1799291809;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4QfoKioy9nBn85Bfo8WC9tVJtAHeiPuwymT8bhKmXoI=;
+        b=G/vkBYo2rayycEFWzTSyO4nRJSFpboWRBug7Y7HBOGeVB4/PA87rcSMIPKdhAP3ijA
+         UVvMSZajIghN2uZWLg1PAnioYSybCBKTRpKw5qEYGr/Clzck7y+6exM6J53F+2oAnLKn
+         0Ew4EZkV5IS80Bzxqzrk6IHJm+n6fXjMSFraIOcaPaqRcEAJxq+ZkmRyPjqjVSnKHO5m
+         ugJy4KVwuoHMwcLz5o671Z2lLf3I1y3MccAFCW+l6xp44T2vIa0paNRcYukYgPiMzRTo
+         E0xbOE8zV+ef/1HQ0mxHgKROVX3oHWQTgzmAkniU0LV5IUGKb2Gk3xGDSvmU4c4w7d2b
+         wMQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEm8fldgfvkftyGnoMei3EDtIsyJMwGjSgzGabJ3nBRhQfSQYQrG4+auT+06449xqBB9Yflix/Cgw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG6J5jpjZqU39cXacWAL8zb5vQyCE7bt+tdVhHIvSRoPvSCn53d
+	vw6+2cphaUtEnCzOPHG09LHBH5koPvUC78uZBgq17Adqp3d6XLrQ9CH9
+X-Gm-Gg: AZFdTZc/HKEQWBZnNCZOEE71v6CzPxGeo80619z4RW0xm1EWniag8FiwL8MI+wmiGSF
+	DX11E1Q5Muh+fpV3+eWVnLqYMvwwGa/9hRTqREi7B2VAYtKXALbghiI+3HfgksJZNJ8Q/WwCfwu
+	P266dCxCACeBpc6BaqQu/rHfwqnTOMduySIgE1GBrwdbMlQRC+CPglDdyVmpTE1FWD9hynFwi24
+	U34vZ9eQ0OCd4HrnYjVaT8FgNJb79NqLX9ULiZHQF+8uZJJY89a8qvICmQ3fMwwbSW2iBGKnXoY
+	5wjqzBdljG/HC+F1xAT0D/k8yAMgjVrK2/Txy1aGR7/Ov41nnTxq5Zt7UjIFR3PVKtWw5rRsseA
+	+6xDS2GqrIZWsMwlOxBxczGPcytHTuoJyRbGiGa2hgcvUwk1fMkRK7PtOyofd0CdxsqUu16scrQ
+	U5exDFHsEMBu8NPPpk2UGdo8/HJfB8mdb0vZJYHxbQDvOVfgSzgobPu56qiWkRghCoYMuFebB/y
+	AlkGeMnE5W0yIKzL63Vu07NzfQQbz1gvN0ercVt3wLVY6fBbsCsf0uMIhK9oXhulG95DQ14rTdI
+	A/rHswPhTnAIo64/twW2OnH2StPa8DIrpnsrBIuPbgK1e/jSIRHSWs8RH5a+gZFXgjOq8/jsUAz
+	Rks+8EI2z7QDtLmTU
+X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr41279575eec.1.1798687009023;
+        Wed, 30 Dec 2026 19:16:49 -0800 (PST)
+Received: from localhost.localdomain (144.34.141.108.16clouds.com. [144.34.141.108])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm49178384eec.18.2026.12.30.19.16.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:16:48 -0800 (PST)
+From: Yuanye Ma <yuanye.ma20@gmail.com>
+To: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	syzbot+edd08eeaddccb89712ee@syzkaller.appspotmail.com
+Subject: [PATCH] dm thin: zero-initialize pool metadata struct on creation
+Date: Thu, 31 Dec 2026 11:16:40 +0800
+Message-ID: <20261231031640.448702-1-yuanye.ma20@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: dm-devel@lists.linux.dev
 List-Id: <dm-devel.lists.linux.dev>
 List-Post: <mailto:dm-devel@lists.linux.dev>
@@ -63,85 +99,41 @@ List-Unsubscribe: <mailto:dm-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:dm-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 19:56:10 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] scsi: default queue-depth policy routes I/O to ALUA
-  Active/Non-Optimized paths
-- [Medium] scsi: default queue-depth triggers shost->mpath_nr_active
-  false sharing
-- [Medium] scsi: default queue-depth drops NUMA locality and fails
-  per-HBA balancing
---
+The pool metadata struct is allocated with kmalloc_obj() and only part
+of it is initialized before the pool metadata is formatted: the space
+map root arrays (metadata_space_map_root / data_space_map_root) are
+only partially filled by dm_sm_copy_root(), which copies the root of
+the length reported by the space map. The full arrays are then copied
+into the on-disk superblock by copy_sm_roots(), so the uninitialized
+tail bytes end up written to the backing device.
 
-commit 5fa978179436057cea9ee14a7f9ea6901989a6da
-Author: Xose Vazquez Perez <xose.vazquez@gmail.com>
+Zero-initialize the whole struct so that the superblock written to the
+device contains no uninitialized memory. This is observable by reading
+the device back, e.g. a partition scan over the device branches on the
+superblock content, as reported by KMSAN.
 
-scsi: multipath: default I/O policy to queue-depth
+Reported-by: syzbot+edd08eeaddccb89712ee@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=edd08eeaddccb89712ee
+Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
+---
+ drivers/md/dm-thin-metadata.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This commit changes the default SCSI multipath I/O policy module parameter
-from numa to queue-depth and updates its parameter description.
+diff --git a/drivers/md/dm-thin-metadata.c b/drivers/md/dm-thin-metadata.c
+index 8fca13dcbe53..94f4081da654 100644
+--- a/drivers/md/dm-thin-metadata.c
++++ b/drivers/md/dm-thin-metadata.c
+@@ -961,7 +961,7 @@ struct dm_pool_metadata *dm_pool_metadata_open(struct block_device *bdev,
+ 	int r;
+ 	struct dm_pool_metadata *pmd;
+ 
+-	pmd = kmalloc_obj(*pmd);
++	pmd = kzalloc_obj(*pmd);
+ 	if (!pmd) {
+ 		DMERR("could not allocate metadata struct");
+ 		return ERR_PTR(-ENOMEM);
+-- 
+2.98.0
 
-> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
-> index 58b0be88a9526..dd84a8429ae00 100644
-> --- a/drivers/scsi/scsi_multipath.c
-> +++ b/drivers/scsi/scsi_multipath.c
-> @@ -61,7 +61,7 @@ static const struct kernel_param_ops multipath_param_op=
-s =3D {
->  module_param_cb(multipath, &multipath_param_ops, &scsi_multipath, 0444);
->  MODULE_PARM_DESC(multipath, "turn on native multipath support, options: =
-on, off, always");
-> =20
-> -static enum mpath_iopolicy_e iopolicy =3D MPATH_IOPOLICY_NUMA;
-> +static enum mpath_iopolicy_e iopolicy =3D MPATH_IOPOLICY_QD;
-
-[Severity: High]
-Does switching the default to queue-depth route steady-state I/O onto ALUA
-Active/Non-Optimized paths?
-
-scsi_multipath_sdev_init() hardcodes mpath_device->access_state to
-MPATH_STATE_OPTIMIZED and never syncs it from sdev->access_state, while
-scsi_mpath_is_disabled() allows both SCSI_ACCESS_STATE_OPTIMAL and
-SCSI_ACCESS_STATE_ACTIVE paths.
-
-Unlike mpath_numa_path(), mpath_queue_depth_path() switches only on
-mpath_device->access_state instead of calling mpath_path_is_optimized().
-Once an Active/Optimized path has one in-flight request, an idle
-Active/Non-Optimized path has depth 0 and is immediately selected.
-
-On asymmetric ALUA arrays this sprays steady-state I/O onto non-optimized
-controller paths, adding inter-controller forwarding latency.  Wiring up
-mpath_device->access_state or checking mpath_path_is_optimized() in
-mpath_queue_depth_path() would avoid this.
-
-[Severity: Medium]
-Will making queue-depth the default introduce hot-path atomic contention and
-false sharing on shost->mpath_nr_active?
-
-Under MPATH_IOPOLICY_NUMA, mpath_numa_path() does a lockless SRCU read of
-current_path[node].  With MPATH_IOPOLICY_QD, every bio walks dev_list and
-each I/O runs atomic_inc() in scsi_mpath_start_request() and
-atomic_dec_if_positive() in scsi_mpath_end_request() on the host counter.
-
-In struct Scsi_Host, mpath_nr_active is unpadded between shost->dma_dev
-(read in scsi_dma_map()/scsi_dma_unmap()) and shost->hostdata[] (read on
-every lpfc_queuecommand()).  On multi-core HBAs this causes cacheline false
-sharing with read-mostly host state, degrading IOPS and tail latency.
-
-[Severity: Medium]
-Can queue-depth balance across multiple target ports behind a single
-Scsi_Host, or preserve NUMA locality on multi-socket systems?
-
-sd_mpath_add_disk() points nr_active at &sdp->host->mpath_nr_active, so all
-target-port paths behind one HBA share the same depth.  Since
-mpath_queue_depth_path() uses strict depth < min_depth_opt, later paths on
-that Scsi_Host are never picked and I/O stays on the first target port.
-
-In addition, mpath_queue_depth_path() ignores mpath_device->numa_node and
-returns the first idle path in dev_list, which funnels low-QD I/O from all
-sockets to one HBA and sends higher-QD I/O to remote-socket HBAs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230194502.3653=
-89-1-xose.vazquez@gmail.com?part=3D1
